@@ -21,7 +21,7 @@
    },
    "goal": {
     "en": "Hold quarter and half notes for the right time.",
-    "tr": "Dörtlük ve ikilik notaları doğru süre tutun."
+    "tr": "Dörtlük ve ikilik notaları doğru süre boyunca tutun."
    },
    "text": {
     "en": "A quarter note is one beat, a half note is two.",
@@ -281,22 +281,25 @@
     "tr": "Sessiz vuruşları da sayın."
    },
    "text": {
-    "en": "A rest is counted silence. Every note length has its own rest.",
-    "tr": "Sus, sayılan sessizliktir. Her nota süresinin bir susu vardır."
+    "en": "A rest is counted silence. On the staff a whole rest hangs under line 4; a half rest sits on line 3.",
+    "tr": "Sus, sayılan sessizliktir. Dizekte birlik sus 4. çizgiden sarkar, ikilik sus 3. çizginin üstünde oturur."
    },
    "play": {
-    "clef": "rhythm",
+    "clef": "treble",
     "time": "4/4",
     "bars": [
      [
-      "x:q",
+      "B4:q",
       "r:q",
-      "x:q",
+      "B4:q",
       "r:q"
      ],
      [
-      "x:h",
+      "B4:h",
       "r:h"
+     ],
+     [
+      "r:w"
      ]
     ]
    },
@@ -944,8 +947,8 @@
     "tr": "Dizeğin üstündeki notalar"
    },
    "goal": {
-    "en": "Read G5 and A5.",
-    "tr": "İnce sol ve la notalarını okuyun."
+    "en": "Read the G and A above the staff.",
+    "tr": "Dizeğin üstündeki sol ve la notalarını okuyun."
    },
    "text": {
     "en": "G sits just above the top line, A on the first extra line above.",
@@ -1676,7 +1679,7 @@
       },
       {
        "en": "the number of bars",
-       "tr": "ölçü sayısını"
+       "tr": "parçadaki ölçü adedi"
       }
      ]
     },
@@ -1703,14 +1706,38 @@
        "tr": "ikilik + dörtlük"
       }
      ]
+    },
+    {
+     "prompt": {
+      "en": "How many beats in a 4/4 bar?",
+      "tr": "4/4 ölçü sayısı bir ölçüde kaç vuruş ister?"
+     },
+     "answer": {
+      "en": "four",
+      "tr": "dört"
+     },
+     "choices": [
+      {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
+       "en": "two",
+       "tr": "iki"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -1733,8 +1760,8 @@
     "tr": "3/4'lükte güçlü ilk vuruşu hissedin."
    },
    "text": {
-    "en": "Count 1 2 3 and lean a little on 1.",
-    "tr": "1 2 3 diye sayın, 1'e biraz ağırlık verin."
+    "en": "Count 1 2 3 and lean a little on 1. A dotted half note lasts three beats.",
+    "tr": "1 2 3 diye sayın, 1'e ağırlık verin. Noktalı ikilik üç vuruş sürer."
    },
    "play": {
     "clef": "treble",
@@ -2091,14 +2118,38 @@
        "tr": "yarım ses kalınlaştırır"
       }
      ]
+    },
+    {
+     "prompt": {
+      "en": "B flat, then another B in the same bar. Is it flat too?",
+      "tr": "Aynı ölçüde önce si bemol, sonra yine si var. O da bemol mü?"
+     },
+     "answer": {
+      "en": "yes",
+      "tr": "evet"
+     },
+     "choices": [
+      {
+       "en": "yes",
+       "tr": "evet"
+      },
+      {
+       "en": "no",
+       "tr": "hayır"
+      },
+      {
+       "en": "only if it is short",
+       "tr": "yalnız kısaysa"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -2293,8 +2344,8 @@
       "E4:q"
      ],
      [
-      "E4:q.",
-      "D4:e",
+      "E4:q",
+      "D4:q",
       "D4:h"
      ]
     ]
@@ -2428,8 +2479,8 @@
       "E4:q"
      ],
      [
-      "E4:q.",
-      "D4:e",
+      "E4:q",
+      "D4:q",
       "D4:h"
      ]
     ]
@@ -2441,58 +2492,58 @@
       "en": "When a quarter note is one beat, how many beats is this?",
       "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
      },
-     "answer": "1",
+     "answer": "2",
      "choices": [
-      "1",
-      "1.5",
+      "0.25",
       "2",
-      "3"
+      "3",
+      "4"
      ],
      "verify": {
       "type": "value",
-      "token": "q"
+      "token": "h"
      }
+    },
+    {
+     "prompt": {
+      "en": "What do you do on a rest?",
+      "tr": "Susta ne yaparsınız?"
+     },
+     "answer": {
+      "en": "stay silent and keep counting",
+      "tr": "susup saymayı sürdürürüm"
+     },
+     "choices": [
+      {
+       "en": "stop counting",
+       "tr": "saymayı bırakırım"
+      },
+      {
+       "en": "hold the last note",
+       "tr": "son notayı uzatırım"
+      },
+      {
+       "en": "stay silent and keep counting",
+       "tr": "susup saymayı sürdürürüm"
+      }
+     ]
     },
     {
      "prompt": {
       "en": "When a quarter note is one beat, how many beats is this?",
       "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
      },
-     "answer": "4",
+     "answer": "0.5",
      "choices": [
-      "0.25",
       "0.5",
       "0.75",
-      "4"
+      "1",
+      "1.5"
      ],
      "verify": {
       "type": "value",
-      "token": "w"
+      "token": "e"
      }
-    },
-    {
-     "prompt": {
-      "en": "How many beats is a half rest in 4/4?",
-      "tr": "4/4'lükte ikilik sus kaç vuruştur?"
-     },
-     "answer": {
-      "en": "two",
-      "tr": "iki"
-     },
-     "choices": [
-      {
-       "en": "four",
-       "tr": "dört"
-      },
-      {
-       "en": "two",
-       "tr": "iki"
-      },
-      {
-       "en": "one",
-       "tr": "bir"
-      }
-     ]
     },
     {
      "prompt": {
@@ -2517,6 +2568,24 @@
       "en": "Which note is on the staff?",
       "tr": "Dizekteki nota hangisi?"
      },
+     "answer": "A",
+     "choices": [
+      "C",
+      "D",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "A4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
      "answer": "C",
      "choices": [
       "C",
@@ -2526,33 +2595,9 @@
      ],
      "verify": {
       "type": "note",
-      "pitch": "C5",
+      "pitch": "C4",
       "clef": "treble"
      }
-    },
-    {
-     "prompt": {
-      "en": "Where is middle C in the treble clef?",
-      "tr": "Sol anahtarında orta do nerededir?"
-     },
-     "answer": {
-      "en": "on a short line below the staff",
-      "tr": "dizeğin altındaki kısa çizgide"
-     },
-     "choices": [
-      {
-       "en": "on a short line below the staff",
-       "tr": "dizeğin altındaki kısa çizgide"
-      },
-      {
-       "en": "on the first line",
-       "tr": "birinci çizgide"
-      },
-      {
-       "en": "in the first space",
-       "tr": "birinci aralıkta"
-      }
-     ]
     },
     {
      "prompt": {
@@ -2568,8 +2613,8 @@
      ],
      "verify": {
       "type": "note",
-      "pitch": "G3",
-      "clef": "bass"
+      "pitch": "G5",
+      "clef": "treble"
      }
     },
     {
@@ -2577,64 +2622,40 @@
       "en": "Which note is on the staff?",
       "tr": "Dizekteki nota hangisi?"
      },
-     "answer": "A",
+     "answer": "G",
      "choices": [
       "C",
-      "D",
+      "G",
       "A",
       "B"
      ],
      "verify": {
       "type": "note",
-      "pitch": "A3",
+      "pitch": "G2",
       "clef": "bass"
      }
     },
     {
      "prompt": {
-      "en": "Is the middle C of both clefs the same sound?",
-      "tr": "İki anahtardaki orta do aynı ses mi?"
+      "en": "How many beats in a 3/4 bar?",
+      "tr": "3/4'lük ölçüde kaç vuruş vardır?"
      },
      "answer": {
-      "en": "yes, the same",
-      "tr": "evet, aynı"
+      "en": "three",
+      "tr": "üç"
      },
      "choices": [
       {
-       "en": "no, one is higher",
-       "tr": "hayır, biri daha ince"
+       "en": "three",
+       "tr": "üç"
       },
       {
-       "en": "yes, the same",
-       "tr": "evet, aynı"
+       "en": "four",
+       "tr": "dört"
       },
       {
-       "en": "no, one is lower",
-       "tr": "hayır, biri daha kalın"
-      }
-     ]
-    },
-    {
-     "prompt": {
-      "en": "Which bar fits 3/4?",
-      "tr": "3/4'lüğe hangi ölçü uyar?"
-     },
-     "answer": {
-      "en": "half + quarter",
-      "tr": "ikilik + dörtlük"
-     },
-     "choices": [
-      {
-       "en": "two half notes",
-       "tr": "iki ikilik"
-      },
-      {
-       "en": "one whole note",
-       "tr": "bir birlik"
-      },
-      {
-       "en": "half + quarter",
-       "tr": "ikilik + dörtlük"
+       "en": "two",
+       "tr": "iki"
       }
      ]
     },
@@ -2643,16 +2664,16 @@
       "en": "Which note is on the staff?",
       "tr": "Dizekteki nota hangisi?"
      },
-     "answer": "G#",
+     "answer": "F#",
      "choices": [
-      "A",
-      "G",
-      "G#",
-      "Gb"
+      "F",
+      "F#",
+      "Fb",
+      "G"
      ],
      "verify": {
       "type": "note",
-      "pitch": "G#4",
+      "pitch": "F#4",
       "clef": "treble"
      }
     },
@@ -2677,6 +2698,30 @@
       {
        "en": "lowers by a half step",
        "tr": "yarım ses kalınlaştırır"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does a natural do?",
+      "tr": "Natürel ne yapar?"
+     },
+     "answer": {
+      "en": "cancels a sharp or flat",
+      "tr": "diyez ya da bemolü kaldırır"
+     },
+     "choices": [
+      {
+       "en": "raises a note",
+       "tr": "notayı inceltir"
+      },
+      {
+       "en": "ends the piece",
+       "tr": "parçayı bitirir"
+      },
+      {
+       "en": "cancels a sharp or flat",
+       "tr": "diyez ya da bemolü kaldırır"
       }
      ]
     }

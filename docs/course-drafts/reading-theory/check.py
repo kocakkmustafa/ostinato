@@ -94,6 +94,10 @@ def check_verify(v, answer, where, fail):
         expected = parse(v["pitch"])[2]
     elif kind == "interval":
         expected = interval_name(*v["notes"])
+    elif kind == "step":
+        gap = parse(v["notes"][1])[0] - parse(v["notes"][0])[0]
+        expected = {1: "half step", 2: "whole step"}.get(gap)
+        answer = answer["en"]
     elif kind == "number":
         expected = str(parse(v["notes"][1])[1] - parse(v["notes"][0])[1] + 1)
     elif kind == "chord":

@@ -7,8 +7,8 @@ stage(0, "First steps", "İlk adımlar")
 
 lesson(("High and low", "İnce ve kalın"),
        ("Tell a higher sound from a lower one on paper.", "Kâğıt üzerinde ince sesi kalın sesten ayırın."),
-       ("Music is written from bottom to top: the higher a note sits, the higher it sounds.",
-        "Müzik aşağıdan yukarıya yazılır: nota ne kadar yukarıdaysa sesi o kadar incedir."),
+       ("On the staff, the higher a note sits, the higher it sounds. We read from left to right.",
+        "Dizekte nota ne kadar yukarıdaysa sesi o kadar incedir. Soldan sağa okuruz."),
        play("treble", "4/4", "E4:h C5:h", "F4:h E5:h"), 60,
        [ask("Which sounds higher: a note high on the staff or low on it?",
             "Hangisi daha ince duyulur: dizekte yukarıdaki nota mı, aşağıdaki mi?",
@@ -24,8 +24,8 @@ lesson(("High and low", "İnce ve kalın"),
 
 lesson(("A steady beat", "Düzenli vuruş"),
        ("Count a steady beat aloud.", "Düzenli bir vuruşu sesli sayın."),
-       ("The beat is the even pulse under the music. Clap once on each count.",
-        "Vuruş, müziğin altındaki eşit nabızdır. Her sayıda bir kez el çırpın."),
+       ("The beat is the even pulse under the music. Tempo is its speed, in beats a minute. Clap on each count.",
+        "Vuruş, müziğin altındaki eşit nabızdır. Tempo vuruşun hızıdır, dakikadaki vuruş sayısıyla belirtilir. Her sayıda el çırpın."),
        play("rhythm", "4/4", "x:q x:q x:q x:q", "x:q x:q x:q x:q"), 70,
        [ask("What is the beat?", "Vuruş nedir?", ("an even pulse", "eşit aralıklı nabız"),
             ("the loudest note", "en güçlü nota"), ("the last note", "son nota")),
@@ -44,23 +44,24 @@ lesson(("Seven note names", "Yedi nota adı"),
        [ask("Which note comes after E?", "Mi'den sonra hangi nota gelir?", ("F", "fa"), ("D", "re"), ("G", "sol")),
         ask("Which note comes after B?", "Si'den sonra hangi nota gelir?", ("C", "do"), ("A", "la"), ("D", "re")),
         ask("Which note comes before G?", "Sol'den önce hangi nota gelir?", ("F", "fa"), ("A", "la"), ("E", "mi")),
-        ask("Going down from C, which note comes next?", "Do'dan aşağı inerken hangi nota gelir?", ("B", "si"), ("D", "re"), ("A", "la"))])
+        ask("Going down from C, which note comes next?", "Do'dan aşağı inerken hangi nota gelir?", ("B", "si"), ("D", "re"), ("A", "la"))] +
+       [ask("Which letter names sol?", "Sol hangi harfle gösterilir?", ("G", "G"), ("F", "F"), ("A", "A"))])
 
 lesson(("Lines and spaces", "Çizgiler ve aralıklar"),
        ("Find a line note and a space note.", "Çizgi notasını ve aralık notasını bulun."),
-       ("The staff has five lines and four spaces, counted from the bottom.",
-        "Dizekte beş çizgi ve dört aralık vardır; aşağıdan yukarı sayılır."),
+       ("The staff has five lines and four spaces, counted up. Going up, notes alternate line and space.",
+        "Dizekte aşağıdan yukarı beş çizgi, dört aralık vardır. Notalar çıkarken sırayla çizgiye ve aralığa yazılır."),
        play("treble", "4/4", "E4:q F4:q G4:q A4:q", "B4:q C5:q D5:q E5:q"), 70,
        [ask("How many lines does the staff have?", "Dizekte kaç çizgi vardır?", ("five", "beş"), ("four", "dört"), ("six", "altı")),
         ask("Which line is the first line?", "Birinci çizgi hangisidir?", ("the bottom one", "en alttaki"), ("the top one", "en üstteki"), ("the middle one", "ortadaki")),
-        ask("A note is on a line. Where is the next note name?", "Bir nota çizgide. Sıradaki nota nerede?",
+        ask("A note is on a line. Where is the next note up written?", "Bir nota çizgide. Bir üstteki nota nereye yazılır?",
             ("in the space above", "üstteki aralıkta"), ("on the next line", "sonraki çizgide"), ("two lines up", "iki çizgi yukarıda")),
         ask("How many spaces are between the five lines?", "Beş çizginin arasında kaç aralık vardır?", ("four", "dört"), ("five", "beş"), ("three", "üç"))])
 
 lesson(("The treble clef", "Sol anahtarı"),
        ("Find G with the treble clef.", "Sol anahtarıyla sol notasını bulun."),
-       ("The treble clef curls around the second line. That line is G.",
-        "Sol anahtarı ikinci çizginin çevresinde kıvrılır. O çizgi sol notasıdır."),
+       ("The treble clef curls around the second line: that is G. The space above is A, the space below is F.",
+        "Sol anahtarı ikinci çizgiyi sarar: o çizgi soldür. Üstündeki aralık la, altındaki aralık fa notasıdır."),
        play("treble", "4/4", "G4:h G4:h", "G4:q A4:q G4:h"), 60,
        names("treble", "G4", "A4", "F4") +
        [ask("Which line does the treble clef mark?", "Sol anahtarı hangi çizgiyi gösterir?",
@@ -68,8 +69,8 @@ lesson(("The treble clef", "Sol anahtarı"),
 
 lesson(("Bar lines", "Ölçü çizgileri"),
        ("See how bar lines group the beats.", "Ölçü çizgilerinin vuruşları nasıl grupladığını görün."),
-       ("Bar lines cut music into equal groups. Count again from 1 in each bar.",
-        "Ölçü çizgileri müziği eşit gruplara böler. Her ölçüde saymaya 1'den başlayın."),
+       ("Bar lines cut music into bars. In 4/4 count 1 to 4 in each. A thin and a thick line together end a piece.",
+        "Ölçü çizgileri müziği ölçülere böler. 4/4'lükte her ölçüde 1'den 4'e sayın. İnce ve kalın çift çizgi parçayı bitirir."),
        play("rhythm", "4/4", "x:q x:q x:q x:q", "x:h x:h", "x:w"), 70,
        [ask("What does a bar line do?", "Ölçü çizgisi ne yapar?", ("separates bars", "ölçüleri ayırır"),
             ("stops the music", "müziği bitirir"), ("makes it louder", "sesi güçlendirir")),
@@ -83,7 +84,7 @@ lesson(("Bar lines", "Ölçü çizgileri"),
 stage(1, "Basics", "Temeller")
 
 lesson(("Quarter and half notes", "Dörtlük ve ikilik"),
-       ("Hold quarter and half notes for the right time.", "Dörtlük ve ikilik notaları doğru süre tutun."),
+       ("Hold quarter and half notes for the right time.", "Dörtlük ve ikilik notaları doğru süre boyunca tutun."),
        ("A quarter note is one beat, a half note is two.", "Dörtlük nota bir vuruş, ikilik nota iki vuruştur."),
        play("rhythm", "4/4", "x:q x:q x:h", "x:h x:q x:q"), 70, values("q", "h") +
        [ask("Which is longer, a half or a quarter note?", "Hangisi daha uzundur, ikilik mi dörtlük mü?",
@@ -99,9 +100,9 @@ lesson(("Whole notes", "Birlik nota"),
 
 lesson(("Rests", "Suslar"),
        ("Count through silent beats.", "Sessiz vuruşları da sayın."),
-       ("A rest is counted silence. Every note length has its own rest.",
-        "Sus, sayılan sessizliktir. Her nota süresinin bir susu vardır."),
-       play("rhythm", "4/4", "x:q r:q x:q r:q", "x:h r:h"), 70,
+       ("A rest is counted silence. On the staff a whole rest hangs under line 4; a half rest sits on line 3.",
+        "Sus, sayılan sessizliktir. Dizekte birlik sus 4. çizgiden sarkar, ikilik sus 3. çizginin üstünde oturur."),
+       play("treble", "4/4", "B4:q r:q B4:q r:q", "B4:h r:h", "r:w"), 70,
        [ask("What do you do on a rest?", "Susta ne yaparsınız?", ("stay silent and keep counting", "susup saymayı sürdürürüm"),
             ("stop counting", "saymayı bırakırım"), ("hold the last note", "son notayı uzatırım")),
         ask("Which rest hangs under the fourth line?", "Hangi sus dördüncü çizgiden aşağı sarkar?",
@@ -135,7 +136,7 @@ lesson(("Middle C and D", "Orta do ve re"),
             ("on a short line below the staff", "dizeğin altındaki kısa çizgide"), ("on the first line", "birinci çizgide"), ("in the first space", "birinci aralıkta"))])
 
 lesson(("Notes above the staff", "Dizeğin üstündeki notalar"),
-       ("Read G5 and A5.", "İnce sol ve la notalarını okuyun."),
+       ("Read the G and A above the staff.", "Dizeğin üstündeki sol ve la notalarını okuyun."),
        ("G sits just above the top line, A on the first extra line above.",
         "İnce sol en üst çizginin hemen üstünde, ince la ise üstteki ilk ek çizgidedir."),
        play("treble", "4/4", "E5:q F5:q G5:q A5:q", "A5:h G5:h"), 60, names("treble", "G5", "A5", "F5", "E5"))
@@ -176,13 +177,14 @@ lesson(("Time signatures", "Ölçü sayısı"),
        [ask("How many beats in a 3/4 bar?", "3/4'lük ölçüde kaç vuruş vardır?", ("three", "üç"), ("four", "dört"), ("two", "iki")),
         ask("How many beats in a 2/4 bar?", "2/4'lük ölçüde kaç vuruş vardır?", ("two", "iki"), ("four", "dört"), ("three", "üç")),
         ask("What does the top number tell?", "Üstteki sayı neyi söyler?", ("beats in a bar", "ölçüdeki vuruş sayısı"),
-            ("the speed", "hızı"), ("the number of bars", "ölçü sayısını")),
+            ("the speed", "hızı"), ("the number of bars", "parçadaki ölçü adedi")),
         ask("Which bar fits 3/4?", "3/4'lüğe hangi ölçü uyar?", ("half + quarter", "ikilik + dörtlük"),
-            ("two half notes", "iki ikilik"), ("one whole note", "bir birlik"))])
+            ("two half notes", "iki ikilik"), ("one whole note", "bir birlik"))] +
+       [ask("How many beats in a 4/4 bar?", "4/4 ölçü sayısı bir ölçüde kaç vuruş ister?", ("four", "dört"), ("three", "üç"), ("two", "iki"))])
 
 lesson(("Three beats in a bar", "Üç vuruşlu ölçü"),
        ("Feel the strong first beat in 3/4.", "3/4'lükte güçlü ilk vuruşu hissedin."),
-       ("Count 1 2 3 and lean a little on 1.", "1 2 3 diye sayın, 1'e biraz ağırlık verin."),
+       ("Count 1 2 3 and lean a little on 1. A dotted half note lasts three beats.", "1 2 3 diye sayın, 1'e ağırlık verin. Noktalı ikilik üç vuruş sürer."),
        play("treble", "3/4", "C4:q E4:q G4:q", "C5:h G4:q", "E4:q D4:q D4:q", "C4:h."), 90,
        values("h.", "h", "q") +
        [ask("Which beat is strongest in a bar?", "Ölçüde en güçlü vuruş hangisidir?", ("the first", "birinci"), ("the second", "ikinci"), ("the third", "üçüncü"))])
@@ -203,7 +205,8 @@ lesson(("Flats", "Bemol"),
        play("treble", "4/4", "B4:q Bb4:q A4:h", "E5:q Eb5:q D5:h"), 60,
        names("treble", "Bb4", "Eb5", "Ab4") +
        [ask("What does a flat do?", "Bemol ne yapar?", ("lowers by a half step", "yarım ses kalınlaştırır"),
-            ("raises by a half step", "yarım ses inceltir"), ("makes it silent", "sesi susturur"))])
+            ("raises by a half step", "yarım ses inceltir"), ("makes it silent", "sesi susturur"))] +
+       [ask("B flat, then another B in the same bar. Is it flat too?", "Aynı ölçüde önce si bemol, sonra yine si var. O da bemol mü?", ("yes", "evet"), ("no", "hayır"), ("only if it is short", "yalnız kısaysa"))])
 
 lesson(("Naturals", "Natürel"),
        ("Cancel a sharp or a flat.", "Diyez ya da bemolü kaldırın."),
@@ -222,7 +225,7 @@ lesson(("Reading a short tune", "Kısa bir ezgi okuma"),
        ("Read names and rhythm together.", "Nota adlarını ve ritmi birlikte okuyun."),
        ("First clap the rhythm, then say the names, then do both in time.",
         "Önce ritmi çırpın, sonra adları söyleyin, sonra ikisini tempoda birleştirin."),
-       play("treble", "4/4", "E4:q E4:q F4:q G4:q", "G4:q F4:q E4:q D4:q", "C4:q C4:q D4:q E4:q", "E4:q. D4:e D4:h"), 70,
+       play("treble", "4/4", "E4:q E4:q F4:q G4:q", "G4:q F4:q E4:q D4:q", "C4:q C4:q D4:q E4:q", "E4:q D4:q D4:h"), 70,
        names("treble", "E4", "G4", "D4", "C4"))
 
 # ======================================================================
@@ -230,10 +233,10 @@ stage(2, "Scales and keys", "Diziler ve tonlar")
 
 lesson(("Half and whole steps", "Yarım ve tam ses"),
        ("Tell a half step from a whole step.", "Yarım sesi tam sesten ayırın."),
-       ("A half step is the next key or fret. E to F and B to C are half steps.",
-        "Yarım ses en yakın tuş ya da perdedir. Mi ile fa, si ile do arası yarım sestir."),
+       ("A half step is the next key or fret; a whole step is two half steps. E to F and B to C are half steps.",
+        "Yarım ses en yakın tuş ya da perdedir; tam ses iki yarım sestir. Mi-fa ve si-do arası yarım sestir."),
        play("treble", "4/4", "E4:h F4:h", "B4:h C5:h", "C4:h D4:h"), 60,
-       intervals(("E4", "m2"), ("C4", "M2"), ("B4", "m2"), ("F4", "M2"), pool=["m2", "M2"]))
+       steps(("E4", "F4"), ("C4", "D4"), ("B4", "C5"), ("F4", "G4")))
 
 lesson(("The C major scale", "Do majör dizisi"),
        ("Read and say the C major scale.", "Do majör dizisini okuyup söyleyin."),
@@ -284,10 +287,10 @@ lesson(("Interval numbers", "Aralık sayıları"),
        play("treble", "4/4", "C4:h E4:h", "C4:h G4:h"), 60,
        numbers(("C4", "E4"), ("C4", "G4"), ("D4", "E4"), ("E4", "A4"), ("C4", "C5")))
 
-lesson(("Steps and skips", "Yan ve atlamalı sesler"),
-       ("See whether a melody moves by step or skips.", "Ezginin yan sesle mi atlayarak mı ilerlediğini görün."),
+lesson(("Steps and skips", "Yanaşık ve atlamalı hareket"),
+       ("See whether a melody moves by step or skips.", "Ezginin yanaşık mı atlamalı mı ilerlediğini görün."),
        ("Line to next space is a step. Line to next line is a skip of a third.",
-        "Çizgiden hemen üstteki aralığa gitmek yan sestir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır."),
+        "Çizgiden hemen üstteki aralığa gitmek yanaşık harekettir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır."),
        play("treble", "4/4", "C4:q D4:q E4:q F4:q", "G4:q E4:q C4:h"), 70,
        numbers(("E4", "G4"), ("G4", "A4"), ("F4", "C5"), ("D4", "B4")))
 
@@ -307,10 +310,10 @@ lesson(("Ties", "Bağ"),
        ("A tie joins two notes of the same pitch. Play once and hold for both.",
         "Uzatma bağı aynı sesteki iki notayı birleştirir. Bir kez çalın, ikisinin süresince tutun."),
        play("treble", "4/4", "C5:q C5:q C5:q C5:q~", "C5:h G4:h"), 70,
-       [ask("How many times do you strike two tied notes?", "Bağlı iki nota kaç kez çalınır?", ("once", "bir"), ("twice", "iki"), ("three times", "üç")),
-        ask("A half tied to a quarter lasts how long?", "Dörtlüğe bağlı ikilik ne kadar sürer?", ("three beats", "üç vuruş"), ("two beats", "iki vuruş"), ("one beat", "bir vuruş")),
-        ask("Can a tie cross a bar line?", "Bağ ölçü çizgisini aşabilir mi?", ("yes", "evet"), ("no", "hayır"), ("only in 3/4", "yalnız 3/4'lükte")),
-        ask("A tie joins notes of which pitch?", "Bağ hangi notaları birleştirir?", ("the same pitch", "aynı sesteki"),
+       [ask("How many times do you strike two tied notes?", "Uzatma bağıyla bağlı iki nota kaç kez çalınır?", ("once", "bir"), ("twice", "iki"), ("three times", "üç")),
+        ask("A half tied to a quarter lasts how long?", "Dörtlüğe uzatma bağıyla bağlanan ikilik ne kadar sürer?", ("three beats", "üç vuruş"), ("two beats", "iki vuruş"), ("one beat", "bir vuruş")),
+        ask("Can a tie cross a bar line?", "Uzatma bağı ölçü çizgisini aşabilir mi?", ("yes", "evet"), ("no", "hayır"), ("only in 3/4", "yalnız 3/4'lükte")),
+        ask("A tie joins notes of which pitch?", "Uzatma bağı hangi notaları birleştirir?", ("the same pitch", "aynı sesteki"),
             ("any two pitches", "herhangi iki sesi"), ("an octave apart", "bir oktav uzaktaki"))])
 
 lesson(("The pickup bar", "Eksik ölçü"),
@@ -342,30 +345,31 @@ lesson(("Low bass notes", "Kalın fa anahtarı notaları"),
 
 lesson(("Dynamics", "Gürlük işaretleri"),
        ("Read how loud to play.", "Ne kadar güçlü çalınacağını okuyun."),
-       ("p means soft, f means strong, m means medium.", "p hafif, f güçlü, m orta demektir."),
-       play("treble", "4/4", "C4:q E4:q G4:h", "G4:q E4:q C4:h", marks="1:p; 2:f"), 70,
+       ("p means soft, f means loud, m means medium. A widening hairpin < means get louder.", "p hafif, f güçlü, m orta demektir. Açılan çatal < giderek güçlen demektir."),
+       play("treble", "4/4", "C4:q E4:q G4:h", "G4:q E4:q C4:h", marks="1:p; 1:< hairpin; 2:f"), 70,
        [ask("What does p mean?", "p ne demektir?", ("soft", "hafif"), ("strong", "güçlü"), ("fast", "hızlı")),
-        ask("What does f mean?", "f ne demektir?", ("strong", "güçlü"), ("soft", "hafif"), ("slow", "yavaş")),
+        ask("What does f mean?", "f ne demektir?", ("loud", "güçlü"), ("soft", "hafif"), ("slow", "yavaş")),
         ask("Which is louder?", "Hangisi daha güçlüdür?", ("f", "f"), ("mf", "mf"), ("mp", "mp")),
         ask("What does a widening hairpin mean?", "Açılan çatal işareti ne demektir?", ("get louder", "giderek güçlen"),
-            ("get softer", "giderek hafifle"), ("get faster", "giderek hızlan"))])
+            ("get softer", "giderek hafifle"), ("get faster", "giderek hızlan"))] +
+       [ask("Which is louder, mf or mp?", "mf mi, mp mi daha güçlüdür?", ("mf", "mf"), ("mp", "mp"), ("both the same", "ikisi aynı"))])
 
 lesson(("Repeat signs", "Tekrar işaretleri"),
-       ("Follow repeat signs and two endings.", "Tekrar işaretlerini ve iki ayrı sonu izleyin."),
-       ("Dots beside a double bar send you back. Brackets 1 and 2 are the two endings.",
-        "Çift çizginin yanındaki noktalar sizi geri gönderir. 1 ve 2 numaralı ayraçlar iki ayrı sondur."),
+       ("Follow repeat signs and two endings.", "Tekrar işaretlerini ve iki dolabı izleyin."),
+       ("Dots by a double bar send you back, to the start if no opening sign. Brackets 1 and 2 are two endings.",
+        "Noktalı çift çizgi geri gönderir; açılış işareti yoksa en başa dönülür. 1 ve 2 numaralı ayraçlar iki dolaptır."),
        play("treble", "4/4", "C4:q D4:q E4:q F4:q", "G4:h D4:h", "C4:w",
             marks="2:first ending; 2:repeat back; 3:second ending"), 70,
        [ask("What does a repeat sign ask?", "Tekrar işareti ne ister?", ("play the part again", "bölümü yeniden çal"),
             ("stop here", "burada dur"), ("play slower", "yavaş çal")),
         ask("With no opening repeat sign, where do you return?", "Başta açılış tekrar işareti yoksa nereye dönülür?",
             ("to the beginning", "en başa"), ("to the previous bar", "önceki ölçüye"), ("to the end", "en sona")),
-        ask("On the second time, which ending do you play?", "İkinci seferde hangi son çalınır?", ("ending 2", "2. son"), ("ending 1", "1. son"), ("both", "ikisi de")),
-        ask("What do you skip on the second time?", "İkinci seferde ne atlanır?", ("ending 1", "1. son"), ("ending 2", "2. son"), ("the first bar", "ilk ölçü"))])
+        ask("On the second time, which ending do you play?", "İkinci seferde hangi dolap çalınır?", ("ending 2", "2. dolap"), ("ending 1", "1. dolap"), ("both", "ikisi de")),
+        ask("What do you skip on the second time?", "İkinci seferde ne atlanır?", ("ending 1", "1. dolap"), ("ending 2", "2. dolap"), ("the first bar", "ilk ölçü"))])
 
 lesson(("Tempo words", "Tempo sözcükleri"),
        ("Know the common tempo words.", "Sık kullanılan tempo sözcüklerini tanıyın."),
-       ("Adagio is slow, Andante walks, Allegro is quick.", "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır."),
+       ("Adagio is slow, Andante walks, Allegro is quick. rit. means slow down gradually.", "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır. rit. giderek yavaşla demektir."),
        play("treble", "4/4", "C5:q B4:q A4:q G4:q", "F4:q E4:q D4:q C4:q", marks="1:Andante; 2:rit."), 80,
        [ask("Which word means slow?", "Hangi sözcük yavaş demektir?", ("Adagio", "Adagio"), ("Allegro", "Allegro"), ("Presto", "Presto")),
         ask("Which word means quick?", "Hangi sözcük hızlı demektir?", ("Allegro", "Allegro"), ("Adagio", "Adagio"), ("Largo", "Largo")),
@@ -406,8 +410,8 @@ lesson(("The tritone", "Üç tam ses"),
 
 lesson(("Sixths and sevenths", "Altılı ve yedili"),
        ("Name sixths and sevenths.", "Altılı ve yedilileri adlandırın."),
-       ("A major sixth is nine half steps, a minor seventh is ten.",
-        "Büyük altılı dokuz, küçük yedili on yarım sestir."),
+       ("Sixths are 8 (minor) or 9 (major) half steps. Sevenths are 10 (minor) or 11 (major).",
+        "Altılı 8 (küçük) ya da 9 (büyük), yedili 10 (küçük) ya da 11 (büyük) yarım sestir."),
        play("treble", "4/4", "C4:h A4:h", "C4:h Bb4:h"), 60,
        intervals(("C4", "M6"), ("E4", "m6"), ("D4", "m7"), ("C4", "M7"), pool=["m6", "M6", "m7", "M7"]))
 
@@ -431,7 +435,8 @@ lesson(("Relative keys", "İlgili tonlar"),
        ("The relative minor starts on the 6th note of the major scale.",
         "İlgili minör, majör dizinin 6. sesinden başlar."),
        play("treble", "4/4", *line(scale("E4", "natural")), keys="1#"), 70,
-       sigs(("E", "natural"), ("D", "natural"), ("B", "natural"), ("G", "natural")))
+       sigs(("E", "natural"), ("D", "natural"), ("B", "natural"), ("G", "natural")) +
+       [ask("Which minor key has one sharp?", "Hangi minör tonda tek diyez vardır?", ("E minor", "mi minör"), ("D minor", "re minör"), ("B minor", "si minör"))])
 
 lesson(("A and E major", "La majör ve mi majör"),
        ("Read keys with three and four sharps.", "Üç ve dört diyezli tonları okuyun."),
@@ -447,8 +452,8 @@ lesson(("E flat and A flat major", "Mi bemol ve la bemol majör"),
 
 lesson(("Major chords", "Majör akor"),
        ("Build a major chord.", "Majör akor kurun."),
-       ("A triad has a root, a third and a fifth. A major triad has a major third on the root.",
-        "Üç sesli akorda kök, üçlü ve beşli vardır. Majör akorda kökün üstünde büyük üçlü bulunur."),
+       ("A triad has a root, third and fifth. Major: a major third and perfect fifth. Minor: a minor third.",
+        "Üç sesli akorda kök, üçlü ve beşli vardır. Majörde büyük üçlü ve tam beşli bulunur; minörde üçlü küçüktür."),
        play("treble", "4/4", *stacked(("C4", "maj"), ("F4", "maj"), ("G4", "maj"))), 60,
        chords(("C4", "maj"), ("G4", "maj"), ("D4", "min"), ("F4", "maj"), pool=["maj", "min"]))
 
@@ -460,7 +465,7 @@ lesson(("Minor chords", "Minör akor"),
        chords(("A3", "min"), ("E4", "min"), ("C4", "maj"), ("G4", "min"), pool=["maj", "min"]))
 
 lesson(("Diminished and augmented", "Eksik ve artık akor"),
-       ("Hear the names of the two other triads.", "Öteki iki üç sesli akoru tanıyın."),
+       ("Learn the other two triads.", "Üç sesli akorun öteki iki türünü tanıyın."),
        ("Diminished: two minor thirds. Augmented: two major thirds.",
         "Eksik akor iki küçük üçlüden, artık akor iki büyük üçlüden oluşur."),
        play("treble", "4/4", *stacked(("B3", "dim"), ("C4", "aug"))), 60,
@@ -502,9 +507,9 @@ lesson(("Chords in C major", "Do majörde akorlar"),
 
 lesson(("Accent and articulation", "Vurgu ve çalış biçimi"),
        ("Read staccato, legato and accents.", "Staccato, legato ve vurguyu okuyun."),
-       ("A dot above or below a note means short. A curved slur means smooth. > means accent.",
-        "Notanın üstünde ya da altında nokta kısa çal demektir. Eğri bağ bağlı, > ise vurgulu çalınır."),
-       play("treble", "4/4", "C4:q C4:q E4:q E4:q", "G4:h C5:h", marks="1:staccato; 2:slur; 2:fermata on the last note"), 80,
+       ("A dot means short, a slur means smooth, > means accent, a fermata means hold longer.",
+        "Nokta kısa, eğri bağ bağlı ve akıcı, > vurgulu çal demektir. Puandorg, yazılandan uzun tut demektir."),
+       play("treble", "4/4", "C4:q C4:q E4:q E4:q", "G4:h C5:h", marks="1:staccato; 1:accent on the first note; 2:slur; 2:fermata on the last note"), 80,
        [ask("A dot above a note head means?", "Nota başının üstündeki nokta ne demektir?", ("short and detached", "kısa ve ayrık"),
             ("longer by half", "yarısı kadar uzun"), ("louder", "daha güçlü")),
         ask("What does legato mean?", "Legato ne demektir?", ("smooth and joined", "bağlı ve akıcı"), ("short", "kısa"), ("very loud", "çok güçlü")),
@@ -517,8 +522,8 @@ stage(4, "Harmony and form", "Armoni ve biçim")
 
 lesson(("First inversion", "Birinci çevrim"),
        ("Find the root when the third is lowest.", "Üçlü en alttayken kökü bulun."),
-       ("In first inversion the third of the chord is at the bottom. The root stays the same chord.",
-        "Birinci çevrimde akorun üçlüsü en alttadır. Akorun kökü ve adı değişmez."),
+       ("In first inversion the third is lowest; the chord keeps its root and name. C/E: C chord, E lowest.",
+        "Birinci çevrimde üçlü en alttadır; kök ve ad değişmez. C/E, altında mi olan do akorudur."),
        play("treble", "4/4", [["C4:w", "E4:w", "G4:w"]], [["E4:w", "G4:w", "C5:w"]]), 60,
        [ask("E G C from the bottom: which chord is it?", "Alttan mi sol do: bu hangi akor?", ("C major", "do majör"), ("E minor", "mi minör"), ("G major", "sol majör")),
         ask("A C F from the bottom: which chord is it?", "Alttan la do fa: bu hangi akor?", ("F major", "fa majör"), ("A minor", "la minör"), ("C major", "do majör")),
@@ -529,7 +534,7 @@ lesson(("First inversion", "Birinci çevrim"),
 
 lesson(("Second inversion", "İkinci çevrim"),
        ("Find the root when the fifth is lowest.", "Beşli en alttayken kökü bulun."),
-       ("In second inversion the fifth is at the bottom.", "İkinci çevrimde beşli en alttadır."),
+       ("In second inversion the fifth is lowest. G/D is a G chord with D at the bottom.", "İkinci çevrimde beşli en alttadır. G/D, altında re olan sol akorudur."),
        play("treble", "4/4", [["G4:w", "C5:w", "E5:w"]], [["D4:w", "G4:w", "B4:w"]]), 60,
        [ask("G C E from the bottom: which chord is it?", "Alttan sol do mi: bu hangi akor?", ("C major", "do majör"), ("G major", "sol majör"), ("E minor", "mi minör")),
         ask("E A C from the bottom: which chord is it?", "Alttan mi la do: bu hangi akor?", ("A minor", "la minör"), ("C major", "do majör"), ("E major", "mi majör")),
@@ -542,20 +547,20 @@ lesson(("The dominant seventh", "Dominant yedili"),
        ("Read a seventh chord such as G7.", "G7 gibi yedili akoru okuyun."),
        ("G7 is G B D F: a major triad with a minor seventh on top.",
         "G7 sol si re fa seslerinden oluşur: majör akorun üstüne küçük yedili eklenir."),
-       play("treble", "4/4", *stacked(("G3", "dom7"), ("C4", "maj"))), 60,
+       play("treble", "4/4", *stacked(("G3", "dom7"), ("C4", "maj")), marks="1:G7; 2:C"), 60,
        chords(("G3", "dom7"), ("D4", "dom7"), ("C4", "dom7"), ("A3", "dom7"), pool=["maj7", "dom7", "min7", "hdim7"]))
 
 lesson(("Major and minor sevenths", "Majör ve minör yedili akorlar"),
        ("Tell Cmaj7, C7 and Cm7 apart.", "Cmaj7, C7 ve Cm7 akorlarını ayırın."),
-       ("maj7 has a major seventh; 7 and m7 have a minor seventh.",
-        "maj7'de büyük yedili, 7 ve m7'de küçük yedili vardır."),
-       play("treble", "4/4", *stacked(("C4", "maj7"), ("C4", "dom7"), ("C4", "min7"))), 60,
+       ("maj7 and 7 stand on a major triad, m7 on a minor one. Only maj7 has a major seventh.",
+        "maj7 ve 7 majör akora, m7 minör akora dayanır. Büyük yedili yalnız maj7'de vardır."),
+       play("treble", "4/4", *stacked(("C4", "maj7"), ("C4", "dom7"), ("C4", "min7")), marks="1:Cmaj7; 2:C7; 3:Cm7"), 60,
        chords(("C4", "maj7"), ("D4", "min7"), ("F4", "maj7"), ("A3", "min7"), pool=["maj7", "dom7", "min7", "hdim7"]))
 
 lesson(("Diminished sevenths", "Eksik yedili akorlar"),
        ("See the two diminished seventh chords.", "İki eksik yedili akor türünü görün."),
-       ("Both stand on a diminished triad. The half-diminished has a minor seventh, the diminished seventh a smaller one.",
-        "İkisi de eksik akora dayanır. Yarı eksikte küçük yedili, tam eksikte ondan da küçük yedili vardır."),
+       ("Both stand on a diminished triad. Half-diminished adds a minor seventh, diminished seventh a smaller one.",
+        "İkisi de eksik akora dayanır: yarı eksiğe küçük, eksik yedili akora yarım ses daha dar bir yedili eklenir."),
        play("treble", "4/4", *stacked(("B3", "hdim7"), ("B3", "dim7"))), 60,
        chords(("B3", "hdim7"), ("B3", "dim7"), ("C#4", "dim7"), ("E4", "hdim7"), pool=["dom7", "min7", "hdim7", "dim7"]))
 
@@ -581,14 +586,14 @@ lesson(("I IV V", "I IV V"),
 
 lesson(("Cadences", "Kadanslar"),
        ("Recognise how a phrase ends.", "Bir cümlenin nasıl bittiğini tanıyın."),
-       ("V to I sounds finished. Ending on V sounds open. IV to I is softer.",
-        "V'ten I'ya geçiş bitmiş duyulur. V'te kalmak açık bırakır. IV'ten I'ya geçiş daha yumuşaktır."),
+       ("V-I is an authentic cadence, ending on V a half one, IV-I plagal, V-vi deceptive.",
+        "V-I tam kadans, V'te kalmak yarım kadans, IV-I plagal kadans, V-vi kırık kadanstır."),
        play("treble", "4/4", *stacked(("G4", "maj"), ("C4", "maj"), ("F4", "maj"), ("C4", "maj")), marks="1:V; 2:I; 3:IV; 4:I"), 60,
        [ask("Which pair is an authentic cadence?", "Tam kadans hangisidir?", ("V - I", "V - I"), ("IV - I", "IV - I"), ("I - V", "I - V")),
         ask("A phrase stops on V. What is it called?", "Cümle V'te kalıyor. Buna ne denir?", ("half cadence", "yarım kadans"),
             ("authentic cadence", "tam kadans"), ("plagal cadence", "plagal kadans")),
-        ask("IV to I is called?", "IV - I'ya ne denir?", ("plagal cadence", "plagal kadans"), ("half cadence", "yarım kadans"), ("deceptive cadence", "kırık kadans")),
-        ask("V to vi is called?", "V - vi'ye ne denir?", ("deceptive cadence", "kırık kadans"), ("plagal cadence", "plagal kadans"), ("authentic cadence", "tam kadans"))])
+        ask("IV to I is called?", "IV - I'e ne denir?", ("plagal cadence", "plagal kadans"), ("half cadence", "yarım kadans"), ("deceptive cadence", "kırık kadans")),
+        ask("V to vi is called?", "V - vi'ya ne denir?", ("deceptive cadence", "kırık kadans"), ("plagal cadence", "plagal kadans"), ("authentic cadence", "tam kadans"))])
 
 lesson(("Common progressions", "Yaygın akor dizileri"),
        ("Read a four-chord progression.", "Dört akorluk bir diziyi okuyun."),
@@ -602,12 +607,13 @@ lesson(("Common progressions", "Yaygın akor dizileri"),
 
 lesson(("The circle of fifths", "Beşliler çemberi"),
        ("Use fifths to find the next key signature.", "Sıradaki donanımı beşlilerle bulun."),
-       ("Each step up a fifth adds a sharp. Each step down a fifth adds a flat.",
-        "Beşli yukarı her adımda bir diyez, beşli aşağı her adımda bir bemol eklenir."),
+       ("Starting from C, each fifth up adds a sharp and each fifth down adds a flat.",
+        "Do'dan başlayarak her beşli yukarı bir diyez, her beşli aşağı bir bemol ekler."),
        play("treble", "4/4", "C4:h G4:h", "D4:h A4:h", "E4:h B4:h"), 60,
        [ask("A fifth above C is?", "Do'nun beşli yukarısı nedir?", ("G", "sol"), ("F", "fa"), ("A", "la")),
         ask("A fifth above D is?", "Re'nin beşli yukarısı nedir?", ("A", "la"), ("G", "sol"), ("B", "si"))] +
-       sigs(("A", "major"), ("Eb", "major"), ("E", "major")))
+       sigs(("A", "major"), ("Eb", "major"), ("E", "major")) +
+       [ask("A fifth below C is?", "Do'nun beşli aşağısı nedir?", ("F", "fa"), ("G", "sol"), ("E", "mi"))])
 
 lesson(("Syncopation", "Senkop"),
        ("Stress the notes between the beats.", "Vuruş aralarındaki notaları vurgulayın."),
@@ -617,7 +623,7 @@ lesson(("Syncopation", "Senkop"),
        [ask("What is syncopation?", "Senkop nedir?", ("stress off the beat", "vurgunun vuruş dışına gelmesi"),
             ("a very slow tempo", "çok yavaş tempo"), ("a long rest", "uzun bir sus")),
         ask("In eighth, quarter, eighth: where does the quarter start?", "Sekizlik, dörtlük, sekizlik: dörtlük nerede başlar?",
-            ("on the and", "ve üzerinde"), ("on beat 1", "1. vuruşta"), ("on beat 2", "2. vuruşta"))] + values("e", "q."))
+            ("on the and", "1'den sonraki 've'de"), ("on beat 1", "1. vuruşta"), ("on beat 2", "2. vuruşta"))] + values("e", "q."))
 
 lesson(("Triplets", "Üçleme"),
        ("Fit three even notes into one beat.", "Bir vuruşa üç eşit nota sığdırın."),
@@ -631,13 +637,14 @@ lesson(("Triplets", "Üçleme"),
 lesson(("Jumps in the form", "Biçimde atlamalar"),
        ("Follow D.C., D.S., Coda and Fine.", "D.C., D.S., Coda ve Fine işaretlerini izleyin."),
        ("D.C. goes to the start, D.S. to the sign. Fine ends; To Coda jumps to the coda.",
-        "D.C. başa, D.S. işarete döner. Fine bitirir; To Coda sizi coda bölümüne atlatır."),
+        "D.C. başa, D.S. işarete döner. Fine bitirir; To Coda, coda bölümüne atlamanızı ister."),
        play("treble", "4/4", "C4:q E4:q G4:q E4:q", "D4:h C4:h", "G4:h B4:h", "D5:w",
-            marks="2:Fine; 4:D.C. al Fine"), 80,
+            marks="1:segno; 2:To Coda; 3:D.S. al Coda; 4:coda sign"), 80,
        [ask("What does D.C. mean?", "D.C. ne demektir?", ("go back to the beginning", "başa dön"), ("go to the sign", "işarete dön"), ("stop", "dur")),
         ask("What does D.S. mean?", "D.S. ne demektir?", ("go back to the sign", "işarete dön"), ("go to the start", "başa dön"), ("slow down", "yavaşla")),
         ask("What does Fine mark?", "Fine neyi gösterir?", ("the end", "bitişi"), ("the loudest part", "en güçlü yeri"), ("the start", "başlangıcı")),
-        ask("What is a coda?", "Coda nedir?", ("a closing section", "bitiş bölümü"), ("an opening section", "giriş bölümü"), ("a rest", "bir sus"))])
+        ask("What is a coda?", "Coda nedir?", ("a closing section", "bitiş bölümü"), ("an opening section", "giriş bölümü"), ("a rest", "bir sus"))] +
+       [ask("What does To Coda ask?", "To Coda ne ister?", ("jump to the coda", "coda bölümüne atla"), ("go back to the sign", "işarete dön"), ("end here", "burada bitir"))])
 
 lesson(("Song form", "Şarkı biçimi"),
        ("Label the parts of a song.", "Şarkının bölümlerini harfle adlandırın."),
@@ -649,21 +656,21 @@ lesson(("Song form", "Şarkı biçimi"),
         ask("Two parts that take turns are written?", "Dönüşümlü iki bölüm nasıl yazılır?", ("ABAB", "ABAB"), ("AAAA", "AAAA"), ("AABB", "AABB")),
         ask("What do two parts with the same letter share?", "Aynı harfli iki bölümün ortak yanı nedir?", ("the music", "müziği"), ("only the words", "yalnız sözleri"), ("only the length", "yalnız uzunluğu"))])
 
-lesson(("Transposing by ear and eye", "Göçürme"),
+lesson(("Transposing", "Aktarım"),
        ("Move a tune to another key.", "Bir ezgiyi başka tona taşıyın."),
        ("Move every note by the same interval and use the new key signature. Transposing instruments are not covered.",
         "Her notayı aynı aralık kadar taşıyın ve yeni donanımı kullanın. Aktarımlı çalgılar bu kursta anlatılmaz."),
        play("treble", "4/4", "C4:q D4:q E4:q C4:q", "D4:q E4:q F#4:q D4:q", keys="0 2#"), 70,
        [ask("C D E moved up a whole step is?", "Do re mi bir tam ses yukarı taşınınca ne olur?", ("D E F#", "re mi fa diyez"), ("D E F", "re mi fa"), ("E F G", "mi fa sol")),
         ask("G A B moved down a fifth is?", "Sol la si beşli aşağı taşınınca ne olur?", ("C D E", "do re mi"), ("D E F#", "re mi fa diyez"), ("B C D", "si do re")),
-        ask("What stays the same after transposing?", "Göçürmeden sonra ne aynı kalır?", ("the intervals", "aralıklar"), ("the note names", "nota adları"), ("the key", "ton")),
+        ask("What stays the same after transposing?", "Aktarımdan sonra ne aynı kalır?", ("the intervals", "aralıklar"), ("the note names", "nota adları"), ("the key", "ton")),
         ask("From C major up to F major, how far does each note move?", "Do majörden yukarıdaki fa majöre her nota ne kadar taşınır?",
             ("a perfect fourth", "tam dörtlü"), ("a perfect fifth", "tam beşli"), ("a major third", "büyük üçlü"))])
 
 lesson(("Lead sheets", "Akorlu ezgi sayfası"),
        ("Read melody and chord symbols together.", "Ezgiyi ve akor simgelerini birlikte okuyun."),
-       ("A lead sheet shows one melody line with chord symbols above it.",
-        "Akorlu ezgi sayfasında tek ezgi satırı ve üstünde akor simgeleri bulunur."),
+       ("A lead sheet shows a melody with chord symbols above. Each symbol holds until the next one.",
+        "Akorlu ezgi sayfasında ezginin üstünde akor simgeleri bulunur. Her simge sonrakine kadar geçerlidir."),
        play("treble", "4/4", "E4:q G4:q C5:h", "F4:q A4:q C5:h", "D4:q G4:q B4:h", "C5:w", marks="1:C; 2:F; 3:G; 4:C"), 90,
        [ask("Where are the chord symbols written?", "Akor simgeleri nereye yazılır?", ("above the staff", "dizeğin üstüne"), ("inside the clef", "anahtarın içine"), ("after the last bar", "son ölçüden sonraya")),
         ask("The melody notes are C E G. Which chord fits best?", "Ezgide do mi sol var. En uygun akor hangisi?", ("C", "do majör"), ("Dm", "re minör"), ("G7", "sol yedili")),

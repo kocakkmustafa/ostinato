@@ -528,8 +528,8 @@
     "tr": "Altılı ve yedilileri adlandırın."
    },
    "text": {
-    "en": "A major sixth is nine half steps, a minor seventh is ten.",
-    "tr": "Büyük altılı dokuz, küçük yedili on yarım sestir."
+    "en": "Sixths are 8 (minor) or 9 (major) half steps. Sevenths are 10 (minor) or 11 (major).",
+    "tr": "Altılı 8 (küçük) ya da 9 (büyük), yedili 10 (küçük) ya da 11 (büyük) yarım sestir."
    },
    "play": {
     "clef": "treble",
@@ -1027,14 +1027,38 @@
       "tonic": "G",
       "mode": "natural"
      }
+    },
+    {
+     "prompt": {
+      "en": "Which minor key has one sharp?",
+      "tr": "Hangi minör tonda tek diyez vardır?"
+     },
+     "answer": {
+      "en": "E minor",
+      "tr": "mi minör"
+     },
+     "choices": [
+      {
+       "en": "B minor",
+       "tr": "si minör"
+      },
+      {
+       "en": "E minor",
+       "tr": "mi minör"
+      },
+      {
+       "en": "D minor",
+       "tr": "re minör"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -1345,8 +1369,8 @@
     "tr": "Majör akor kurun."
    },
    "text": {
-    "en": "A triad has a root, a third and a fifth. A major triad has a major third on the root.",
-    "tr": "Üç sesli akorda kök, üçlü ve beşli vardır. Majör akorda kökün üstünde büyük üçlü bulunur."
+    "en": "A triad has a root, third and fifth. Major: a major third and perfect fifth. Minor: a minor third.",
+    "tr": "Üç sesli akorda kök, üçlü ve beşli vardır. Majörde büyük üçlü ve tam beşli bulunur; minörde üçlü küçüktür."
    },
    "play": {
     "clef": "treble",
@@ -1615,8 +1639,8 @@
     "tr": "Eksik ve artık akor"
    },
    "goal": {
-    "en": "Hear the names of the two other triads.",
-    "tr": "Öteki iki üç sesli akoru tanıyın."
+    "en": "Learn the other two triads.",
+    "tr": "Üç sesli akorun öteki iki türünü tanıyın."
    },
    "text": {
     "en": "Diminished: two minor thirds. Augmented: two major thirds.",
@@ -2396,8 +2420,8 @@
     "tr": "Staccato, legato ve vurguyu okuyun."
    },
    "text": {
-    "en": "A dot above or below a note means short. A curved slur means smooth. > means accent.",
-    "tr": "Notanın üstünde ya da altında nokta kısa çal demektir. Eğri bağ bağlı, > ise vurgulu çalınır."
+    "en": "A dot means short, a slur means smooth, > means accent, a fermata means hold longer.",
+    "tr": "Nokta kısa, eğri bağ bağlı ve akıcı, > vurgulu çal demektir. Puandorg, yazılandan uzun tut demektir."
    },
    "play": {
     "clef": "treble",
@@ -2418,6 +2442,10 @@
      [
       1,
       "staccato"
+     ],
+     [
+      1,
+      "accent on the first note"
      ],
      [
       2,
@@ -2580,6 +2608,10 @@
       "staccato"
      ],
      [
+      1,
+      "accent on the first note"
+     ],
+     [
       2,
       "slur"
      ],
@@ -2596,25 +2628,7 @@
       "en": "Which interval is this?",
       "tr": "Bu hangi aralık?"
      },
-     "answer": "m2",
-     "choices": [
-      "m2",
-      "M2"
-     ],
-     "verify": {
-      "type": "interval",
-      "notes": [
-       "E4",
-       "F4"
-      ]
-     }
-    },
-    {
-     "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
-     },
-     "answer": "m3",
+     "answer": "M3",
      "choices": [
       "M2",
       "m3",
@@ -2624,8 +2638,8 @@
      "verify": {
       "type": "interval",
       "notes": [
-       "D4",
-       "F4"
+       "C4",
+       "E4"
       ]
      }
     },
@@ -2634,18 +2648,18 @@
       "en": "Which interval is this?",
       "tr": "Bu hangi aralık?"
      },
-     "answer": "P4",
+     "answer": "d5",
      "choices": [
-      "M3",
       "P4",
-      "P5",
-      "M6"
+      "A4",
+      "d5",
+      "P5"
      ],
      "verify": {
       "type": "interval",
       "notes": [
-       "G4",
-       "C5"
+       "B4",
+       "F5"
       ]
      }
     },
@@ -2671,77 +2685,44 @@
     },
     {
      "prompt": {
-      "en": "A natural minor: which is the 7th note?",
-      "tr": "La doğal minör dizisinin 7. sesi hangisi?"
+      "en": "Which major key shares the notes of A minor?",
+      "tr": "La minörle aynı sesleri paylaşan majör ton hangisi?"
      },
-     "answer": "G",
+     "answer": {
+      "en": "C major",
+      "tr": "do majör"
+     },
      "choices": [
-      "A",
-      "B",
-      "C",
-      "G"
-     ],
-     "verify": {
-      "type": "degree",
-      "root": "A3",
-      "scale": "natural",
-      "degree": 7
-     }
+      {
+       "en": "G major",
+       "tr": "sol majör"
+      },
+      {
+       "en": "C major",
+       "tr": "do majör"
+      },
+      {
+       "en": "A major",
+       "tr": "la majör"
+      }
+     ]
     },
     {
      "prompt": {
-      "en": "A melodic minor (going up): which is the 7th note?",
-      "tr": "La melodik minör (çıkıcı) dizisinin 7. sesi hangisi?"
+      "en": "How many sharps or flats does E natural minor have?",
+      "tr": "Mi doğal minör donanımında kaç diyez ya da bemol var?"
      },
-     "answer": "G#",
+     "answer": "1#",
      "choices": [
-      "A",
-      "B",
-      "C",
-      "G#"
-     ],
-     "verify": {
-      "type": "degree",
-      "root": "A3",
-      "scale": "melodic",
-      "degree": 7
-     }
-    },
-    {
-     "prompt": {
-      "en": "How many sharps or flats does E major have?",
-      "tr": "Mi majör donanımında kaç diyez ya da bemol var?"
-     },
-     "answer": "4#",
-     "choices": [
-      "4#",
-      "1b",
-      "2b",
-      "3b"
+      "1#",
+      "2#",
+      "3#",
+      "4#"
      ],
      "verify": {
       "type": "keysig",
       "tonic": "E",
-      "mode": "major"
-     }
-    },
-    {
-     "prompt": {
-      "en": "Ab major: which is the 2nd note?",
-      "tr": "La bemol majör dizisinin 2. sesi hangisi?"
-     },
-     "answer": "Bb",
-     "choices": [
-      "Bb",
-      "C",
-      "Db",
-      "Eb"
-     ],
-     "verify": {
-      "type": "degree",
-      "root": "Ab3",
-      "scale": "major",
-      "degree": 2
+      "mode": "natural"
      }
     },
     {
@@ -2749,7 +2730,7 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
-     "answer": "min",
+     "answer": "maj",
      "choices": [
       "maj",
       "min"
@@ -2757,9 +2738,9 @@
      "verify": {
       "type": "chord",
       "notes": [
-       "A3",
        "C4",
-       "E4"
+       "E4",
+       "G4"
       ]
      }
     },
@@ -2768,7 +2749,7 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
-     "answer": "aug",
+     "answer": "dim",
      "choices": [
       "maj",
       "min",
@@ -2778,57 +2759,118 @@
      "verify": {
       "type": "chord",
       "notes": [
-       "F4",
-       "A4",
-       "C#5"
+       "B3",
+       "D4",
+       "F4"
       ]
      }
     },
     {
      "prompt": {
-      "en": "How many eighth notes fill a 6/8 bar?",
-      "tr": "6/8'lik ölçüye kaç sekizlik sığar?"
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "0.25",
+     "choices": [
+      "0.25",
+      "0.5",
+      "0.75",
+      "1"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "s"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many big beats do you feel in 6/8?",
+      "tr": "6/8'likte kaç büyük vuruş hissedilir?"
      },
      "answer": {
-      "en": "six",
-      "tr": "altı"
+      "en": "two",
+      "tr": "iki"
      },
      "choices": [
+      {
+       "en": "three",
+       "tr": "üç"
+      },
       {
        "en": "six",
        "tr": "altı"
       },
       {
-       "en": "four",
-       "tr": "dört"
-      },
-      {
-       "en": "eight",
-       "tr": "sekiz"
+       "en": "two",
+       "tr": "iki"
       }
      ]
     },
     {
      "prompt": {
-      "en": "What is Dm?",
-      "tr": "Dm nedir?"
+      "en": "What is Am?",
+      "tr": "Am nedir?"
      },
      "answer": {
-      "en": "D minor chord",
-      "tr": "re minör akoru"
+      "en": "A minor chord",
+      "tr": "la minör akoru"
      },
      "choices": [
       {
-       "en": "D major chord",
-       "tr": "re majör akoru"
+       "en": "A major chord",
+       "tr": "la majör akoru"
       },
       {
-       "en": "B minor chord",
-       "tr": "si minör akoru"
+       "en": "E minor chord",
+       "tr": "mi minör akoru"
       },
       {
-       "en": "D minor chord",
-       "tr": "re minör akoru"
+       "en": "A minor chord",
+       "tr": "la minör akoru"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "maj",
+      "min",
+      "dim"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "D4",
+       "F4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does > above a note mean?",
+      "tr": "Notanın üstündeki > ne demektir?"
+     },
+     "answer": {
+      "en": "accent it",
+      "tr": "vurgula"
+     },
+     "choices": [
+      {
+       "en": "accent it",
+       "tr": "vurgula"
+      },
+      {
+       "en": "hold it",
+       "tr": "uzat"
+      },
+      {
+       "en": "skip it",
+       "tr": "atla"
       }
      ]
     }

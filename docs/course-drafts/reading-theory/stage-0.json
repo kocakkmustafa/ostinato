@@ -24,8 +24,8 @@
     "tr": "Kâğıt üzerinde ince sesi kalın sesten ayırın."
    },
    "text": {
-    "en": "Music is written from bottom to top: the higher a note sits, the higher it sounds.",
-    "tr": "Müzik aşağıdan yukarıya yazılır: nota ne kadar yukarıdaysa sesi o kadar incedir."
+    "en": "On the staff, the higher a note sits, the higher it sounds. We read from left to right.",
+    "tr": "Dizekte nota ne kadar yukarıdaysa sesi o kadar incedir. Soldan sağa okuruz."
    },
    "play": {
     "clef": "treble",
@@ -168,8 +168,8 @@
     "tr": "Düzenli bir vuruşu sesli sayın."
    },
    "text": {
-    "en": "The beat is the even pulse under the music. Clap once on each count.",
-    "tr": "Vuruş, müziğin altındaki eşit nabızdır. Her sayıda bir kez el çırpın."
+    "en": "The beat is the even pulse under the music. Tempo is its speed, in beats a minute. Clap on each count.",
+    "tr": "Vuruş, müziğin altındaki eşit nabızdır. Tempo vuruşun hızıdır, dakikadaki vuruş sayısıyla belirtilir. Her sayıda el çırpın."
    },
    "play": {
     "clef": "rhythm",
@@ -434,14 +434,38 @@
        "tr": "re"
       }
      ]
+    },
+    {
+     "prompt": {
+      "en": "Which letter names sol?",
+      "tr": "Sol hangi harfle gösterilir?"
+     },
+     "answer": {
+      "en": "G",
+      "tr": "G"
+     },
+     "choices": [
+      {
+       "en": "A",
+       "tr": "A"
+      },
+      {
+       "en": "G",
+       "tr": "G"
+      },
+      {
+       "en": "F",
+       "tr": "F"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -464,8 +488,8 @@
     "tr": "Çizgi notasını ve aralık notasını bulun."
    },
    "text": {
-    "en": "The staff has five lines and four spaces, counted from the bottom.",
-    "tr": "Dizekte beş çizgi ve dört aralık vardır; aşağıdan yukarı sayılır."
+    "en": "The staff has five lines and four spaces, counted up. Going up, notes alternate line and space.",
+    "tr": "Dizekte aşağıdan yukarı beş çizgi, dört aralık vardır. Notalar çıkarken sırayla çizgiye ve aralığa yazılır."
    },
    "play": {
     "clef": "treble",
@@ -537,8 +561,8 @@
     },
     {
      "prompt": {
-      "en": "A note is on a line. Where is the next note name?",
-      "tr": "Bir nota çizgide. Sıradaki nota nerede?"
+      "en": "A note is on a line. Where is the next note up written?",
+      "tr": "Bir nota çizgide. Bir üstteki nota nereye yazılır?"
      },
      "answer": {
       "en": "in the space above",
@@ -546,16 +570,16 @@
      },
      "choices": [
       {
-       "en": "on the next line",
-       "tr": "sonraki çizgide"
-      },
-      {
        "en": "two lines up",
        "tr": "iki çizgi yukarıda"
       },
       {
        "en": "in the space above",
        "tr": "üstteki aralıkta"
+      },
+      {
+       "en": "on the next line",
+       "tr": "sonraki çizgide"
       }
      ]
     },
@@ -612,8 +636,8 @@
     "tr": "Sol anahtarıyla sol notasını bulun."
    },
    "text": {
-    "en": "The treble clef curls around the second line. That line is G.",
-    "tr": "Sol anahtarı ikinci çizginin çevresinde kıvrılır. O çizgi sol notasıdır."
+    "en": "The treble clef curls around the second line: that is G. The space above is A, the space below is F.",
+    "tr": "Sol anahtarı ikinci çizgiyi sarar: o çizgi soldür. Üstündeki aralık la, altındaki aralık fa notasıdır."
    },
    "play": {
     "clef": "treble",
@@ -739,8 +763,8 @@
     "tr": "Ölçü çizgilerinin vuruşları nasıl grupladığını görün."
    },
    "text": {
-    "en": "Bar lines cut music into equal groups. Count again from 1 in each bar.",
-    "tr": "Ölçü çizgileri müziği eşit gruplara böler. Her ölçüde saymaya 1'den başlayın."
+    "en": "Bar lines cut music into bars. In 4/4 count 1 to 4 in each. A thin and a thick line together end a piece.",
+    "tr": "Ölçü çizgileri müziği ölçülere böler. 4/4'lükte her ölçüde 1'den 4'e sayın. İnce ve kalın çift çizgi parçayı bitirir."
    },
    "play": {
     "clef": "rhythm",
@@ -1058,21 +1082,69 @@
     },
     {
      "prompt": {
-      "en": "How many lines does the staff have?",
-      "tr": "Dizekte kaç çizgi vardır?"
+      "en": "Which letter names sol?",
+      "tr": "Sol hangi harfle gösterilir?"
      },
      "answer": {
-      "en": "five",
-      "tr": "beş"
+      "en": "G",
+      "tr": "G"
      },
      "choices": [
       {
-       "en": "six",
-       "tr": "altı"
+       "en": "A",
+       "tr": "A"
       },
+      {
+       "en": "G",
+       "tr": "G"
+      },
+      {
+       "en": "F",
+       "tr": "F"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which line is the first line?",
+      "tr": "Birinci çizgi hangisidir?"
+     },
+     "answer": {
+      "en": "the bottom one",
+      "tr": "en alttaki"
+     },
+     "choices": [
+      {
+       "en": "the middle one",
+       "tr": "ortadaki"
+      },
+      {
+       "en": "the bottom one",
+       "tr": "en alttaki"
+      },
+      {
+       "en": "the top one",
+       "tr": "en üstteki"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many spaces are between the five lines?",
+      "tr": "Beş çizginin arasında kaç aralık vardır?"
+     },
+     "answer": {
+      "en": "four",
+      "tr": "dört"
+     },
+     "choices": [
       {
        "en": "five",
        "tr": "beş"
+      },
+      {
+       "en": "three",
+       "tr": "üç"
       },
       {
        "en": "four",
@@ -1082,109 +1154,67 @@
     },
     {
      "prompt": {
-      "en": "A note is on a line. Where is the next note name?",
-      "tr": "Bir nota çizgide. Sıradaki nota nerede?"
-     },
-     "answer": {
-      "en": "in the space above",
-      "tr": "üstteki aralıkta"
-     },
-     "choices": [
-      {
-       "en": "on the next line",
-       "tr": "sonraki çizgide"
-      },
-      {
-       "en": "two lines up",
-       "tr": "iki çizgi yukarıda"
-      },
-      {
-       "en": "in the space above",
-       "tr": "üstteki aralıkta"
-      }
-     ]
-    },
-    {
-     "prompt": {
       "en": "Which note is on the staff?",
       "tr": "Dizekteki nota hangisi?"
      },
-     "answer": "G",
+     "answer": "A",
      "choices": [
       "C",
-      "G",
+      "D",
       "A",
       "B"
      ],
      "verify": {
       "type": "note",
-      "pitch": "G4",
+      "pitch": "A4",
       "clef": "treble"
      }
     },
     {
      "prompt": {
-      "en": "Which note is on the staff?",
-      "tr": "Dizekteki nota hangisi?"
-     },
-     "answer": "F",
-     "choices": [
-      "F",
-      "G",
-      "A",
-      "B"
-     ],
-     "verify": {
-      "type": "note",
-      "pitch": "F4",
-      "clef": "treble"
-     }
-    },
-    {
-     "prompt": {
-      "en": "What does a bar line do?",
-      "tr": "Ölçü çizgisi ne yapar?"
+      "en": "Which line does the treble clef mark?",
+      "tr": "Sol anahtarı hangi çizgiyi gösterir?"
      },
      "answer": {
-      "en": "separates bars",
-      "tr": "ölçüleri ayırır"
+      "en": "the second line",
+      "tr": "ikinci çizgi"
      },
      "choices": [
       {
-       "en": "stops the music",
-       "tr": "müziği bitirir"
+       "en": "the fourth line",
+       "tr": "dördüncü çizgi"
       },
       {
-       "en": "makes it louder",
-       "tr": "sesi güçlendirir"
+       "en": "the second line",
+       "tr": "ikinci çizgi"
       },
       {
-       "en": "separates bars",
-       "tr": "ölçüleri ayırır"
+       "en": "the first line",
+       "tr": "birinci çizgi"
       }
      ]
     },
     {
      "prompt": {
-      "en": "What marks the very end of a piece?",
-      "tr": "Parçanın en sonunu ne gösterir?"
+      "en": "In 4/4, what do you count after 4 at a bar line?",
+      "tr": "4/4'lükte ölçü çizgisinde 4'ten sonra ne sayılır?"
      },
      "answer": {
-      "en": "a double bar, thin then thick",
-      "tr": "biri ince biri kalın çift çizgi"
+      "en": "1",
+      "tr": "1"
      },
      "choices": [
       {
-       "en": "a double bar, thin then thick",
-       "tr": "biri ince biri kalın çift çizgi"
+       "en": "5",
+       "tr": "5"
       },
       {
-       "en": "a single bar line",
-       "tr": "tek ölçü çizgisi"
+       "en": "2",
+       "tr": "2"
       },
       {
-       "en": "a clef",
-       "tr": "anahtar"
+       "en": "1",
+       "tr": "1"
       }
      ]
     }

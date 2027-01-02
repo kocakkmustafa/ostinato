@@ -24,8 +24,8 @@
     "tr": "Yarım sesi tam sesten ayırın."
    },
    "text": {
-    "en": "A half step is the next key or fret. E to F and B to C are half steps.",
-    "tr": "Yarım ses en yakın tuş ya da perdedir. Mi ile fa, si ile do arası yarım sestir."
+    "en": "A half step is the next key or fret; a whole step is two half steps. E to F and B to C are half steps.",
+    "tr": "Yarım ses en yakın tuş ya da perdedir; tam ses iki yarım sestir. Mi-fa ve si-do arası yarım sestir."
    },
    "play": {
     "clef": "treble",
@@ -49,16 +49,25 @@
    "questions": [
     {
      "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
      },
-     "answer": "m2",
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
      "choices": [
-      "m2",
-      "M2"
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      },
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      }
      ],
      "verify": {
-      "type": "interval",
+      "type": "step",
       "notes": [
        "E4",
        "F4"
@@ -67,16 +76,25 @@
     },
     {
      "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
      },
-     "answer": "M2",
+     "answer": {
+      "en": "whole step",
+      "tr": "tam ses"
+     },
      "choices": [
-      "m2",
-      "M2"
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      },
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      }
      ],
      "verify": {
-      "type": "interval",
+      "type": "step",
       "notes": [
        "C4",
        "D4"
@@ -85,16 +103,25 @@
     },
     {
      "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
      },
-     "answer": "m2",
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
      "choices": [
-      "m2",
-      "M2"
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      },
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      }
      ],
      "verify": {
-      "type": "interval",
+      "type": "step",
       "notes": [
        "B4",
        "C5"
@@ -103,16 +130,25 @@
     },
     {
      "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
      },
-     "answer": "M2",
+     "answer": {
+      "en": "whole step",
+      "tr": "tam ses"
+     },
      "choices": [
-      "m2",
-      "M2"
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      },
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      }
      ],
      "verify": {
-      "type": "interval",
+      "type": "step",
       "notes": [
        "F4",
        "G4"
@@ -1080,15 +1116,15 @@
    },
    "title": {
     "en": "Steps and skips",
-    "tr": "Yan ve atlamalı sesler"
+    "tr": "Yanaşık ve atlamalı hareket"
    },
    "goal": {
     "en": "See whether a melody moves by step or skips.",
-    "tr": "Ezginin yan sesle mi atlayarak mı ilerlediğini görün."
+    "tr": "Ezginin yanaşık mı atlamalı mı ilerlediğini görün."
    },
    "text": {
     "en": "Line to next space is a step. Line to next line is a skip of a third.",
-    "tr": "Çizgiden hemen üstteki aralığa gitmek yan sestir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır."
+    "tr": "Çizgiden hemen üstteki aralığa gitmek yanaşık harekettir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır."
    },
    "play": {
     "clef": "treble",
@@ -1479,7 +1515,7 @@
     {
      "prompt": {
       "en": "How many times do you strike two tied notes?",
-      "tr": "Bağlı iki nota kaç kez çalınır?"
+      "tr": "Uzatma bağıyla bağlı iki nota kaç kez çalınır?"
      },
      "answer": {
       "en": "once",
@@ -1503,7 +1539,7 @@
     {
      "prompt": {
       "en": "A half tied to a quarter lasts how long?",
-      "tr": "Dörtlüğe bağlı ikilik ne kadar sürer?"
+      "tr": "Dörtlüğe uzatma bağıyla bağlanan ikilik ne kadar sürer?"
      },
      "answer": {
       "en": "three beats",
@@ -1527,7 +1563,7 @@
     {
      "prompt": {
       "en": "Can a tie cross a bar line?",
-      "tr": "Bağ ölçü çizgisini aşabilir mi?"
+      "tr": "Uzatma bağı ölçü çizgisini aşabilir mi?"
      },
      "answer": {
       "en": "yes",
@@ -1551,7 +1587,7 @@
     {
      "prompt": {
       "en": "A tie joins notes of which pitch?",
-      "tr": "Bağ hangi notaları birleştirir?"
+      "tr": "Uzatma bağı hangi notaları birleştirir?"
      },
      "answer": {
       "en": "the same pitch",
@@ -1997,8 +2033,8 @@
     "tr": "Ne kadar güçlü çalınacağını okuyun."
    },
    "text": {
-    "en": "p means soft, f means strong, m means medium.",
-    "tr": "p hafif, f güçlü, m orta demektir."
+    "en": "p means soft, f means loud, m means medium. A widening hairpin < means get louder.",
+    "tr": "p hafif, f güçlü, m orta demektir. Açılan çatal < giderek güçlen demektir."
    },
    "play": {
     "clef": "treble",
@@ -2019,6 +2055,10 @@
      [
       1,
       "p"
+     ],
+     [
+      1,
+      "< hairpin"
      ],
      [
       2,
@@ -2058,12 +2098,12 @@
       "tr": "f ne demektir?"
      },
      "answer": {
-      "en": "strong",
+      "en": "loud",
       "tr": "güçlü"
      },
      "choices": [
       {
-       "en": "strong",
+       "en": "loud",
        "tr": "güçlü"
       },
       {
@@ -2123,14 +2163,38 @@
        "tr": "giderek hızlan"
       }
      ]
+    },
+    {
+     "prompt": {
+      "en": "Which is louder, mf or mp?",
+      "tr": "mf mi, mp mi daha güçlüdür?"
+     },
+     "answer": {
+      "en": "mf",
+      "tr": "mf"
+     },
+     "choices": [
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
+      },
+      {
+       "en": "mf",
+       "tr": "mf"
+      },
+      {
+       "en": "mp",
+       "tr": "mp"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -2150,11 +2214,11 @@
    },
    "goal": {
     "en": "Follow repeat signs and two endings.",
-    "tr": "Tekrar işaretlerini ve iki ayrı sonu izleyin."
+    "tr": "Tekrar işaretlerini ve iki dolabı izleyin."
    },
    "text": {
-    "en": "Dots beside a double bar send you back. Brackets 1 and 2 are the two endings.",
-    "tr": "Çift çizginin yanındaki noktalar sizi geri gönderir. 1 ve 2 numaralı ayraçlar iki ayrı sondur."
+    "en": "Dots by a double bar send you back, to the start if no opening sign. Brackets 1 and 2 are two endings.",
+    "tr": "Noktalı çift çizgi geri gönderir; açılış işareti yoksa en başa dönülür. 1 ve 2 numaralı ayraçlar iki dolaptır."
    },
    "play": {
     "clef": "treble",
@@ -2242,20 +2306,20 @@
     {
      "prompt": {
       "en": "On the second time, which ending do you play?",
-      "tr": "İkinci seferde hangi son çalınır?"
+      "tr": "İkinci seferde hangi dolap çalınır?"
      },
      "answer": {
       "en": "ending 2",
-      "tr": "2. son"
+      "tr": "2. dolap"
      },
      "choices": [
       {
        "en": "ending 2",
-       "tr": "2. son"
+       "tr": "2. dolap"
       },
       {
        "en": "ending 1",
-       "tr": "1. son"
+       "tr": "1. dolap"
       },
       {
        "en": "both",
@@ -2270,7 +2334,7 @@
      },
      "answer": {
       "en": "ending 1",
-      "tr": "1. son"
+      "tr": "1. dolap"
      },
      "choices": [
       {
@@ -2279,11 +2343,11 @@
       },
       {
        "en": "ending 1",
-       "tr": "1. son"
+       "tr": "1. dolap"
       },
       {
        "en": "ending 2",
-       "tr": "2. son"
+       "tr": "2. dolap"
       }
      ]
     }
@@ -2316,8 +2380,8 @@
     "tr": "Sık kullanılan tempo sözcüklerini tanıyın."
    },
    "text": {
-    "en": "Adagio is slow, Andante walks, Allegro is quick.",
-    "tr": "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır."
+    "en": "Adagio is slow, Andante walks, Allegro is quick. rit. means slow down gradually.",
+    "tr": "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır. rit. giderek yavaşla demektir."
    },
    "play": {
     "clef": "treble",
@@ -2509,16 +2573,25 @@
    "questions": [
     {
      "prompt": {
-      "en": "Which interval is this?",
-      "tr": "Bu hangi aralık?"
+      "en": "Half step or whole step?",
+      "tr": "Yarım ses mi, tam ses mi?"
      },
-     "answer": "m2",
+     "answer": {
+      "en": "half step",
+      "tr": "yarım ses"
+     },
      "choices": [
-      "m2",
-      "M2"
+      {
+       "en": "half step",
+       "tr": "yarım ses"
+      },
+      {
+       "en": "whole step",
+       "tr": "tam ses"
+      }
      ],
      "verify": {
-      "type": "interval",
+      "type": "step",
       "notes": [
        "E4",
        "F4"
@@ -2527,21 +2600,21 @@
     },
     {
      "prompt": {
-      "en": "C major: which is the 5th note?",
-      "tr": "Do majör dizisinin 5. sesi hangisi?"
+      "en": "G major: which is the 7th note?",
+      "tr": "Sol majör dizisinin 7. sesi hangisi?"
      },
-     "answer": "G",
+     "answer": "F#",
      "choices": [
-      "C",
       "G",
       "A",
-      "B"
+      "B",
+      "F#"
      ],
      "verify": {
       "type": "degree",
-      "root": "C4",
+      "root": "G4",
       "scale": "major",
-      "degree": 5
+      "degree": 7
      }
     },
     {
@@ -2564,64 +2637,21 @@
     },
     {
      "prompt": {
-      "en": "One sharp beside the clef: which note is raised?",
-      "tr": "Anahtarın yanında tek diyez: hangi nota incelir?"
-     },
-     "answer": {
-      "en": "every F",
-      "tr": "bütün fa notaları"
-     },
-     "choices": [
-      {
-       "en": "every C",
-       "tr": "bütün do notaları"
-      },
-      {
-       "en": "only the first F",
-       "tr": "yalnız ilk fa"
-      },
-      {
-       "en": "every F",
-       "tr": "bütün fa notaları"
-      }
-     ]
-    },
-    {
-     "prompt": {
-      "en": "Bb major: which is the 2nd note?",
-      "tr": "Si bemol majör dizisinin 2. sesi hangisi?"
-     },
-     "answer": "C",
-     "choices": [
-      "C",
-      "D",
-      "Eb",
-      "F"
-     ],
-     "verify": {
-      "type": "degree",
-      "root": "Bb3",
-      "scale": "major",
-      "degree": 2
-     }
-    },
-    {
-     "prompt": {
       "en": "Count the letter names: what is the interval number?",
       "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
      },
-     "answer": "2",
+     "answer": "5",
      "choices": [
-      "2",
-      "3",
-      "4",
-      "5"
+      "5",
+      "6",
+      "7",
+      "8"
      ],
      "verify": {
       "type": "number",
       "notes": [
-       "D4",
-       "E4"
+       "C4",
+       "G4"
       ]
      }
     },
@@ -2630,18 +2660,18 @@
       "en": "Count the letter names: what is the interval number?",
       "tr": "Nota adlarını sayın: aralığın sayısı kaç?"
      },
-     "answer": "6",
+     "answer": "3",
      "choices": [
-      "1",
-      "6",
-      "7",
-      "8"
+      "3",
+      "4",
+      "5",
+      "6"
      ],
      "verify": {
       "type": "number",
       "notes": [
-       "D4",
-       "B4"
+       "E4",
+       "G4"
       ]
      }
     },
@@ -2650,39 +2680,63 @@
       "en": "When a quarter note is one beat, how many beats is this?",
       "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
      },
-     "answer": "0.5",
+     "answer": "1.5",
      "choices": [
-      "0.5",
-      "0.75",
-      "1",
-      "1.5"
+      "1.5",
+      "2",
+      "3",
+      "4"
      ],
      "verify": {
       "type": "value",
-      "token": "e"
+      "token": "q."
      }
     },
     {
      "prompt": {
-      "en": "3/4 with a one-beat pickup: which count does it start on?",
-      "tr": "3/4'lükte tek vuruşluk eksik ölçü hangi sayıda başlar?"
+      "en": "How many times do you strike two tied notes?",
+      "tr": "Uzatma bağıyla bağlı iki nota kaç kez çalınır?"
      },
      "answer": {
-      "en": "3",
-      "tr": "3"
+      "en": "once",
+      "tr": "bir"
      },
      "choices": [
       {
-       "en": "1",
-       "tr": "1"
+       "en": "once",
+       "tr": "bir"
       },
       {
-       "en": "2",
-       "tr": "2"
+       "en": "twice",
+       "tr": "iki"
       },
       {
-       "en": "3",
-       "tr": "3"
+       "en": "three times",
+       "tr": "üç"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is a pickup?",
+      "tr": "Eksik ölçü nedir?"
+     },
+     "answer": {
+      "en": "a short bar before the first full bar",
+      "tr": "ilk tam ölçüden önceki kısa ölçü"
+     },
+     "choices": [
+      {
+       "en": "an extra long bar",
+       "tr": "fazladan uzun bir ölçü"
+      },
+      {
+       "en": "a short bar before the first full bar",
+       "tr": "ilk tam ölçüden önceki kısa ölçü"
+      },
+      {
+       "en": "the last bar",
+       "tr": "son ölçü"
       }
      ]
     },
@@ -2691,64 +2745,88 @@
       "en": "Which note is on the staff?",
       "tr": "Dizekteki nota hangisi?"
      },
-     "answer": "B",
+     "answer": "E",
      "choices": [
-      "C",
-      "D",
       "E",
-      "B"
+      "F",
+      "G",
+      "A"
      ],
      "verify": {
       "type": "note",
-      "pitch": "B5",
-      "clef": "treble"
+      "pitch": "E2",
+      "clef": "bass"
      }
     },
     {
      "prompt": {
-      "en": "What does p mean?",
-      "tr": "p ne demektir?"
+      "en": "Which is louder, mf or mp?",
+      "tr": "mf mi, mp mi daha güçlüdür?"
      },
      "answer": {
-      "en": "soft",
-      "tr": "hafif"
+      "en": "mf",
+      "tr": "mf"
      },
      "choices": [
       {
-       "en": "strong",
-       "tr": "güçlü"
+       "en": "both the same",
+       "tr": "ikisi aynı"
       },
       {
-       "en": "fast",
-       "tr": "hızlı"
+       "en": "mf",
+       "tr": "mf"
       },
       {
-       "en": "soft",
-       "tr": "hafif"
+       "en": "mp",
+       "tr": "mp"
       }
      ]
     },
     {
      "prompt": {
       "en": "On the second time, which ending do you play?",
-      "tr": "İkinci seferde hangi son çalınır?"
+      "tr": "İkinci seferde hangi dolap çalınır?"
      },
      "answer": {
       "en": "ending 2",
-      "tr": "2. son"
+      "tr": "2. dolap"
      },
      "choices": [
       {
        "en": "ending 2",
-       "tr": "2. son"
+       "tr": "2. dolap"
       },
       {
        "en": "ending 1",
-       "tr": "1. son"
+       "tr": "1. dolap"
       },
       {
        "en": "both",
        "tr": "ikisi de"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which word means slow?",
+      "tr": "Hangi sözcük yavaş demektir?"
+     },
+     "answer": {
+      "en": "Adagio",
+      "tr": "Adagio"
+     },
+     "choices": [
+      {
+       "en": "Presto",
+       "tr": "Presto"
+      },
+      {
+       "en": "Adagio",
+       "tr": "Adagio"
+      },
+      {
+       "en": "Allegro",
+       "tr": "Allegro"
       }
      ]
     }

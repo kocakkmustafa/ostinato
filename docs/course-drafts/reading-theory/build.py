@@ -152,6 +152,14 @@ def intervals(*pairs, pool=None):
     return out
 
 
+def steps(*pairs):
+    half, whole = t("half step", "yarım ses"), t("whole step", "tam ses")
+    return [{"prompt": t("Half step or whole step?", "Yarım ses mi, tam ses mi?"),
+             "answer": half if midi(high) - midi(low) == 1 else whole,
+             "choices": [half, whole], "verify": {"type": "step", "notes": [low, high]}}
+            for low, high in pairs]
+
+
 def numbers(*pairs):
     out = []
     for low, high in pairs:
@@ -265,6 +273,14 @@ exec(open(os.path.join(HERE, "lessons.py"), encoding="utf-8").read())
 
 PER_WEEK = 4
 
+# Level test questions as (lesson, question), so that each stage's topics are asked.
+TESTS = {
+    1: [(1, 2), (3, 1), (4, 1), (5, 3), (6, 2), (7, 1), (8, 1), (10, 1), (13, 1), (15, 1), (16, 4), (17, 1)],
+    2: [(1, 1), (3, 2), (5, 2), (8, 2), (9, 1), (11, 1), (12, 1), (13, 1), (15, 1), (16, 5), (17, 3), (18, 1)],
+    3: [(2, 1), (4, 2), (5, 1), (6, 4), (8, 1), (11, 1), (13, 1), (14, 1), (15, 2), (16, 1), (17, 1), (18, 3)],
+    4: [(1, 1), (3, 1), (4, 1), (6, 1), (7, 1), (8, 2), (10, 6), (11, 2), (12, 1), (13, 5), (14, 2), (17, 2)],
+}
+
 
 def finish():
     index = []
@@ -277,7 +293,9 @@ def finish():
                 if key not in seen:
                     seen.add(key)
                     pool.append(qq)
-        test_q = [pool[i * len(pool) // 12] for i in range(12)]
+        picks = TESTS.get(s["stage"])
+        test_q = ([taught[n - 1]["questions"][k - 1] for n, k in picks] if picks
+                  else [pool[i * len(pool) // 12] for i in range(12)])
         taught.append({
             "title": t(f"Stage {s['stage']} level test", f"{s['stage']}. aşama seviye testi"),
             "goal": t("Show that you can read what this stage taught.",

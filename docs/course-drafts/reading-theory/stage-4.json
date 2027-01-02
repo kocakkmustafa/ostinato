@@ -24,8 +24,8 @@
     "tr": "Üçlü en alttayken kökü bulun."
    },
    "text": {
-    "en": "In first inversion the third of the chord is at the bottom. The root stays the same chord.",
-    "tr": "Birinci çevrimde akorun üçlüsü en alttadır. Akorun kökü ve adı değişmez."
+    "en": "In first inversion the third is lowest; the chord keeps its root and name. C/E: C chord, E lowest.",
+    "tr": "Birinci çevrimde üçlü en alttadır; kök ve ad değişmez. C/E, altında mi olan do akorudur."
    },
    "play": {
     "clef": "treble",
@@ -174,8 +174,8 @@
     "tr": "Beşli en alttayken kökü bulun."
    },
    "text": {
-    "en": "In second inversion the fifth is at the bottom.",
-    "tr": "İkinci çevrimde beşli en alttadır."
+    "en": "In second inversion the fifth is lowest. G/D is a G chord with D at the bottom.",
+    "tr": "İkinci çevrimde beşli en alttadır. G/D, altında re olan sol akorudur."
    },
    "play": {
     "clef": "treble",
@@ -346,6 +346,16 @@
        "G4:w"
       ]
      ]
+    ],
+    "marks": [
+     [
+      1,
+      "G7"
+     ],
+     [
+      2,
+      "C"
+     ]
     ]
    },
    "tempo": 60,
@@ -467,8 +477,8 @@
     "tr": "Cmaj7, C7 ve Cm7 akorlarını ayırın."
    },
    "text": {
-    "en": "maj7 has a major seventh; 7 and m7 have a minor seventh.",
-    "tr": "maj7'de büyük yedili, 7 ve m7'de küçük yedili vardır."
+    "en": "maj7 and 7 stand on a major triad, m7 on a minor one. Only maj7 has a major seventh.",
+    "tr": "maj7 ve 7 majör akora, m7 minör akora dayanır. Büyük yedili yalnız maj7'de vardır."
    },
    "play": {
     "clef": "treble",
@@ -497,6 +507,20 @@
        "G4:w",
        "Bb4:w"
       ]
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "Cmaj7"
+     ],
+     [
+      2,
+      "C7"
+     ],
+     [
+      3,
+      "Cm7"
      ]
     ]
    },
@@ -619,8 +643,8 @@
     "tr": "İki eksik yedili akor türünü görün."
    },
    "text": {
-    "en": "Both stand on a diminished triad. The half-diminished has a minor seventh, the diminished seventh a smaller one.",
-    "tr": "İkisi de eksik akora dayanır. Yarı eksikte küçük yedili, tam eksikte ondan da küçük yedili vardır."
+    "en": "Both stand on a diminished triad. Half-diminished adds a minor seventh, diminished seventh a smaller one.",
+    "tr": "İkisi de eksik akora dayanır: yarı eksiğe küçük, eksik yedili akora yarım ses daha dar bir yedili eklenir."
    },
    "play": {
     "clef": "treble",
@@ -1127,8 +1151,8 @@
     "tr": "Bir cümlenin nasıl bittiğini tanıyın."
    },
    "text": {
-    "en": "V to I sounds finished. Ending on V sounds open. IV to I is softer.",
-    "tr": "V'ten I'ya geçiş bitmiş duyulur. V'te kalmak açık bırakır. IV'ten I'ya geçiş daha yumuşaktır."
+    "en": "V-I is an authentic cadence, ending on V a half one, IV-I plagal, V-vi deceptive.",
+    "tr": "V-I tam kadans, V'te kalmak yarım kadans, IV-I plagal kadans, V-vi kırık kadanstır."
    },
    "play": {
     "clef": "treble",
@@ -1235,7 +1259,7 @@
     {
      "prompt": {
       "en": "IV to I is called?",
-      "tr": "IV - I'ya ne denir?"
+      "tr": "IV - I'e ne denir?"
      },
      "answer": {
       "en": "plagal cadence",
@@ -1259,7 +1283,7 @@
     {
      "prompt": {
       "en": "V to vi is called?",
-      "tr": "V - vi'ye ne denir?"
+      "tr": "V - vi'ya ne denir?"
      },
      "answer": {
       "en": "deceptive cadence",
@@ -1491,8 +1515,8 @@
     "tr": "Sıradaki donanımı beşlilerle bulun."
    },
    "text": {
-    "en": "Each step up a fifth adds a sharp. Each step down a fifth adds a flat.",
-    "tr": "Beşli yukarı her adımda bir diyez, beşli aşağı her adımda bir bemol eklenir."
+    "en": "Starting from C, each fifth up adds a sharp and each fifth down adds a flat.",
+    "tr": "Do'dan başlayarak her beşli yukarı bir diyez, her beşli aşağı bir bemol ekler."
    },
    "play": {
     "clef": "treble",
@@ -1615,14 +1639,38 @@
       "tonic": "E",
       "mode": "major"
      }
+    },
+    {
+     "prompt": {
+      "en": "A fifth below C is?",
+      "tr": "Do'nun beşli aşağısı nedir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "G",
+       "tr": "sol"
+      },
+      {
+       "en": "E",
+       "tr": "mi"
+      },
+      {
+       "en": "F",
+       "tr": "fa"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 4,
-    "of": 5,
+    "correct": 5,
+    "of": 6,
     "rule": {
-     "en": "4 of 5 answers correct.",
-     "tr": "5 sorudan 4 doğru yanıt."
+     "en": "5 of 6 answers correct.",
+     "tr": "6 sorudan 5 doğru yanıt."
     }
    }
   },
@@ -1707,7 +1755,7 @@
      },
      "answer": {
       "en": "on the and",
-      "tr": "ve üzerinde"
+      "tr": "1'den sonraki 've'de"
      },
      "choices": [
       {
@@ -1716,7 +1764,7 @@
       },
       {
        "en": "on the and",
-       "tr": "ve üzerinde"
+       "tr": "1'den sonraki 've'de"
       },
       {
        "en": "on beat 1",
@@ -1943,7 +1991,7 @@
    },
    "text": {
     "en": "D.C. goes to the start, D.S. to the sign. Fine ends; To Coda jumps to the coda.",
-    "tr": "D.C. başa, D.S. işarete döner. Fine bitirir; To Coda sizi coda bölümüne atlatır."
+    "tr": "D.C. başa, D.S. işarete döner. Fine bitirir; To Coda, coda bölümüne atlamanızı ister."
    },
    "play": {
     "clef": "treble",
@@ -1969,12 +2017,20 @@
     ],
     "marks": [
      [
+      1,
+      "segno"
+     ],
+     [
       2,
-      "Fine"
+      "To Coda"
+     ],
+     [
+      3,
+      "D.S. al Coda"
      ],
      [
       4,
-      "D.C. al Fine"
+      "coda sign"
      ]
     ]
    },
@@ -2075,14 +2131,38 @@
        "tr": "bir sus"
       }
      ]
+    },
+    {
+     "prompt": {
+      "en": "What does To Coda ask?",
+      "tr": "To Coda ne ister?"
+     },
+     "answer": {
+      "en": "jump to the coda",
+      "tr": "coda bölümüne atla"
+     },
+     "choices": [
+      {
+       "en": "jump to the coda",
+       "tr": "coda bölümüne atla"
+      },
+      {
+       "en": "go back to the sign",
+       "tr": "işarete dön"
+      },
+      {
+       "en": "end here",
+       "tr": "burada bitir"
+      }
+     ]
     }
    ],
    "pass": {
-    "correct": 3,
-    "of": 4,
+    "correct": 4,
+    "of": 5,
     "rule": {
-     "en": "3 of 4 answers correct.",
-     "tr": "4 sorudan 3 doğru yanıt."
+     "en": "4 of 5 answers correct.",
+     "tr": "5 sorudan 4 doğru yanıt."
     }
    }
   },
@@ -2271,8 +2351,8 @@
     "minutes": 16
    },
    "title": {
-    "en": "Transposing by ear and eye",
-    "tr": "Göçürme"
+    "en": "Transposing",
+    "tr": "Aktarım"
    },
    "goal": {
     "en": "Move a tune to another key.",
@@ -2357,7 +2437,7 @@
     {
      "prompt": {
       "en": "What stays the same after transposing?",
-      "tr": "Göçürmeden sonra ne aynı kalır?"
+      "tr": "Aktarımdan sonra ne aynı kalır?"
      },
      "answer": {
       "en": "the intervals",
@@ -2431,8 +2511,8 @@
     "tr": "Ezgiyi ve akor simgelerini birlikte okuyun."
    },
    "text": {
-    "en": "A lead sheet shows one melody line with chord symbols above it.",
-    "tr": "Akorlu ezgi sayfasında tek ezgi satırı ve üstünde akor simgeleri bulunur."
+    "en": "A lead sheet shows a melody with chord symbols above. Each symbol holds until the next one.",
+    "tr": "Akorlu ezgi sayfasında ezginin üstünde akor simgeleri bulunur. Her simge sonrakine kadar geçerlidir."
    },
    "play": {
     "clef": "treble",
@@ -2830,30 +2910,6 @@
     },
     {
      "prompt": {
-      "en": "E A C from the bottom: which chord is it?",
-      "tr": "Alttan mi la do: bu hangi akor?"
-     },
-     "answer": {
-      "en": "A minor",
-      "tr": "la minör"
-     },
-     "choices": [
-      {
-       "en": "A minor",
-       "tr": "la minör"
-      },
-      {
-       "en": "C major",
-       "tr": "do majör"
-      },
-      {
-       "en": "E major",
-       "tr": "mi majör"
-      }
-     ]
-    },
-    {
-     "prompt": {
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
@@ -2867,10 +2923,10 @@
      "verify": {
       "type": "chord",
       "notes": [
-       "A3",
-       "C#4",
-       "E4",
-       "G4"
+       "G3",
+       "B3",
+       "D4",
+       "F4"
       ]
      }
     },
@@ -2879,130 +2935,160 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
-     "answer": "dim7",
+     "answer": "maj7",
      "choices": [
+      "maj7",
       "dom7",
       "min7",
-      "hdim7",
-      "dim7"
+      "hdim7"
      ],
      "verify": {
       "type": "chord",
       "notes": [
-       "B3",
-       "D4",
-       "F4",
-       "Ab4"
+       "C4",
+       "E4",
+       "G4",
+       "B4"
       ]
      }
     },
     {
      "prompt": {
-      "en": "In D major, which chord is ii?",
-      "tr": "Re majörde ii hangi akordur?"
+      "en": "In C major, which chord is V?",
+      "tr": "Do majörde V hangi akordur?"
      },
      "answer": {
-      "en": "E minor",
-      "tr": "mi minör"
+      "en": "G",
+      "tr": "sol majör"
      },
      "choices": [
-      {
-       "en": "B minor",
-       "tr": "si minör"
-      },
-      {
-       "en": "E minor",
-       "tr": "mi minör"
-      },
       {
        "en": "G",
        "tr": "sol majör"
+      },
+      {
+       "en": "F",
+       "tr": "fa majör"
+      },
+      {
+       "en": "A minor",
+       "tr": "la minör"
       }
      ]
     },
     {
      "prompt": {
-      "en": "Which pair is an authentic cadence?",
-      "tr": "Tam kadans hangisidir?"
+      "en": "What are I IV V in G major?",
+      "tr": "Sol majörde I IV V nedir?"
      },
      "answer": {
-      "en": "V - I",
-      "tr": "V - I"
+      "en": "G C D",
+      "tr": "sol do re"
      },
      "choices": [
       {
-       "en": "V - I",
-       "tr": "V - I"
+       "en": "G B D",
+       "tr": "sol si re"
       },
       {
-       "en": "IV - I",
-       "tr": "IV - I"
+       "en": "G C D",
+       "tr": "sol do re"
       },
       {
-       "en": "I - V",
-       "tr": "I - V"
+       "en": "G A B",
+       "tr": "sol la si"
       }
      ]
     },
     {
      "prompt": {
-      "en": "I V vi IV in D major is?",
-      "tr": "Re majörde I V vi IV nedir?"
+      "en": "A phrase stops on V. What is it called?",
+      "tr": "Cümle V'te kalıyor. Buna ne denir?"
      },
      "answer": {
-      "en": "D A Bm G",
-      "tr": "re - la - si minör - sol"
+      "en": "half cadence",
+      "tr": "yarım kadans"
      },
      "choices": [
       {
-       "en": "D A F#m G",
-       "tr": "re - la - fa diyez minör - sol"
+       "en": "plagal cadence",
+       "tr": "plagal kadans"
       },
       {
-       "en": "D A Bm G",
-       "tr": "re - la - si minör - sol"
+       "en": "half cadence",
+       "tr": "yarım kadans"
       },
       {
-       "en": "D G Bm A",
-       "tr": "re - sol - si minör - la"
+       "en": "authentic cadence",
+       "tr": "tam kadans"
       }
      ]
     },
     {
      "prompt": {
-      "en": "How many sharps or flats does E major have?",
-      "tr": "Mi majör donanımında kaç diyez ya da bemol var?"
-     },
-     "answer": "4#",
-     "choices": [
-      "4#",
-      "1b",
-      "2b",
-      "3b"
-     ],
-     "verify": {
-      "type": "keysig",
-      "tonic": "E",
-      "mode": "major"
-     }
-    },
-    {
-     "prompt": {
-      "en": "Three eighth-triplet notes last as long as how many plain eighths?",
-      "tr": "Üç üçleme sekizliği kaç düz sekizlik kadar sürer?"
+      "en": "A fifth below C is?",
+      "tr": "Do'nun beşli aşağısı nedir?"
      },
      "answer": {
-      "en": "two",
-      "tr": "iki"
+      "en": "F",
+      "tr": "fa"
      },
      "choices": [
       {
-       "en": "one",
-       "tr": "bir"
+       "en": "G",
+       "tr": "sol"
       },
+      {
+       "en": "E",
+       "tr": "mi"
+      },
+      {
+       "en": "F",
+       "tr": "fa"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "In eighth, quarter, eighth: where does the quarter start?",
+      "tr": "Sekizlik, dörtlük, sekizlik: dörtlük nerede başlar?"
+     },
+     "answer": {
+      "en": "on the and",
+      "tr": "1'den sonraki 've'de"
+     },
+     "choices": [
+      {
+       "en": "on beat 2",
+       "tr": "2. vuruşta"
+      },
+      {
+       "en": "on the and",
+       "tr": "1'den sonraki 've'de"
+      },
+      {
+       "en": "on beat 1",
+       "tr": "1. vuruşta"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many notes does an eighth triplet put in one beat?",
+      "tr": "Sekizlik üçleme bir vuruşa kaç nota koyar?"
+     },
+     "answer": {
+      "en": "three",
+      "tr": "üç"
+     },
+     "choices": [
       {
        "en": "two",
        "tr": "iki"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
       },
       {
        "en": "three",
@@ -3012,73 +3098,73 @@
     },
     {
      "prompt": {
-      "en": "What does Fine mark?",
-      "tr": "Fine neyi gösterir?"
+      "en": "What does To Coda ask?",
+      "tr": "To Coda ne ister?"
      },
      "answer": {
-      "en": "the end",
-      "tr": "bitişi"
+      "en": "jump to the coda",
+      "tr": "coda bölümüne atla"
      },
      "choices": [
       {
-       "en": "the end",
-       "tr": "bitişi"
+       "en": "jump to the coda",
+       "tr": "coda bölümüne atla"
       },
       {
-       "en": "the loudest part",
-       "tr": "en güçlü yeri"
+       "en": "go back to the sign",
+       "tr": "işarete dön"
       },
       {
-       "en": "the start",
-       "tr": "başlangıcı"
+       "en": "end here",
+       "tr": "burada bitir"
       }
      ]
     },
     {
      "prompt": {
-      "en": "C D E moved up a whole step is?",
-      "tr": "Do re mi bir tam ses yukarı taşınınca ne olur?"
+      "en": "Verse, verse, new part, verse: which form?",
+      "tr": "Kıta, kıta, yeni bölüm, kıta: hangi biçim?"
      },
      "answer": {
-      "en": "D E F#",
-      "tr": "re mi fa diyez"
+      "en": "AABA",
+      "tr": "AABA"
      },
      "choices": [
       {
-       "en": "D E F#",
-       "tr": "re mi fa diyez"
+       "en": "ABAB",
+       "tr": "ABAB"
       },
       {
-       "en": "D E F",
-       "tr": "re mi fa"
+       "en": "ABC",
+       "tr": "ABC"
       },
       {
-       "en": "E F G",
-       "tr": "mi fa sol"
+       "en": "AABA",
+       "tr": "AABA"
       }
      ]
     },
     {
      "prompt": {
-      "en": "The melody notes are F A C. Which chord fits best?",
-      "tr": "Ezgide fa la do var. En uygun akor hangisi?"
+      "en": "F sharp and C sharp in the signature: which major key?",
+      "tr": "Donanımda fa ve do diyez: hangi majör ton?"
      },
      "answer": {
-      "en": "F",
-      "tr": "fa majör"
+      "en": "D major",
+      "tr": "re majör"
      },
      "choices": [
       {
-       "en": "G",
+       "en": "A major",
+       "tr": "la majör"
+      },
+      {
+       "en": "D major",
+       "tr": "re majör"
+      },
+      {
+       "en": "G major",
        "tr": "sol majör"
-      },
-      {
-       "en": "Em",
-       "tr": "mi minör"
-      },
-      {
-       "en": "F",
-       "tr": "fa majör"
       }
      ]
     }
