@@ -151,9 +151,12 @@ final class GuitarNoteVerifier {
       return hear(NoteVerdictReason.tooQuiet);
     }
 
+    // A window for a very low edge is not rounded up to a power of two: it
+    // would double, and a short note would give too few frames.
+    final twoPeriods = (2.1 * sampleRate / c.minHz).ceil();
     final yinSize = math.max(
         nextPowerOfTwo((c.yinWindowMs * sampleRate / 1000).round()),
-        nextPowerOfTwo((2.1 * sampleRate / c.minHz).ceil()));
+        c.minHz < 50 ? twoPeriods : nextPowerOfTwo(twoPeriods));
     final yin = YinPitchSource(
         minHz: c.minHz, maxHz: c.maxHz, threshold: c.yinThreshold);
     final frames = <double>[];

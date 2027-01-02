@@ -66,7 +66,7 @@ final class RustFirstJudge {
     // of its own is Dart's, and that is no failure of the bridge.
     if (r.config.tuningOffsetCents != 0) return _dart(r);
     // Nor does it know blown instruments or the lowest bass notes.
-    if (r.config.sustainedTone || (r.expectedMidi ?? 127) < 36) return _dart(r);
+    if (r.config.sustainedTone || (r.expectedMidi ?? 127) <= 35) return _dart(r);
     if (!_closed) {
       try {
         final a = await _rust(

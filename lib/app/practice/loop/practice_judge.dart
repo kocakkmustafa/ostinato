@@ -305,11 +305,14 @@ List<int> noteAttacks(
 /// Two detectors this close together mean one and the same start.
 const int _sameStartMs = 50;
 
-/// The pitch check listens from 60 Hz. A note below this one (C2, 65 Hz) lies
-/// at or under that edge: the five-string and four-string bass reach down to
-/// E1 (41 Hz).
-const int _lowNoteMidi = 36;
-const double _lowNoteMinHz = 35;
+/// The pitch check listens from 60 Hz: B1 (62 Hz) is at that edge and the
+/// notes under it are outside, while a bass reaches down to E1 (41 Hz).
+///
+/// A1 to B1 are searched from 50 Hz, which needs no longer pitch window, so a
+/// short note stays as audible as before. (From 60 Hz an A#1 read as a B1.)
+/// Under A1 the search starts at 38 Hz, with a window of just over two periods.
+const int _edgeNoteMidi = 36, _lowNoteMidi = 33;
+const double _edgeNoteMinHz = 50, _lowNoteMinHz = 38;
 
 /// The highest blown note, the soprano recorder's D7, is 2350 Hz.
 const double _sustainedMaxHz = 2500;
@@ -374,22 +377,36 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
     );
   }
   const usual = NoteVerifierConfig();
-  final verifier = GuitarNoteVerifier(
-    config: NoteVerifierConfig(
-      analysisMs: r.analysisMs,
-      minAnalysisMs: math.min(c.minAnalysisMs, r.analysisMs),
-      minHz: midi < _lowNoteMidi ? _lowNoteMinHz : usual.minHz,
-      maxHz: c.sustainedTone ? _sustainedMaxHz : usual.maxHz,
-    ),
+  NoteVerification verify(double minHz) =>
+      GuitarNoteVerifier(
+        config: NoteVerifierConfig(
+          analysisMs: r.analysisMs,
+          minAnalysisMs: math.min(c.minAnalysisMs, r.analysisMs),
+          minHz: minHz,
+          maxHz: c.sustainedTone ? _sustainedMaxHz : usual.maxHz,
+        ),
+      ).verify(
+        r.samples,
+        sampleRate: rate,
+        expectedMidi: midi,
+        onsetIndex: attack,
+        roomFloorDb: r.roomFloorDb,
+        tuningOffsetCents: c.tuningOffsetCents,
+      );
+  var v = verify(
+    midi < _lowNoteMidi
+        ? _lowNoteMinHz
+        : midi < _edgeNoteMidi
+        ? _edgeNoteMinHz
+        : usual.minHz,
   );
-  final v = verifier.verify(
-    r.samples,
-    sampleRate: rate,
-    expectedMidi: midi,
-    onsetIndex: attack,
-    roomFloorDb: r.roomFloorDb,
-    tuningOffsetCents: c.tuningOffsetCents,
-  );
+  // A low string often sounds mostly in its octave. The search from 60 Hz
+  // settles that by the partials of the note itself, and did so for some low
+  // notes the longer search leaves open: that one answer still counts.
+  if (midi < _edgeNoteMidi && v.verdict == NoteVerdict.couldNotHear) {
+    final above = verify(usual.minHz);
+    if (above.reason == NoteVerdictReason.octaveResolvedToExpected) v = above;
+  }
   switch (v.verdict) {
     case NoteVerdict.correct:
       return NoteJudgement(

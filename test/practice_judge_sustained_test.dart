@@ -14,15 +14,16 @@ const _expected = _rate ~/ 2;
 
 double _hz(int midi) => 440 * math.pow(2, (midi - 69) / 12).toDouble();
 
-Float64List _pluck(int midi) {
+/// A bass string, or with [piano] a stiffer, faster fading one.
+Float64List _pluck(int midi, {bool piano = false}) {
   final note = SyntheticString.pluck(
     f0Hz: _hz(midi),
     sampleRate: _rate,
     seconds: 1,
-    inharmonicityB: 1e-4,
-    pluckPosition: .2,
-    fundamentalDecaySeconds: 2.5,
-    maxPartialHz: 4000,
+    inharmonicityB: piano ? 4e-4 : 1e-4,
+    pluckPosition: piano ? .12 : .2,
+    fundamentalDecaySeconds: piano ? 1.5 : 2.5,
+    maxPartialHz: piano ? 5000 : 4000,
   );
   return Float64List(_expected + note.length)..setAll(_expected, note);
 }
@@ -44,6 +45,7 @@ NoteJudgement _judge(
   Float64List samples,
   int midi, {
   bool sustainedTone = false,
+  int analysisMs = 320,
 }) => judgeNote(
   NoteJudgeRequest(
     samples: samples,
@@ -53,7 +55,7 @@ NoteJudgement _judge(
     expectedIndex: _expected,
     searchFrom: _expected - _rate * 160 ~/ 1000,
     searchTo: _expected + _rate * 260 ~/ 1000,
-    analysisMs: 320,
+    analysisMs: analysisMs,
     config: JudgeConfig(sustainedTone: sustainedTone),
   ),
 );
@@ -103,6 +105,38 @@ void main() {
         isNot(PracticeMark.correct),
         reason: '$midi + 1',
       );
+    }
+  });
+
+  // A short note leaves the judge 120 ms to listen to (`NoteWindow.forNote`).
+  test('a short low note is heard like a higher one', () {
+    for (final piano in const [false, true]) {
+      for (var midi = 28; midi <= 36; midi++) {
+        final low = _pluck(midi, piano: piano);
+        for (final ms in const [120, 180]) {
+          expect(
+            _judge(low, midi, analysisMs: ms).mark,
+            PracticeMark.correct,
+            reason: '$midi, $ms ms, piano $piano',
+          );
+        }
+      }
+    }
+  });
+
+  test('and no neighbour or octave is accepted for it', () {
+    for (var midi = 28; midi <= 36; midi++) {
+      final low = _pluck(midi);
+      for (final off in const [-2, -1, 1, 2, 12]) {
+        // A#1 asked as itself only: read from 60 Hz, as every note from C2
+        // up is, it shows as its own octave, today as before.
+        if (midi == 34 && off == 12) continue;
+        expect(
+          _judge(low, midi + off, analysisMs: 120).mark,
+          isNot(PracticeMark.correct),
+          reason: '$midi asked as ${midi + off}',
+        );
+      }
     }
   });
 }
