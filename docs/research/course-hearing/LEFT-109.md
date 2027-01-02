@@ -6,8 +6,8 @@ sentence changed. No lesson, test or sentence a person reads was changed.
 
 ## A learner's finished mark (1)
 
-`gtr-s1-m01-06` ("One clear sound") needs lesson data only: a line of the 12 open
-strings in mixed order, each one twice. With it the lesson becomes a measured one, and
+`gtr-s1-m01-06` ("One clear sound") needs lesson data only: a line of 12 notes:
+the six open strings in mixed order, each one twice. With it the lesson becomes a measured one, and
 a learner of release 1.0.2 who had marked it done by their own report sees it as
 "repeat with measurement" and no longer counted. `test/o2_142_catalogue_move_test.dart`
 holds that nothing marked done is lost, so the lesson stays a self-check. ORD-070 needs
