@@ -19,6 +19,10 @@ COURSE = HERE.parent
 APP_L10N = HERE.parents[3] / "assets" / "l10n"
 FILES = ["course.json"] + [f"stage-{n}.json" for n in range(5)]
 NOTES = "CDEFGAB"
+# Korean music terms are written with digits where English uses words
+# (quarter note, perfect fifth, triad, first inversion).
+TERM_NUMBER = {"ko": r"\d+(?=분|도|화음|음|전위)"}
+LATIN = "A-Za-z\u00c0-\u024f"
 
 
 def key(pair):
@@ -70,11 +74,19 @@ def numbers(text):
     return Counter(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", text))
 
 
+def numbers_differ(lang, en, text):
+    want, got = numbers(en), numbers(text)
+    if lang not in TERM_NUMBER:
+        return want != got
+    terms = Counter(re.findall(TERM_NUMBER[lang], text))
+    return bool(want - got) or bool((got - want) - terms)
+
+
 def fixed(text):
     """Signs that stay as they are in every language."""
     found = re.findall(
-        r"\{[^}]*\}|\d+/\d+|(?<![A-Za-z])(?:[A-G]/[A-G]|[A-G](?:maj7|m7|7)|D\.C\.|D\.S\."
-        r"|AABA|IV|vi|ii|V)(?![A-Za-z])|[<>]", text)
+        rf"\{{[^}}]*\}}|\d+/\d+|(?<![{LATIN}])(?:[A-G]/[A-G]|[A-G](?:maj7|m7|7)|D\.C\.|D\.S\."
+        rf"|AABA|IV|vi|ii|V)(?![{LATIN}])|[<>]", text)
     return Counter(found)
 
 
@@ -109,7 +121,7 @@ def check(lang, src, faults):
         if not isinstance(text, str) or not text.strip() or text != text.strip():
             faults.append(f"{lang}: {k} empty or padded")
             continue
-        if numbers(text) != numbers(en):
+        if numbers_differ(lang, en, text):
             faults.append(f"{lang}: {k} numbers differ: {en!r} -> {text!r}")
         if fixed(text) != fixed(en):
             faults.append(f"{lang}: {k} fixed signs differ: {en!r} -> {text!r}")
