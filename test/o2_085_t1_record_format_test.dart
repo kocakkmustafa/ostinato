@@ -23,6 +23,7 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/app/tuner/tuner_guidance.dart';
 
 import 'support/practice_host.dart';
+import 'support/new_courses_in_tree.dart';
 
 const _progressFile = 'v1_practice_progress.v1.json';
 const _id = 'gtr-s1-m02-02';
@@ -653,7 +654,8 @@ void main() {
       for (final f in Directory(
         'content/v1',
       ).listSync(recursive: true).whereType<File>()) {
-        if (!f.path.endsWith('.json')) continue;
+        // A new course pins its parts in its own folder (course_checks).
+        if (!f.path.endsWith('.json') || inNewCourseFolder(f.path)) continue;
         final json = _decode(f);
         final practice = json['practice'];
         if (practice is! Map || practice['sections'] is! List) continue;

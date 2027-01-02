@@ -304,8 +304,13 @@ def build_corpora(root: Path, files: list[str], skip: set[str]) -> tuple[Corpus,
     source: they spell out every pair and would make every pair look used."""
     runtime, broad = Corpus(), Corpus()
     blobs: tuple[list[str], list[str]] = ([], [])
+    new_courses = new_course_folders()
     for rel in files:
         path = root / rel
+        # A registered new course reads its own catalog: nothing in its folder
+        # may change where a text of the shared catalogs lives.
+        if new_courses and rel.startswith(new_courses):
+            continue
         if rel in skip or _CATALOG_RE.match(rel) or not path.is_file() or path.stat().st_size > _MAX_BYTES:
             continue
         try:

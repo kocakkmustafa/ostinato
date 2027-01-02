@@ -83,6 +83,26 @@ List<String> courseProblems(String course, {String root = '.'}) {
     }
   }
 
+  // A stored pass names a part only by its place, so the places are written
+  // down: a part moved, replaced or inserted shows here.
+  final parts = {
+    for (final l in lessons)
+      if (l.practice.sections.isNotEmpty)
+        l.id: [
+          for (final s in l.practice.sections)
+            '${s.kind.name}${s.required ? '' : '?'} ${s.title.en}',
+        ],
+  };
+  final pinned = File('${folder.path}/review/PARTS.json');
+  final written = pinned.existsSync()
+      ? _json(pinned.path)
+      : const <String, dynamic>{};
+  for (final id in {...parts.keys, ...written.keys}) {
+    if (jsonEncode(parts[id]) != jsonEncode(written[id])) {
+      problems.add('$id: parts differ from review/PARTS.json');
+    }
+  }
+
   // The reading record: one line per lesson, naming the text that was read.
   final reading = File('${folder.path}/review/READING.md');
   final read = <String, String>{

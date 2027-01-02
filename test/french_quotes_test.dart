@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/new_courses_in_tree.dart';
+
 /// French quotes keep a no-break space (U+00A0) inside, so that « or » never
 /// stands alone at the end or the start of a line. In every French catalog of
 /// the app and of the lessons.
@@ -35,7 +37,7 @@ void main() {
             .where((f) => RegExp(r'/fr(\.\w+)?\.json$').hasMatch(f.path))
             .toList()
           ..sort((a, b) => a.path.compareTo(b.path));
-    expect(files, hasLength(5));
+    expect(files, hasLength(5 + newCoursesInTree().length));
     var quotes = 0;
     final wrong = <String>[];
     for (final file in files) {

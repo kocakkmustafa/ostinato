@@ -39,6 +39,7 @@ import 'package:ostinato/app/voice/voice_copy.dart';
 import 'package:ostinato/app/voice/voice_drill_copy.dart';
 import 'package:ostinato/app/voice/voice_parts_copy.dart';
 import 'support/l10n_union.dart';
+import 'support/new_courses_in_tree.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
 /// `content/ui/` that `tool/build_message_ids.py --pending content/ui`
@@ -168,7 +169,10 @@ void main() {
 
       for (final root in ['content/v1', 'content/ui', 'docs/practice/copy']) {
         for (final f in Directory(root).listSync(recursive: true)) {
-          if (f is File && f.path.endsWith('.json')) {
+          // New courses carry their texts in their own files.
+          if (f is File &&
+              f.path.endsWith('.json') &&
+              !inNewCourseFolder(f.path)) {
             walk(jsonDecode(f.readAsStringSync()));
           }
         }

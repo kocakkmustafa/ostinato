@@ -4,6 +4,7 @@
   python3 tool/course_catalog.py uke --from DIR   # write assets/l10n/<tag>.uke.json
   python3 tool/course_catalog.py uke --stamps     # lines for review/READING.md
   python3 tool/course_catalog.py uke --count      # lessons and tests per stage
+  python3 tool/course_catalog.py uke --parts      # write review/PARTS.json
 
 English and Turkish stand in the lesson files; DIR holds one `<tag>.json` for
 each of the other 12 languages, {"<English text>": "<translation>"}.
@@ -60,6 +61,18 @@ def stamp(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
+def parts(course: str, app: Path) -> str:
+    """Each lesson's parts in order: a stored pass names only the place."""
+    out = {}
+    for path in lesson_files(course, app):
+        sections = json.loads(path.read_text('utf-8'))['practice'].get('sections') or []
+        if sections:
+            out[path.stem] = [
+                f"{s['kind']}{'' if s.get('required', s['kind'] != 'selfCheck') else '?'} "
+                f"{s['title']['en']}" for s in sections]
+    return json.dumps(out, ensure_ascii=False, indent=2) + '\n'
+
+
 def count(course: str, app: Path) -> dict[str, list[int]]:
     """stage -> [lessons, level tests]."""
     out: dict[str, list[int]] = {}
@@ -77,6 +90,7 @@ def main(argv: list[str] | None = None, app: Path = bmi.APP) -> int:
     action.add_argument('--from', dest='source', type=Path)
     action.add_argument('--stamps', action='store_true')
     action.add_argument('--count', action='store_true')
+    action.add_argument('--parts', action='store_true')
     args = parser.parse_args(argv)
     if not lesson_files(args.course, app):
         print(f'{args.course}: no lesson files', file=sys.stderr)
@@ -84,6 +98,10 @@ def main(argv: list[str] | None = None, app: Path = bmi.APP) -> int:
     if args.stamps:
         for path in lesson_files(args.course, app):
             print(f'- {path.stem} {stamp(path)}')
+    elif args.parts:
+        target = folder(args.course, app) / 'review' / 'PARTS.json'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(parts(args.course, app), 'utf-8')
     elif args.count:
         for stage, (lessons, tests) in sorted(count(args.course, app).items()):
             print(f'{stage}: {lessons} lessons, {tests} tests')

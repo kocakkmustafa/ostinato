@@ -78,6 +78,17 @@ void main() {
       );
     });
 
+    test('a part that moved or was renamed is named', () {
+      final file = at('content/v1/uke/uke-s2-test.json');
+      file.writeAsStringSync(
+        file.readAsStringSync().replaceFirst('Eight claps', 'Nine claps'),
+      );
+      expect(
+        problems(),
+        contains('uke-s2-test: parts differ from review/PARTS.json'),
+      );
+    });
+
     test('a lesson without its programme place is refused', () {
       final file = at('content/v1/uke/uke-s3-m01-01.json');
       final lesson = jsonDecode(file.readAsStringSync()) as Map;

@@ -5,7 +5,7 @@ rhythm and hand percussion, `rth` music reading and theory (`lib/app/course/new_
 All six are registered and closed. A course order writes only:
 
 - `content/v1/<code>/<id>.json`, one lesson each
-- `content/v1/<code>/review/READING.md` and `FOUNDER-LIST.md`
+- `content/v1/<code>/review/READING.md`, `FOUNDER-LIST.md` and `PARTS.json`
 - `assets/l10n/<tag>.<code>.json` for the 12 languages beside English and Turkish
 - tests of its own, if it needs any
 
@@ -37,11 +37,13 @@ has none.
 `test/new_courses_test.dart` holds every folder that exists to `test/support/course_checks.dart`:
 every file reads, every stage has lessons, levels 1 to 4 have their test, every lesson is named
 in `READING.md` with the hash of the text that was read, the founder list is marked
-`NOT APPROVED`, and all languages are there. A course is merged only when all of it holds.
+`NOT APPROVED`, the parts of every lesson stand in `PARTS.json` in their order, and all
+languages are there. A course is merged only when all of it holds.
 
     python3 tool/course_catalog.py <code> --from DIR   # DIR/<tag>.json: {"English": "…"}
     python3 tool/course_catalog.py <code> --stamps     # lines for review/READING.md
     python3 tool/course_catalog.py <code> --count
+    python3 tool/course_catalog.py <code> --parts      # after the parts are final
     flutter test test/new_courses_test.dart
     (cd rust && cargo test)                            # wording, tempo, range checks
 
