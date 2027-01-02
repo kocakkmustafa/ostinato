@@ -109,12 +109,21 @@ void correctionJourneys() {
     await j.scrollTo(_key('correction-compare'), result);
     await j.picture('correction-3-notes');
     await j.scrollTo(_key('correction-report'), result);
-    await j.tap(_key('correction-report'), 'it heard something else');
-    final copied = await tester.runAsync(
-      () => Clipboard.getData(Clipboard.kTextPlain),
+    // What the app asks the system to copy is read here, not back from the
+    // system clipboard: Android hands that to the focused window only, and a
+    // dialog of the emulator's own can hold the focus.
+    String? copied;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
     );
-    if (Journey.onDevice) {
-      expect(copied?.text, contains('lesson: gtr-s1-m02-02'));
-    }
+    await j.tap(_key('correction-report'), 'it heard something else');
+    expect(copied, contains('lesson: gtr-s1-m02-02'));
   });
 }
