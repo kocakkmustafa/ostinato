@@ -1,0 +1,235 @@
+[
+ {
+  "id": "bass-1-own1",
+  "course": "bass",
+  "level": 1,
+  "kind": "own",
+  "title": "Heartbeat",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "E2:h E2:h | A1:h A1:h | E2:q E2:q G2:h | A2:h G2:h | E2:q G2:q A1:q A1:q | E2:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-1-own2",
+  "course": "bass",
+  "level": 1,
+  "kind": "own",
+  "title": "Slow Walker",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 76,
+  "notes": "G2:q G2:q D2:h | E2:q E2:q B1:h | C2:q C2:q D2:q D2:q | G1:w | E2:h D2:q B1:q | G1:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-1-clair",
+  "course": "bass",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Au clair de la lune",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C2:q C2:q C2:q D2:q | E2:h D2:h | C2:q E2:q D2:q D2:q | C2:w | C2:q C2:q C2:q D2:q | E2:h D2:h | C2:q E2:q D2:q D2:q | C2:w",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-07",
+   "from": "degrees",
+   "tonic": "C2"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1820; the print followed is from 1886",
+   "whyFree": "unknown composer; tune in print by 1820, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-07, written from scale degrees with the first degree on C2. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "rondes-1886"
+   ],
+   "firstPrint": 1820
+  }
+ },
+ {
+  "id": "bass-2-own1",
+  "course": "bass",
+  "level": 2,
+  "kind": "own",
+  "title": "Corner Shop",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 88,
+  "notes": "C2:q E2:q G2:q E2:q | A1:q C2:q E2:h | F2:q A2:q C3:q A2:q | G2:h D2:h | E2:q G2:q B2:q G2:q | A2:q E2:q C2:h | D2:q F2:q G1:q B1:q | C2:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-2-own2",
+  "course": "bass",
+  "level": 2,
+  "kind": "own",
+  "title": "Low Tide",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 84,
+  "notes": "D2:h A1:q | D2:q F2:q A2:q | G2:h D2:q | G2:q Bb2:q D3:q | A2:q E2:q C#2:q | A1:h E2:q | F2:q E2:q A1:q | D2:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-2-frere",
+  "course": "bass",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Frère Jacques",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "G2:q A2:q B2:q G2:q | G2:q A2:q B2:q G2:q | B2:q C3:q D3:h | B2:q C3:q D3:h | D3:e E3:e D3:e C3:e B2:q G2:q | D3:e E3:e D3:e C3:e B2:q G2:q | G2:q D2:q G2:h | G2:q D2:q G2:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-06",
+   "from": "degrees",
+   "tonic": "G2"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1811; the print followed is from 1870, edited by J.-B. Weckerlin (died 1910)",
+   "whyFree": "unknown composer; tune in print by 1811, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-06, written from scale degrees with the first degree on G2. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "weckerlin-1870"
+   ],
+   "firstPrint": 1811
+  }
+ },
+ {
+  "id": "bass-3-own1",
+  "course": "bass",
+  "level": 3,
+  "kind": "own",
+  "title": "Night Shift",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 92,
+  "notes": "E2:q. E2:e G2:q A2:q | B2:e A2:e G2:q E2:h | A1:q. A1:e C2:q E2:q | D2:e C2:e B1:q~q qr | E2:q. G2:e B2:q D3:q | C3:e B2:e A2:q E2:h | B1:q D#2:q F#2:q A2:q | E2:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-3-own2",
+  "course": "bass",
+  "level": 3,
+  "kind": "own",
+  "title": "Dockside",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 100,
+  "notes": "G1:e B1:e D2:e E2:e G2:q E2:q | C2:e E2:e G2:e A2:e C3:q A2:q | D2:e F#2:e A2:e B2:e D3:q A2:q | G2:q D2:q G1:h | E2:e G2:e B2:e G2:e E2:q B1:q | C2:e G2:e C3:e G2:e A2:q E2:q | D2:q A1:q D2:e E2:e F#2:q | G2:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-3-ode",
+  "course": "bass",
+  "level": 3,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "B2:q B2:q C3:q D3:q | D3:q C3:q B2:q A2:q | G2:q G2:q A2:q B2:q | B2:q. A2:e A2:h | B2:q B2:q C3:q D3:q | D3:q C3:q B2:q A2:q | G2:q G2:q A2:q B2:q | A2:q. G2:e G2:h | A2:q A2:q B2:q G2:q | A2:q B2:e C3:e B2:q G2:q | A2:q B2:e C3:e B2:q A2:q | G2:q A2:q D2:h | B2:q B2:q C3:q D3:q | D3:q C3:q B2:q A2:q | G2:q G2:q A2:q B2:q | A2:q. G2:e G2:h",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-08",
+   "from": "degrees",
+   "tonic": "G2"
+  },
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on G2. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "bass-4-own1",
+  "course": "bass",
+  "level": 4,
+  "kind": "own",
+  "title": "Crosstown",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 104,
+  "notes": "A1:e A2:e er G2:e E2:q C2:e D2:e | D2:e D3:e er C3:e A2:q F2:e A2:e | G1:e G2:e er F2:e D2:q B1:e D2:e | C2:q E2:e G2:e B2:h | F2:e E2:e C2:e A1:e F2:q. A2:e | B1:e D2:e F2:e A2:e G#2:q E2:q | A1:q C2:e E2:e A2:e G2:e E2:e C2:e | A1:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "bass-4-own2",
+  "course": "bass",
+  "level": 4,
+  "kind": "own",
+  "title": "Ferry Engine",
+  "titleStatus": "NOT APPROVED",
+  "meter": "6/8",
+  "tempo": 66,
+  "notes": "D2:q D2:e A2:q A2:e | C2:q C2:e G2:q E2:e | Bb1:q D2:e F2:q Bb2:e | A1:q. C#2:q E2:e | G2:e F2:e E2:e D2:q Bb1:e | F2:e E2:e D2:e C2:q A1:e | E2:e G2:e Bb2:e A2:e E2:e C#2:e | D2:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ }
+]
