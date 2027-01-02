@@ -2,6 +2,7 @@
  "locale": "fr",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "Cours de flûte traversière et de flûte à bec",
   "flt-s0-01.title": "Tenir ton instrument",
   "flt-s0-01.goal": "Apprendre une tenue détendue et équilibrée.",
   "flt-s0-01.text": "Tiens-toi droit mais souple et laisse tomber les épaules. La flûte traversière part vers la droite, la flûte à bec vers l'avant et le bas ; la main gauche est en haut, la droite en bas.",

@@ -2,6 +2,7 @@
  "locale": "ko",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "플루트와 리코더 코스",
   "flt-s0-01.title": "악기 잡기",
   "flt-s0-01.goal": "편안하고 균형 잡힌 자세를 익혀요.",
   "flt-s0-01.text": "곧게 서되 몸에 힘을 빼고 어깨를 내려놓으세요. 플루트는 오른쪽을 향하고, 리코더는 앞쪽 아래를 향해요. 왼손이 위, 오른손이 아래예요.",

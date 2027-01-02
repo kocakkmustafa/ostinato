@@ -2,6 +2,7 @@
  "locale": "zh-Hans",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "长笛和竖笛课程",
   "flt-s0-01.title": "拿好乐器",
   "flt-s0-01.goal": "学会放松、平衡的持握姿势。",
   "flt-s0-01.text": "站直但不僵硬，让肩膀自然下沉。长笛指向右侧，竖笛指向前下方；左手在上，右手在下。",

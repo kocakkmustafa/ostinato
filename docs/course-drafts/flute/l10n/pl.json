@@ -2,6 +2,7 @@
  "locale": "pl",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "Kurs gry na flecie poprzecznym i prostym",
   "flt-s0-01.title": "Trzymanie instrumentu",
   "flt-s0-01.goal": "Naucz się trzymać instrument swobodnie i w równowadze.",
   "flt-s0-01.text": "Stań prosto, ale luźno, i opuść ramiona. Flet poprzeczny kieruje się w prawo, flet prosty do przodu i w dół; lewa ręka jest u góry, prawa niżej.",

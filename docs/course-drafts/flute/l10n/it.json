@@ -2,6 +2,7 @@
  "locale": "it",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "Corso di flauto traverso e flauto dolce",
   "flt-s0-01.title": "Come tenere lo strumento",
   "flt-s0-01.goal": "Impara una presa rilassata ed equilibrata.",
   "flt-s0-01.text": "Stai in piedi con la schiena dritta ma senza rigidità e lascia scendere le spalle. Il flauto traverso punta a destra, il flauto dolce in avanti e in basso; la mano sinistra sta sopra, la destra sotto.",

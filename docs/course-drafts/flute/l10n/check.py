@@ -18,7 +18,8 @@ PITCH = re.compile(r"(?<![A-Za-z])[A-G][#b♯♭]?[0-8](?![0-9])")
 
 
 def source(lang):
-    out = {}
+    # The draft holds no course title; this one follows the heading of ../README.md.
+    out = {"course.title": {"en": "Flute and recorder course", "tr": "Flüt ve blok flüt kursu"}[lang]}
     stages = sorted(COURSE.glob("stage*.json"))
     for path in stages:
         for lesson in json.loads(path.read_text(encoding="utf-8"))["lessons"]:

@@ -2,6 +2,7 @@
  "locale": "es-419",
  "approval": "NOT APPROVED",
  "messages": {
+  "course.title": "Curso de flauta traversa y flauta dulce",
   "flt-s0-01.title": "Sujeta tu instrumento",
   "flt-s0-01.goal": "Aprender a sujetarlo de forma relajada y equilibrada.",
   "flt-s0-01.text": "Párate erguido pero sin tensión y deja caer los hombros. La flauta traversa apunta hacia la derecha; la flauta dulce, hacia delante y abajo. La mano izquierda va arriba y la derecha abajo.",
