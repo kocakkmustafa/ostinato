@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course and the ear training course are open. The tuner is open too. The voice and piano courses are not open in this version.",
-    "voice": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course and the voice course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too. The piano course is not open in this version.",
+    "voice": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In singing it can measure only some notes; where it cannot, the screen says so and you mark the note yourself. In this version the guitar course, the ear training course and the voice course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too. The piano course is not open in this version.",
     "piano": "The microphone listens to the notes you play and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course and the piano course are open. The tuner is open too. The voice course is not open in this version.",
-    "voice+piano": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In this version the guitar course, the ear training course, the voice course and the piano course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too."
+    "voice+piano": "The microphone listens to the notes you play or sing and the rhythms you clap, and the app shows what it heard. In singing it can measure only some notes; where it cannot, the screen says so and you mark the note yourself. In this version the guitar course, the ear training course, the voice course and the piano course are open. The singing and humming tasks of the voice course are for people aged 18 or older. Its reading, listening, rhythm and quiz lessons are for every age. The tuner is open too."
   },
   "faq-4": {
     "closed": "Level 1 of the guitar course and level 1 of the ear training course are free.",
@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "This release opens 338 lessons and 7 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests.",
-    "voice": "This release opens 574 lessons and 11 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests. The singing and humming tasks of the voice course are for people aged 18 or older.",
+    "voice": "This release opens 574 lessons and 11 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In singing the app measures only some notes; you mark the others yourself.",
     "piano": "This release opens 495 lessons and 10 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, piano 157 lessons and 3 level tests.",
-    "voice+piano": "This release opens 731 lessons and 14 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests, piano 157 lessons and 3 level tests. The singing and humming tasks of the voice course are for people aged 18 or older."
+    "voice+piano": "This release opens 731 lessons and 14 level tests: guitar 269 lessons and 5 level tests, ear training 69 lessons and 2 level tests, voice 236 lessons and 4 level tests, piano 157 lessons and 3 level tests. The singing and humming tasks of the voice course are for people aged 18 or older. In singing the app measures only some notes; you mark the others yourself."
   },
   "listing-sync": {
     "closed": "your results are saved on this phone and are not synced between devices.",
@@ -68,9 +68,9 @@
   },
   "listing-promo": {
     "closed": "In measured lessons each note is marked: correct, different note or couldn't hear. 338 lessons and 7 level tests in guitar and ear training. Level 1 is free.",
-    "voice": "In measured lessons each note is marked: correct, different note or couldn't hear. 574 lessons and 11 level tests in guitar, ear training and voice. Level 1 is free.",
+    "voice": "In measured lessons notes are marked: correct, different note or couldn't hear. 574 lessons and 11 level tests in guitar, ear training and voice. Level 1 is free.",
     "piano": "In measured lessons each note is marked: correct, different note or couldn't hear. 495 lessons and 10 level tests in guitar, ear training and piano. Level 1 is free.",
-    "voice+piano": "In measured lessons each note is marked: correct, different note or couldn't hear. 731 lessons, 14 level tests in guitar, ear training, voice and piano. Level 1 is free."
+    "voice+piano": "In measured lessons notes are marked: correct, different note or couldn't hear. 731 lessons, 14 level tests in guitar, ear training, voice and piano. Level 1 is free."
   },
   "listing-short": {
     "closed": "Guitar and ear training: 338 lessons, 7 level tests. It listens as you play.",

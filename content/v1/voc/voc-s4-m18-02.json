@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "In harmony you often hold a note while the other voice moves. Your note must not follow it.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to the sample: do, mi, sol, then do again. Sing these 4 holds alone on 'oo', about 4 seconds each, with a rest after each; the app checks them. Then sing the 4 holds again while the other voice moves, and compare by ear. Sing in your own octave.",
-      "tr": "Örneği dinle: do, mi, sol ve yine do. Bu 4 uzun notayı tek başına 'u' ile, her birini yaklaşık 4 saniye tutarak söyle ve her birinden sonra dinlen; uygulama onları denetler. Sonra diğer ses hareket ederken 4 notayı yeniden tut ve kulağınla karşılaştır. Kendi oktavında söyle."
+      "en": "Listen to the sample: do, mi, sol, then do again. Sing these 4 holds alone on 'oo', about 4 seconds each, with a rest after each; the app checks the notes it can measure. Then sing the 4 holds again while the other voice moves, and compare by ear. Sing in your own octave.",
+      "tr": "Örneği dinle: do, mi, sol ve yine do. Bu 4 uzun notayı tek başına 'u' ile, her birini yaklaşık 4 saniye tutarak söyle ve her birinden sonra dinlen; uygulama ölçebildiği notaları denetler. Sonra diğer ses hareket ederken 4 notayı yeniden tut ve kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "1:w | wr | 3:w | wr | 5:w | wr | 1:w",
     "pass": {

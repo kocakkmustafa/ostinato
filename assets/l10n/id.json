@@ -2444,7 +2444,8 @@
 "0389d3bcfee6f695":"Baris baru delapan birama. Dengarkan, lalu nyanyikan dengan “la”.",
 "b27fae0e54c2aa89":"Baris baru delapan birama dengan lari nada, pada “ah”. Mulailah dengan lambat; tempo yang lebih lambat juga lulus.",
 "7744535dcd2527b7":"Baris baru delapan birama, dinyanyikan dengan “la”. Nyanyikan p dengan lembut dan f sedikit lebih kuat; kamu menilai keras lembutnya dengan telinga.",
-"822ff3dc6bd9fd96":"Baris baru delapan birama dengan slur, titik, dan aksen, dengan “la”. Kamu menilai semua itu dengan telinga; aplikasi membandingkan nada-nadanya.",
+"3e9645deebe5a66a":"Baris baru delapan birama dengan slur, titik, dan aksen, dengan “la”. Kamu menilai semua itu dengan telinga; aplikasi membandingkan nada yang bisa diukurnya.",
+"d7307febb2db47c7":"Aplikasi hanya bisa mengukur sebagian nada yang dinyanyikan, terutama nada rendah. Aplikasi tidak mengukur kapan kamu memulai nada. Jika tidak bisa mengukur, layar memberitahumu dan kamu menandai nadanya sendiri.",
 "9c9788471ccb147b":"Dengarkan setiap melodi dua birama, lalu nyanyikan kembali dengan “la”. 2 dari 3 sudah lulus.",
 "9efc9d0cfc7bca82":"Dengarkan contoh, lalu nyanyikan karya itu dengan “la” pada temponya.",
 "38454a6bd8fcc9d1":"Nyanyikan satu chorus dua belas birama ciptaanmu sendiri hanya dengan nada-nada ini. Ini cek mandiri: aplikasi tidak menilai nadamu. Ketuk “Saya selesai” di akhir.",
@@ -2868,6 +2869,13 @@
 "067405da3205b5ca":"Kamu tandai: {v0} dari {v1}. Ini pernyataanmu sendiri, bukan hasil pengukuran.",
 "55ee2e38d90bd840":"Tandai nada yang kamu nyanyikan dengan baik. Bagian ini disimpan setelah tandanya cukup.",
 "d4bb933dcbb5528e":"Selesai menurut pernyataanmu sendiri dan disimpan",
-"4a479f9be51c7ac8":"Semua bagian selesai."
+"4a479f9be51c7ac8":"Semua bagian selesai.",
+"11799fc38a7c6548":"Untuk bagian yang tidak lulus, ulangi pos pemeriksaan modulnya, lalu ambil ulang hanya bagian itu.",
+"12167cd71c530f06":"Tes ini punya empat bagian. Setiap bagian harus lulus sendiri-sendiri; bagian yang sudah lulus tetap tersimpan, jadi kamu hanya mengulang sisanya.",
+"1c60c46214e6e264":"Tes ini punya lima bagian. Setiap bagian harus lulus sendiri-sendiri; bagian yang sudah lulus tersimpan, jadi kamu hanya mengulang sisanya.",
+"63d51da39b5c387e":"Kamera meminta izin saat pelajaran ini dimulai. Gambar diproses di ponselmu.",
+"64b07fe1eb646f2b":"Pos pemeriksaan repertoar",
+"abeee459a2d99d81":"Pos pemeriksaan tangga nada",
+"b318a01d4db9ef3f":"Siklus latihanmu sendiri"
 }
 }

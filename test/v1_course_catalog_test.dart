@@ -318,14 +318,14 @@ void main() {
         // A drill-only lesson whose drill this build cannot run (drillSoon,
         // not drillReady) has no measurement: as a gate its own self-report
         // would open the next unit. Every course, every unit.
-        for (final c in ['gtr', 'ear']) {
+        for (final c in ['gtr', 'ear', 'voc']) {
           final cat = c == 'gtr'
               ? catalog
               : V1CourseCatalog([
-                  for (final f in Directory('content/v1/ear').listSync())
+                  for (final f in Directory('content/v1/$c').listSync())
                     if (f is File && f.path.endsWith('.json'))
                       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
-                ], course: 'ear');
+                ], course: c);
           for (final u in cat.units) {
             final g = u.gate;
             final closedDrill =

@@ -1,6 +1,7 @@
-// v1 store scope (founder, 2026-11-02): the v1 guitar course is open; voice
-// and piano have no entry at all (the "Coming soon" cards and pages were
-// removed, Apple 2.3); ear training opens after its microphone
+// v1 store scope (founder, 2026-11-02): the v1 guitar course is open; the piano
+// has no entry at all (the "Coming soon" cards and pages were removed, Apple
+// 2.3); the voice course is open behind "Another practice", with no card or
+// instrument page of the library (O2-158); ear training opens after its microphone
 // measurement (founder, 2026-11-03). The pre-v1 written courses (60-lesson
 // guitar journey, ukulele, bass, voice, piano) and the written recall page
 // are removed (B9); the screens below prove no entry to them is shown.

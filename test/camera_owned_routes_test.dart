@@ -12,6 +12,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -65,6 +66,24 @@ void main() {
       });
       await tester.pump();
     }
+  }
+
+  /// Waits for the stage itself and the end of its loading, not for a number
+  /// of turns: the first frames are empty, and the files are read on the real
+  /// event loop, which the clock of the test does not move.
+  Future<void> started(WidgetTester tester) async {
+    final waited = Stopwatch()..start();
+    while (find.byType(StageHomeScreen).evaluate().isEmpty ||
+        find.byType(CircularProgressIndicator).evaluate().isNotEmpty) {
+      if (waited.elapsed > const Duration(seconds: 10)) {
+        fail('the stage did not open within 10 s');
+      }
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      });
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
   }
 
   Future<void> cleanup(WidgetTester tester) async {
@@ -141,18 +160,7 @@ void main() {
             ),
           ),
         );
-        for (
-          var attempt = 0;
-          attempt < 60 &&
-              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
-          attempt++
-        ) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 5));
-          });
-          await tester.pump();
-        }
-        await tester.pumpAndSettle();
+        await started(tester);
 
         for (final String boundary in <String>[
           'recovery',
@@ -261,18 +269,7 @@ void main() {
             ),
           ),
         );
-        for (
-          var attempt = 0;
-          attempt < 60 &&
-              find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
-          attempt++
-        ) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 5));
-          });
-          await tester.pump();
-        }
-        await tester.pumpAndSettle();
+        await started(tester);
         resourceAdmission.value = false;
         await tester.pumpAndSettle();
         final CameraPoseSource fresh = source();

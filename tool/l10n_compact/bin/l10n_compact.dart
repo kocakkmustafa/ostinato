@@ -1,8 +1,7 @@
 // OST-246: command line entry for the compact l10n catalog form.
 //
 // Shape follows Flutter's asset transformer contract (`--input=<file>` and
-// `--output=<file>`), so it can be wired into the pubspec later; the wiring is
-// measured separately (feasibility run) and is NOT part of this change.
+// `--output=<file>`); `pubspec.yaml` names it for every packaged catalog.
 //
 //   dart run tool/l10n_compact/bin/l10n_compact.dart --input=<in> --output=<out>
 import 'dart:io';
@@ -24,6 +23,6 @@ void main(List<String> args) {
     stderr.writeln('usage: l10n_compact --input=<file> --output=<file>');
     exit(64);
   }
-  final compact = compactCatalogJson(File(input).readAsStringSync());
-  File(output).writeAsStringSync(compact);
+  final packed = packedCatalogJson(File(input).readAsStringSync());
+  File(output).writeAsStringSync(packed);
 }

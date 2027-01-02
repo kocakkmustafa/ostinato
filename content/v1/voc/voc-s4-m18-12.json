@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "Backing vocals often hold long, soft notes on 'oo' under the lead melody. They fill in the chords.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "First sing the eight long notes alone on 'oo', one per bar; the app checks them. Then listen to one bar of the accompaniment, sing them again while the melody plays and compare by ear. Sing in your own octave.",
-      "tr": "Önce sekiz uzun notayı tek başına 'u' ile, her ölçüye bir nota olmak üzere söyle; uygulama onları denetler. Sonra eşlikten bir ölçü dinle, ezgi çalarken onları yeniden söyle ve kulağınla karşılaştır. Kendi oktavında söyle."
+      "en": "First sing the eight long notes alone on 'oo', one per bar; the app checks the notes it can measure. Then listen to one bar of the accompaniment, sing them again while the melody plays and compare by ear. Sing in your own octave.",
+      "tr": "Önce sekiz uzun notayı tek başına 'u' ile, her ölçüye bir nota olmak üzere söyle; uygulama ölçebildiği notaları denetler. Sonra eşlikten bir ölçü dinle, ezgi çalarken onları yeniden söyle ve kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "3:w | 3:w | 4:w | 2:w | 3:w | 4:w | 2:w | 3:w",
     "pass": {

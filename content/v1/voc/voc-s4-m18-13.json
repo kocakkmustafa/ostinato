@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
-      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks the notes it can measure, with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama ölçebildiği notaları telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "The screen shows both parts; yours is the lower one, in filled blocks. Before you sing you see only the start, so here is your whole part: mi-re-do-mi, fa-mi-re, do, ti, mi-re-do-ti, la-sol-ti, mi-re-do-ti, do. Every ti, la and sol is below do. Read it before you sing: look for steps, jumps and long notes.",
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read your part in the explanation, then sing your eight bars alone on 'la' at ♩=70; the app checks them. Then listen to one bar of the accompaniment, sing them again under the upper part and compare by ear. Sing in your own octave.",
-      "tr": "Partini açıklamadan oku, sonra sekiz ölçünü tek başına 'la' ile ♩=70'te söyle; uygulama onları denetler. Sonra eşlikten bir ölçü dinle, onları üst partinin altında yeniden söyle ve kulağınla karşılaştır. Kendi oktavında söyle."
+      "en": "Read your part in the explanation, then sing your eight bars alone on 'la' at ♩=70; the app checks the notes it can measure. Then listen to one bar of the accompaniment, sing them again under the upper part and compare by ear. Sing in your own octave.",
+      "tr": "Partini açıklamadan oku, sonra sekiz ölçünü tek başına 'la' ile ♩=70'te söyle; uygulama ölçebildiği notaları denetler. Sonra eşlikten bir ölçü dinle, onları üst partinin altında yeniden söyle ve kulağınla karşılaştır. Kendi oktavında söyle."
     },
     "sequence": "3-2-1-3 | 4-3 2:h | 1:w | 7,:w | 3-2-1-7, | 6,-5, 7,:h | 3-2-1-7, | 1:w",
     "tempo": {

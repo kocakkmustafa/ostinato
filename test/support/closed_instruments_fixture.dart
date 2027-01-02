@@ -18,8 +18,10 @@ import 'package:ostinato/app/content.dart';
 
 const String _libraryKey = 'assets/content/library.json';
 
-/// Test-only closed instruments: not open in the release (`voice`, `piano`).
-const List<String> closedInstrumentFixtureIds = <String>['voice', 'piano'];
+/// Of the two added entries the one whose course is closed in the release. The
+/// voice course is open (O2-158), but as a course of lessons with its own way
+/// in, not as an entry of `library.json`.
+const List<String> closedInstrumentFixtureIds = <String>['piano'];
 
 Map<String, dynamic> _closedEntry(
   String id,

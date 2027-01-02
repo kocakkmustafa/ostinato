@@ -9,7 +9,8 @@ cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 
 # Must equal the Dart predicate (test/practicable_count_test.dart).
-EXPECTED = {'gtr': 110, 'ear': 14}
+# Singing has its own screens and its own comparison: no voice lesson counts here.
+EXPECTED = {'gtr': 110, 'ear': 14, 'voc': 0}
 
 
 def lesson(id_, seq=None, m=('M',), steps=('A2', 'A3'), clap=None):
@@ -78,7 +79,7 @@ class RepoCountTest(unittest.TestCase):
         # (tool/lesson_tool.py sync), not from literals.
         import json
         gen = json.loads((ROOT / 'content' / 'meta' / 'lesson_counts.v1.json').read_text('utf-8'))['courses']
-        for course in ('gtr', 'ear'):
+        for course in ('gtr', 'ear', 'voc'):
             self.assertEqual(r['courses'][course]['files'], gen[course]['lessons'] + gen[course]['tests'])
 
 

@@ -470,6 +470,11 @@
       "id": "ownMarks",
       "en": "Marked by you: {v0} of {v1}. This is your own word, not a measurement.",
       "tr": "Senin işaretin: {v1} notanın {v0} tanesi. Bu senin beyanın, ölçüm değil."
+    },
+    {
+      "id": "measuresSome",
+      "en": "The app can measure only some sung notes, mostly low ones. It does not measure when you start a note. Where it cannot measure, the screen says so and you mark the note yourself.",
+      "tr": "Uygulama söylediğin notaların yalnızca bir kısmını, çoğunlukla pes olanları ölçebilir. Notaya ne zaman girdiğini ölçmez. Ölçemediği yerde ekran bunu söyler ve notayı sen işaretlersin."
     }
   ]
 }

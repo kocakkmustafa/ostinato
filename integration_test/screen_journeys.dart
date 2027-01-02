@@ -5,6 +5,7 @@ import 'journeys/age_question_journey.dart';
 import 'journeys/first_start_journey.dart';
 import 'journeys/parent_path_journey.dart';
 import 'journeys/readability_journey.dart';
+import 'journeys/singing_entry_journey.dart';
 
 /// The screen tests of the critical journeys (OS-01), one app start each. How
 /// they run: `.github/workflows/screen-tests.yml`; the harness:
@@ -22,4 +23,5 @@ void main() {
   ageQuestionJourneys();
   parentPathJourneys();
   readabilityJourneys();
+  singingEntryJourneys();
 }

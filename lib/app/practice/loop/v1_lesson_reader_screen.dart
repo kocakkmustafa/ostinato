@@ -200,6 +200,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// O2-155: the sung part of a voice lesson, behind its safety gate.
   late final VoiceTask? _voice = VoiceTask.of(_l.lesson);
 
+  /// The app compares sung notes in this lesson or in a part of this test.
+  late final bool _comparesSinging =
+      (_voice?.compares ?? false) ||
+      VoiceTestPart.of(_l.id).any((p) => p.kind.compares);
+
   /// It was sung from this page and felt fine.
   bool _sung = false;
 
@@ -840,6 +845,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                       style: body,
                     ),
                   ),
+                  if (_comparesSinging) ...[
+                    const SizedBox(height: OstinatoSpace.xsPlus),
+                    Text(
+                      uiText(context, VoiceCopy.measuresSome),
+                      key: const Key('v1-reader-measures-some'),
+                      style: body,
+                    ),
+                  ],
                   if (_reason != null) ...[
                     const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(

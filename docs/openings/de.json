@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "Das Mikrofon hört die Töne, die du spielst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs und der Kurs für Gehörbildung offen. Auch das Stimmgerät ist offen. Die Kurse für Gesang und Klavier sind in dieser Version nicht offen.",
-    "voice": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung und der Gesangskurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen. Der Klavierkurs ist in dieser Version nicht offen.",
+    "voice": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. Beim Singen kann sie nur einige Töne messen; wo sie es nicht kann, sagt es der Bildschirm und du markierst den Ton selbst. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung und der Gesangskurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen. Der Klavierkurs ist in dieser Version nicht offen.",
     "piano": "Das Mikrofon hört die Töne, die du spielst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung und der Klavierkurs offen. Auch das Stimmgerät ist offen. Der Gesangskurs ist in dieser Version nicht offen.",
-    "voice+piano": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung, der Gesangskurs und der Klavierkurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen."
+    "voice+piano": "Das Mikrofon hört die Töne, die du spielst oder singst, und die Rhythmen, die du klatschst, und die App zeigt, was sie gehört hat. Beim Singen kann sie nur einige Töne messen; wo sie es nicht kann, sagt es der Bildschirm und du markierst den Ton selbst. In dieser Version sind der Gitarrenkurs, der Kurs für Gehörbildung, der Gesangskurs und der Klavierkurs offen. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Seine Lese-, Hör-, Rhythmus- und Quizlektionen sind für jedes Alter. Auch das Stimmgerät ist offen."
   },
   "faq-4": {
     "closed": "Stufe 1 des Gitarrenkurses und Stufe 1 des Kurses für Gehörbildung sind kostenlos.",
@@ -52,9 +52,9 @@
   },
   "listing-count": {
     "closed": "Ostinato bietet in dieser Version 338 Lektionen und 7 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests.",
-    "voice": "Ostinato bietet in dieser Version 574 Lektionen und 11 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren.",
+    "voice": "Ostinato bietet in dieser Version 574 Lektionen und 11 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Beim Singen misst die App nur einige Töne; die anderen markierst du selbst.",
     "piano": "Ostinato bietet in dieser Version 495 Lektionen und 10 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Klavier 157 Lektionen und 3 Stufentests.",
-    "voice+piano": "Ostinato bietet in dieser Version 731 Lektionen und 14 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests, Klavier 157 Lektionen und 3 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren."
+    "voice+piano": "Ostinato bietet in dieser Version 731 Lektionen und 14 Stufentests: Gitarre 269 Lektionen und 5 Stufentests, Gehörbildung 69 Lektionen und 2 Stufentests, Gesang 236 Lektionen und 4 Stufentests, Klavier 157 Lektionen und 3 Stufentests. Die Sing- und Summaufgaben des Gesangskurses sind für Menschen ab 18 Jahren. Beim Singen misst die App nur einige Töne."
   },
   "listing-sync": {
     "closed": "deine Ergebnisse werden auf diesem Handy gespeichert und nicht zwischen Geräten synchronisiert.",
@@ -68,9 +68,9 @@
   },
   "listing-promo": {
     "closed": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 338 Lektionen und 7 Stufentests in Gitarre und Gehörbildung. Stufe 1 ist gratis.",
-    "voice": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 574 Lektionen, 11 Stufentests: Gitarre, Gehörbildung, Gesang. Stufe 1 gratis.",
+    "voice": "In gemessenen Lektionen werden Töne markiert: richtig, anderer Ton oder nicht gehört. 574 Lektionen, 11 Stufentests: Gitarre, Gehörbildung, Gesang. Stufe 1 gratis.",
     "piano": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 495 Lektionen, 10 Stufentests: Gitarre, Gehörbildung, Klavier. Stufe 1 gratis.",
-    "voice+piano": "In gemessenen Lektionen wird jeder Ton markiert: richtig, anderer Ton oder nicht gehört. 731 Lektionen, 14 Tests: Gitarre, Gehörbildung, Gesang, Klavier. Stufe 1 gratis."
+    "voice+piano": "In gemessenen Lektionen werden Töne markiert: richtig, anderer Ton oder nicht gehört. 731 Lektionen, 14 Tests: Gitarre, Gehörbildung, Gesang, Klavier. Stufe 1 gratis."
   },
   "listing-short": {
     "closed": "Gitarre und Gehörbildung: 338 Lektionen, 7 Stufentests. Die App hört zu.",

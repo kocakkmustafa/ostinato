@@ -114,6 +114,35 @@ final Map<String, RegExp> _never = {
     kind: RegExp(pattern, caseSensitive: false),
 };
 
+/// A sentence that says the app compares what is sung (ORD-OSTINATO-036). The
+/// app measures only some notes (`voiceProven`) and no start of a note, so each
+/// of them has to say so.
+final _compared = {
+  'en': RegExp(
+    r'\b(app|microphone|screen|it)\b[^.;]*'
+    r'\b(checks|compares|measures|scores|marks|assesses|grades)\b[^.;]*'
+    r'\b(notes?|pitch|timing|time|rhythm|steps?|melody|tones?|cents|singing)\b',
+    caseSensitive: false,
+  ),
+  'tr': RegExp(
+    r'(uygulama|mikrofon|ekran)[^.;]*(nota|perde|zamanlama|ritim|ezgi|ses|sent)'
+    r'[^.;]*(denetler|karşılaştırır|ölçer|puanlar|değerlendirir)',
+    caseSensitive: false,
+  ),
+};
+final _onlySome = {
+  'en': RegExp(
+    'can measure|can be measured|only some|not all of them',
+    caseSensitive: false,
+  ),
+  'tr': RegExp('ölçebil|yalnızca bir kısm|hepsini değil', caseSensitive: false),
+};
+
+List<String> _claimsAll(String tag, String text) => [
+  for (final s in text.split(RegExp(r'(?<=[.!?])\s+')))
+    if (_compared[tag]!.hasMatch(s) && !_onlySome[tag]!.hasMatch(s)) s,
+];
+
 /// The same things by their word in each language: a translation may name one
 /// only where the English sentence does.
 const Map<String, (String, Map<String, String>)> _words = {
@@ -287,6 +316,39 @@ void main() {
         isNotEmpty,
         reason: old,
       );
+    }
+  });
+
+  test('no sentence says that every note or the timing is measured', () {
+    // Read and found true: no comparison of a sung note is meant.
+    const other = {
+      'The app never scores how high or how low you go, and it does not sort '
+          'voices into types.',
+    };
+    expect({
+      for (final t in [...lessons, ...screen])
+        for (final s in [..._claimsAll('en', t.en), ..._claimsAll('tr', t.tr)])
+          if (!other.contains(s)) '${t.where}: $s',
+    }, isEmpty);
+  });
+
+  test('that rule finds the sentences that were removed', () {
+    for (final (en, tr) in const [
+      (
+        'The app checks your notes and your timing.',
+        'Uygulama notalarını ve zamanlamanı denetler.',
+      ),
+      (
+        'Sing alone; the app checks your pitch.',
+        'Tek başına söyle; uygulama perdeni denetler.',
+      ),
+      (
+        'The app compares each note with the melody.',
+        'Uygulama her notayı ezgiyle karşılaştırır.',
+      ),
+    ]) {
+      expect(_claimsAll('en', en), isNotEmpty, reason: en);
+      expect(_claimsAll('tr', tr), isNotEmpty, reason: tr);
     }
   });
 

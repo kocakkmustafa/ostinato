@@ -8,7 +8,7 @@ Para abrir os Ajustes, toque em “Preparação” na tela principal e depois em
 
 ## 1. O que é o Ostinato e quais instrumentos e cursos estão abertos?
 
-O Ostinato é um app de prática musical da Yula Lab. O microfone ouve as notas que você toca e os ritmos que você marca com palmas, e o app mostra o que ouviu. Nesta versão, o curso de violão e o curso de percepção musical estão abertos. O afinador também está aberto. Os cursos de canto e de piano não estão abertos nesta versão. A página de cada curso mostra quantas aulas ele tem.
+O Ostinato é um app de prática musical da Yula Lab. O microfone ouve as notas que você toca ou canta e os ritmos que você marca com palmas, e o app mostra o que ouviu. No canto, ele só consegue medir algumas notas; quando não consegue, a tela avisa e você mesmo marca a nota. Nesta versão, o curso de violão, o curso de percepção musical e o curso de canto estão abertos. As tarefas de cantar e cantarolar do curso de canto são para pessoas de 18 anos ou mais. As aulas de leitura, escuta, ritmo e quiz desse curso são para todas as idades. O afinador também está aberto. O curso de piano não está aberto nesta versão. A página de cada curso mostra quantas aulas ele tem.
 
 ## 2. O Ostinato está na App Store e no Google Play?
 
@@ -16,7 +16,7 @@ O Ostinato é oferecido na App Store. A página da loja no seu celular mostra se
 
 ## 4. O que é gratuito e o que exige assinatura?
 
-O nível 1 do curso de violão e o nível 1 do curso de percepção musical são gratuitos. Os níveis seguintes exigem assinatura. O afinador é gratuito. Você pode usar as aulas gratuitas e o afinador sem uma conta. Para começar ou restaurar uma assinatura, você precisa de uma conta. A assinatura fica vinculada à sua conta, então funciona em todos os aparelhos em que você entrar.
+O nível 1 do curso de violão, do curso de percepção musical e do curso de canto é gratuito. Os níveis seguintes exigem assinatura. O afinador é gratuito. Você pode usar as aulas gratuitas e o afinador sem uma conta. Para começar ou restaurar uma assinatura, você precisa de uma conta. A assinatura fica vinculada à sua conta, então funciona em todos os aparelhos em que você entrar.
 
 ## 5. Como restauro uma compra?
 
@@ -32,9 +32,9 @@ A mensagem é: “Esta assinatura está vinculada a outra conta. Para usá-la, e
 
 ## 8. Meu áudio é enviado para algum lugar? Quando o app usa o microfone?
 
-O app pede permissão para usar o microfone na primeira vez que algo é medido: na preparação, no afinador ou em uma aula. Enquanto você pratica, o microfone ouve as notas que você toca e os ritmos que você marca com palmas. Nos Ajustes, o app diz: “O áudio é processado neste aparelho e não é enviado”.
+O app pede permissão para usar o microfone na primeira vez que algo é medido: na preparação, no afinador ou em uma aula. Enquanto você pratica, o microfone ouve as notas que você toca ou canta e os ritmos que você marca com palmas. Nos Ajustes, o app diz: “O áudio é processado neste aparelho e não é enviado”.
 
-O que você toca não é gravado, a menos que você ative “Ouvir minha própria gravação” nos Ajustes. Essa opção vem desativada por padrão. Quando ela está ativada, o app guarda no máximo três minutos de uma passada como um arquivo de áudio temporário e sem criptografia neste aparelho, para você poder ouvir. Se uma passada for interrompida e você a continuar, ele guarda só o que você tocar depois disso. O app não envia esse arquivo. Ele apaga o arquivo quando você começa a passada seguinte, quando uma passada falha ou é abandonada, quando você sai da aula e quando o app vai para segundo plano. Se o app fechar de forma inesperada, ele apaga o arquivo na próxima vez que abrir.
+As tarefas de cantar não são gravadas. O que você toca não é gravado, a menos que você ative “Ouvir minha própria gravação” nos Ajustes. Essa opção vem desativada por padrão. Quando ela está ativada, o app guarda no máximo três minutos de uma passada como um arquivo de áudio temporário e sem criptografia neste aparelho, para você poder ouvir. Se uma passada for interrompida e você a continuar, ele guarda só o que você tocar depois disso. O app não envia esse arquivo. Ele apaga o arquivo quando você começa a passada seguinte, quando uma passada falha ou é abandonada, quando você sai da aula e quando o app vai para segundo plano. Se o app fechar de forma inesperada, ele apaga o arquivo na próxima vez que abrir.
 
 O app fecha o microfone quando você para, sai da tela, troca de conta ou leva o app para segundo plano. Se o indicador de microfone do celular continuar aceso depois disso, feche o app. Sem a permissão do microfone, você ainda pode ler as aulas e usar as autoavaliações.
 
@@ -86,7 +86,7 @@ O app guarda os resultados das aulas, sua sequência e sua meta semanal em arqui
 
 Em um celular novo, ou depois de você apagar e reinstalar o app, ele não traz seu progresso de volta sozinho. Não testamos a transferência do progresso com um backup do celular. Sua assinatura fica vinculada à sua conta: entre nela e, se for preciso, restaure suas compras.
 
-Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso que está esperando para ser tocado de novo, os resumos da câmera da aula sobre como se sentar e a sua resposta à pergunta sobre a idade para cantar. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
+Com “Copiar progresso”, nos Ajustes, você pode copiar os resultados das aulas, as autoavaliações e as partes dos testes como texto (JSON). A cópia não inclui sua sequência nem sua meta semanal. Esta versão não consegue carregar a cópia de volta no app. “Redefinir progresso”, nos Ajustes, remove deste aparelho o seu progresso nas aulas, as autoavaliações, as partes de teste aprovadas, os pontos fracos da percepção musical, o compasso à espera de ser tocado de novo, os resumos da câmera da aula sobre como se sentar, a altura confortável para a sua voz, a altura de fala, a extensão vocal e a resposta sobre a idade salvas para o curso de canto. Se o canto estiver fechado no momento, por exemplo para um descanso, a redefinição não o abre antes. Sua sequência e sua meta semanal ficam. Não é possível desfazer essa ação.
 
 Sem uma conta, você pode abrir o app e praticar as aulas gratuitas sem conexão. Se você entrou na conta, o app também abre sem conexão, desde que tenha conseguido verificar sua conta neste celular nos últimos sete dias. Depois disso, ele precisa de conexão ao iniciar; sem ela, oferece “Tentar novamente” e “Continuar como visitante”. Continuar como visitante faz você sair da conta neste celular. O progresso dessa conta fica no celular e abre de novo quando você entrar. Se a conexão cair com o app aberto, sua aula continua e você permanece na conta. As aulas pagas também podem continuar abertas por algum tempo. Não conte com as aulas pagas sem conexão. Se “Continuar como visitante” não fizer nada na primeira vez, toque de novo. Entrar na conta, restaurar uma compra e excluir uma conta exigem conexão.
 

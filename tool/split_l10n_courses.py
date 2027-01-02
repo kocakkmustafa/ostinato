@@ -7,9 +7,9 @@ Now an id that only lesson files spell out moves to a course file:
 
   assets/l10n/<tag>.<course>.json      same schema as the main catalog
 
-  gtr, ear  shipped in 2.0: listed in pubspec.yaml, loaded lazily when the
-            course opens (lib/app/app_translation_catalog.dart).
-  voc, pno  2.1 source: kept in the repository, NEVER listed in pubspec.yaml.
+  gtr, ear, voc  shipped: listed in pubspec.yaml, loaded with their language
+                 (lib/app/app_translation_catalog.dart).
+  pno            closed: kept in the repository, not listed in pubspec.yaml.
 
 Ownership is derived, nothing is listed by hand:
   * the id is in the lesson pairs of one or more course folders, and
@@ -46,7 +46,7 @@ APP = bmi.APP
 L10N = bmi.L10N
 CONTENT = APP / 'content' / 'v1'
 COURSES = ('gtr', 'ear', 'voc', 'pno')
-SHIPPED = ('gtr', 'ear')
+SHIPPED = ('gtr', 'ear', 'voc')
 # en and tr stay whole: tools/validate_surface_honesty.py ("catalog parity") wants every
 # id in assets/l10n/en.json and tr.json, so only the other 12 languages are split.
 WHOLE = ('en', 'tr')

@@ -174,7 +174,7 @@ Ostinato 2.0 增加了更多可练习的内容。
 
 ## The three release fields of 2.0 (O2-115, 2026-12-24)
 
-Read at `1b973163`, and again on 2026-12-25 at `f42d1dae` (no text changed), with every switch of `lib/app/ostinato_release_policy.dart` as it stands (voice, piano, sync and the music keyboard closed). Since O2-078 (2026-12-24) the camera has no switch: the optional camera part of seven guitar lessons is in every build. The texts were not changed for it and do not name it.
+Read at `1b973163`, and again on 2026-12-25 at `f42d1dae` (no text changed), with every switch of `lib/app/ostinato_release_policy.dart` as it stood then (voice, piano, sync and the music keyboard closed). The singing course is open since 2026-12-31; the texts do not name it. Since O2-078 (2026-12-24) the camera has no switch: the optional camera part of seven guitar lessons is in every build. The texts were not changed for it and do not name it.
 
 - **App Store "What's New"** and **Google Play "What's new"**: the text of each language above, the same in both stores, without the heading. It stays within the smaller limit, 500 characters of Google Play (App Store: 4,000).
 - **Google Play title**: the App Store name of the listing file, letter for letter (`tools/store_field_limits.v1.md`: no title of its own means `appStore/name`). The listing files therefore hold no `title`; the table shows what to enter. Limit 30.
@@ -226,7 +226,8 @@ Read again 2026-12-25 at `f42d1dae` (O2-115), after the purchase packages (#583)
 - Naming an open string by ear, and lessons with chord charts, putting steps in order and chart signs (O2-143, O2-146): they are part of "More lessons"; a line of their own waits for a sound check on a phone.
 - The optional camera part of seven guitar lessons (O2-078): open, not named here. Whether it gets a line of its own, in 14 languages, is not decided.
 - One bar of the last practice on a later day, without the notes (O2-079): open, not named here. Looked at on the Android emulator only (2026-12-25), and it appears only from the second day on.
-- Everything closed by a flag (listen-try-fix-repeat, voice and piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
+- The singing course (O2-158): open since 2026-12-31, not named here. Whether it gets a line of its own, in 14 languages, is not decided.
+- Everything closed by a flag (listen-try-fix-repeat, piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 
@@ -239,11 +240,11 @@ These are the descriptions' claims, not news. Rows are those of Table B in `docs
 | 3 | Checkpoint per module; unmeasurable lessons end in a self-check labelled self-reported | `assets/l10n/en.json`: "This checkpoint opens the next module.", "Progress is marked as self-reported." |
 | 4 | Tempo ladder and "Wait for me" | `assets/l10n/en.json`: "The tempo ladder", "Wait for me: On" |
 | 5 | The weekly goal counts the days of practice, the streak the weeks that reach it; results are saved on this phone and not synced between devices | Row "Weekly goal and weekly streak (local)" (open); `PRIVACY-DECLARATIONS-2.0.md` table 1 rows 9 and 10; flag `ostinatoProgressSyncAvailable` false. The declarations do not verify OS backup, so the text does not say results never leave the phone. |
-| 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 269 + 5, ear 69 + 2, total 338 + 7 at this main); gate `tools/validate_store_listing_counts.py` |
+| 6 | Totals and per-course lesson and test counts | `python3 tool/count_lessons.py` (guitar 269 + 5, ear 69 + 2, voice 236 + 4, total 574 + 11); gate `tools/validate_store_listing_counts.py` |
 | 7 | Level tests go part by part | Row "Level tests (part by part)" (open); `assets/l10n/en.json` "retake only that part". The five guitar tests also run part by part; the learner checks each part, and a finished test is recorded as self-reported, not as passed (O2-116, `lib/app/practice/loop/v1_course_catalog.dart#isOwnCheckTest`) |
 | 8 | Ear drills on intervals, chords, scales, rhythm, melody; clapping lessons | Row "Ear course" (open); `ostinatoEarTrainingOpen` true; clapping measurement on a phone is "device" in the inventory: not verified on a device |
 | 9 | Drills you found tricky are listed and can be practised again | Row "Ear weak points and review due" (open) |
-| 10 | Singing is not measured, self-reported | `assets/l10n/en.json` "SELF-REPORTED" |
+| 10 | Singing in the ear training tests is not measured, self-reported; in the singing course only some notes are measured and the person marks the others | `assets/l10n/en.json` "SELF-REPORTED"; `lib/app/voice/voice_judge.dart#voiceProven`, `lib/app/voice/voice_copy.dart#measuresSome` |
 | 11 | Free tuner, auto, manual, chromatic, Drop D, DADGAD | Row "Tuner" (open); `assets/l10n/en.json` "Drop D", "DADGAD"; `lib/app/screens/library_screen.dart` ("a free tool") |
 | 12 | Setup wizard (placement, room noise, latency, tuning) | Row "Setup wizard and room calibration" (open) |
 | 13 | Left-handed view, colour-blind-friendly colours, shapes and symbols | Row "Settings: ... left-handed and colour-blind display" (open); `test/practice_display_test.dart` |

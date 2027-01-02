@@ -8,7 +8,7 @@ Per aprire le Impostazioni, tocca «Preparazione» nella schermata principale, p
 
 ## 1. Che cos’è Ostinato, e quali strumenti e corsi sono aperti?
 
-Ostinato è un’app di Yula Lab per esercitarsi con la musica. Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra e il corso di educazione dell’orecchio. È aperto anche l’accordatore. I corsi di canto e di pianoforte non sono aperti in questa versione. La pagina di ogni corso mostra quante lezioni contiene.
+Ostinato è un’app di Yula Lab per esercitarsi con la musica. Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. Nel canto può misurare solo alcune note; quando non può, lo schermo lo dice e segni tu la nota. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di canto. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore. Il corso di pianoforte non è aperto in questa versione. La pagina di ogni corso mostra quante lezioni contiene.
 
 ## 2. Ostinato è sull’App Store e su Google Play?
 
@@ -16,7 +16,7 @@ Ostinato è disponibile sull’App Store. La pagina dello store sul tuo telefono
 
 ## 4. Che cosa è gratuito e per che cosa serve un abbonamento?
 
-Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti. I livelli successivi richiedono un abbonamento. L’accordatore è gratuito. Puoi usare le lezioni gratuite e l’accordatore senza account. Per iniziare o ripristinare un abbonamento serve un account. L’abbonamento è legato al tuo account, quindi funziona su ogni dispositivo in cui accedi.
+Il livello 1 del corso di chitarra, del corso di educazione dell’orecchio e del corso di canto è gratuito. I livelli successivi richiedono un abbonamento. L’accordatore è gratuito. Puoi usare le lezioni gratuite e l’accordatore senza account. Per iniziare o ripristinare un abbonamento serve un account. L’abbonamento è legato al tuo account, quindi funziona su ogni dispositivo in cui accedi.
 
 ## 5. Come ripristino un acquisto?
 
@@ -32,9 +32,9 @@ Il messaggio è: «Questo abbonamento è collegato a un altro account. Per usarl
 
 ## 8. Il mio audio viene inviato da qualche parte? Quando l’app usa il microfono?
 
-L’app chiede il permesso di usare il microfono la prima volta che si misura qualcosa: nella preparazione, nell’accordatore o in una lezione. Mentre ti eserciti, il microfono ascolta le note che suoni e i ritmi che batti con le mani. Nelle Impostazioni l’app dice: «L’audio viene elaborato su questo dispositivo e non viene caricato».
+L’app chiede il permesso di usare il microfono la prima volta che si misura qualcosa: nella preparazione, nell’accordatore o in una lezione. Mentre ti eserciti, il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani. Nelle Impostazioni l’app dice: «L’audio viene elaborato su questo dispositivo e non viene caricato».
 
-Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni. Questa opzione è disattivata per impostazione predefinita. Quando è attiva, l’app conserva al massimo tre minuti di un giro di pratica come file audio temporaneo e non cifrato su questo dispositivo, così puoi ascoltarlo. Se un giro si ferma e lo riprendi, conserva solo ciò che suoni da quel momento. L’app non carica questo file. Lo elimina quando avvii il giro successivo, quando un giro non riesce o viene interrotto, quando esci dalla lezione e quando l’app passa in secondo piano. Se l’app si chiude in modo imprevisto, elimina il file alla sua apertura successiva.
+Gli esercizi di canto non vengono registrati. Ciò che suoni non viene registrato, a meno che tu non attivi «Ascolta la mia registrazione» nelle Impostazioni. Questa opzione è disattivata per impostazione predefinita. Quando è attiva, l’app conserva al massimo tre minuti di un giro di pratica come file audio temporaneo e non cifrato su questo dispositivo, così puoi ascoltarlo. Se un giro si ferma e lo riprendi, conserva solo ciò che suoni da quel momento. L’app non carica questo file. Lo elimina quando avvii il giro successivo, quando un giro non riesce o viene interrotto, quando esci dalla lezione e quando l’app passa in secondo piano. Se l’app si chiude in modo imprevisto, elimina il file alla sua apertura successiva.
 
 L’app chiude il microfono quando ti fermi, esci dalla schermata, cambi account o porti l’app in secondo piano. Se anche dopo resta acceso l’indicatore del microfono del telefono, chiudi l’app. Senza il permesso del microfono puoi comunque leggere le lezioni e usare le autoverifiche.
 
@@ -86,7 +86,7 @@ L’app conserva i risultati delle lezioni, la serie e l’obiettivo settimanale
 
 Su un telefono nuovo, o dopo che hai eliminato e reinstallato l’app, l’app non recupera i tuoi progressi da sola. Non abbiamo provato a trasferire i progressi con un backup del telefono. L’abbonamento è legato al tuo account: accedi e, se serve, ripristina i tuoi acquisti.
 
-Con «Copia i progressi» nelle Impostazioni puoi copiare i risultati delle lezioni, le autoverifiche e le parti dei test come testo (JSON). La copia non contiene la serie né l’obiettivo settimanale. Questa versione non può ricaricare la copia nell’app. «Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta in attesa di essere risuonata, i riepiloghi della fotocamera della lezione su come sederti e la tua risposta alla domanda sull’età per il canto. La serie e l’obiettivo settimanale restano. L’operazione non può essere annullata.
+Con «Copia i progressi» nelle Impostazioni puoi copiare i risultati delle lezioni, le autoverifiche e le parti dei test come testo (JSON). La copia non contiene la serie né l’obiettivo settimanale. Questa versione non può ricaricare la copia nell’app. «Reimposta i progressi» nelle Impostazioni rimuove da questo dispositivo i tuoi progressi nelle lezioni, le autoverifiche, le parti dei test superate, i punti deboli dell’educazione dell’orecchio, la battuta da risuonare, i riepiloghi della fotocamera della lezione su come sederti, l’altezza comoda per la tua voce, l’altezza della tua voce parlata, l’estensione vocale e la risposta sull’età salvate per il corso di canto. Se al momento il canto è chiuso, per esempio per una pausa, la reimpostazione non lo riapre prima. La serie e l’obiettivo settimanale restano. L’operazione non può essere annullata.
 
 Senza account puoi aprire l’app ed esercitarti con le lezioni gratuite offline. Se hai effettuato l’accesso, l’app si apre anche offline, purché negli ultimi sette giorni abbia potuto verificare il tuo account su questo telefono. Dopo, all’avvio ha bisogno di una connessione; senza connessione propone «Riprova» e «Continua come ospite». Continuare come ospite comporta l’uscita dall’account su questo telefono. I progressi di quell’account restano sul telefono e si riaprono quando accedi. Se la connessione cade mentre l’app è aperta, la tua lezione continua e non vieni disconnesso dall’account. Anche le lezioni a pagamento possono restare aperte per un po’. Non fare affidamento sulle lezioni a pagamento offline. Se «Continua come ospite» non fa nulla la prima volta, toccalo di nuovo. Per accedere, ripristinare un acquisto ed eliminare un account serve una connessione.
 

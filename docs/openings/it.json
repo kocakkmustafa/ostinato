@@ -1,9 +1,9 @@
 {
   "faq-1": {
     "closed": "Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra e il corso di educazione dell’orecchio. È aperto anche l’accordatore. I corsi di canto e di pianoforte non sono aperti in questa versione.",
-    "voice": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di canto. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore. Il corso di pianoforte non è aperto in questa versione.",
+    "voice": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. Nel canto può misurare solo alcune note; quando non può, lo schermo lo dice e segni tu la nota. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di canto. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore. Il corso di pianoforte non è aperto in questa versione.",
     "piano": "Il microfono ascolta le note che suoni e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio e il corso di pianoforte. È aperto anche l’accordatore. Il corso di canto non è aperto in questa versione.",
-    "voice+piano": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio, il corso di canto e il corso di pianoforte. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore."
+    "voice+piano": "Il microfono ascolta le note che suoni o canti e i ritmi che batti con le mani, e l’app mostra ciò che ha sentito. Nel canto può misurare solo alcune note; quando non può, lo schermo lo dice e segni tu la nota. In questa versione sono aperti il corso di chitarra, il corso di educazione dell’orecchio, il corso di canto e il corso di pianoforte. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Le lezioni di lettura, ascolto, ritmo e quiz di questo corso sono per tutte le età. È aperto anche l’accordatore."
   },
   "faq-4": {
     "closed": "Il livello 1 del corso di chitarra e il livello 1 del corso di educazione dell’orecchio sono gratuiti.",
@@ -58,9 +58,9 @@
   },
   "listing-count": {
     "closed": "In questa versione Ostinato offre 338 lezioni e 7 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello.",
-    "voice": "In questa versione Ostinato offre 574 lezioni e 11 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, canto 236 lezioni e 4 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni.",
+    "voice": "In questa versione Ostinato offre 574 lezioni e 11 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, canto 236 lezioni e 4 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Nel canto l’app misura solo alcune note; le altre le segni tu.",
     "piano": "In questa versione Ostinato offre 495 lezioni e 10 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, pianoforte 157 lezioni e 3 test di livello.",
-    "voice+piano": "In questa versione Ostinato offre 731 lezioni e 14 test di livello: chitarra 269 lezioni e 5 test di livello, educazione dell’orecchio 69 lezioni e 2 test di livello, canto 236 lezioni e 4 test di livello, pianoforte 157 lezioni e 3 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni."
+    "voice+piano": "In questa versione Ostinato offre 731 lezioni e 14 test di livello: chitarra 269 lezioni e 5 test, educazione dell’orecchio 69 lezioni e 2 test, canto 236 lezioni e 4 test di livello, pianoforte 157 lezioni e 3 test di livello. Nel corso di canto, gli esercizi in cui si canta, anche a bocca chiusa, sono per chi ha almeno 18 anni. Nel canto l’app misura solo alcune note."
   },
   "listing-sync": {
     "closed": "i tuoi risultati sono salvati su questo telefono e non vengono sincronizzati tra i dispositivi.",
@@ -74,9 +74,9 @@
   },
   "listing-promo": {
     "closed": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 338 lezioni e 7 test di livello in chitarra ed educazione dell’orecchio. Livello 1 gratuito.",
-    "voice": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 574 lezioni, 11 test: chitarra, educazione dell’orecchio, canto. Livello 1 gratuito.",
+    "voice": "Nelle lezioni misurate l’app segna le note: corretta, diversa o non sentita. 574 lezioni, 11 test: chitarra, educazione dell’orecchio, canto. Livello 1 gratuito.",
     "piano": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa o non sentita. 495 lezioni, 10 test: chitarra, educazione dell’orecchio, pianoforte. Livello 1 gratuito.",
-    "voice+piano": "Nelle lezioni misurate ogni nota è segnata: corretta, diversa, non sentita. 731 lezioni, 14 test: chitarra, educazione dell’orecchio, canto, pianoforte. Livello 1 gratis."
+    "voice+piano": "Nelle lezioni misurate l’app segna le note: corretta, diversa, non sentita. 731 lezioni, 14 test: chitarra, educazione dell’orecchio, canto, pianoforte. Livello 1 gratis."
   },
   "listing-short": {
     "closed": "Chitarra ed educazione dell’orecchio: 338 lezioni, 7 test. L’app ti ascolta.",

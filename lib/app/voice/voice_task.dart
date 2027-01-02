@@ -33,7 +33,10 @@ enum VoiceTaskKind {
   slides,
 
   /// Sung or breathed, with the pitch line but without a comparison.
-  free,
+  free;
+
+  /// The judge compares the sung notes with written ones (O2-155).
+  bool get compares => this == line || this == echo || this == read;
 }
 
 /// One part of a level test or checkpoint (O2-158); the list of them is in
@@ -218,10 +221,7 @@ final class VoiceTask {
     _ => null,
   };
 
-  bool get compares =>
-      kind == VoiceTaskKind.line ||
-      kind == VoiceTaskKind.echo ||
-      kind == VoiceTaskKind.read;
+  bool get compares => kind.compares;
 
   /// Quarter notes in one beat of the shown tempo: these lessons count dotted
   /// quarters (`♩.=50`).

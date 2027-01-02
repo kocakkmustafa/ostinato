@@ -8,6 +8,10 @@
     "ear": {
       "lessons": 69,
       "tests": 2
+    },
+    "voc": {
+      "lessons": 236,
+      "tests": 4
     }
   }
 }

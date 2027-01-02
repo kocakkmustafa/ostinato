@@ -72,7 +72,7 @@ content/ui/voice-drill.json 106
 
 content/ui/voice-parts.json 61
 
-content/ui/voice.json 94
+content/ui/voice.json 95
 
 content/v1/ear/ear-s1-m01-01.json 15
 

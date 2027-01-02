@@ -67,7 +67,9 @@ class _Bare {
 
 final Map<String, _Bare> _bare = <String, _Bare>{
   'ghost': _Bare(_r(16, 503, 374, 551), _r(16, 517, 374, 537)),
-  'other': _Bare(_r(16, 532.6, 374, 580.6), _r(16, 544.6, 374, 568.6)),
+  // ORD-OSTINATO-036: one row (48) lower since the voice course has its row
+  // above it; size and claims are the same.
+  'other': _Bare(_r(16, 580.6, 374, 628.6), _r(16, 592.6, 374, 616.6)),
   'device': _Bare(_r(16, 591.6, 374, 639.6), _r(16, 603.6, 374, 627.6)),
   // YENİ-31 (yazı 9.5/11.5 → 12 sp): yalnız taban sayıları yeniden ölçüldü;
   // tolerans ve iddialar aynı. path: satır 3 px aşağı, içerik 3 px uzun.

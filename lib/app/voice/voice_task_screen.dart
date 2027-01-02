@@ -614,6 +614,12 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
             child: Text(_t(TunerCopy.openSettings)),
           ),
       ],
+      if (_task.compares)
+        _p(
+          _t(VoiceCopy.measuresSome),
+          key: const Key('voice-measures-some'),
+          style: _small,
+        ),
       if (_s.resting) _p(_t(VoiceCopy.fastRest)),
       _button(
         'voice-start',

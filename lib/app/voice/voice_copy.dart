@@ -324,6 +324,12 @@ abstract final class VoiceCopy {
     'Open the voice screen first, or go on there without singing.',
     'Önce ses ekranını aç ya da orada söylemeden devam et.',
   );
+
+  /// What `voiceProven` of the judge lets through; the start is never judged.
+  static const UiCopy measuresSome = (
+    'The app can measure only some sung notes, mostly low ones. It does not measure when you start a note. Where it cannot measure, the screen says so and you mark the note yourself.',
+    'Uygulama söylediğin notaların yalnızca bir kısmını, çoğunlukla pes olanları ölçebilir. Notaya ne zaman girdiğini ölçmez. Ölçemediği yerde ekran bunu söyler ve notayı sen işaretlersin.',
+  );
   static const UiCopy banner = (
     'You sing this lesson on the voice screen. It shows your pitch line and asks how it felt; it cannot hear strain.',
     'Bu dersi ses ekranında söylersin. Ekran ses çizgini gösterir ve nasıl hissettirdiğini sorar; zorlanmayı duyamaz.',
@@ -424,5 +430,6 @@ abstract final class VoiceCopy {
     resetAgeToo,
     openFirst,
     banner,
+    measuresSome,
   ];
 }

@@ -2,7 +2,7 @@
 // 00-ders-format-sozlesmesi §6.4, §9.1). The next unit opens when the previous
 // unit's gate clears, and the gate is the unit's last lesson that is not
 // drill-only. A measured (`M`) lesson appended after the checkpoint (`M!`)
-// silently becomes the gate; this test makes that loud for both courses.
+// silently becomes the gate; this test makes that loud for every open course.
 import 'dart:convert';
 import 'dart:io';
 
@@ -36,6 +36,10 @@ const Map<String, Map<String, String>> _allowedByCourse = {
     'ear-s1-m04-08': 'ear module 1.4 has no M! lesson',
     'ear-s2-m05-06': 'ear module 2.5 has no M! lesson',
     'ear-s2-m07-05': 'ear module 2.7 has no M! lesson',
+  },
+  'voc': {
+    // Its only M! lesson (08, the microphone check) comes before the warm-up.
+    'voc-s1-m01-09': 'voice module 1 closes on the warm-up',
   },
 };
 
@@ -72,7 +76,7 @@ Set<String> _requiredGates(V1CourseCatalog catalog) => {
 };
 
 void main() {
-  for (final course in ['gtr', 'ear']) {
+  for (final course in ['gtr', 'ear', 'voc']) {
     group('$course module gates', () {
       final json = _bundledJson(course);
       final catalog = _catalog(course, json);
