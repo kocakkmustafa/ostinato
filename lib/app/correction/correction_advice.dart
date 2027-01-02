@@ -6,8 +6,8 @@ import '../practice/loop/practice_score.dart';
 import 'note_comparison.dart';
 import 'take_confidence.dart';
 
-/// What there is to say. The sentences are not in the code yet: timing kinds
-/// are those of the listen-try-fix card, the drafts of the others are in
+/// What there is to say. The sentences are `correction_text.dart`: timing kinds
+/// are those of the listen-try-fix card, the others are the drafts listed in
 /// `NOT_APPROVED.md` beside this file.
 enum CorrectionKind {
   /// Values: `bar`.
@@ -41,7 +41,7 @@ const List<String> _flatNames = [
 ];
 
 /// [pitchName] of the lesson (`Bb2`) without its octave, with music signs.
-String _written(String pitchName) {
+String writtenNoteName(String pitchName) {
   final name = pitchName.replaceFirst(RegExp(r'-?\d+$'), '');
   return name.substring(0, 1) +
       name.substring(1).replaceAll('b', '♭').replaceAll('#', '♯');
@@ -49,12 +49,12 @@ String _written(String pitchName) {
 
 /// A heard note, spelled as the line writes that note; one the line does not
 /// have gets a flat where the line uses flats, else a sharp.
-String _heardName(int midi, PracticeScore score) {
+String heardNoteName(int midi, PracticeScore score) {
   var flats = false;
   for (final event in score.events) {
     final pitchName = event.pitchName;
     if (pitchName == null) continue;
-    final name = _written(pitchName);
+    final name = writtenNoteName(pitchName);
     if (event.midi! % 12 == midi % 12) return name;
     flats = flats || name.contains('♭');
   }
@@ -107,8 +107,9 @@ CorrectionAdvice? adviceFor(
         : CorrectionKind.octaveLower;
     return CorrectionAdvice(kind, {
       'bar': note.bar,
-      'expected': _written(score.events[note.eventIndex].pitchName!),
-      if (kind == CorrectionKind.otherNote) 'heard': _heardName(played, score),
+      'expected': writtenNoteName(score.events[note.eventIndex].pitchName!),
+      if (kind == CorrectionKind.otherNote)
+        'heard': heardNoteName(played, score),
     });
   }
   return null;

@@ -2,6 +2,7 @@ import 'package:integration_test/integration_test.dart';
 
 import 'journeys/account_journey.dart';
 import 'journeys/age_question_journey.dart';
+import 'journeys/correction_journey.dart';
 import 'journeys/first_start_journey.dart';
 import 'journeys/parent_path_journey.dart';
 import 'journeys/piano_entry_journey.dart';
@@ -26,4 +27,5 @@ void main() {
   readabilityJourneys();
   singingEntryJourneys();
   pianoEntryJourneys();
+  correctionJourneys();
 }

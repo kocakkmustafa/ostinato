@@ -8,6 +8,8 @@ content/ui/account-removal.json 25
 
 content/ui/camera-lesson.json 33
 
+content/ui/correction.json 34
+
 content/ui/crash-report.json 3
 
 content/ui/device-accuracy.json 3
@@ -2179,8 +2181,6 @@ docs/practice/copy/setup-wizard.copy.json 45
 84f404ba51838fb2
 
 84f6b9140f9693c0
-
-8530049477460631
 
 85ea9fc1b71968ba
 

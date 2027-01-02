@@ -13,6 +13,7 @@ import video_player_avfoundation
   private var sensitiveScreenMethods: FlutterMethodChannel?
   private let sensitiveCover = SensitiveScreenCover()
   private var transparencySetting: TransparencySetting?
+  private let speech = SpeechChannel()
   private var midiInput: MidiInput?
 #if DEBUG
   private let virtualKeyboard = VirtualKeyboard()
@@ -113,6 +114,9 @@ import video_player_avfoundation
       .setMethodCallHandler { call, result in
         result(call.method == "read" ? AppVersionReport.read() : FlutterMethodNotImplemented)
       }
+    // OS-38: the correction said with the voice of the phone.
+    FlutterMethodChannel(name: SpeechChannel.channel, binaryMessenger: messenger)
+      .setMethodCallHandler { [speech] call, result in speech.handle(call, result: result) }
     // O2-161, O2-162: keyboard by cable or Bluetooth. Nothing is opened until Dart listens, and
     // CoreBluetooth is not touched until Dart calls the second channel.
     midiInput?.detach()
@@ -289,6 +293,47 @@ enum DeviceOnlyFolders {
       } catch {
         NSLog("DeviceOnlyFolders: backup mark not set")
       }
+    }
+  }
+}
+
+/// OS-38: says a sentence of the correction with the voice of the phone
+/// (`com.yulalab.ostinato/speech`). On the device only; nothing is sent.
+final class SpeechChannel {
+  static let channel = "com.yulalab.ostinato/speech"
+
+  private let synthesizer = AVSpeechSynthesizer()
+
+  /// The voice of exactly `tag` (`pt-BR`), else of its language.
+  private func voice(for tag: String) -> AVSpeechSynthesisVoice? {
+    let wanted = tag == "zh-Hans" ? "zh-CN" : tag
+    let language = wanted.prefix { $0 != "-" }
+    let voices = AVSpeechSynthesisVoice.speechVoices()
+    return voices.first { $0.language == wanted }
+      ?? voices.first { $0.language.prefix { $0 != "-" } == language }
+  }
+
+  func handle(_ call: FlutterMethodCall, result: FlutterResult) {
+    let arguments = call.arguments as? [String: Any]
+    let tag = arguments?["language"] as? String ?? ""
+    switch call.method {
+    case "isAvailable":
+      result(voice(for: tag) != nil)
+    case "speak":
+      guard let text = arguments?["text"] as? String, let voice = voice(for: tag) else {
+        result(FlutterError(code: "no_voice", message: nil, details: nil))
+        return
+      }
+      synthesizer.stopSpeaking(at: .immediate)
+      let utterance = AVSpeechUtterance(string: text)
+      utterance.voice = voice
+      synthesizer.speak(utterance)
+      result(nil)
+    case "stop":
+      synthesizer.stopSpeaking(at: .immediate)
+      result(nil)
+    default:
+      result(FlutterMethodNotImplemented)
     }
   }
 }

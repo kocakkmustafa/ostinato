@@ -14,6 +14,7 @@ class MainActivity : FlutterActivity() {
   private var audioBinding: PracticeAudioArbiter.Binding? = null
   private var midiInput: MidiInput? = null
   private var midiBluetooth: AndroidMidiBluetooth? = null
+  private var speech: SpeechChannel? = null
 
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     val processOwner = AudioCaptureRuntime.registerEngine(applicationContext, owner, flutterEngine)
@@ -36,6 +37,8 @@ class MainActivity : FlutterActivity() {
     AudioEnvironmentChannel.register(engine, applicationContext)
     SensitiveScreenChannel.register(engine, this)
     AppVersionChannel.register(engine, applicationContext)
+    speech?.close()
+    speech = SpeechChannel.register(engine, applicationContext)
     midiInput?.detach()
     midiBluetooth?.detach()
     val bluetooth = AndroidMidiBluetooth.register(engine, this)
@@ -87,6 +90,8 @@ class MainActivity : FlutterActivity() {
     midiInput = null
     midiBluetooth?.detach()
     midiBluetooth = null
+    speech?.close()
+    speech = null
     captureSlot.retireIfEngine(flutterEngine)
     audioBinding?.takeIf { it.engine === flutterEngine }?.let {
       AudioCaptureRuntime.arbiter().closeAllGlobal(it)

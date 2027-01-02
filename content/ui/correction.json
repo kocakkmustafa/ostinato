@@ -1,0 +1,175 @@
+{
+  "$about": "Correction after a take and the sound check (lib/app/correction/correction_copy.dart). DRAFTS, not approved by the founder (lib/app/correction/NOT_APPROVED.md).",
+  "messages": [
+    {
+      "id": "otherNote",
+      "en": "Bar {v0}: I expected {v1} and heard {v2}. Play that bar slowly and let each note ring.",
+      "tr": "Ölçü {v0}: {v1} bekliyordum, {v2} duydum. O ölçüyü yavaş çal ve her notanın tınlamasına izin ver."
+    },
+    {
+      "id": "octaveHigher",
+      "en": "Bar {v0}: {v1} sounded an octave higher. Check where you played it, then try again.",
+      "tr": "Ölçü {v0}: {v1} bir oktav tiz duyuldu. Nerede çaldığına bak, sonra tekrar dene."
+    },
+    {
+      "id": "octaveLower",
+      "en": "Bar {v0}: {v1} sounded an octave lower. Check where you played it, then try again.",
+      "tr": "Ölçü {v0}: {v1} bir oktav pes duyuldu. Nerede çaldığına bak, sonra tekrar dene."
+    },
+    {
+      "id": "offPitch",
+      "en": "Bar {v0}: {v1} sounded a little off. Check the tuning, then try again.",
+      "tr": "Ölçü {v0}: {v1} biraz kaymış duyuldu. Akordu kontrol edip tekrar dene."
+    },
+    {
+      "id": "sayAloud",
+      "en": "Say it aloud",
+      "tr": "Sesli söyle"
+    },
+    {
+      "id": "noVoice",
+      "en": "This phone has no voice for your language, so the words are only shown.",
+      "tr": "Bu telefonda dilin için ses yok; söz yalnız yazıyla gösteriliyor."
+    },
+    {
+      "id": "compareTitle",
+      "en": "Written and heard",
+      "tr": "Yazılan ve duyulan"
+    },
+    {
+      "id": "compareLegend",
+      "en": "Top: the written note. Bottom: what I heard.",
+      "tr": "Üstte yazılan nota, altta duyduğum."
+    },
+    {
+      "id": "compareUnclear",
+      "en": "I could not hear this take clearly enough to compare.",
+      "tr": "Bu denemeyi karşılaştıracak kadar net duyamadım."
+    },
+    {
+      "id": "noteSame",
+      "en": "Bar {v0}: {v1}, heard as written",
+      "tr": "Ölçü {v0}: {v1}, yazıldığı gibi duyuldu"
+    },
+    {
+      "id": "noteDifferent",
+      "en": "Bar {v0}: written {v1}, heard {v2}",
+      "tr": "Ölçü {v0}: yazılan {v1}, duyulan {v2}"
+    },
+    {
+      "id": "noteUnheard",
+      "en": "Bar {v0}: {v1}, could not hear",
+      "tr": "Ölçü {v0}: {v1}, duyamadım"
+    },
+    {
+      "id": "beat",
+      "en": "beat",
+      "tr": "vuruş"
+    },
+    {
+      "id": "early",
+      "en": "early",
+      "tr": "erken"
+    },
+    {
+      "id": "late",
+      "en": "late",
+      "tr": "geç"
+    },
+    {
+      "id": "beatOnTime",
+      "en": "Bar {v0}: beat on time",
+      "tr": "Ölçü {v0}: vuruş zamanında"
+    },
+    {
+      "id": "beatEarly",
+      "en": "Bar {v0}: beat early",
+      "tr": "Ölçü {v0}: vuruş erken"
+    },
+    {
+      "id": "beatLate",
+      "en": "Bar {v0}: beat late",
+      "tr": "Ölçü {v0}: vuruş geç"
+    },
+    {
+      "id": "beatUnheard",
+      "en": "Bar {v0}: beat, could not hear",
+      "tr": "Ölçü {v0}: vuruş, duyamadım"
+    },
+    {
+      "id": "report",
+      "en": "That is not what I played",
+      "tr": "Çaldığım bu değildi"
+    },
+    {
+      "id": "reportCopied",
+      "en": "Copied. Nothing was sent and there is no sound in it. You can paste it where you like.",
+      "tr": "Kopyalandı. Hiçbir şey gönderilmedi, içinde ses yok. İstediğin yere yapıştırabilirsin."
+    },
+    {
+      "id": "checkTitle",
+      "en": "Check the sound",
+      "tr": "Sesi kontrol et"
+    },
+    {
+      "id": "checkOffer",
+      "en": "Before you start, check that the app can hear you.",
+      "tr": "Başlamadan önce uygulamanın seni duyabildiğini kontrol et."
+    },
+    {
+      "id": "checkStart",
+      "en": "Start the check",
+      "tr": "Kontrole başla"
+    },
+    {
+      "id": "checkQuiet",
+      "en": "Stay quiet for a moment.",
+      "tr": "Bir an sessiz kal."
+    },
+    {
+      "id": "checkPlay",
+      "en": "Now play one note.",
+      "tr": "Şimdi bir nota çal."
+    },
+    {
+      "id": "checkReady",
+      "en": "I can hear you. You can start.",
+      "tr": "Seni duyuyorum. Başlayabilirsin."
+    },
+    {
+      "id": "micNotAllowed",
+      "en": "The microphone is not allowed.",
+      "tr": "Mikrofon izni verilmemiş."
+    },
+    {
+      "id": "nothingHeard",
+      "en": "I did not hear a note. Bring the phone closer and try again.",
+      "tr": "Bir nota duymadım. Telefonu yaklaştırıp tekrar dene."
+    },
+    {
+      "id": "roomLoud",
+      "en": "The room is loud. Move somewhere quieter if you can.",
+      "tr": "Oda gürültülü. Yapabiliyorsan daha sessiz bir yere geç."
+    },
+    {
+      "id": "roomSomeNoise",
+      "en": "There is some noise in the room.",
+      "tr": "Odada biraz gürültü var."
+    },
+    {
+      "id": "bluetooth",
+      "en": "Bluetooth audio adds delay.",
+      "tr": "Bluetooth ses gecikme ekler."
+    },
+    {
+      "id": "noHeadphones",
+      "en": "Headphones are recommended, not required.",
+      "tr": "Kulaklık önerilir, zorunlu değil."
+    },
+    {
+      "id": "checkFailed",
+      "en": "The check could not finish. Try again.",
+      "tr": "Kontrol tamamlanamadı. Tekrar dene."
+    }
+  ]
+}
