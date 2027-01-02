@@ -138,13 +138,13 @@ class PracticeResultFlow {
           fix: fix,
           stage: screen.stageMode,
           wayBack: screen.wayBack,
-          correction: screen.correction
+          correction: screen.correction.enabled
               ? CorrectionPanel(
                   summary: summary,
                   score: score,
                   lesson: screen.lesson,
                   freeTempo: freeTempo,
-                  output: screen.speech,
+                  output: screen.correction.speech,
                 )
               : null,
         ),

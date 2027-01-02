@@ -9,6 +9,7 @@ import 'package:ostinato/app/correction/sound_check_offer.dart';
 import 'package:ostinato/app/correction/sound_check_screen.dart';
 import 'package:ostinato/app/correction/speech_output.dart';
 import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
 import 'correction/take_builder.dart';
@@ -37,7 +38,13 @@ void main() {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  SoundCheckOffer(onStart: () {}),
+                  SoundCheckOffer(
+                    profile: SetupProfile.empty,
+                    store: MemorySetupProfileStore(),
+                    listen: ReferenceListenController(),
+                    busy: () => true,
+                    onClosed: () async {},
+                  ),
                   CorrectionPanel(
                     summary: take([c, d, u, c, c, c, c, c]),
                     score: pitchScore,

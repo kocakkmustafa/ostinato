@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/correction/correction_setup.dart';
 import 'package:ostinato/app/correction/speech_output.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
@@ -53,9 +54,11 @@ void correctionJourneys() {
           lesson: lesson,
           progress: V1PracticeProgressStore(),
           setupStore: setup,
-          correction: true,
-          speech: voice,
-          soundCheckAudio: () => debugFakeMicInput(mode: FakeMicMode.clean),
+          correction: CorrectionSetup(
+            enabled: true,
+            speech: voice,
+            soundCheckAudio: () => debugFakeMicInput(mode: FakeMicMode.clean),
+          ),
           controllerFactory: (score, tempo, criteria) =>
               controller = PracticeSessionController(
                 score: score,

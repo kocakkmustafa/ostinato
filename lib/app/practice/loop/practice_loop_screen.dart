@@ -7,11 +7,8 @@ import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
-import '../../correction/channel_speech_output.dart';
-import '../../correction/sound_check.dart';
+import '../../correction/correction_setup.dart';
 import '../../correction/sound_check_offer.dart';
-import '../../correction/sound_check_screen.dart';
-import '../../correction/speech_output.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
@@ -65,9 +62,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.ownRecordingPreference,
     this.seed,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
-    this.correction = ostinatoCorrectionAvailable,
-    this.speech = const ChannelSpeechOutput(),
-    this.soundCheckAudio,
+    this.correction = const CorrectionSetup(),
     this.ghostLevel,
     this.suggestionPool = const [],
     this.stageMode = false,
@@ -161,15 +156,7 @@ class PracticeLoopScreen extends StatefulWidget {
   /// exactly as before.
   final bool listenTryFixRepeat;
 
-  /// OS-38: the spoken correction and the notes beside each other on the
-  /// result, and the first-use sound check (release policy flag).
-  final bool correction;
-
-  /// The voice of the phone; tests replace it.
-  final SpeechOutput speech;
-
-  /// Tests give the sound check a made-up microphone.
-  final AudioInputController Function()? soundCheckAudio;
+  final CorrectionSetup correction; // OS-38
 
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
   /// exactly as before). Applies the help matrix to the written line / tab
@@ -330,32 +317,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// in the same frame cannot open the camera next to the microphone.
   bool _mirrorBlocked() =>
       _previewing || _settingUp || _beginning || _starting || _resultDue;
-
-  /// Offered until the microphone has once heard a note on this phone.
-  bool get _soundCheckDue {
-    final profile = _profile;
-    return widget.correction &&
-        profile != null &&
-        !widget.listeningOff &&
-        _c.canEditSettings &&
-        !_c.fromMemory &&
-        SoundCheck.due(passedBefore: profile.room?.heard ?? false);
-  }
-
-  Future<void> _openSoundCheck() async {
-    if (_mirrorBlocked() || _mirrorOpening) return;
-    if (_listen.busy) await _listen.stop();
-    if (!mounted) return;
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => SoundCheckScreen(
-          store: _setup,
-          audioFactory: widget.soundCheckAudio,
-        ),
-      ),
-    );
-    if (mounted) await _loadProfile();
-  }
 
   Future<void> _openSetup(SetupStep start) async {
     if (_c.running || _mirrorOpening) return;
@@ -556,8 +517,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
                 mirrorOpening: _mirrorOpening,
               ),
-              if (_soundCheckDue)
-                SoundCheckOffer(onStart: () => unawaited(_openSoundCheck())),
               PracticeMirrorCard(
                 screen: widget,
                 c: _c,
@@ -565,7 +524,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 busy: _mirrorBlocked,
                 onOpening: _setMirrorOpening,
               ),
-              if (_c.canEditSettings && !_c.fromMemory)
+              if (_c.canEditSettings && !_c.fromMemory) ...[
                 PracticeSettingsPanel(
                   c: _c,
                   score: _score,
@@ -575,6 +534,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   stageMode: widget.stageMode,
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
+                if (widget.correction.enabled && !widget.listeningOff)
+                  SoundCheckOffer(
+                    profile: _profile,
+                    store: _setup,
+                    listen: _listen,
+                    busy: _mirrorBlocked,
+                    onClosed: _loadProfile,
+                    audioFactory: widget.correction.soundCheckAudio,
+                  ),
+              ],
               PracticeHearingHelp(
                 c: _c,
                 course: widget.lesson.course,
