@@ -54,16 +54,16 @@
      },
      "choices": [
       {
-       "en": "both the same",
-       "tr": "ikisi aynı"
+       "en": "the lower one",
+       "tr": "aşağıdaki"
       },
       {
        "en": "the higher one",
        "tr": "yukarıdaki"
       },
       {
-       "en": "the lower one",
-       "tr": "aşağıdaki"
+       "en": "both the same",
+       "tr": "ikisi aynı"
       }
      ]
     },
@@ -78,12 +78,12 @@
      },
      "choices": [
       {
-       "en": "goes down",
-       "tr": "kalınlaşır"
-      },
-      {
        "en": "stays",
        "tr": "aynı kalır"
+      },
+      {
+       "en": "goes down",
+       "tr": "kalınlaşır"
       },
       {
        "en": "goes up",
@@ -102,16 +102,16 @@
      },
      "choices": [
       {
-       "en": "one higher",
-       "tr": "biri daha ince"
+       "en": "the same pitch",
+       "tr": "aynı yükseklikte"
       },
       {
        "en": "one lower",
        "tr": "biri daha kalın"
       },
       {
-       "en": "the same pitch",
-       "tr": "aynı yükseklikte"
+       "en": "one higher",
+       "tr": "biri daha ince"
       }
      ]
     },
@@ -126,16 +126,16 @@
      },
      "choices": [
       {
-       "en": "left to right",
-       "tr": "soldan sağa"
-      },
-      {
        "en": "right to left",
        "tr": "sağdan sola"
       },
       {
        "en": "bottom to top",
        "tr": "aşağıdan yukarıya"
+      },
+      {
+       "en": "left to right",
+       "tr": "soldan sağa"
       }
      ]
     }
@@ -226,16 +226,16 @@
      },
      "choices": [
       {
-       "en": "all equal",
-       "tr": "hepsi eşit"
+       "en": "getting longer",
+       "tr": "gittikçe uzayan"
       },
       {
        "en": "getting shorter",
        "tr": "gittikçe kısalan"
       },
       {
-       "en": "getting longer",
-       "tr": "gittikçe uzayan"
+       "en": "all equal",
+       "tr": "hepsi eşit"
       }
      ]
     },
@@ -250,16 +250,16 @@
      },
      "choices": [
       {
-       "en": "how fast the beat is",
-       "tr": "vuruşun hızı"
-      },
-      {
        "en": "how loud it is",
        "tr": "sesin gücü"
       },
       {
        "en": "how high it is",
        "tr": "sesin inceliği"
+      },
+      {
+       "en": "how fast the beat is",
+       "tr": "vuruşun hızı"
       }
      ]
     },
@@ -274,12 +274,12 @@
      },
      "choices": [
       {
-       "en": "80 beats a minute",
-       "tr": "dakikada 80 vuruş"
-      },
-      {
        "en": "120 beats a minute",
        "tr": "dakikada 120 vuruş"
+      },
+      {
+       "en": "80 beats a minute",
+       "tr": "dakikada 80 vuruş"
       },
       {
        "en": "60 beats a minute",
@@ -526,12 +526,12 @@
        "tr": "altı"
       },
       {
-       "en": "five",
-       "tr": "beş"
-      },
-      {
        "en": "four",
        "tr": "dört"
+      },
+      {
+       "en": "five",
+       "tr": "beş"
       }
      ]
     },
@@ -570,12 +570,12 @@
      },
      "choices": [
       {
-       "en": "two lines up",
-       "tr": "iki çizgi yukarıda"
-      },
-      {
        "en": "in the space above",
        "tr": "üstteki aralıkta"
+      },
+      {
+       "en": "two lines up",
+       "tr": "iki çizgi yukarıda"
       },
       {
        "en": "on the next line",
@@ -594,16 +594,16 @@
      },
      "choices": [
       {
-       "en": "five",
-       "tr": "beş"
+       "en": "four",
+       "tr": "dört"
       },
       {
        "en": "three",
        "tr": "üç"
       },
       {
-       "en": "four",
-       "tr": "dört"
+       "en": "five",
+       "tr": "beş"
       }
      ]
     }
@@ -665,8 +665,8 @@
      "choices": [
       "C",
       "G",
-      "A",
-      "B"
+      "B",
+      "A"
      ],
      "verify": {
       "type": "note",
@@ -681,9 +681,9 @@
      },
      "answer": "A",
      "choices": [
-      "C",
       "D",
       "A",
+      "C",
       "B"
      ],
      "verify": {
@@ -699,9 +699,9 @@
      },
      "answer": "F",
      "choices": [
-      "F",
       "G",
       "A",
+      "F",
       "B"
      ],
      "verify": {
@@ -721,12 +721,12 @@
      },
      "choices": [
       {
-       "en": "the fourth line",
-       "tr": "dördüncü çizgi"
-      },
-      {
        "en": "the second line",
        "tr": "ikinci çizgi"
+      },
+      {
+       "en": "the fourth line",
+       "tr": "dördüncü çizgi"
       },
       {
        "en": "the first line",
@@ -798,12 +798,12 @@
      },
      "choices": [
       {
-       "en": "stops the music",
-       "tr": "müziği bitirir"
-      },
-      {
        "en": "makes it louder",
        "tr": "sesi güçlendirir"
+      },
+      {
+       "en": "stops the music",
+       "tr": "müziği bitirir"
       },
       {
        "en": "separates bars",
@@ -822,16 +822,16 @@
      },
      "choices": [
       {
+       "en": "1",
+       "tr": "1"
+      },
+      {
        "en": "5",
        "tr": "5"
       },
       {
        "en": "2",
        "tr": "2"
-      },
-      {
-       "en": "1",
-       "tr": "1"
       }
      ]
     },
@@ -846,16 +846,16 @@
      },
      "choices": [
       {
+       "en": "a clef",
+       "tr": "anahtar"
+      },
+      {
        "en": "a double bar, thin then thick",
        "tr": "biri ince biri kalın çift çizgi"
       },
       {
        "en": "a single bar line",
        "tr": "tek ölçü çizgisi"
-      },
-      {
-       "en": "a clef",
-       "tr": "anahtar"
       }
      ]
     },
@@ -951,12 +951,12 @@
        "tr": "ikisi aynı"
       },
       {
-       "en": "the higher one",
-       "tr": "yukarıdaki"
-      },
-      {
        "en": "the lower one",
        "tr": "aşağıdaki"
+      },
+      {
+       "en": "the higher one",
+       "tr": "yukarıdaki"
       }
      ]
     },
@@ -971,16 +971,16 @@
      },
      "choices": [
       {
-       "en": "one higher",
-       "tr": "biri daha ince"
-      },
-      {
        "en": "one lower",
        "tr": "biri daha kalın"
       },
       {
        "en": "the same pitch",
        "tr": "aynı yükseklikte"
+      },
+      {
+       "en": "one higher",
+       "tr": "biri daha ince"
       }
      ]
     },
@@ -995,12 +995,12 @@
      },
      "choices": [
       {
-       "en": "the loudest note",
-       "tr": "en güçlü nota"
-      },
-      {
        "en": "the last note",
        "tr": "son nota"
+      },
+      {
+       "en": "the loudest note",
+       "tr": "en güçlü nota"
       },
       {
        "en": "an even pulse",
@@ -1023,12 +1023,12 @@
        "tr": "vuruşun hızı"
       },
       {
-       "en": "how loud it is",
-       "tr": "sesin gücü"
-      },
-      {
        "en": "how high it is",
        "tr": "sesin inceliği"
+      },
+      {
+       "en": "how loud it is",
+       "tr": "sesin gücü"
       }
      ]
     },
@@ -1043,16 +1043,16 @@
      },
      "choices": [
       {
-       "en": "F",
-       "tr": "fa"
-      },
-      {
        "en": "D",
        "tr": "re"
       },
       {
        "en": "G",
        "tr": "sol"
+      },
+      {
+       "en": "F",
+       "tr": "fa"
       }
      ]
     },
@@ -1067,16 +1067,16 @@
      },
      "choices": [
       {
+       "en": "E",
+       "tr": "mi"
+      },
+      {
        "en": "F",
        "tr": "fa"
       },
       {
        "en": "A",
        "tr": "la"
-      },
-      {
-       "en": "E",
-       "tr": "mi"
       }
      ]
     },
@@ -1119,12 +1119,12 @@
        "tr": "ortadaki"
       },
       {
-       "en": "the bottom one",
-       "tr": "en alttaki"
-      },
-      {
        "en": "the top one",
        "tr": "en üstteki"
+      },
+      {
+       "en": "the bottom one",
+       "tr": "en alttaki"
       }
      ]
     },
@@ -1143,12 +1143,12 @@
        "tr": "beş"
       },
       {
-       "en": "three",
-       "tr": "üç"
-      },
-      {
        "en": "four",
        "tr": "dört"
+      },
+      {
+       "en": "three",
+       "tr": "üç"
       }
      ]
     },
@@ -1159,9 +1159,9 @@
      },
      "answer": "A",
      "choices": [
-      "C",
       "D",
       "A",
+      "C",
       "B"
      ],
      "verify": {
@@ -1185,12 +1185,12 @@
        "tr": "dördüncü çizgi"
       },
       {
-       "en": "the second line",
-       "tr": "ikinci çizgi"
-      },
-      {
        "en": "the first line",
        "tr": "birinci çizgi"
+      },
+      {
+       "en": "the second line",
+       "tr": "ikinci çizgi"
       }
      ]
     },
@@ -1205,16 +1205,16 @@
      },
      "choices": [
       {
-       "en": "5",
-       "tr": "5"
+       "en": "1",
+       "tr": "1"
       },
       {
        "en": "2",
        "tr": "2"
       },
       {
-       "en": "1",
-       "tr": "1"
+       "en": "5",
+       "tr": "5"
       }
      ]
     }

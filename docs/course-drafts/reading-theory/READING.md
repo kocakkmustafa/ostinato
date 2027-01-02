@@ -4,6 +4,8 @@ Final state: all 82 records ok. The reader read every lesson and test in Turkish
 
 Pass numbers and pass sentences of all 82 were read again after the pass rule changed (80 % at stages 0 to 2, 85 % at stages 3 and 4, rounded up): ok.
 
+Later changes were also read: new chord questions (rt-s4-03, rt-s4-04), reordered questions (rt-s2-01, rt-s3-02, rt-s3-04, rt-s3-13), the level tests, and the new mixed choice order: ok.
+
 | id | result |
 |---|---|
 | rt-s0-01 | ok |

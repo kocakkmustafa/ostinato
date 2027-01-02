@@ -64,12 +64,12 @@
        "tr": "do majör"
       },
       {
-       "en": "E minor",
-       "tr": "mi minör"
-      },
-      {
        "en": "G major",
        "tr": "sol majör"
+      },
+      {
+       "en": "E minor",
+       "tr": "mi minör"
       }
      ]
     },
@@ -84,16 +84,16 @@
      },
      "choices": [
       {
+       "en": "F major",
+       "tr": "fa majör"
+      },
+      {
        "en": "A minor",
        "tr": "la minör"
       },
       {
        "en": "C major",
        "tr": "do majör"
-      },
-      {
-       "en": "F major",
-       "tr": "fa majör"
       }
      ]
     },
@@ -108,16 +108,16 @@
      },
      "choices": [
       {
+       "en": "the fifth",
+       "tr": "beşli"
+      },
+      {
        "en": "the third",
        "tr": "üçlü"
       },
       {
        "en": "the root",
        "tr": "kök"
-      },
-      {
-       "en": "the fifth",
-       "tr": "beşli"
       }
      ]
     },
@@ -132,12 +132,12 @@
      },
      "choices": [
       {
-       "en": "C chord with E at the bottom",
-       "tr": "altta mi olan do akoru"
-      },
-      {
        "en": "C chord, then E chord",
        "tr": "önce do, sonra mi akoru"
+      },
+      {
+       "en": "C chord with E at the bottom",
+       "tr": "altta mi olan do akoru"
       },
       {
        "en": "E chord with C at the bottom",
@@ -210,16 +210,16 @@
      },
      "choices": [
       {
+       "en": "E minor",
+       "tr": "mi minör"
+      },
+      {
        "en": "C major",
        "tr": "do majör"
       },
       {
        "en": "G major",
        "tr": "sol majör"
-      },
-      {
-       "en": "E minor",
-       "tr": "mi minör"
       }
      ]
     },
@@ -234,12 +234,12 @@
      },
      "choices": [
       {
-       "en": "A minor",
-       "tr": "la minör"
-      },
-      {
        "en": "C major",
        "tr": "do majör"
+      },
+      {
+       "en": "A minor",
+       "tr": "la minör"
       },
       {
        "en": "E major",
@@ -258,16 +258,16 @@
      },
      "choices": [
       {
-       "en": "the fifth",
-       "tr": "beşli"
-      },
-      {
        "en": "the third",
        "tr": "üçlü"
       },
       {
        "en": "the root",
        "tr": "kök"
+      },
+      {
+       "en": "the fifth",
+       "tr": "beşli"
       }
      ]
     },
@@ -282,16 +282,16 @@
      },
      "choices": [
       {
-       "en": "G chord with D at the bottom",
-       "tr": "altta re olan sol akoru"
-      },
-      {
        "en": "D chord with G at the bottom",
        "tr": "altta sol olan re akoru"
       },
       {
        "en": "G chord, then D chord",
        "tr": "önce sol, sonra re akoru"
+      },
+      {
+       "en": "G chord with D at the bottom",
+       "tr": "altta re olan sol akoru"
       }
      ]
     }
@@ -367,10 +367,9 @@
      },
      "answer": "dom7",
      "choices": [
-      "maj7",
-      "dom7",
-      "min7",
-      "hdim7"
+      "maj",
+      "min",
+      "dom7"
      ],
      "verify": {
       "type": "chord",
@@ -387,12 +386,31 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
+     "answer": "maj",
+     "choices": [
+      "maj",
+      "dom7",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "C4",
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
      "answer": "dom7",
      "choices": [
-      "maj7",
+      "min",
       "dom7",
-      "min7",
-      "hdim7"
+      "maj"
      ],
      "verify": {
       "type": "chord",
@@ -409,42 +427,18 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
-     "answer": "dom7",
+     "answer": "min",
      "choices": [
-      "maj7",
       "dom7",
-      "min7",
-      "hdim7"
-     ],
-     "verify": {
-      "type": "chord",
-      "notes": [
-       "C4",
-       "E4",
-       "G4",
-       "Bb4"
-      ]
-     }
-    },
-    {
-     "prompt": {
-      "en": "What kind of chord is this?",
-      "tr": "Bu ne tür bir akor?"
-     },
-     "answer": "dom7",
-     "choices": [
-      "maj7",
-      "dom7",
-      "min7",
-      "hdim7"
+      "min",
+      "maj"
      ],
      "verify": {
       "type": "chord",
       "notes": [
        "A3",
-       "C#4",
-       "E4",
-       "G4"
+       "C4",
+       "E4"
       ]
      }
     }
@@ -533,10 +527,9 @@
      },
      "answer": "maj7",
      "choices": [
-      "maj7",
       "dom7",
       "min7",
-      "hdim7"
+      "maj7"
      ],
      "verify": {
       "type": "chord",
@@ -557,8 +550,7 @@
      "choices": [
       "maj7",
       "dom7",
-      "min7",
-      "hdim7"
+      "min7"
      ],
      "verify": {
       "type": "chord",
@@ -575,20 +567,19 @@
       "en": "What kind of chord is this?",
       "tr": "Bu ne tür bir akor?"
      },
-     "answer": "maj7",
+     "answer": "dom7",
      "choices": [
-      "maj7",
-      "dom7",
       "min7",
-      "hdim7"
+      "dom7",
+      "maj7"
      ],
      "verify": {
       "type": "chord",
       "notes": [
-       "F4",
-       "A4",
-       "C5",
-       "E5"
+       "G3",
+       "B3",
+       "D4",
+       "F4"
       ]
      }
     },
@@ -599,10 +590,9 @@
      },
      "answer": "min7",
      "choices": [
-      "maj7",
-      "dom7",
       "min7",
-      "hdim7"
+      "maj7",
+      "dom7"
      ],
      "verify": {
       "type": "chord",
@@ -678,8 +668,8 @@
      "answer": "hdim7",
      "choices": [
       "dom7",
-      "min7",
       "hdim7",
+      "min7",
       "dim7"
      ],
      "verify": {
@@ -699,8 +689,8 @@
      },
      "answer": "dim7",
      "choices": [
-      "dom7",
       "min7",
+      "dom7",
       "hdim7",
       "dim7"
      ],
@@ -721,9 +711,9 @@
      },
      "answer": "dim7",
      "choices": [
-      "dom7",
-      "min7",
       "hdim7",
+      "min7",
+      "dom7",
       "dim7"
      ],
      "verify": {
@@ -743,10 +733,10 @@
      },
      "answer": "hdim7",
      "choices": [
-      "dom7",
-      "min7",
+      "dim7",
       "hdim7",
-      "dim7"
+      "min7",
+      "dom7"
      ],
      "verify": {
       "type": "chord",
@@ -859,12 +849,12 @@
        "tr": "sol majör"
       },
       {
-       "en": "F",
-       "tr": "fa majör"
-      },
-      {
        "en": "A minor",
        "tr": "la minör"
+      },
+      {
+       "en": "F",
+       "tr": "fa majör"
       }
      ]
     },
@@ -903,12 +893,12 @@
      },
      "choices": [
       {
-       "en": "A minor",
-       "tr": "la minör"
-      },
-      {
        "en": "C",
        "tr": "do majör"
+      },
+      {
+       "en": "A minor",
+       "tr": "la minör"
       },
       {
        "en": "D",
@@ -927,16 +917,16 @@
      },
      "choices": [
       {
+       "en": "G",
+       "tr": "sol majör"
+      },
+      {
        "en": "B minor",
        "tr": "si minör"
       },
       {
        "en": "E minor",
        "tr": "mi minör"
-      },
-      {
-       "en": "G",
-       "tr": "sol majör"
       }
      ]
     }
@@ -1061,16 +1051,16 @@
      },
      "choices": [
       {
+       "en": "D E F#",
+       "tr": "re mi fa diyez"
+      },
+      {
        "en": "D A B",
        "tr": "re la si"
       },
       {
        "en": "D G A",
        "tr": "re sol la"
-      },
-      {
-       "en": "D E F#",
-       "tr": "re mi fa diyez"
       }
      ]
     },
@@ -1085,12 +1075,12 @@
      },
      "choices": [
       {
-       "en": "F B C",
-       "tr": "fa si do"
-      },
-      {
        "en": "F A C",
        "tr": "fa la do"
+      },
+      {
+       "en": "F B C",
+       "tr": "fa si do"
       },
       {
        "en": "F Bb C",
@@ -1109,16 +1099,16 @@
      },
      "choices": [
       {
-       "en": "A B C#",
-       "tr": "la si do diyez"
+       "en": "A C E",
+       "tr": "la do mi"
       },
       {
        "en": "A D E",
        "tr": "la re mi"
       },
       {
-       "en": "A C E",
-       "tr": "la do mi"
+       "en": "A B C#",
+       "tr": "la si do diyez"
       }
      ]
     }
@@ -1223,12 +1213,12 @@
        "tr": "V - I"
       },
       {
-       "en": "IV - I",
-       "tr": "IV - I"
-      },
-      {
        "en": "I - V",
        "tr": "I - V"
+      },
+      {
+       "en": "IV - I",
+       "tr": "IV - I"
       }
      ]
     },
@@ -1243,16 +1233,16 @@
      },
      "choices": [
       {
-       "en": "plagal cadence",
-       "tr": "plagal kadans"
+       "en": "authentic cadence",
+       "tr": "tam kadans"
       },
       {
        "en": "half cadence",
        "tr": "yarım kadans"
       },
       {
-       "en": "authentic cadence",
-       "tr": "tam kadans"
+       "en": "plagal cadence",
+       "tr": "plagal kadans"
       }
      ]
     },
@@ -1291,12 +1281,12 @@
      },
      "choices": [
       {
-       "en": "deceptive cadence",
-       "tr": "kırık kadans"
-      },
-      {
        "en": "plagal cadence",
        "tr": "plagal kadans"
+      },
+      {
+       "en": "deceptive cadence",
+       "tr": "kırık kadans"
       },
       {
        "en": "authentic cadence",
@@ -1405,12 +1395,12 @@
        "tr": "do - fa - la minör - sol"
       },
       {
-       "en": "C G Em F",
-       "tr": "do - sol - mi minör - fa"
-      },
-      {
        "en": "C G Am F",
        "tr": "do - sol - la minör - fa"
+      },
+      {
+       "en": "C G Em F",
+       "tr": "do - sol - mi minör - fa"
       }
      ]
     },
@@ -1425,16 +1415,16 @@
      },
      "choices": [
       {
-       "en": "G D Bm C",
-       "tr": "sol - re - si minör - do"
+       "en": "G C Em D",
+       "tr": "sol - do - mi minör - re"
       },
       {
        "en": "G D Em C",
        "tr": "sol - re - mi minör - do"
       },
       {
-       "en": "G C Em D",
-       "tr": "sol - do - mi minör - re"
+       "en": "G D Bm C",
+       "tr": "sol - re - si minör - do"
       }
      ]
     },
@@ -1453,12 +1443,12 @@
        "tr": "re - la - fa diyez minör - sol"
       },
       {
-       "en": "D A Bm G",
-       "tr": "re - la - si minör - sol"
-      },
-      {
        "en": "D G Bm A",
        "tr": "re - sol - si minör - la"
+      },
+      {
+       "en": "D A Bm G",
+       "tr": "re - la - si minör - sol"
       }
      ]
     },
@@ -1549,16 +1539,16 @@
      },
      "choices": [
       {
+       "en": "G",
+       "tr": "sol"
+      },
+      {
        "en": "F",
        "tr": "fa"
       },
       {
        "en": "A",
        "tr": "la"
-      },
-      {
-       "en": "G",
-       "tr": "sol"
       }
      ]
     },
@@ -1593,10 +1583,10 @@
      },
      "answer": "3#",
      "choices": [
-      "3#",
-      "4#",
       "1b",
-      "2b"
+      "4#",
+      "2b",
+      "3#"
      ],
      "verify": {
       "type": "keysig",
@@ -1611,10 +1601,10 @@
      },
      "answer": "3b",
      "choices": [
-      "0",
+      "4b",
       "1#",
       "3b",
-      "4b"
+      "0"
      ],
      "verify": {
       "type": "keysig",
@@ -1629,10 +1619,10 @@
      },
      "answer": "4#",
      "choices": [
+      "3b",
       "4#",
-      "1b",
       "2b",
-      "3b"
+      "1b"
      ],
      "verify": {
       "type": "keysig",
@@ -1651,16 +1641,16 @@
      },
      "choices": [
       {
-       "en": "G",
-       "tr": "sol"
-      },
-      {
        "en": "E",
        "tr": "mi"
       },
       {
        "en": "F",
        "tr": "fa"
+      },
+      {
+       "en": "G",
+       "tr": "sol"
       }
      ]
     }
@@ -1735,16 +1725,16 @@
      },
      "choices": [
       {
-       "en": "a long rest",
-       "tr": "uzun bir sus"
+       "en": "a very slow tempo",
+       "tr": "çok yavaş tempo"
       },
       {
        "en": "stress off the beat",
        "tr": "vurgunun vuruş dışına gelmesi"
       },
       {
-       "en": "a very slow tempo",
-       "tr": "çok yavaş tempo"
+       "en": "a long rest",
+       "tr": "uzun bir sus"
       }
      ]
     },
@@ -1759,12 +1749,12 @@
      },
      "choices": [
       {
-       "en": "on beat 2",
-       "tr": "2. vuruşta"
-      },
-      {
        "en": "on the and",
        "tr": "1'den sonraki 've'de"
+      },
+      {
+       "en": "on beat 2",
+       "tr": "2. vuruşta"
       },
       {
        "en": "on beat 1",
@@ -1779,9 +1769,9 @@
      },
      "answer": "0.5",
      "choices": [
-      "0.5",
-      "0.75",
       "1",
+      "0.75",
+      "0.5",
       "1.5"
      ],
      "verify": {
@@ -1796,10 +1786,10 @@
      },
      "answer": "1.5",
      "choices": [
-      "1.5",
-      "2",
       "3",
-      "4"
+      "4",
+      "1.5",
+      "2"
      ],
      "verify": {
       "type": "value",
@@ -1880,12 +1870,12 @@
        "tr": "iki"
       },
       {
-       "en": "four",
-       "tr": "dört"
-      },
-      {
        "en": "three",
        "tr": "üç"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
       }
      ]
     },
@@ -1900,16 +1890,16 @@
      },
      "choices": [
       {
-       "en": "one",
-       "tr": "bir"
-      },
-      {
        "en": "two",
        "tr": "iki"
       },
       {
        "en": "three",
        "tr": "üç"
+      },
+      {
+       "en": "one",
+       "tr": "bir"
       }
      ]
     },
@@ -1928,12 +1918,12 @@
        "tr": "eşit"
       },
       {
-       "en": "long then short",
-       "tr": "uzun-kısa"
-      },
-      {
        "en": "short then long",
        "tr": "kısa-uzun"
+      },
+      {
+       "en": "long then short",
+       "tr": "uzun-kısa"
       }
      ]
     },
@@ -1948,16 +1938,16 @@
      },
      "choices": [
       {
+       "en": "2",
+       "tr": "2"
+      },
+      {
        "en": "6",
        "tr": "6"
       },
       {
        "en": "3",
        "tr": "3"
-      },
-      {
-       "en": "2",
-       "tr": "2"
       }
      ]
     }
@@ -2047,16 +2037,16 @@
      },
      "choices": [
       {
-       "en": "stop",
-       "tr": "dur"
+       "en": "go to the sign",
+       "tr": "işarete dön"
       },
       {
        "en": "go back to the beginning",
        "tr": "başa dön"
       },
       {
-       "en": "go to the sign",
-       "tr": "işarete dön"
+       "en": "stop",
+       "tr": "dur"
       }
      ]
     },
@@ -2099,12 +2089,12 @@
        "tr": "bitişi"
       },
       {
-       "en": "the loudest part",
-       "tr": "en güçlü yeri"
-      },
-      {
        "en": "the start",
        "tr": "başlangıcı"
+      },
+      {
+       "en": "the loudest part",
+       "tr": "en güçlü yeri"
       }
      ]
     },
@@ -2119,16 +2109,16 @@
      },
      "choices": [
       {
+       "en": "a rest",
+       "tr": "bir sus"
+      },
+      {
        "en": "a closing section",
        "tr": "bitiş bölümü"
       },
       {
        "en": "an opening section",
        "tr": "giriş bölümü"
-      },
-      {
-       "en": "a rest",
-       "tr": "bir sus"
       }
      ]
     },
@@ -2143,12 +2133,12 @@
      },
      "choices": [
       {
-       "en": "jump to the coda",
-       "tr": "coda bölümüne atla"
-      },
-      {
        "en": "go back to the sign",
        "tr": "işarete dön"
+      },
+      {
+       "en": "jump to the coda",
+       "tr": "coda bölümüne atla"
       },
       {
        "en": "end here",
@@ -2249,12 +2239,12 @@
        "tr": "karşıt bölüm"
       },
       {
-       "en": "the ending",
-       "tr": "bitiş"
-      },
-      {
        "en": "a repeat of A",
        "tr": "A'nın tekrarı"
+      },
+      {
+       "en": "the ending",
+       "tr": "bitiş"
       }
      ]
     },
@@ -2269,16 +2259,16 @@
      },
      "choices": [
       {
-       "en": "ABAB",
-       "tr": "ABAB"
+       "en": "AABA",
+       "tr": "AABA"
       },
       {
        "en": "ABC",
        "tr": "ABC"
       },
       {
-       "en": "AABA",
-       "tr": "AABA"
+       "en": "ABAB",
+       "tr": "ABAB"
       }
      ]
     },
@@ -2297,12 +2287,12 @@
        "tr": "ABAB"
       },
       {
-       "en": "AAAA",
-       "tr": "AAAA"
-      },
-      {
        "en": "AABB",
        "tr": "AABB"
+      },
+      {
+       "en": "AAAA",
+       "tr": "AAAA"
       }
      ]
     },
@@ -2321,12 +2311,12 @@
        "tr": "yalnız uzunluğu"
       },
       {
-       "en": "the music",
-       "tr": "müziği"
-      },
-      {
        "en": "only the words",
        "tr": "yalnız sözleri"
+      },
+      {
+       "en": "the music",
+       "tr": "müziği"
       }
      ]
     }
@@ -2397,16 +2387,16 @@
      },
      "choices": [
       {
+       "en": "E F G",
+       "tr": "mi fa sol"
+      },
+      {
        "en": "D E F#",
        "tr": "re mi fa diyez"
       },
       {
        "en": "D E F",
        "tr": "re mi fa"
-      },
-      {
-       "en": "E F G",
-       "tr": "mi fa sol"
       }
      ]
     },
@@ -2421,16 +2411,16 @@
      },
      "choices": [
       {
+       "en": "C D E",
+       "tr": "do re mi"
+      },
+      {
        "en": "D E F#",
        "tr": "re mi fa diyez"
       },
       {
        "en": "B C D",
        "tr": "si do re"
-      },
-      {
-       "en": "C D E",
-       "tr": "do re mi"
       }
      ]
     },
@@ -2469,16 +2459,16 @@
      },
      "choices": [
       {
-       "en": "a perfect fourth",
-       "tr": "tam dörtlü"
+       "en": "a major third",
+       "tr": "büyük üçlü"
       },
       {
        "en": "a perfect fifth",
        "tr": "tam beşli"
       },
       {
-       "en": "a major third",
-       "tr": "büyük üçlü"
+       "en": "a perfect fourth",
+       "tr": "tam dörtlü"
       }
      ]
     }
@@ -2573,12 +2563,12 @@
        "tr": "son ölçüden sonraya"
       },
       {
-       "en": "above the staff",
-       "tr": "dizeğin üstüne"
-      },
-      {
        "en": "inside the clef",
        "tr": "anahtarın içine"
+      },
+      {
+       "en": "above the staff",
+       "tr": "dizeğin üstüne"
       }
      ]
     },
@@ -2597,12 +2587,12 @@
        "tr": "do majör"
       },
       {
-       "en": "Dm",
-       "tr": "re minör"
-      },
-      {
        "en": "G7",
        "tr": "sol yedili"
+      },
+      {
+       "en": "Dm",
+       "tr": "re minör"
       }
      ]
     },
@@ -2617,16 +2607,16 @@
      },
      "choices": [
       {
+       "en": "F",
+       "tr": "fa majör"
+      },
+      {
        "en": "G",
        "tr": "sol majör"
       },
       {
        "en": "Em",
        "tr": "mi minör"
-      },
-      {
-       "en": "F",
-       "tr": "fa majör"
       }
      ]
     },
@@ -2641,16 +2631,16 @@
      },
      "choices": [
       {
-       "en": "until the next symbol",
-       "tr": "sonraki simgeye kadar"
+       "en": "for one beat only",
+       "tr": "yalnız bir vuruş"
       },
       {
        "en": "for one note only",
        "tr": "yalnız bir nota"
       },
       {
-       "en": "for one beat only",
-       "tr": "yalnız bir vuruş"
+       "en": "until the next symbol",
+       "tr": "sonraki simgeye kadar"
       }
      ]
     }
@@ -2732,12 +2722,12 @@
      },
      "choices": [
       {
-       "en": "the page number",
-       "tr": "sayfa numarası"
-      },
-      {
        "en": "key and time signature",
        "tr": "donanım ve ölçü sayısı"
+      },
+      {
+       "en": "the page number",
+       "tr": "sayfa numarası"
       },
       {
        "en": "only the last note",
@@ -2756,16 +2746,16 @@
      },
      "choices": [
       {
-       "en": "A major",
-       "tr": "la majör"
-      },
-      {
        "en": "D major",
        "tr": "re majör"
       },
       {
        "en": "G major",
        "tr": "sol majör"
+      },
+      {
+       "en": "A major",
+       "tr": "la majör"
       }
      ]
     },
@@ -2780,16 +2770,16 @@
      },
      "choices": [
       {
-       "en": "start over each time",
-       "tr": "her seferinde baştan başlarım"
+       "en": "keep the beat and go on",
+       "tr": "vuruşu koruyup sürdürürüm"
       },
       {
        "en": "speed up",
        "tr": "hızlanırım"
       },
       {
-       "en": "keep the beat and go on",
-       "tr": "vuruşu koruyup sürdürürüm"
+       "en": "start over each time",
+       "tr": "her seferinde baştan başlarım"
       }
      ]
     },
@@ -2808,12 +2798,12 @@
        "tr": "başlıkta"
       },
       {
-       "en": "a little ahead",
-       "tr": "biraz ileride"
-      },
-      {
        "en": "on the last bar played",
        "tr": "çalınan son ölçüde"
+      },
+      {
+       "en": "a little ahead",
+       "tr": "biraz ileride"
       }
      ]
     }
@@ -2895,12 +2885,12 @@
      },
      "choices": [
       {
-       "en": "C major",
-       "tr": "do majör"
-      },
-      {
        "en": "E minor",
        "tr": "mi minör"
+      },
+      {
+       "en": "C major",
+       "tr": "do majör"
       },
       {
        "en": "G major",
@@ -2915,10 +2905,9 @@
      },
      "answer": "dom7",
      "choices": [
-      "maj7",
+      "maj",
       "dom7",
-      "min7",
-      "hdim7"
+      "min"
      ],
      "verify": {
       "type": "chord",
@@ -2938,9 +2927,8 @@
      "answer": "maj7",
      "choices": [
       "maj7",
-      "dom7",
       "min7",
-      "hdim7"
+      "dom7"
      ],
      "verify": {
       "type": "chord",
@@ -2963,16 +2951,16 @@
      },
      "choices": [
       {
-       "en": "G",
-       "tr": "sol majör"
+       "en": "A minor",
+       "tr": "la minör"
       },
       {
        "en": "F",
        "tr": "fa majör"
       },
       {
-       "en": "A minor",
-       "tr": "la minör"
+       "en": "G",
+       "tr": "sol majör"
       }
      ]
     },
@@ -2987,16 +2975,16 @@
      },
      "choices": [
       {
-       "en": "G B D",
-       "tr": "sol si re"
+       "en": "G A B",
+       "tr": "sol la si"
       },
       {
        "en": "G C D",
        "tr": "sol do re"
       },
       {
-       "en": "G A B",
-       "tr": "sol la si"
+       "en": "G B D",
+       "tr": "sol si re"
       }
      ]
     },
@@ -3015,12 +3003,12 @@
        "tr": "plagal kadans"
       },
       {
-       "en": "half cadence",
-       "tr": "yarım kadans"
-      },
-      {
        "en": "authentic cadence",
        "tr": "tam kadans"
+      },
+      {
+       "en": "half cadence",
+       "tr": "yarım kadans"
       }
      ]
     },
@@ -3035,16 +3023,16 @@
      },
      "choices": [
       {
+       "en": "F",
+       "tr": "fa"
+      },
+      {
        "en": "G",
        "tr": "sol"
       },
       {
        "en": "E",
        "tr": "mi"
-      },
-      {
-       "en": "F",
-       "tr": "fa"
       }
      ]
     },
@@ -3059,12 +3047,12 @@
      },
      "choices": [
       {
-       "en": "on beat 2",
-       "tr": "2. vuruşta"
-      },
-      {
        "en": "on the and",
        "tr": "1'den sonraki 've'de"
+      },
+      {
+       "en": "on beat 2",
+       "tr": "2. vuruşta"
       },
       {
        "en": "on beat 1",
@@ -3083,16 +3071,16 @@
      },
      "choices": [
       {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
        "en": "two",
        "tr": "iki"
       },
       {
        "en": "four",
        "tr": "dört"
-      },
-      {
-       "en": "three",
-       "tr": "üç"
       }
      ]
     },
@@ -3107,12 +3095,12 @@
      },
      "choices": [
       {
-       "en": "jump to the coda",
-       "tr": "coda bölümüne atla"
-      },
-      {
        "en": "go back to the sign",
        "tr": "işarete dön"
+      },
+      {
+       "en": "jump to the coda",
+       "tr": "coda bölümüne atla"
       },
       {
        "en": "end here",
@@ -3131,16 +3119,16 @@
      },
      "choices": [
       {
+       "en": "AABA",
+       "tr": "AABA"
+      },
+      {
        "en": "ABAB",
        "tr": "ABAB"
       },
       {
        "en": "ABC",
        "tr": "ABC"
-      },
-      {
-       "en": "AABA",
-       "tr": "AABA"
       }
      ]
     },
@@ -3159,12 +3147,12 @@
        "tr": "la majör"
       },
       {
-       "en": "D major",
-       "tr": "re majör"
-      },
-      {
        "en": "G major",
        "tr": "sol majör"
+      },
+      {
+       "en": "D major",
+       "tr": "re majör"
       }
      ]
     }

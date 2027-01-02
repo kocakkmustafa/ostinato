@@ -15,7 +15,8 @@ For the joining step:
 - A note answer is a letter (`F#`); show it with the language's own note names.
 - A coded answer (`M3`, `dim`, `2#`) takes its words from `labels` in `course.json`; `2#` means two
   sharps, `1b` one flat, `0` none. Beat values use a dot as the decimal mark.
-- The order of choices is a stable order, not a shuffle: shuffle on screen.
+- The order of choices is mixed but stable; the check refuses answers or answer places that are all
+  the same or follow a visible pattern. Shuffling on screen is still welcome.
 - A question draws what its `verify` block names (the pitch, pitches or note length).
 - `play.keys` is the key signature of each bar; pitches stay spelled as they sound. `play.marks`
   lists the written signs by bar (dynamics, endings, chord symbols, section letters).

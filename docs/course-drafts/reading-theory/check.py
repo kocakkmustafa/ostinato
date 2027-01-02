@@ -136,6 +136,27 @@ def bilingual(x):
     return isinstance(x, dict) and set(x) == {"en", "tr"} and all(isinstance(v, str) and v.strip() for v in x.values())
 
 
+def patterns(asked):
+    """Ways to pass without reading: one button, or a button order one can see."""
+    answers = [json.dumps(q["answer"], sort_keys=True, ensure_ascii=False) for q in asked]
+    if len(answers) < 3:
+        return []
+    keys = [json.dumps(q["answer"], sort_keys=True) for q in asked]
+    places = [[json.dumps(c, sort_keys=True) for c in q["choices"]].index(k) if k in
+              [json.dumps(c, sort_keys=True) for c in q["choices"]] else -1
+              for q, k in zip(asked, keys)]
+    found = []
+    for name, row in (("answers", answers), ("answer buttons", places)):
+        if len(set(row)) == 1:
+            found.append(f"{name} are all the same")
+        elif len(row) >= 4 and all(row[k] == row[k % 2] for k in range(len(row))):
+            found.append(f"{name} take turns")
+    size = max(len(q["choices"]) for q in asked)
+    if len(places) >= 4 and len({(b - a) % size for a, b in zip(places, places[1:])}) == 1:
+        found.append("answer buttons step in a fixed order")
+    return list(dict.fromkeys(found))
+
+
 def check_lesson(les, fail, shares=app_shares()):
     i = les.get("id", "?")
     need = {"id", "kind", "stage", "status", "programme", "title", "goal", "text", "play", "tempo", "questions", "pass"}
@@ -198,6 +219,8 @@ def check_lesson(les, fail, shares=app_shares()):
     if not bilingual(rule) or rule["en"] != f"{correct} of {of} answers correct." \
             or rule["tr"] != f"{of} sorudan {correct} doğru yanıt.":
         fail(f"{i}: pass rule text")
+    for fault in patterns(asked):
+        fail(f"{i}: {fault}")
     seen = set()
     for n, q in enumerate(asked):
         where = f"{i} question {n + 1}"

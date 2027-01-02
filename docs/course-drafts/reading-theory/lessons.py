@@ -236,7 +236,7 @@ lesson(("Half and whole steps", "Yarım ve tam ses"),
        ("A half step is the next key or fret; a whole step is two half steps. E to F and B to C are half steps.",
         "Yarım ses en yakın tuş ya da perdedir; tam ses iki yarım sestir. Mi-fa ve si-do arası yarım sestir."),
        play("treble", "4/4", "E4:h F4:h", "B4:h C5:h", "C4:h D4:h"), 60,
-       steps(("E4", "F4"), ("C4", "D4"), ("B4", "C5"), ("F4", "G4")))
+       steps(("E4", "F4"), ("C4", "D4"), ("F4", "G4"), ("B4", "C5")))
 
 lesson(("The C major scale", "Do majör dizisi"),
        ("Read and say the C major scale.", "Do majör dizisini okuyup söyleyin."),
@@ -392,7 +392,7 @@ lesson(("Major and minor thirds", "Büyük ve küçük üçlü"),
        ("A major third is four half steps, a minor third is three.",
         "Büyük üçlü dört, küçük üçlü üç yarım sestir."),
        play("treble", "4/4", "C4:h E4:h", "C4:h Eb4:h"), 60,
-       intervals(("C4", "M3"), ("D4", "m3"), ("G4", "M3"), ("E4", "m3"), pool=["M2", "m3", "M3", "P4"]))
+       intervals(("C4", "M3"), ("D4", "m3"), ("E4", "m3"), ("G4", "M3"), pool=["M2", "m3", "M3", "P4"]))
 
 lesson(("Fourths and fifths", "Dörtlü ve beşli"),
        ("Name perfect fourths and fifths.", "Tam dörtlü ve tam beşliyi adlandırın."),
@@ -406,7 +406,7 @@ lesson(("The tritone", "Üç tam ses"),
        ("F to B is an augmented fourth, B to F a diminished fifth. Both are six half steps.",
         "Fa ile si artık dörtlü, si ile fa eksik beşlidir. İkisi de altı yarım sestir."),
        play("treble", "4/4", "F4:h B4:h", "B4:h F5:h"), 60,
-       intervals(("F4", "A4"), ("B4", "d5"), ("C4", "A4"), ("E4", "d5"), pool=["P4", "A4", "d5", "P5"]))
+       intervals(("F4", "A4"), ("B4", "d5"), ("E4", "d5"), ("C4", "A4"), pool=["P4", "A4", "d5", "P5"]))
 
 lesson(("Sixths and sevenths", "Altılı ve yedili"),
        ("Name sixths and sevenths.", "Altılı ve yedilileri adlandırın."),
@@ -469,7 +469,7 @@ lesson(("Diminished and augmented", "Eksik ve artık akor"),
        ("Diminished: two minor thirds. Augmented: two major thirds.",
         "Eksik akor iki küçük üçlüden, artık akor iki büyük üçlüden oluşur."),
        play("treble", "4/4", *stacked(("B3", "dim"), ("C4", "aug"))), 60,
-       chords(("B3", "dim"), ("C4", "aug"), ("D4", "dim"), ("F4", "aug")))
+       chords(("B3", "dim"), ("C4", "aug"), ("F4", "aug"), ("D4", "dim")))
 
 lesson(("Sixteenth notes", "Onaltılık notalar"),
        ("Fit four notes into one beat.", "Bir vuruşa dört nota sığdırın."),
@@ -548,14 +548,14 @@ lesson(("The dominant seventh", "Dominant yedili"),
        ("G7 is G B D F: a major triad with a minor seventh on top.",
         "G7 sol si re fa seslerinden oluşur: majör akorun üstüne küçük yedili eklenir."),
        play("treble", "4/4", *stacked(("G3", "dom7"), ("C4", "maj")), marks="1:G7; 2:C"), 60,
-       chords(("G3", "dom7"), ("D4", "dom7"), ("C4", "dom7"), ("A3", "dom7"), pool=["maj7", "dom7", "min7", "hdim7"]))
+       chords(("G3", "dom7"), ("C4", "maj"), ("D4", "dom7"), ("A3", "min"), pool=["maj", "min", "dom7"]))
 
 lesson(("Major and minor sevenths", "Majör ve minör yedili akorlar"),
        ("Tell Cmaj7, C7 and Cm7 apart.", "Cmaj7, C7 ve Cm7 akorlarını ayırın."),
        ("maj7 and 7 stand on a major triad, m7 on a minor one. Only maj7 has a major seventh.",
         "maj7 ve 7 majör akora, m7 minör akora dayanır. Büyük yedili yalnız maj7'de vardır."),
        play("treble", "4/4", *stacked(("C4", "maj7"), ("C4", "dom7"), ("C4", "min7")), marks="1:Cmaj7; 2:C7; 3:Cm7"), 60,
-       chords(("C4", "maj7"), ("D4", "min7"), ("F4", "maj7"), ("A3", "min7"), pool=["maj7", "dom7", "min7", "hdim7"]))
+       chords(("C4", "maj7"), ("D4", "min7"), ("G3", "dom7"), ("A3", "min7"), pool=["maj7", "dom7", "min7"]))
 
 lesson(("Diminished sevenths", "Eksik yedili akorlar"),
        ("See the two diminished seventh chords.", "İki eksik yedili akor türünü görün."),

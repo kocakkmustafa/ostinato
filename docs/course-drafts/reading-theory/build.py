@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Source of the reading and theory drafts. Writes course.json, stage-N.json
-and SENTENCES.md next to this file. Edit here, run it, then run check.py.
+and FOUNDER-LIST.md next to this file. Edit here, run it, then run check.py.
 
 Note tokens are "<pitch>:<length>": pitch is a spelled sounding pitch
 (C4 = middle C), "x" for a clapped beat, "r" for a rest. Lengths: w h q e s,
 a trailing "." for dotted, "t" for one note of an eighth triplet, a trailing
 "~" ties into the next note. A list inside a bar is several pitches together.
 """
+import hashlib
 import json
 import os
+import runpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LETTERS = "CDEFGAB"
@@ -285,6 +287,16 @@ TESTS = {
 }
 
 
+def mixed(seed, question):
+    """The question with its choices in an order that depends on its place only."""
+    def key(choice):
+        return hashlib.sha256((seed + json.dumps(choice, sort_keys=True)).encode()).hexdigest()
+    return {**question, "choices": sorted(question["choices"], key=key)}
+
+
+PATTERNS = runpy.run_path(os.path.join(HERE, "check.py"))["patterns"]
+
+
 def finish():
     index = []
     for s in STAGES:
@@ -313,8 +325,15 @@ def finish():
             test = i == len(taught) - 1
             of = len(les["questions"])
             need = -(-of * SHARE[s["stage"]] // 100)  # rounded up, as the app does
+            rid = f"rt-s{s['stage']}-" + ("test" if test else f"{i + 1:02d}")
+            # the first mix in which the answer buttons show no pattern
+            for salt in range(100):
+                mix = [mixed(f"{rid}-{n}-{salt}", qq) for n, qq in enumerate(les["questions"])]
+                if not PATTERNS(mix):
+                    break
+            les["questions"] = mix
             rec = {
-                "id": f"rt-s{s['stage']}-" + ("test" if test else f"{i + 1:02d}"),
+                "id": rid,
                 "kind": "test" if test else "lesson",
                 "stage": s["stage"],
                 "status": "NOT APPROVED",

@@ -58,12 +58,12 @@
      },
      "choices": [
       {
-       "en": "half step",
-       "tr": "yarım ses"
-      },
-      {
        "en": "whole step",
        "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
       }
      ],
      "verify": {
@@ -85,12 +85,12 @@
      },
      "choices": [
       {
-       "en": "half step",
-       "tr": "yarım ses"
-      },
-      {
        "en": "whole step",
        "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
       }
      ],
      "verify": {
@@ -107,24 +107,24 @@
       "tr": "Yarım ses mi, tam ses mi?"
      },
      "answer": {
-      "en": "half step",
-      "tr": "yarım ses"
+      "en": "whole step",
+      "tr": "tam ses"
      },
      "choices": [
       {
-       "en": "half step",
-       "tr": "yarım ses"
-      },
-      {
        "en": "whole step",
        "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
       }
      ],
      "verify": {
       "type": "step",
       "notes": [
-       "B4",
-       "C5"
+       "F4",
+       "G4"
       ]
      }
     },
@@ -134,24 +134,24 @@
       "tr": "Yarım ses mi, tam ses mi?"
      },
      "answer": {
-      "en": "whole step",
-      "tr": "tam ses"
+      "en": "half step",
+      "tr": "yarım ses"
      },
      "choices": [
       {
-       "en": "half step",
-       "tr": "yarım ses"
-      },
-      {
        "en": "whole step",
        "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
       }
      ],
      "verify": {
       "type": "step",
       "notes": [
-       "F4",
-       "G4"
+       "B4",
+       "C5"
       ]
      }
     }
@@ -214,9 +214,9 @@
      },
      "answer": "E",
      "choices": [
-      "E",
-      "F",
       "G",
+      "F",
+      "E",
       "A"
      ],
      "verify": {
@@ -234,9 +234,9 @@
      "answer": "G",
      "choices": [
       "C",
-      "G",
+      "B",
       "A",
-      "B"
+      "G"
      ],
      "verify": {
       "type": "degree",
@@ -253,9 +253,9 @@
      "answer": "B",
      "choices": [
       "C",
-      "D",
       "E",
-      "B"
+      "B",
+      "D"
      ],
      "verify": {
       "type": "degree",
@@ -275,16 +275,16 @@
      },
      "choices": [
       {
-       "en": "2-3 and 5-6",
-       "tr": "2-3 ve 5-6 arası"
-      },
-      {
        "en": "1-2 and 4-5",
        "tr": "1-2 ve 4-5 arası"
       },
       {
        "en": "3-4 and 7-8",
        "tr": "3-4 ve 7-8 arası"
+      },
+      {
+       "en": "2-3 and 5-6",
+       "tr": "2-3 ve 5-6 arası"
       }
      ]
     }
@@ -351,10 +351,10 @@
      },
      "answer": "B",
      "choices": [
-      "B",
-      "C",
+      "E",
       "D",
-      "E"
+      "C",
+      "B"
      ],
      "verify": {
       "type": "degree",
@@ -370,10 +370,10 @@
      },
      "answer": "F#",
      "choices": [
+      "F#",
       "G",
-      "A",
       "B",
-      "F#"
+      "A"
      ],
      "verify": {
       "type": "degree",
@@ -391,8 +391,8 @@
      "choices": [
       "C",
       "D",
-      "E",
-      "F#"
+      "F#",
+      "E"
      ],
      "verify": {
       "type": "degree",
@@ -408,10 +408,10 @@
      },
      "answer": "1#",
      "choices": [
+      "4#",
       "1#",
       "2#",
-      "3#",
-      "4#"
+      "3#"
      ],
      "verify": {
       "type": "keysig",
@@ -482,10 +482,10 @@
      },
      "answer": "Bb",
      "choices": [
-      "Bb",
-      "C",
       "D",
-      "E"
+      "E",
+      "C",
+      "Bb"
      ],
      "verify": {
       "type": "degree",
@@ -501,9 +501,9 @@
      },
      "answer": "A",
      "choices": [
+      "C",
       "A",
       "Bb",
-      "C",
       "D"
      ],
      "verify": {
@@ -520,8 +520,8 @@
      },
      "answer": "C",
      "choices": [
-      "F",
       "C",
+      "F",
       "D",
       "E"
      ],
@@ -539,9 +539,9 @@
      },
      "answer": "1b",
      "choices": [
+      "3b",
       "1b",
       "2b",
-      "3b",
       "4b"
      ],
      "verify": {
@@ -613,10 +613,10 @@
      },
      "answer": "0",
      "choices": [
-      "0",
-      "1#",
       "2#",
-      "3#"
+      "3#",
+      "0",
+      "1#"
      ],
      "verify": {
       "type": "keysig",
@@ -631,9 +631,9 @@
      },
      "answer": "1#",
      "choices": [
-      "1#",
-      "2#",
       "3#",
+      "2#",
+      "1#",
       "4#"
      ],
      "verify": {
@@ -649,10 +649,10 @@
      },
      "answer": "1b",
      "choices": [
-      "1b",
-      "2b",
+      "4b",
       "3b",
-      "4b"
+      "2b",
+      "1b"
      ],
      "verify": {
       "type": "keysig",
@@ -747,10 +747,10 @@
      },
      "answer": "F#",
      "choices": [
-      "F#",
       "G",
+      "B",
       "A",
-      "B"
+      "F#"
      ],
      "verify": {
       "type": "degree",
@@ -766,10 +766,10 @@
      },
      "answer": "C#",
      "choices": [
-      "D",
+      "C#",
       "E",
-      "F#",
-      "C#"
+      "D",
+      "F#"
      ],
      "verify": {
       "type": "degree",
@@ -804,10 +804,10 @@
      },
      "answer": "2#",
      "choices": [
+      "1b",
       "2#",
-      "3#",
       "4#",
-      "1b"
+      "3#"
      ],
      "verify": {
       "type": "keysig",
@@ -878,9 +878,9 @@
      },
      "answer": "Eb",
      "choices": [
+      "G",
       "Eb",
       "F",
-      "G",
       "A"
      ],
      "verify": {
@@ -897,10 +897,10 @@
      },
      "answer": "C",
      "choices": [
-      "C",
+      "F",
       "D",
-      "Eb",
-      "F"
+      "C",
+      "Eb"
      ],
      "verify": {
       "type": "degree",
@@ -916,10 +916,10 @@
      },
      "answer": "G",
      "choices": [
-      "Bb",
+      "A",
       "C",
       "G",
-      "A"
+      "Bb"
      ],
      "verify": {
       "type": "degree",
@@ -935,10 +935,10 @@
      },
      "answer": "2b",
      "choices": [
-      "0",
-      "2b",
+      "4b",
       "3b",
-      "4b"
+      "2b",
+      "0"
      ],
      "verify": {
       "type": "keysig",
@@ -1002,9 +1002,9 @@
      "answer": "3",
      "choices": [
       "3",
-      "4",
+      "6",
       "5",
-      "6"
+      "4"
      ],
      "verify": {
       "type": "number",
@@ -1021,10 +1021,10 @@
      },
      "answer": "5",
      "choices": [
-      "5",
-      "6",
+      "8",
       "7",
-      "8"
+      "5",
+      "6"
      ],
      "verify": {
       "type": "number",
@@ -1041,10 +1041,10 @@
      },
      "answer": "2",
      "choices": [
+      "5",
       "2",
       "3",
-      "4",
-      "5"
+      "4"
      ],
      "verify": {
       "type": "number",
@@ -1061,9 +1061,9 @@
      },
      "answer": "4",
      "choices": [
+      "6",
       "4",
       "5",
-      "6",
       "7"
      ],
      "verify": {
@@ -1081,10 +1081,10 @@
      },
      "answer": "8",
      "choices": [
-      "1",
       "2",
+      "8",
       "3",
-      "8"
+      "1"
      ],
      "verify": {
       "type": "number",
@@ -1152,9 +1152,9 @@
      },
      "answer": "3",
      "choices": [
-      "3",
       "4",
       "5",
+      "3",
       "6"
      ],
      "verify": {
@@ -1172,10 +1172,10 @@
      },
      "answer": "2",
      "choices": [
-      "2",
-      "3",
       "4",
-      "5"
+      "2",
+      "5",
+      "3"
      ],
      "verify": {
       "type": "number",
@@ -1192,10 +1192,10 @@
      },
      "answer": "5",
      "choices": [
-      "5",
+      "8",
       "6",
-      "7",
-      "8"
+      "5",
+      "7"
      ],
      "verify": {
       "type": "number",
@@ -1212,10 +1212,10 @@
      },
      "answer": "6",
      "choices": [
-      "1",
       "6",
-      "7",
-      "8"
+      "8",
+      "1",
+      "7"
      ],
      "verify": {
       "type": "number",
@@ -1282,10 +1282,10 @@
      },
      "answer": "3",
      "choices": [
-      "0.25",
+      "4",
       "0.5",
       "3",
-      "4"
+      "0.25"
      ],
      "verify": {
       "type": "value",
@@ -1299,10 +1299,10 @@
      },
      "answer": "2",
      "choices": [
-      "0.25",
-      "2",
+      "4",
       "3",
-      "4"
+      "2",
+      "0.25"
      ],
      "verify": {
       "type": "value",
@@ -1316,10 +1316,10 @@
      },
      "answer": "4",
      "choices": [
-      "0.25",
-      "0.5",
+      "4",
       "0.75",
-      "4"
+      "0.25",
+      "0.5"
      ],
      "verify": {
       "type": "value",
@@ -1333,10 +1333,10 @@
      },
      "answer": "1",
      "choices": [
-      "1",
       "1.5",
-      "2",
-      "3"
+      "1",
+      "3",
+      "2"
      ],
      "verify": {
       "type": "value",
@@ -1402,8 +1402,8 @@
      "answer": "1.5",
      "choices": [
       "1.5",
-      "2",
       "3",
+      "2",
       "4"
      ],
      "verify": {
@@ -1419,9 +1419,9 @@
      "answer": "0.5",
      "choices": [
       "0.5",
-      "0.75",
       "1",
-      "1.5"
+      "1.5",
+      "0.75"
      ],
      "verify": {
       "type": "value",
@@ -1436,9 +1436,9 @@
      "answer": "3",
      "choices": [
       "0.25",
+      "4",
       "0.5",
-      "3",
-      "4"
+      "3"
      ],
      "verify": {
       "type": "value",
@@ -1452,10 +1452,10 @@
      },
      "answer": "1",
      "choices": [
-      "1",
       "1.5",
-      "2",
-      "3"
+      "1",
+      "3",
+      "2"
      ],
      "verify": {
       "type": "value",
@@ -1547,12 +1547,12 @@
      },
      "choices": [
       {
-       "en": "three beats",
-       "tr": "üç vuruş"
-      },
-      {
        "en": "two beats",
        "tr": "iki vuruş"
+      },
+      {
+       "en": "three beats",
+       "tr": "üç vuruş"
       },
       {
        "en": "one beat",
@@ -1571,12 +1571,12 @@
      },
      "choices": [
       {
-       "en": "no",
-       "tr": "hayır"
-      },
-      {
        "en": "only in 3/4",
        "tr": "yalnız 3/4'lükte"
+      },
+      {
+       "en": "no",
+       "tr": "hayır"
       },
       {
        "en": "yes",
@@ -1599,12 +1599,12 @@
        "tr": "herhangi iki sesi"
       },
       {
-       "en": "an octave apart",
-       "tr": "bir oktav uzaktaki"
-      },
-      {
        "en": "the same pitch",
        "tr": "aynı sesteki"
+      },
+      {
+       "en": "an octave apart",
+       "tr": "bir oktav uzaktaki"
       }
      ]
     }
@@ -1679,12 +1679,12 @@
        "tr": "fazladan uzun bir ölçü"
       },
       {
-       "en": "a short bar before the first full bar",
-       "tr": "ilk tam ölçüden önceki kısa ölçü"
-      },
-      {
        "en": "the last bar",
        "tr": "son ölçü"
+      },
+      {
+       "en": "a short bar before the first full bar",
+       "tr": "ilk tam ölçüden önceki kısa ölçü"
       }
      ]
     },
@@ -1699,12 +1699,12 @@
      },
      "choices": [
       {
-       "en": "1",
-       "tr": "1"
-      },
-      {
        "en": "2",
        "tr": "2"
+      },
+      {
+       "en": "1",
+       "tr": "1"
       },
       {
        "en": "3",
@@ -1723,16 +1723,16 @@
      },
      "choices": [
       {
-       "en": "2",
-       "tr": "2"
+       "en": "1",
+       "tr": "1"
       },
       {
        "en": "4",
        "tr": "4"
       },
       {
-       "en": "1",
-       "tr": "1"
+       "en": "2",
+       "tr": "2"
       }
      ]
     },
@@ -1747,16 +1747,16 @@
      },
      "choices": [
       {
+       "en": "on the pickup note",
+       "tr": "eksik ölçünün notasına"
+      },
+      {
        "en": "at the end",
        "tr": "en sona"
       },
       {
        "en": "first note of the next bar",
        "tr": "sonraki ölçünün ilk notasına"
-      },
-      {
-       "en": "on the pickup note",
-       "tr": "eksik ölçünün notasına"
       }
      ]
     }
@@ -1817,10 +1817,10 @@
      },
      "answer": "A",
      "choices": [
+      "B",
       "C",
-      "D",
       "A",
-      "B"
+      "D"
      ],
      "verify": {
       "type": "note",
@@ -1835,9 +1835,9 @@
      },
      "answer": "B",
      "choices": [
-      "C",
       "D",
       "E",
+      "C",
       "B"
      ],
      "verify": {
@@ -1854,8 +1854,8 @@
      "answer": "B",
      "choices": [
       "C",
-      "D",
       "E",
+      "D",
       "B"
      ],
      "verify": {
@@ -1871,10 +1871,10 @@
      },
      "answer": "C",
      "choices": [
-      "C",
       "D",
-      "E",
-      "F"
+      "F",
+      "C",
+      "E"
      ],
      "verify": {
       "type": "note",
@@ -1940,8 +1940,8 @@
      "answer": "E",
      "choices": [
       "E",
-      "F",
       "G",
+      "F",
       "A"
      ],
      "verify": {
@@ -1957,10 +1957,10 @@
      },
      "answer": "F",
      "choices": [
-      "F",
-      "G",
       "A",
-      "B"
+      "B",
+      "F",
+      "G"
      ],
      "verify": {
       "type": "note",
@@ -1975,8 +1975,8 @@
      },
      "answer": "G",
      "choices": [
-      "C",
       "G",
+      "C",
       "A",
       "B"
      ],
@@ -1995,8 +1995,8 @@
      "choices": [
       "D",
       "E",
-      "F",
-      "G"
+      "G",
+      "F"
      ],
      "verify": {
       "type": "note",
@@ -2079,16 +2079,16 @@
      },
      "choices": [
       {
-       "en": "strong",
-       "tr": "güçlü"
-      },
-      {
        "en": "fast",
        "tr": "hızlı"
       },
       {
        "en": "soft",
        "tr": "hafif"
+      },
+      {
+       "en": "strong",
+       "tr": "güçlü"
       }
      ]
     },
@@ -2103,16 +2103,16 @@
      },
      "choices": [
       {
+       "en": "slow",
+       "tr": "yavaş"
+      },
+      {
        "en": "loud",
        "tr": "güçlü"
       },
       {
        "en": "soft",
        "tr": "hafif"
-      },
-      {
-       "en": "slow",
-       "tr": "yavaş"
       }
      ]
     },
@@ -2127,16 +2127,16 @@
      },
      "choices": [
       {
+       "en": "mp",
+       "tr": "mp"
+      },
+      {
        "en": "f",
        "tr": "f"
       },
       {
        "en": "mf",
        "tr": "mf"
-      },
-      {
-       "en": "mp",
-       "tr": "mp"
       }
      ]
     },
@@ -2175,16 +2175,16 @@
      },
      "choices": [
       {
+       "en": "mp",
+       "tr": "mp"
+      },
+      {
        "en": "both the same",
        "tr": "ikisi aynı"
       },
       {
        "en": "mf",
        "tr": "mf"
-      },
-      {
-       "en": "mp",
-       "tr": "mp"
       }
      ]
     }
@@ -2270,12 +2270,12 @@
        "tr": "bölümü yeniden çal"
       },
       {
-       "en": "stop here",
-       "tr": "burada dur"
-      },
-      {
        "en": "play slower",
        "tr": "yavaş çal"
+      },
+      {
+       "en": "stop here",
+       "tr": "burada dur"
       }
      ]
     },
@@ -2294,12 +2294,12 @@
        "tr": "en başa"
       },
       {
-       "en": "to the previous bar",
-       "tr": "önceki ölçüye"
-      },
-      {
        "en": "to the end",
        "tr": "en sona"
+      },
+      {
+       "en": "to the previous bar",
+       "tr": "önceki ölçüye"
       }
      ]
     },
@@ -2318,12 +2318,12 @@
        "tr": "2. dolap"
       },
       {
-       "en": "ending 1",
-       "tr": "1. dolap"
-      },
-      {
        "en": "both",
        "tr": "ikisi de"
+      },
+      {
+       "en": "ending 1",
+       "tr": "1. dolap"
       }
      ]
     },
@@ -2424,16 +2424,16 @@
      },
      "choices": [
       {
-       "en": "Presto",
-       "tr": "Presto"
-      },
-      {
        "en": "Adagio",
        "tr": "Adagio"
       },
       {
        "en": "Allegro",
        "tr": "Allegro"
+      },
+      {
+       "en": "Presto",
+       "tr": "Presto"
       }
      ]
     },
@@ -2448,16 +2448,16 @@
      },
      "choices": [
       {
-       "en": "Allegro",
-       "tr": "Allegro"
-      },
-      {
        "en": "Adagio",
        "tr": "Adagio"
       },
       {
        "en": "Largo",
        "tr": "Largo"
+      },
+      {
+       "en": "Allegro",
+       "tr": "Allegro"
       }
      ]
     },
@@ -2472,16 +2472,16 @@
      },
      "choices": [
       {
+       "en": "as fast as possible",
+       "tr": "olabildiğince hızlı"
+      },
+      {
        "en": "no pulse",
        "tr": "vuruşsuzluk"
       },
       {
        "en": "a walking pace",
        "tr": "yürüme hızını"
-      },
-      {
-       "en": "as fast as possible",
-       "tr": "olabildiğince hızlı"
       }
      ]
     },
@@ -2500,12 +2500,12 @@
        "tr": "güçlen"
       },
       {
-       "en": "slow down gradually",
-       "tr": "giderek yavaşla"
-      },
-      {
        "en": "speed up",
        "tr": "hızlan"
+      },
+      {
+       "en": "slow down gradually",
+       "tr": "giderek yavaşla"
       }
      ]
     }
@@ -2582,12 +2582,12 @@
      },
      "choices": [
       {
-       "en": "half step",
-       "tr": "yarım ses"
-      },
-      {
        "en": "whole step",
        "tr": "tam ses"
+      },
+      {
+       "en": "half step",
+       "tr": "yarım ses"
       }
      ],
      "verify": {
@@ -2607,8 +2607,8 @@
      "choices": [
       "G",
       "A",
-      "B",
-      "F#"
+      "F#",
+      "B"
      ],
      "verify": {
       "type": "degree",
@@ -2642,9 +2642,9 @@
      },
      "answer": "5",
      "choices": [
+      "7",
       "5",
       "6",
-      "7",
       "8"
      ],
      "verify": {
@@ -2662,10 +2662,10 @@
      },
      "answer": "3",
      "choices": [
-      "3",
       "4",
-      "5",
-      "6"
+      "3",
+      "6",
+      "5"
      ],
      "verify": {
       "type": "number",
@@ -2684,8 +2684,8 @@
      "choices": [
       "1.5",
       "2",
-      "3",
-      "4"
+      "4",
+      "3"
      ],
      "verify": {
       "type": "value",
@@ -2703,16 +2703,16 @@
      },
      "choices": [
       {
-       "en": "once",
-       "tr": "bir"
+       "en": "three times",
+       "tr": "üç"
       },
       {
        "en": "twice",
        "tr": "iki"
       },
       {
-       "en": "three times",
-       "tr": "üç"
+       "en": "once",
+       "tr": "bir"
       }
      ]
     },
@@ -2727,16 +2727,16 @@
      },
      "choices": [
       {
-       "en": "an extra long bar",
-       "tr": "fazladan uzun bir ölçü"
+       "en": "the last bar",
+       "tr": "son ölçü"
       },
       {
        "en": "a short bar before the first full bar",
        "tr": "ilk tam ölçüden önceki kısa ölçü"
       },
       {
-       "en": "the last bar",
-       "tr": "son ölçü"
+       "en": "an extra long bar",
+       "tr": "fazladan uzun bir ölçü"
       }
      ]
     },
@@ -2747,10 +2747,10 @@
      },
      "answer": "E",
      "choices": [
-      "E",
-      "F",
+      "A",
       "G",
-      "A"
+      "E",
+      "F"
      ],
      "verify": {
       "type": "note",
@@ -2769,12 +2769,12 @@
      },
      "choices": [
       {
-       "en": "both the same",
-       "tr": "ikisi aynı"
-      },
-      {
        "en": "mf",
        "tr": "mf"
+      },
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
       },
       {
        "en": "mp",
@@ -2793,12 +2793,12 @@
      },
      "choices": [
       {
-       "en": "ending 2",
-       "tr": "2. dolap"
-      },
-      {
        "en": "ending 1",
        "tr": "1. dolap"
+      },
+      {
+       "en": "ending 2",
+       "tr": "2. dolap"
       },
       {
        "en": "both",
@@ -2817,16 +2817,16 @@
      },
      "choices": [
       {
-       "en": "Presto",
-       "tr": "Presto"
+       "en": "Allegro",
+       "tr": "Allegro"
       },
       {
        "en": "Adagio",
        "tr": "Adagio"
       },
       {
-       "en": "Allegro",
-       "tr": "Allegro"
+       "en": "Presto",
+       "tr": "Presto"
       }
      ]
     }
