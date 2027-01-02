@@ -63,6 +63,12 @@ vibrato read as its centre, a slide of a quarter second told from a finger chang
   falls by 18 dB. Without that rule vibrato on held notes gave hundreds of false
   bow changes.
 - "From silence" appears again inside very soft notes that fade and return.
+- One slide is reported once, with the note where it lands. A slide slower than
+  about 1.7 semitones a second can look like resting on the notes between, and is
+  then reported in pieces.
+- A stroke too short for a note (under about 90 ms) is reported without a note.
+  With very wide, fast vibrato (half a semitone at 7.5 a second, made-up signal)
+  no note is given either.
 - A slide shorter than about 100 ms is reported as a note change. Slides were
   measured on made-up signals only: the recordings hold none.
 - One violin alone, one string at a time. Double stops are not handled.
