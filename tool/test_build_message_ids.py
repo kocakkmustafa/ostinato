@@ -138,6 +138,19 @@ class PruneTest(unittest.TestCase):
         for text in ('Dead', 'Katalog'):
             self.assertFalse(broad.has(text), text)
 
+    def test_corpora_leave_out_the_folders_of_new_courses(self) -> None:
+        # Else a word in a new course's file would move a text of the shared catalogs.
+        code = ids.new_course_folders()[0]
+        root, tmp = self._tree({
+            f'{code}l.json': json.dumps({'x': {'en': 'Reading', 'tr': 'Okuma'}}),
+            f'{code}review/READING.md': 'Tuning peg direction',
+        })
+        self.addCleanup(tmp.cleanup)
+        files = sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file())
+        for corpus in ids.build_corpora(root, files, skip=set()):
+            for text in ('Reading', 'Tuning peg direction'):
+                self.assertFalse(corpus.has(text), text)
+
     def test_placeholder_pair_composed_by_interpolation_is_not_an_orphan(self) -> None:
         root, tmp = self._tree({'lib/x.dart': (
             "final t = ('Now: $a, fret ${b.fret}', 'Şimdi: $a, ${b.fret}. perde');")})
@@ -252,7 +265,9 @@ class PruneTest(unittest.TestCase):
         catalogs = sorted(ids.L10N.glob('*.json'))
         # YENİ-13: 14 main catalogs + 12 files each (en/tr stay whole) for gtr, ear, voc, pno (assets/l10n/<tag>.<course>.json)
         self.assertEqual(len([c for c in catalogs if '.' not in c.stem]), 14)
-        self.assertEqual(len(catalogs), 62)
+        # A new course brings its own 12 once its lesson folder is there.
+        new = sum((ids.APP / f).is_dir() for f in ids.new_course_folders())
+        self.assertEqual(len(catalogs), 62 + 12 * new)
         for catalog in catalogs:
             text = catalog.read_text('utf-8')
             self.assertEqual(

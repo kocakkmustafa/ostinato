@@ -108,6 +108,26 @@ final class ProgressExport {
     'criteria',
   ];
 
+  /// Above this many characters the practice rows are written short: a list of
+  /// values under [_shortPracticeFields] instead of named fields, so that ten
+  /// courses still fit the clipboard. [decode] reads both forms.
+  static const int longFormLimit = 400000;
+
+  /// `evidence` is the same in every practice row and is not repeated.
+  static final List<String> _shortPracticeFields = [
+    for (final f in practiceFields)
+      if (f != 'evidence') f,
+  ];
+  static const List<String> _attemptFields = [
+    'criteria',
+    'passed',
+    'bpm',
+    'correct',
+    'different',
+    'unheard',
+    'at',
+  ];
+
   /// A catalog lesson id (`gtr-s1-m02-02`, `ear-s1-test`). Nothing else may
   /// stand in its place: an e-mail address or an account id does not match.
   static final RegExp _lessonId = RegExp(
@@ -144,9 +164,14 @@ final class ProgressExport {
   /// One record per line, so the text stays readable and small enough for the
   /// clipboard.
   String encode() {
+    final long = _encode(short: false);
+    return long.length <= longFormLimit ? long : _encode(short: true);
+  }
+
+  String _encode({required bool short}) {
     final practiceRows = [
       for (final r in _byId(practice))
-        _row({
+        (short ? _shortRow : _row)({
           ...r.toJson(),
           'runs': r.runs,
           if (r.bests.isEmpty) 'bests': null,
@@ -164,11 +189,55 @@ final class ProgressExport {
         '"schema": ${jsonEncode(schema)},\n'
         '"schemaVersion": $schemaVersion,\n'
         '"createdAt": ${jsonEncode(createdAt.toUtc().toIso8601String())},\n'
+        '${short ? '"practiceColumns": ${jsonEncode(_shortPracticeFields)},\n'
+                  '"bestColumns": ${jsonEncode(_attemptFields)},\n' : ''}'
         '"practice": ${_lines(practiceRows)},\n'
         '"checks": ${_lines(checkRows)},\n'
         '"testParts": ${_lines(partRows)}'
         '${pianoTuning == null ? '' : ',\n"pianoTuning": ${jsonEncode(_tuning)}'}\n'
         '}\n';
+  }
+
+  /// [record] as values in the order of [_shortPracticeFields]; [fields] is the
+  /// same allow list as in the long form.
+  static String _shortRow(Map<String, Object?> record, List<String> fields) {
+    final named = jsonDecode(_row(record, fields)) as Map<String, dynamic>;
+    final values = [
+      for (final f in _shortPracticeFields)
+        if (f == 'bests' && named[f] != null)
+          [
+            for (final b in named[f] as List<dynamic>)
+              [for (final k in _attemptFields) (b as Map)[k]],
+          ]
+        else
+          named[f],
+    ];
+    return jsonEncode(values);
+  }
+
+  /// A short practice row as the long form has it.
+  static Map<String, dynamic> _named(
+    List<dynamic> values,
+    List<dynamic> columns,
+    List<dynamic> attemptColumns,
+  ) {
+    Map<String, dynamic> zip(List<dynamic> names, List<dynamic> row) {
+      if (names.length != row.length) {
+        throw const FormatException('A row does not fit its columns');
+      }
+      return {
+        for (final (i, name) in names.indexed)
+          if (row[i] != null || name == 'completedAt') name as String: row[i],
+      };
+    }
+
+    final named = zip(columns, values);
+    if (named['bests'] case final List<dynamic> bests) {
+      named['bests'] = [
+        for (final b in bests) zip(attemptColumns, b as List<dynamic>),
+      ];
+    }
+    return {...named, 'evidence': 'measured_practice'};
   }
 
   /// Reads an exported text back. Another schema or a damaged text throws
@@ -191,6 +260,16 @@ final class ProgressExport {
     }
     Iterable<Map<String, dynamic>> rows(String key) =>
         (json[key] as List<dynamic>).cast<Map<String, dynamic>>();
+    final practiceRows = [
+      for (final row in json['practice'] as List<dynamic>)
+        row is List<dynamic>
+            ? _named(
+                row,
+                json['practiceColumns'] as List<dynamic>,
+                json['bestColumns'] as List<dynamic>,
+              )
+            : row as Map<String, dynamic>,
+    ];
     final parts = <String, Map<int, TestSectionResult>>{};
     for (final row in rows('testParts')) {
       final part = TestSectionResult.fromJson(row);
@@ -199,7 +278,7 @@ final class ProgressExport {
     return ProgressExport(
       createdAt: DateTime.parse(json['createdAt'] as String),
       practice: {
-        for (final row in rows('practice'))
+        for (final row in practiceRows)
           _checkedId(row['lessonId']): V1PracticeRecord.fromFormat1(row),
       },
       checks: {

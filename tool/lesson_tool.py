@@ -494,7 +494,8 @@ def evidence(root: Path, lid: str, sha: str) -> dict:
 
 def added_lessons(root: Path, base: str) -> list[str]:
     out = _run(root, ['git', 'diff', '--name-only', '--diff-filter=A', f'{base}...HEAD', '--', 'content/v1'])
-    return sorted(Path(f).stem for f in out.splitlines() if re.fullmatch(r'content/v1/[a-z]+/[a-z]+-s\d-.*\.json', f))
+    return sorted(Path(f).stem for f in out.splitlines() if re.fullmatch(r'content/v1/[a-z]+/[a-z]+-s\d-.*\.json', f)
+                  and Path(f).parent.name not in lint.NEW_COURSES)
 
 
 # ---------------------------------------------------------------- CLI

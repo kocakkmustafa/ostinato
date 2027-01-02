@@ -304,6 +304,39 @@ void main() {
     expect(text.length, lessThan(400000));
   });
 
+  // ORD-OSTINATO-067: ten courses do not fit with named fields.
+  test('ten courses, full records: short rows, and the same progress back', () {
+    final ids = [
+      for (final course in ['gtr', 'ear', 'voc', 'pno'])
+        for (final f in Directory('content/v1/$course').listSync())
+          f.uri.pathSegments.last.replaceFirst('.json', ''),
+      for (final course in ['uke', 'bas', 'vln', 'flt', 'rhy', 'rth'])
+        for (var i = 0; i < 165; i++)
+          '$course-s${i ~/ 40 + 1}-m${(i % 40 ~/ 10 + 1).toString().padLeft(2, '0')}'
+              '-${(i % 10 + 1).toString().padLeft(2, '0')}',
+    ];
+    expect(ids.length, greaterThan(1700));
+    final export = _export(
+      practice: {
+        for (final (i, id) in ids.indexed)
+          id: _practice(id, completed: i.isEven),
+      },
+    );
+    final text = export.encode();
+    expect(text.length, lessThan(ProgressExport.longFormLimit));
+    expect(text, contains('"practiceColumns"'));
+    final back = ProgressExport.decode(text);
+    expect(back.encode(), text);
+    expect(back.practice, hasLength(ids.length));
+    for (final id in ids) {
+      expect(
+        back.practice[id]!.completed,
+        export.practice[id]!.completed,
+        reason: id,
+      );
+    }
+  });
+
   test('read back: other schema, damaged and newer are told apart', () {
     final text = _export().encode();
     final newer = text.replaceFirst('"schemaVersion": 1', '"schemaVersion": 2');

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../course/new_courses.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../drill/drill_dictation.dart';
 import 'practice_score.dart';
@@ -102,7 +103,9 @@ abstract final class V1PracticeCatalog {
     if (seq == null) return false;
     // Ear course: clapping lessons only (a rhythm-only line, A3 onsets).
     if (l.course == 'ear') return _isClapLine(l);
-    if (l.course != 'gtr') return false;
+    final line = ostinatoNewCourses[l.course];
+    if (line == NewCourseLine.rhythm) return _isClapLine(l);
+    if (l.course != 'gtr' && line != NewCourseLine.notes) return false;
     final m = l.practice.measurement;
     if (!m.contains('M') && !m.contains('M!')) return false;
     final steps = l.practice.engineSteps;

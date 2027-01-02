@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../tool/l10n_compact/compact_json.dart';
 import 'support/l10n_union.dart';
+import 'support/new_courses_in_tree.dart';
 
 List<File> _catalogs() {
   final files =
@@ -51,7 +52,8 @@ void main() {
   test('the real catalogs are really read (no vacuous pass)', () {
     final files = _catalogs();
     // 14 main catalogs + 12 languages x (gtr, ear, voc, pno) course files (en/tr stay whole).
-    expect(files.length, 14 + 12 * 4);
+    // A new course adds its own 12 files.
+    expect(files.length, 14 + 12 * (4 + newCoursesInTree().length));
     // Every catalog carries the same message ids; the exact number moves with
     // the product copy, so it is not pinned here, only that it is large.
     final counts = <int>{
