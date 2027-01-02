@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../design/ostinato_theme.dart';
 import '../bidi_notation.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -44,7 +45,7 @@ class ComparedNotesCard extends StatelessWidget {
             header: true,
             child: Text(
               uiText(context, CorrectionCopy.compareTitle),
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style: hankenText(weight: FontWeight.w600),
             ),
           ),
           Text(uiText(context, CorrectionCopy.compareLegend)),
