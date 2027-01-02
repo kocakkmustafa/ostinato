@@ -5,7 +5,8 @@
 by the app. This file is the list: all keys of all twelve files.
 
 `python3 check.py` compares them with the English draft: same keys, digits, percent signs,
-placeholders and pitch names. It does not judge language.
+placeholders and note letters (B to H; not A, which is also the English article, and not
+sharps or flats written as words). It does not judge language.
 
 Each file was read once in full by a reader that did not write it (sense, promises, terms).
 No native speaker or musician checked them.

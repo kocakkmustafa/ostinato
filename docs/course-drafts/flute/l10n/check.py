@@ -15,6 +15,12 @@ COURSE = HERE.parent
 LANGS = "ar de es-419 fr hi id it ja ko pl pt-BR zh-Hans".split()
 FIELDS = ("title", "goal", "text", "check")
 PITCH = re.compile(r"(?<![A-Za-z])[A-G][#b♯♭]?[0-8](?![0-9])")
+LATIN = "A-Za-zÀ-ɏ"
+# A note letter standing alone. "A" is left out: it is also the English article.
+NOTE = re.compile(rf"(?<![{LATIN}])[B-H](?![{LATIN}]|['’][{LATIN}])")
+# German and Polish write the note B as H and may explain it next to the letter.
+B_IS_H = re.compile(r"\((?:B = H|= H|polskie [HB]|international: B minor|Bm)\)")
+KEY_NAME = re.compile(rf"(?<![{LATIN}])([A-Ha-h])-(?=(?:[Mm]oll|[Dd]ur)(?![{LATIN}]))")
 
 
 def source(lang):
@@ -49,6 +55,14 @@ def percents(text):
     return len(re.findall(r"[%٪％]", text))
 
 
+def notes(lang, text):
+    if lang == "en":
+        text = re.sub(r"\b([B-H])s\b", r"\1", text)  # "three Bs"
+    if lang in ("de", "pl"):
+        text = KEY_NAME.sub(lambda m: m[1].upper().replace("H", "B") + "-", B_IS_H.sub("", text))
+    return Counter(NOTE.findall(text))
+
+
 def problems(lang, english):
     path = HERE / f"{lang}.json"
     if not path.exists():
@@ -75,6 +89,8 @@ def problems(lang, english):
             found.append(f"{lang}: placeholders differ {key}: {text}")
         if Counter(PITCH.findall(text)) != Counter(PITCH.findall(en)):
             found.append(f"{lang}: pitch names differ {key}: {text}")
+        if notes(lang, text) != notes("en", en):
+            found.append(f"{lang}: note letters differ {key}: {text}")
         if text == en and len(en.split()) > 2:
             found.append(f"{lang}: still English {key}")
     return found
