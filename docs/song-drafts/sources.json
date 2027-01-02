@@ -1,0 +1,116 @@
+{
+ "weckerlin-1870": {
+  "name": "Chansons et rondes enfantines, Paris: Garnier",
+  "link": "https://archive.org/details/chansonsetrondes00weck",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "caveau-1811": {
+  "name": "La clé du Caveau, Paris: Capelle",
+  "link": "https://archive.org/details/laclducaveau00cape",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "rondes-1886": {
+  "name": "Rondes et chansons populaires illustrées, Paris",
+  "link": "https://archive.org/details/rondesetchansons00verr",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "horn-ode": {
+  "name": "Beethoven, Symphonien, piano four hands, vol. 2, Leipzig: Breitkopf & Härtel",
+  "link": "https://archive.org/details/imslp-no9-op125-beethoven-ludwig-van",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "koto-1888": {
+  "name": "Collection of Japanese Koto Music, Tokyo, 1888",
+  "link": "https://archive.org/details/collectionjapan00gakkgoog",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "brahms-op49": {
+  "name": "Brahms, Lieder Op. 49",
+  "link": "https://archive.org/details/imslp-lieder-op49-brahms-johannes",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/voice-works.v1.json; compared by the project 2026-12-22; not reopened for this draft"
+ },
+ "turk-1797": {
+  "name": "Türk, Sechzig Handstücke, Erster Theil, second edition, 1797",
+  "link": "https://www.digitale-sammlungen.de/view/bsb00086024",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/piano-works.v1.json (record committed 2026-12-25; day of reading not recorded there); not reopened for this draft"
+ },
+ "czerny-599": {
+  "name": "Czerny, Erster Wiener Lehrmeister, Op. 599",
+  "link": "https://www.digitale-sammlungen.de/view/bsb11155199",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/piano-works.v1.json (record committed 2026-12-25; day of reading not recorded there); not reopened for this draft"
+ },
+ "anna-1906": {
+  "name": "Notenbüchlein für Anna Magdalena Bach, München: Callwey, 1906",
+  "link": "https://archive.org/details/31761108662891",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/piano-works.v1.json (record committed 2026-12-25; day of reading not recorded there); not reopened for this draft"
+ },
+ "sor-op60": {
+  "name": "Sor, Op. 60, Berlin: Verlag Gitarrefreund, about 1924",
+  "link": "https://archive.org/details/b50313538",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/CONTENT-RIGHTS-2.0.md, read 2026-12-22 and 2026-12-23; not reopened for this draft"
+ },
+ "carulli-241": {
+  "name": "Carulli, Op. 241, Paris: Launer (Boston Public Library scan)",
+  "link": "https://archive.org/details/mthodecompltepou00caru",
+  "licence": "old print; no licence statement recorded; only the notes are used, no picture or recording",
+  "read": "recorded in docs/legal/CONTENT-RIGHTS-2.0.md, read 2026-12-22 and 2026-12-23; not reopened for this draft"
+ },
+ "y-petzold": {
+  "name": "Minuets in G major and G minor (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/BWV_Anh._114",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-turk": {
+  "name": "Daniel Gottlob Türk (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/Daniel_Gottlob_T%C3%BCrk",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-czerny": {
+  "name": "Carl Czerny (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/Carl_Czerny",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-sor": {
+  "name": "Fernando Sor (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/Fernando_Sor",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-guitarists": {
+  "name": "Guitar composers of the classical and early romantic period",
+  "link": "https://earlyromanticguitar.com/erg/composers.htm",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-brahms": {
+  "name": "Johannes Brahms (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/Brahms",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-sakura": {
+  "name": "Sakura Sakura (Wikipedia)",
+  "link": "https://en.wikipedia.org/wiki/Sakura_Sakura",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ },
+ "y-isawa": {
+  "name": "Sakura, piece page naming Isawa Shuji 1851-1917",
+  "link": "https://www.komuso.com/pieces/pieces.pl?piece=2106",
+  "licence": "web page; only the years are used",
+  "read": "2027-01-02, as a web search summary (the page itself was not opened)"
+ }
+}
