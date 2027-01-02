@@ -44,7 +44,10 @@ for runtime, devices in json.load(sys.stdin)["devices"].items():
     found = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
     for device in devices if found else []:
         if device.get("isAvailable") and "SimDeviceType.iPhone" in device.get("deviceTypeIdentifier", ""):
-            key = (int(found.group(1)), int(found.group(2)), device["name"])
+            # A numbered phone first: by name alone a folding or "Air" model would be picked.
+            number = re.search(r"iPhone (\d+)", device["name"])
+            key = (int(found.group(1)), int(found.group(2)),
+                   int(number.group(1)) if number else 0, device["name"])
             if best is None or key > best[0]:
                 best = (key, device["udid"])
 if best:

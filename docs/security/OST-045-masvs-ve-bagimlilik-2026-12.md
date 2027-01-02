@@ -25,6 +25,22 @@ None of the 14 is graded critical or high. The details are in the private record
 
 **Older lines below that no longer hold:** the core pin (`d8d63cc`, now `663af469`), the pointers `checks.yml:320` (now `:502`) and `ostinato_release_policy.dart:114` (that switch is gone, O2-091), and the description of the session store, which has changed since; its hardening is followed in the private record.
 
+## 2027-01-02 review of the built app
+
+One AI session of ours built the Android release package (`flutter build apk --release`, debug-signed) from the source and read it. The iOS app is built only in CI and its package was not opened. No device, network capture, live server or store panel was read; the 24 controls above were not recounted.
+
+| Area | What was read | Result |
+|---|---|---|
+| Permissions | merged manifest of the built package, `tools/verify_merged_manifest_no_camera.py`; `Info.plist` usage texts | Android: internet, microphone, camera, billing, network state, wake lock and the app's own receiver permission; nothing beyond the allow-list |
+| Exported components | same manifest | the main activity; one AndroidX receiver guarded by `android.permission.DUMP`. Nothing else is exported, the build is not debuggable |
+| Network | manifest, `Info.plist`, strings of the built libraries | no cleartext exception on either system (`targetSdk` 37); no server key in the package; the crash and usage endpoint accepts plain `http` for `127.0.0.1` only |
+| Storage | backup rules, `Info.plist`, attack surface section 5 | session in Keystore / Keychain and out of backup, unchanged |
+| Logs | `print`, `debugPrint`, `NSLog`, `Log.*` in our own code | fixed words, codes and types. One line printed an error message that could carry a file path: it now prints the type |
+| Dependencies | `osv` and `gitleaks` jobs on this change | green |
+| Crash reports | `crash_report*.dart` against the server validator at the pinned core commit | same fields; the switch stays closed, and a test now ties it to the crash data entry of the iOS privacy manifest |
+
+Native crashes (Swift, Kotlin, Rust) are not part of the crash record: only Dart errors are.
+
 ## Yöntem
 - **Tarih ve kaynak sürüm:** ilk denetim 2026-12-03, `main` dalının o günkü hâli; yenileme 2026-12-16, `main` `aec50ee2`. 2026-12-03'te ortak çekirdek kütüphanesi (`motion-core`) uygulamanın pinlediği sürümden okundu; 2026-12-16 yenilemesinde çekirdek `a844e43` sürümünden okundu, uygulama ise `d8d63cc` sürümüne pinlidir (`pubspec.yaml:45`). İkisi arasındaki fark altı dosyadır ve hepsi `docs/` ya da `test/` altındadır (`git diff --stat d8d63cc a844e43`, 2026-12-16'da okundu); alıntılanan sunucu ve paket dosyaları pinde de aynıdır.
 - **Çerçeve:** OWASP MASVS, 8 grup ve 24 kontrol (kontrol kimlikleri resmî sayfadan teyit edildi; kontrol metinleri özetlenmiştir, birebir değildir).

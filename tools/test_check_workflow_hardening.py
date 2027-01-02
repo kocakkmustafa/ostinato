@@ -549,9 +549,9 @@ class WorkflowHardeningTests(unittest.TestCase):
         ".github/workflows/gates-heavy.yml": {"mut-a"},
         ".github/workflows/ios-runner-tests.yml": {"ios-tests-scope", "ios-runner-tests"},
         ".github/workflows/player-packages.yml": {"player-dart", "player-android"},
-        ".github/workflows/screen-tests.yml": {"screen-tests-android", "screen-tests-ios"},
+        ".github/workflows/screen-tests.yml": {"screen-scope", "screen-tests-android", "screen-tests-ios"},
         ".github/workflows/screen-impeller.yml": {"screen-impeller-android"},
-        ".github/workflows/judge-compare.yml": {"judge-compare-android", "judge-compare-ios"},
+        ".github/workflows/judge-compare.yml": {"judge-scope", "judge-compare-android", "judge-compare-ios"},
     }
 
     def _named(self, old, new):

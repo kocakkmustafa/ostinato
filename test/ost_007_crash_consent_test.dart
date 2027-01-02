@@ -166,6 +166,19 @@ void main() {
   });
 
   group('release wiring', () {
+    test('the iOS privacy manifest declares crash data exactly when the '
+        'switch is open', () {
+      final manifest = File(
+        'ios/Runner/PrivacyInfo.xcprivacy',
+      ).readAsStringSync();
+      expect(
+        manifest.contains(
+          '<string>NSPrivacyCollectedDataTypeCrashData</string>',
+        ),
+        ostinatoCrashReportSenderConfigured,
+      );
+    });
+
     test('the flag is closed in this release', () {
       expect(ostinatoCrashReportSenderConfigured, isFalse);
     });

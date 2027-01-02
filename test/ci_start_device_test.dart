@@ -103,6 +103,26 @@ void main() {
     });
   }
 
+  test('iPhone: a numbered phone is picked before a folding one', () async {
+    String phone(String name) =>
+        '{"isAvailable":true,"deviceTypeIdentifier":"x.SimDeviceType.iPhone-x",'
+        '"name":"$name","udid":"$name"}';
+    tool(
+      'bin/xcrun',
+      'case "\$2" in\n'
+          'list) echo \'{"devices":{"x.SimRuntime.iOS-27-2":['
+          '${phone('iPhone Duo')},${phone('iPhone 18 Pro')},'
+          '${phone('iPhone 17')},${phone('iPhone Air')}]}}\' ;;\n'
+          'esac',
+    );
+    final r = await start(['ios']);
+    expect(r.exitCode, 0, reason: said(r));
+    expect(
+      File('${root.path}/output').readAsStringSync(),
+      'udid=iPhone 18 Pro\n',
+    );
+  });
+
   test('iPhone: does not come up once, started again', () async {
     iphone(bootFails: 1);
     final r = await start(['ios']);
