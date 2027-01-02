@@ -37,6 +37,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -71,6 +72,7 @@
    "play": "D4 D4 E4 E4 | D4 D4 E4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -106,6 +108,7 @@
    "play": "E4 F#4 E4 F#4 | D4 E4 F#4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -141,6 +144,7 @@
    "play": "F#4 G4 F#4 G4 | D4 F#4 G4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -176,6 +180,7 @@
    "play": "D4 E4 F#4 G4 | G4 F#4 E4 D4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -211,6 +216,7 @@
    "play": "D4 D4 F#4:h | E4 E4 G4:h | F#4 F#4 E4 E4 | D4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -246,6 +252,7 @@
    "play": "A4 A4 B4 B4 | C#5 C#5 D5 D5 | D5 C#5 B4 A4 | A4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -281,6 +288,7 @@
    "play": "D4:h E4:h | F#4:h G4:h | A4:h B4:h | C#5:h D5:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -316,6 +324,7 @@
    "play": "D5:h C#5:h | B4:h A4:h | G4:h F#4:h | E4:h D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -351,6 +360,7 @@
    "play": "D4 E4 F#4 G4 | A4 B4 C#5 D5 | D5 C#5 B4 A4 | G4 F#4 E4 D4",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -386,6 +396,7 @@
    "play": "D4:h F#4:h | A4:w | D5:h A4:h | D4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -421,6 +432,7 @@
    "play": "A4:e A4:e A4 A4:e A4:e A4 | D4:e D4:e D4 D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -456,6 +468,7 @@
    "play": "D4:e E4:e F#4 D4:e E4:e F#4 | A4 A4 F#4:h | G4:e F#4:e E4 G4:e F#4:e E4 | D4:w",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -491,6 +504,7 @@
    "play": "A4 A4 A4:h | r:q A4 A4:h | D4 r:q D4 r:q | D4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -526,6 +540,7 @@
    "play": "D4^ E4^ F#4 F#4 | G4^ A4^ A4 A4 | A4 G4 F#4 E4 | D4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -561,6 +576,7 @@
    "play": "D4~ E4 F#4~ G4 | A4~ B4 A4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -596,6 +612,7 @@
    "play": "D4~ E4 F#4~ G4 | A4~ B4 C#5~ D5 | D5~ C#5 B4~ A4 | G4~ F#4 E4~ D4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -631,6 +648,7 @@
    "play": "D4:h A4:h | B4:h A4:h | G4:h F#4:h | E4:h D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -666,6 +684,7 @@
    "play": "A4 A4 B4 A4 | F#4:h D4:h | G4 G4 A4 G4 | E4:w | A4 A4 B4 A4 | F#4:h D4:h | E4 F#4 G4 E4 | D4:w",
    "meter": "4/4",
    "bpm": 80,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -701,6 +720,7 @@
    "play": "D4 F#4 A4 | B4 A4 F#4 | G4 E4 C#5 | D5:h.",
    "meter": "3/4",
    "bpm": 80,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -736,6 +756,7 @@
    "play": "G3:h D4:h | G3:h D4:h | E5:h A4:h | E5:h A4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -771,6 +792,7 @@
    "play": "E5 F#5 G#5 A5 | A5 G#5 F#5 E5",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -806,6 +828,7 @@
    "play": "A4:h B4:h | C#5:h D5:h | E5:h F#5:h | G#5:h A5:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -835,12 +858,13 @@
     "tr": "Sol telinde La, Si ve Do diyez çal."
    },
    "tip": {
-    "en": "Bring the left elbow a little under the violin.",
-    "tr": "Sol dirseğini kemanın biraz altına getir."
+    "en": "Reach the third finger up for C sharp and bring the left elbow under.",
+    "tr": "Do diyez için üçüncü parmağı yukarı uzat ve sol dirseğini alta al."
    },
    "play": "G3 A3 B3 C#4 | C#4 B3 A3 G3",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -876,6 +900,7 @@
    "play": "D4:h A4:h | E4:h A4:h | A4:h E5:h | B4:h E5:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -911,6 +936,7 @@
    "play": "G3 G4 G3 G4 | D4 D5 D4 D5",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -946,6 +972,7 @@
    "play": "C4 D4 C4 D4 | B3 C4 D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -981,6 +1008,7 @@
    "play": "G3:h A3:h | B3:h C4:h | D4:h E4:h | F#4:h G4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1016,6 +1044,7 @@
    "play": "G3:h B3:h | D4:h G4:h | D4:h B3:h | G3:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1051,6 +1080,7 @@
    "play": "G3 B3 D4 B3 | C4 C4 B3:h | A3 C4 B3 A3 | G3:w",
    "meter": "4/4",
    "bpm": 76,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1086,6 +1116,7 @@
    "play": "D4:w | A4:w | G3:w | E5:w",
    "meter": "4/4",
    "bpm": 50,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1121,6 +1152,7 @@
    "play": "A4:h A4 A4 | D4:h D4 D4 | A4 A4 A4:h | D4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1156,6 +1188,7 @@
    "play": "D4:w | D4:w | A4:w | A4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1190,6 +1223,7 @@
    "play": "G3:h D4:h | C4:h E4:h | B3:h A3:h | G3:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1225,6 +1259,7 @@
    "play": "E5 C#5 A4 C#5 | D5:e C#5:e B4:e A4:e B4:h | E5 C#5 A4 C#5 | B4:e C#5:e B4 A4:h",
    "meter": "4/4",
    "bpm": 80,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1260,6 +1295,7 @@
    "play": "G3 D4 A4 E5 | F#4 C#5 B3 G#5 | D4 E4 F#4 G4 | A4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1295,6 +1331,7 @@
    "play": "D4 F#4 A4 F#4 | G4 B4 A4:h | D5 C#5 B4 A4 | G4 E4 D4:h",
    "meter": "4/4",
    "bpm": 80,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1330,6 +1367,7 @@
    "play": "D4~ F#4 A4 A4 | B4~ A4 G4:h | F#4:e G4:e A4 F#4 E4 | D4:w",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1365,6 +1403,7 @@
    "play": "D4 E4 F#4 G4 | A4 B4 C#5 D5 | G3 A3 B3 C4 | D4:w | A4:e A4:e A4 F#4:h | D4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {

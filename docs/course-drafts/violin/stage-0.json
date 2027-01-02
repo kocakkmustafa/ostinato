@@ -37,6 +37,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -71,6 +72,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -105,6 +107,7 @@
    "play": "G3:w | D4:w | A4:w | E5:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -139,6 +142,7 @@
    "play": "A4 A4 A4 A4 | A4 A4 A4 A4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -174,6 +178,7 @@
    "play": "D4 D4 A4 A4 | D4 D4 A4 A4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -209,6 +214,7 @@
    "play": "G3 D4 A4 E5 | E5 A4 D4 G3",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
@@ -244,6 +250,7 @@
    "play": "A4:w | D4:w | G3:w | E5:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -278,6 +285,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -312,6 +320,7 @@
    "play": "A4:w | A4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -347,6 +356,7 @@
    "play": "A4:h A4:h | A4:h A4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -382,6 +392,7 @@
    "play": "D4:h D4:h | D4:h D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -417,6 +428,7 @@
    "play": "D4:h A4:h | D4:h A4:h | A4:h D4:h | D4:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -452,6 +464,7 @@
    "play": "G3:w | D4:w | A4:w | E5:w",
    "meter": "4/4",
    "bpm": 50,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -487,6 +500,7 @@
    "play": "A4 A4 A4:h | D4 D4 D4:h | A4 A4 D4 D4 | A4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {

@@ -72,7 +72,7 @@ LESSONS = [
   "Check the top A against the open A string.","Üstteki La'yı boş La teliyle karşılaştır."),
  ("fingers","t","notes",60,"G3 A3 B3 C#4 | C#4 B3 A3 G3","Fingers on G","Sol telinde parmaklar",
   "Play A, B and C sharp on the G string.","Sol telinde La, Si ve Do diyez çal.",
-  "Bring the left elbow a little under the violin.","Sol dirseğini kemanın biraz altına getir."),
+  "Reach the third finger up for C sharp and bring the left elbow under.","Do diyez için üçüncü parmağı yukarı uzat ve sol dirseğini alta al."),
  ("fingers","t","notes",60,"D4:h A4:h | E4:h A4:h | A4:h E5:h | B4:h E5:h","Fingers beside open strings","Boş tel yanında parmaklar",
   "Keep fingers curved so the next string rings freely.","Komşu tel serbest tınlasın diye parmaklarını kıvrık tut.",
   "Touch the string with the finger tip only.","Tele yalnız parmak ucuyla değ."),

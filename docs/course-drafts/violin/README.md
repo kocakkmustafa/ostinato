@@ -1,18 +1,22 @@
 # Violin course drafts (stages 0 to 4)
 
-Status: drafts. Every sentence is NOT APPROVED; all of them are listed in `sentences-NOT-APPROVED.md`.
+Status: drafts. Every sentence is NOT APPROVED. `FOUNDER-LIST.md` holds the important ones,
+`READING.md` the lesson by lesson reading (each reading names the commit it read).
 Nothing here is loaded by the app.
 
 160 entries: 156 lessons and 4 level tests (stages 1 to 4), open strings to third position.
 
 ## Files
 - `src/stageN.py`: the authored rows. Edit these.
-- `build.py`: writes `stage-N.json`, `pass-texts.json` and the sentence list.
-- `check.py`: counts, complete fields, bar lengths, notes inside the reach of the position, outputs up to date.
+- `build.py`: writes `stage-N.json`, `pass-texts.json` and `FOUNDER-LIST.md`.
+- `check.py`: counts, complete fields, bar lengths, notes inside the reach of the hand, shifts, outputs up to date.
 
 ## Fields of one entry (`stage-N.json`, key `lessons`)
 `id`, `kind` (lesson or test), `stage`, `order`, `skill`, `programme` (week, session, block),
 `title`, `goal`, `tip` (each `en` and `tr`), `play`, `meter`, `bpm`, `position` (1, 3 or "1+3"),
+`beat` (what `bpm` counts: `q`, or `q.` in 6/8),
+`hand` (sentence on the hand, where needed), `startPosition` and `shifts` (`bar`, `note` counted
+from 1 with rests, new `position`, arriving `finger`, null while an open string sounds),
 `stroke` (bow or pizzicato), `pass` (`by`, `share`, `cents`), `status`.
 
 ## `play`

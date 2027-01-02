@@ -23,6 +23,9 @@ BEATS = {"w": 4, "h.": 3, "h": 2, "q.": Fraction(3, 2), "q": 1, "e.": Fraction(3
          "e": Fraction(1, 2), "s": Fraction(1, 4)}  # in quarter notes
 TOKEN = re.compile(r"^(?:(r)|([A-G])([#b]?)(\d))(?::(w|h\.|h|q\.|q|e\.|e|s))?(~|\^)?$")
 BLOCKS = set(build.BLOCKS.values())
+# semitones above the open string that each finger covers, per position
+FINGERS = {1: {1: (1, 2), 2: (3, 4), 3: (5, 6), 4: (7, 7)},
+           3: {1: (4, 5), 2: (6, 8), 3: (8, 9), 4: (10, 10)}}
 
 
 def midi(letter, accidental, octave):
@@ -33,12 +36,17 @@ def check_play(item):
     faults = []
     top, bottom = (int(x) for x in item["meter"].split("/"))
     bar_length = Fraction(top * 4, bottom)
-    positions = {1: [1], 3: [3], "1+3": [1, 3]}[item["position"]]
-    reach = set().union(*(REACH[p] for p in positions))
+    moving = item["position"] == "1+3"
+    position = item.get("startPosition", 1) if moving else item["position"]
+    shifts = {(s["bar"], s["note"]): s for s in item.get("shifts", [])}
+    if moving != bool(shifts) or (moving and "hand" not in item):
+        faults.append("a change of position needs shifts and a hand sentence, and only then")
+    if item["beat"] != ("q." if item["meter"] == "6/8" else "q"):
+        faults.append("the beat that bpm counts does not fit the meter")
     bars = [bar.split() for bar in item["play"].split("|")]
     for index, bar in enumerate(bars, 1):
         total = Fraction(0)
-        for token in bar:
+        for place, token in enumerate(bar, 1):
             found = TOKEN.match(token)
             if not found:
                 faults.append(f"bar {index}: unreadable token {token!r}")
@@ -48,10 +56,21 @@ def check_play(item):
             if rest:
                 continue
             number = midi(letter, accidental, octave)
-            if not any(number - open_note in reach for open_note in STRINGS.values()):
-                faults.append(f"bar {index}: {token} is outside position {item['position']}")
+            offsets = [number - open_note for open_note in STRINGS.values()]
+            shift = shifts.pop((index, place), None)
+            if shift:
+                if shift["position"] == position:
+                    faults.append(f"bar {index}: shift to the position the hand is in")
+                position = shift["position"]
+                if shift["finger"]:
+                    low, high = FINGERS[position][shift["finger"]]
+                    if not any(low <= offset <= high for offset in offsets):
+                        faults.append(f"bar {index}: finger {shift['finger']} does not reach {token}")
+            if not any(offset in REACH[position] for offset in offsets):
+                faults.append(f"bar {index}: {token} is outside position {position}")
         if total != bar_length:
             faults.append(f"bar {index}: {total} quarter notes, meter {item['meter']}")
+    faults += [f"shift at {where} points at no note" for where in shifts]
     return faults
 
 
@@ -91,6 +110,8 @@ def main():
             if item["stroke"] not in ("bow", "pizzicato"):
                 faults.append(f"{where}: stroke")
             faults += [f"{where}: {f}" for f in check_play(item)]
+    read = (HERE / "READING.md").read_text(encoding="utf-8")
+    faults += [f"{i}: no line in READING.md" for i in ids if f"- {i} " not in read]
     for label, values in (("id", ids), ("title", titles)):
         for value in sorted({v for v in values if values.count(v) > 1}):
             faults.append(f"repeated {label}: {value}")

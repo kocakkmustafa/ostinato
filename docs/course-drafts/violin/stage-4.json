@@ -37,7 +37,21 @@
    "play": "G3:h D4:h | A4:h E5:h | D5:h A5:h | D6:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "At the high A in bar 3 move to third position with finger 1; finger 4 plays D.",
+    "tr": "3. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç; Re'yi 4. parmak basar."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 3,
+     "note": 2,
+     "position": 3,
+     "finger": 1
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -69,10 +83,36 @@
     "en": "The guide finger stays lightly on the string.",
     "tr": "Kılavuz parmak telde hafifçe kalsın."
    },
-   "play": "A4:h B4:h | D5:h B4:h | A4:h E5:h | A4:w",
+   "play": "A4:h B4:h | D5:h B4:h | B4:h D5:h | A4:w",
    "meter": "4/4",
    "bpm": 52,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "Finger 1 is the guide: it slides from B to D and back on the A string.",
+    "tr": "Kılavuz 1. parmaktır: La telinde Si'den Re'ye kayar ve geri döner."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 2,
+     "note": 1,
+     "position": 3,
+     "finger": 1
+    },
+    {
+     "bar": 2,
+     "note": 2,
+     "position": 1,
+     "finger": 1
+    },
+    {
+     "bar": 3,
+     "note": 2,
+     "position": 3,
+     "finger": 1
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -107,7 +147,45 @@
    "play": "E4:h A4:h | F#4:h B4:h | G4:h C5:h | A4:w",
    "meter": "4/4",
    "bpm": 56,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "All on the D string: leave finger 1, 2 or 3 and arrive with finger 2, 3 or 4.",
+    "tr": "Hepsi Re telinde: 1, 2 ya da 3. parmaktan kalk, 2, 3 ya da 4. parmakla var."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 1,
+     "note": 2,
+     "position": 3,
+     "finger": 2
+    },
+    {
+     "bar": 2,
+     "note": 1,
+     "position": 1,
+     "finger": 2
+    },
+    {
+     "bar": 2,
+     "note": 2,
+     "position": 3,
+     "finger": 3
+    },
+    {
+     "bar": 3,
+     "note": 1,
+     "position": 1,
+     "finger": 3
+    },
+    {
+     "bar": 3,
+     "note": 2,
+     "position": 3,
+     "finger": 4
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -121,7 +199,7 @@
    "kind": "lesson",
    "stage": 4,
    "order": 4,
-   "skill": "shift",
+   "skill": "position",
    "programme": {
     "week": 1,
     "session": 2,
@@ -136,13 +214,18 @@
     "tr": "Boş telden tiz seslere ulaş."
    },
    "tip": {
-    "en": "Move while the open string sounds.",
-    "tr": "Boş tel çalarken elini taşı."
+    "en": "Set the next finger while the open string sounds.",
+    "tr": "Boş tel çalarken sıradaki parmağı hazırla."
    },
    "play": "E5 A5 E5 B5 | E5 C#6 E5 D6 | D6 C#6 B5 A5 | E5:w",
    "meter": "4/4",
    "bpm": 56,
-   "position": "1+3",
+   "beat": "q",
+   "position": 3,
+   "hand": {
+    "en": "The hand stays in third position: A is finger 1, B 2, C sharp 3, D 4.",
+    "tr": "El üçüncü konumda kalır: La 1. parmak, Si 2, Do diyez 3, Re 4."
+   },
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -177,6 +260,7 @@
    "play": "A3 B3 C#4 D4 | E4 F#4 G#4 A4 | B4 C#5 D5 E5 | F#5 G#5 A5:h",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -206,13 +290,27 @@
     "tr": "En üstteki Re için üçüncü konumu kullan."
    },
    "tip": {
-    "en": "Shift early on the E string, before A.",
-    "tr": "Mi telinde La'dan önce konum değiştir."
+    "en": "Change position on the E string when you reach A.",
+    "tr": "Mi telinde La sesine gelince konum değiştir."
    },
    "play": "D4 E4 F#4 G4 | A4 B4 C#5 D5 | E5 F#5 G5 A5 | B5 C#6 D6:h",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "At the high A in bar 3 move to third position with finger 1.",
+    "tr": "3. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 3,
+     "note": 4,
+     "position": 3,
+     "finger": 1
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -247,7 +345,21 @@
    "play": "D6 C#6 B5 A5 | G5 F#5 E5 D5 | C#5 B4 A4 G4 | F#4 E4 D4:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "Start in third position; at G in bar 2 come back to first position with finger 2.",
+    "tr": "Üçüncü konumda başla; 2. ölçüdeki Sol'de 2. parmakla birinci konuma dön."
+   },
+   "startPosition": 3,
+   "shifts": [
+    {
+     "bar": 2,
+     "note": 1,
+     "position": 1,
+     "finger": 2
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -282,7 +394,21 @@
    "play": "G3 B3 D4 G4 | B4 D5 G5 B5 | D6 B5 G5 D5 | B4 G4 D4 B3",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "At the high B in bar 2 go to third position with finger 2 and stay there.",
+    "tr": "2. ölçüdeki tiz Si'de 2. parmakla üçüncü konuma geç ve orada kal."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 2,
+     "note": 4,
+     "position": 3,
+     "finger": 2
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -317,6 +443,7 @@
    "play": "E4 F#4 G4 A4 | B4 C5 D#5 E5 | E5 D5 C5 B4 | A4 G4 F#4 E4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -352,6 +479,7 @@
    "play": "G3 A3 Bb3 C4 | D4 E4 F#4 G4 | G4 F4 Eb4 D4 | C4 Bb3 A3 G3",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -387,6 +515,7 @@
    "play": "A4:e A4:e E5:e E5:e A4:e A4:e E5:e E5:e | G4:e G4:e D5:e D5:e G4:h",
    "meter": "4/4",
    "bpm": 88,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -412,8 +541,8 @@
     "tr": "Teller boyunca bağlı akor"
    },
    "goal": {
-    "en": "Carry one bow across three strings.",
-    "tr": "Tek yayı üç tel boyunca taşı."
+    "en": "Carry one bow across neighbouring strings.",
+    "tr": "Tek yayı komşu teller boyunca taşı."
    },
    "tip": {
     "en": "The arm falls smoothly, string by string.",
@@ -422,6 +551,7 @@
    "play": "D4~ F#4~ A4~ D5 | E4~ G4~ B4~ E5 | F#4~ A4~ D5~ F#5 | D5:w",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -457,6 +587,7 @@
    "play": "D4:e. E4:s F#4:e. G4:s A4:h | B4:e. A4:s G4:e. F#4:s E4:h",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -492,6 +623,7 @@
    "play": "A4 A4 A4 A4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -526,6 +658,7 @@
    "play": "D5:w | D5:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 3,
    "stroke": "bow",
    "pass": {
@@ -560,6 +693,7 @@
    "play": "A4:w | B4:w | C5:w | D5:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -594,7 +728,8 @@
    "play": "D5:h D4:h | E5:h E4:h | G5:h G4:h | A5:h A4:h",
    "meter": "4/4",
    "bpm": 50,
-   "position": "1+3",
+   "beat": "q",
+   "position": 1,
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -629,6 +764,7 @@
    "play": "E4:h B4:h | F#4:h C#5:h | G4:h D5:h | A4:h E5:h",
    "meter": "4/4",
    "bpm": 50,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -661,9 +797,10 @@
     "en": "Decide the colour before you look at the signs.",
     "tr": "İşaretlere bakmadan önce rengini söyle."
    },
-   "play": "D5 F#5 E5 D5 | D5 F5 E5 D5 | B4 D5 C5 B4 | B4 D#5 C#5 B4",
+   "play": "D5 F#5 E5 D5 | D5 F5 E5 D5 | B4 D5 C#5 B4 | B4 D#5 C#5 B4",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -689,8 +826,8 @@
     "tr": "Portenin çok üstü"
    },
    "goal": {
-    "en": "Read notes on two and three added lines.",
-    "tr": "İki ve üç ek çizgili notaları oku."
+    "en": "Read notes on one and two added lines.",
+    "tr": "Bir ve iki ek çizgili notaları oku."
    },
    "tip": {
     "en": "Count lines from the A you know.",
@@ -699,7 +836,21 @@
    "play": "B5:h C#6:h | D6:h C6:h | A5:h G5:h | F#5:h D5:h",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "Start in third position; at G in bar 3 come back to first position with finger 2.",
+    "tr": "Üçüncü konumda başla; 3. ölçüdeki Sol'de 2. parmakla birinci konuma dön."
+   },
+   "startPosition": 3,
+   "shifts": [
+    {
+     "bar": 3,
+     "note": 2,
+     "position": 1,
+     "finger": 2
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -734,6 +885,7 @@
    "play": "D4:e E4:s F#4:s G4:e A4:s B4:s A4 D4 | G4:s F#4:s E4:e A4:s G4:s F#4:e D4:h",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -769,6 +921,7 @@
    "play": "E5:e D5:e C5 | B4:s C5:s D5:e B4 | C5:e A4:e E5:s D5:s C5:s B4:s | A4:h",
    "meter": "2/4",
    "bpm": 72,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -804,6 +957,7 @@
    "play": "A4 D5:e F#5 E5:e | D5 B4:e A4 F#4:e | G4:e B4:e D5:e E5:e C#5:e A4:e | D5:h.",
    "meter": "6/8",
    "bpm": 60,
+   "beat": "q.",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -839,6 +993,7 @@
    "play": "B4:h D5 C5 | B4:q. A4:e G4:h | C5:h E5 D5 | D5:w | G5:h F#5 E5 | D5:q. C5:e B4:h | A4 C5 B4 A4 | G4:w",
    "meter": "4/4",
    "bpm": 63,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -874,7 +1029,27 @@
    "play": "D5 F#5 A5 | A5:h F#5 | G5 E5 C#5 | D5:h. | E5 G5 B5 | A5:h F#5 | E5 D5 C#5 | D5:h.",
    "meter": "3/4",
    "bpm": 104,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "At bar 5 go to third position with finger 2; come back during the open E in bar 7.",
+    "tr": "5. ölçüde 2. parmakla üçüncü konuma geç; 7. ölçüdeki boş Mi çalarken geri dön."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 5,
+     "note": 1,
+     "position": 3,
+     "finger": 2
+    },
+    {
+     "bar": 7,
+     "note": 1,
+     "position": 1,
+     "finger": null
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes+rhythm",
@@ -909,7 +1084,8 @@
    "play": "A4 C5:e E5:e A5 E5 | F5:q. E5:e D5:h | E5:e D5:e C5 B4 G#4 | A4:w",
    "meter": "4/4",
    "bpm": 96,
-   "position": "1+3",
+   "beat": "q",
+   "position": 1,
    "stroke": "bow",
    "pass": {
     "by": "notes+rhythm",
@@ -944,6 +1120,7 @@
    "play": "F5:q. E5:e D5 C5 | Bb4:h D5:h | C5:e Bb4:e A4 G4 C5 | A4:h F4:h",
    "meter": "4/4",
    "bpm": 76,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -979,7 +1156,27 @@
    "play": "D5~ E5 F#5 A5 | B5:h A5:h | G5~ F#5 E5 C#5 | D5:w",
    "meter": "4/4",
    "bpm": 80,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "Slide finger 1 up to the high A in bar 1; return with finger 2 on G in bar 3.",
+    "tr": "1. ölçüde 1. parmağı tiz La'ya çıkar; 3. ölçüde Sol'de 2. parmakla geri dön."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 1,
+     "note": 4,
+     "position": 3,
+     "finger": 1
+    },
+    {
+     "bar": 3,
+     "note": 1,
+     "position": 1,
+     "finger": 2
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes+rhythm",
@@ -1014,6 +1211,7 @@
    "play": "G4:h B4:h | D5:h G5:h | E5:h C5:h | B4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1048,6 +1246,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1082,6 +1281,7 @@
    "play": "G4 B4 D5 G5 | F#5:q. E5:e D5:h | E5 C5 A4 F#4 | G4:w",
    "meter": "4/4",
    "bpm": 76,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1117,7 +1317,45 @@
    "play": "D6 D4 A5 A3 | C6 E4 B5 G3 | Bb4 F#5 C#6 Eb4 | D5:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "Only the notes D, C and C sharp above the staff are in third position.",
+    "tr": "Yalnız porte üstündeki Re, Do ve Do diyez üçüncü konumdadır."
+   },
+   "startPosition": 3,
+   "shifts": [
+    {
+     "bar": 1,
+     "note": 2,
+     "position": 1,
+     "finger": null
+    },
+    {
+     "bar": 2,
+     "note": 1,
+     "position": 3,
+     "finger": 3
+    },
+    {
+     "bar": 2,
+     "note": 2,
+     "position": 1,
+     "finger": 1
+    },
+    {
+     "bar": 3,
+     "note": 3,
+     "position": 3,
+     "finger": 3
+    },
+    {
+     "bar": 3,
+     "note": 4,
+     "position": 1,
+     "finger": 1
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "notes",
@@ -1152,7 +1390,8 @@
    "play": "A4:e B4:e C#5:e D5:e E5 A5 | G#5:e F#5:e E5:e D5:e C#5:h | D5:e F#5:e E5:e D5:e C#5 B4 | A4:w",
    "meter": "4/4",
    "bpm": 72,
-   "position": "1+3",
+   "beat": "q",
+   "position": 1,
    "stroke": "bow",
    "pass": {
     "by": "notes+rhythm",
@@ -1187,6 +1426,7 @@
    "play": "G4:q. A4:e Bb4 D5 | Eb5:h D5:h | C5~ Bb4 A4 F#4 | G4:w",
    "meter": "4/4",
    "bpm": 66,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1222,6 +1462,7 @@
    "play": "r:w",
    "meter": "4/4",
    "bpm": 60,
+   "beat": "q",
    "position": 1,
    "stroke": "bow",
    "pass": {
@@ -1256,7 +1497,27 @@
    "play": "D4 F#4 A4 D5 | F#5 A5 D6:h | C#6:e B5:e A5:e G5:e F#5:h | B4:q. C#5:e D5~ E5 | D5:w",
    "meter": "4/4",
    "bpm": 72,
+   "beat": "q",
    "position": "1+3",
+   "hand": {
+    "en": "At the high A in bar 2 use finger 1 in third position; return with finger 2 on G.",
+    "tr": "2. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç; Sol'de 2. parmakla geri dön."
+   },
+   "startPosition": 1,
+   "shifts": [
+    {
+     "bar": 2,
+     "note": 2,
+     "position": 3,
+     "finger": 1
+    },
+    {
+     "bar": 3,
+     "note": 4,
+     "position": 1,
+     "finger": 2
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "test",

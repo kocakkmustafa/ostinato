@@ -28,7 +28,7 @@ LESSONS = [
   "Keep the other fingers down as it reaches.","O uzanırken öbür parmaklar yerinde kalsın."),
  ("rhythm","t","notes+rhythm",66,"D4:q. E4:e F#4:h | G4:q. A4:e B4:h | A4:q. G4:e F#4 E4 | D4:w","Dotted quarter","Noktalı dörtlük",
   "Hold one and a half beats, then play the eighth.","Bir buçuk vuruş tut, sonra sekizliği çal.",
-  "Count one and two and; the short note is on the last and.","Bir ve iki ve diye say; kısa nota son vede."),
+  "Count one and two and; the short note is on the last and.","Bir ve iki ve diye say; kısa nota son \"ve\"de."),
  ("rhythm","p","notes+rhythm",76,"B4:q. A4:e G4 B4 | D5:h B4:h | C5:q. B4:e A4 C5 | B4:w","Slow boat","Ağır kayık",
   "Play a smooth tune built on dotted rhythm.","Noktalı ritimli akıcı bir ezgi çal.",
   "Keep the bow moving through the dot.","Nokta süresince yayı durdurma."),
