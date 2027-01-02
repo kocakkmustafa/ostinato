@@ -53,7 +53,7 @@ final class PieceLibrary {
       ],
       sources: {
         for (final MapEntry(:key, :value) in sources.entries)
-          key: PieceSource.fromJson(key, value as Map<String, dynamic>),
+          key: PieceSource.fromJson(key, value),
       },
     );
   }

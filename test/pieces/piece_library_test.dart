@@ -72,6 +72,35 @@ void main() {
     }
   });
 
+  test('a wrongly written source entry throws the same way', () {
+    const good = {'link': 'l', 'shows': 'notes', 'about': <Object?>[]};
+    PieceLibrary read(Object? entry) => PieceLibrary.fromJson(
+      courseFiles: const ['[]'],
+      sourceFile: jsonEncode({'a': entry}),
+    );
+    expect(read(good).pieces, isEmpty);
+    for (final (form, entry) in <(String, Object?)>[
+      ('a number', 1),
+      ('a text', 'x'),
+      ('a list', <Object?>[]),
+      ('nothing', null),
+      ('about as a text', {...good, 'about': 'x'}),
+      ('about as a map', {...good, 'about': <String, Object?>{}}),
+      (
+        'a number in about',
+        {
+          ...good,
+          'about': [1],
+        },
+      ),
+      ('no link', {...good}..remove('link')),
+      ('a number as link', {...good, 'link': 1}),
+      ('no shows', {...good}..remove('shows')),
+    ]) {
+      expect(() => read(entry), throwsFormatException, reason: form);
+    }
+  });
+
   test('the two lines of a piano piece and a pickup bar are kept', () {
     final piece = Piece.fromJson(
       jsonDecode(

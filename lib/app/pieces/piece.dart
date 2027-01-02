@@ -27,13 +27,23 @@ final class PieceSource {
     required this.about,
   });
 
-  factory PieceSource.fromJson(String id, Map<String, dynamic> json) =>
-      PieceSource(
-        id: id,
-        link: _text(json, 'link', id),
-        shows: _text(json, 'shows', id),
-        about: Set.unmodifiable((json['about'] as List? ?? []).cast<String>()),
-      );
+  /// Throws a [FormatException] when the entry is not a map, a text is
+  /// missing or `about` is not a list of texts.
+  factory PieceSource.fromJson(String id, Object? json) {
+    if (json is! Map<String, dynamic>) {
+      throw FormatException('$id: the source is not a map');
+    }
+    final about = json['about'] ?? const <Object?>[];
+    if (about is! List || about.any((e) => e is! String)) {
+      throw FormatException('$id: about is not a list of texts');
+    }
+    return PieceSource(
+      id: id,
+      link: _text(json, 'link', id),
+      shows: _text(json, 'shows', id),
+      about: Set.unmodifiable(about.cast<String>()),
+    );
+  }
 
   final String id;
   final String link;
