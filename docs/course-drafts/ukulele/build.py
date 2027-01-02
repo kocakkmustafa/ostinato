@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Builds stage-N.json and SENTENCES-NOT-APPROVED.md from stageN.py. Run from anywhere."""
+"""Builds stage-N.json and FOUNDER-LIST.md from stageN.py. Run from anywhere."""
 import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATUS = "NOT APPROVED"
+sys.dont_write_bytecode = True
+IMPORTANT = ("akort ale", "kulağınla", "zorlama", "acı ", "dinlen", "yorul")
 PER_STAGE, PER_WEEK = 30, 5
 OPEN = {4: 67, 3: 60, 2: 64, 1: 69}  # high-G: string -> MIDI number of the open string
 NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -130,18 +132,22 @@ def stages():
 
 
 def outputs():
-    files, seen = {}, {}
+    files, important = {}, {}
     for stage in stages():
         rows = lessons(stage)
         files["stage-%d.json" % stage] = "[\n" + ",\n".join(
             json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n"
         for r in rows:
-            for field in (r["title"], r["goal"], r["text"], r["pass"]["text"]):
-                seen.setdefault((field["tr"], field["en"]), r["id"])
-    lines = ["# Ukulele draft sentences", "",
-             "Every sentence below is **NOT APPROVED**. First lesson that uses it, Turkish, English.", ""]
-    lines += ["- %s | %s | %s" % (first, tr, en) for (tr, en), first in seen.items()]
-    files["SENTENCES-NOT-APPROVED.md"] = "\n".join(lines) + "\n"
+            for field in (r["goal"], r["text"]):
+                if any(w in field["tr"].lower() for w in IMPORTANT):
+                    important.setdefault((field["tr"], field["en"]), r["id"])
+    lines = ["# Ukulele course: the important sentences", "",
+             "All **NOT APPROVED**. Turkish | English. Nothing else in these drafts says what the app hears.", "",
+             "## How a lesson is passed (what the app hears, measures or leaves to the learner)", ""]
+    lines += ["- %s | %s" % v for v in PASS.values()]
+    lines += ["", "## Tuner, self-check and safety sentences in lessons (first lesson that uses it)", ""]
+    lines += ["- %s: %s | %s" % (first, tr, en) for (tr, en), first in important.items()]
+    files["FOUNDER-LIST.md"] = "\n".join(lines) + "\n"
     return files
 
 

@@ -1,7 +1,8 @@
 # Ukulele course drafts
 
 Drafts for a later step to turn into the course lesson format. Nothing here is packaged with the app.
-Every sentence is **NOT APPROVED**; all of them are listed in `SENTENCES-NOT-APPROVED.md`.
+Every sentence is **NOT APPROVED**; the important ones are listed in `FOUNDER-LIST.md`. `READING.md` is the
+record of the independent reading.
 
 ## Files
 
