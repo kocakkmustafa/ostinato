@@ -1,0 +1,2025 @@
+{
+ "course": "bass",
+ "approval": "NOT APPROVED",
+ "stage": {
+  "number": 0,
+  "title": {
+   "tr": "Başlangıç: sağ el ve ilk sesler",
+   "en": "Start: right hand and first notes"
+  }
+ },
+ "lessons": [
+  {
+   "id": "bass-s0-m01-01",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "Bası tut",
+    "en": "Holding the bass"
+   },
+   "goal": {
+    "tr": "Bası otururken rahatça tutmak ve dört telin adını öğrenmek.",
+    "en": "Hold the bass comfortably while sitting and learn the four string names."
+   },
+   "how": {
+    "tr": "Bası bacağına yerleştir, sapı biraz yukarı kaldır, omuzların gevşek olsun. Kalından inceye E, A, D, G tellerini söyleyerek birer kez çek.",
+    "en": "Rest the bass on your leg, angle the neck slightly up and keep your shoulders loose. Pluck E, A, D, G from thick to thin, saying each name."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0w"
+     ],
+     [
+      "A0w"
+     ],
+     [
+      "D0w"
+     ],
+     [
+      "G0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 50,
+    "target": 60
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Dört telin adını bakmadan söyleyip doğru teli çekiyorsun.",
+     "en": "You can name the four strings without looking and pluck the right one."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 1
+   }
+  },
+  {
+   "id": "bass-s0-m01-02",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "Akort",
+    "en": "Tuning"
+   },
+   "goal": {
+    "tr": "Dört boş teli akort cihazıyla doğru sese getirmek.",
+    "en": "Bring the four open strings to pitch with a tuner."
+   },
+   "how": {
+    "tr": "Akort cihazında her teli tek tek çal ve E, A, D, G görünene kadar mandalı yavaşça çevir. Hedef ses kalın ve derindir; teli bir oktav yukarı germe.",
+    "en": "Play one string at a time into the tuner and turn the peg slowly until it shows E, A, D, G. The target is low and deep; do not tighten a string an octave higher."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0w"
+     ],
+     [
+      "A0w"
+     ],
+     [
+      "D0w"
+     ],
+     [
+      "G0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 50,
+    "target": 60
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Dört telin dördü de akort cihazında doğru görünüyor.",
+     "en": "The tuner shows all four strings in tune."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 2
+   }
+  },
+  {
+   "id": "bass-s0-m01-03",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "Başparmak dayanağı",
+    "en": "Thumb anchor"
+   },
+   "goal": {
+    "tr": "Sağ başparmağı sabit tutup işaret parmağıyla ilk temiz sesi çıkarmak.",
+    "en": "Rest the right thumb and make a first clean note with the index finger."
+   },
+   "how": {
+    "tr": "Başparmağını manyetiğin üstüne koy. İşaret parmağınla teli çek; parmak bir üstteki tele yaslanarak dursun.",
+    "en": "Rest your thumb on the pickup. Pluck with the index finger and let it come to rest against the next thicker string."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0h",
+      "A0h"
+     ],
+     [
+      "A0h",
+      "A0h"
+     ],
+     [
+      "D0h",
+      "D0h"
+     ],
+     [
+      "D0h",
+      "D0h"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 55,
+    "target": 65
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "65 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 65 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 3
+   }
+  },
+  {
+   "id": "bass-s0-m01-04",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "İki parmak sırayla",
+    "en": "Two fingers in turn"
+   },
+   "goal": {
+    "tr": "İşaret ve orta parmağı sırayla kullanmak.",
+    "en": "Alternate the index and middle fingers."
+   },
+   "how": {
+    "tr": "İşaret, orta, işaret, orta diye sırayla çek. İki parmağın sesi aynı güçte olsun.",
+    "en": "Pluck index, middle, index, middle. Make both fingers sound equally strong."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 72
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 4
+   }
+  },
+  {
+   "id": "bass-s0-m01-05",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "Ses gücü",
+    "en": "Even volume"
+   },
+   "goal": {
+    "tr": "Her vuruşu aynı yükseklikte duyurmak.",
+    "en": "Make every note equally loud."
+   },
+   "how": {
+    "tr": "Sesi telden sertçe değil, amfiden al. Sekiz sesin hepsi eşit duyulana kadar yavaş çal.",
+    "en": "Let the amplifier make the volume, not a hard pluck. Play slowly until all notes sound even."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "G0q",
+      "G0q",
+      "G0q",
+      "G0q"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 5
+   }
+  },
+  {
+   "id": "bass-s0-m01-06",
+   "module": {
+    "tr": "Kurulum ve ilk ses",
+    "en": "Set-up and first sound"
+   },
+   "title": {
+    "tr": "Dört telde gezinti",
+    "en": "Across four strings"
+   },
+   "goal": {
+    "tr": "Sağ eli tel değiştirirken rahat tutmak.",
+    "en": "Keep the right hand relaxed while changing strings."
+   },
+   "how": {
+    "tr": "Her telde dört ses çal. Tel değişirken başparmak yerinde kalsın ya da nazikçe kaysın.",
+    "en": "Play four notes on each string. Keep the thumb in place, or let it slide gently, as you change strings."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "G0q",
+      "G0q",
+      "G0q",
+      "G0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 6
+   }
+  },
+  {
+   "id": "bass-s0-m02-01",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "Dörde say",
+    "en": "Count to four"
+   },
+   "goal": {
+    "tr": "Dörtlük nabzı sayarak çalmak.",
+    "en": "Play quarter notes while counting."
+   },
+   "how": {
+    "tr": "Ayağınla vur ve 1 2 3 4 diye say. Her sayıda bir ses çal.",
+    "en": "Tap your foot and count 1 2 3 4. Play one note on each count."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 7
+   }
+  },
+  {
+   "id": "bass-s0-m02-02",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "Uzun sesler",
+    "en": "Long notes"
+   },
+   "goal": {
+    "tr": "Birlik ve ikilik sesleri süresi kadar tutmak.",
+    "en": "Hold whole and half notes for their full length."
+   },
+   "how": {
+    "tr": "Birlik sesi dört, ikilik sesi iki sayı boyunca çınlat.",
+    "en": "Let a whole note ring for four counts and a half note for two."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0w"
+     ],
+     [
+      "A0h",
+      "A0h"
+     ],
+     [
+      "D0w"
+     ],
+     [
+      "D0h",
+      "D0h"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 8
+   }
+  },
+  {
+   "id": "bass-s0-m02-03",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "Sus da sayılır",
+    "en": "Rests count too"
+   },
+   "goal": {
+    "tr": "Susta teli susturup saymaya devam etmek.",
+    "en": "Mute during a rest and keep counting."
+   },
+   "how": {
+    "tr": "Sus geldiğinde parmağını tele geri koy; ses kesilsin ama sayman sürsün.",
+    "en": "On a rest, place a finger back on the string so it stops, and keep counting."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "rq",
+      "A0q",
+      "rq"
+     ],
+     [
+      "A0q",
+      "rq",
+      "A0q",
+      "rq"
+     ],
+     [
+      "D0q",
+      "rq",
+      "D0q",
+      "rq"
+     ],
+     [
+      "D0h",
+      "rh"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 9
+   }
+  },
+  {
+   "id": "bass-s0-m02-04",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "Son vuruşta sus",
+    "en": "Rest on four"
+   },
+   "goal": {
+    "tr": "Ölçü sonundaki susu temiz bırakmak.",
+    "en": "Leave a clean rest at the end of the bar."
+   },
+   "how": {
+    "tr": "Üç ses çal, dörtte sustur. Sonraki ölçüye zamanında gir.",
+    "en": "Play three notes, mute on four and enter the next bar on time."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "rq"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "rq"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "rq"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "rq"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 64,
+    "target": 80
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "80 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 80 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 10
+   }
+  },
+  {
+   "id": "bass-s0-m02-05",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "İlk sekizlikler",
+    "en": "First eighth notes"
+   },
+   "goal": {
+    "tr": "Bir vuruşa iki eşit ses sığdırmak.",
+    "en": "Fit two even notes into one beat."
+   },
+   "how": {
+    "tr": "Bir ve iki ve diye say. Parmakların sırayı hiç bozmasın.",
+    "en": "Count one and two and. Never break the finger alternation."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0q",
+      "A0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 11
+   }
+  },
+  {
+   "id": "bass-s0-m02-06",
+   "module": {
+    "tr": "Nabız ve sus",
+    "en": "Pulse and rests"
+   },
+   "title": {
+    "tr": "Nabız turu",
+    "en": "Pulse round"
+   },
+   "goal": {
+    "tr": "Birlik, ikilik, dörtlük ve sekizliği karıştırmak.",
+    "en": "Mix whole, half, quarter and eighth notes."
+   },
+   "how": {
+    "tr": "Süre değişirken sayma hızını değiştirme.",
+    "en": "Keep the count steady while note lengths change."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0w"
+     ],
+     [
+      "A0h",
+      "A0h"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "G0e",
+      "G0e",
+      "G0e",
+      "G0e",
+      "G0e",
+      "G0e",
+      "G0e",
+      "G0e"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 64,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 12
+   }
+  },
+  {
+   "id": "bass-s0-m03-01",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "Perdeye basmak",
+    "en": "Pressing a fret"
+   },
+   "goal": {
+    "tr": "Perde telinin hemen gerisine basıp temiz ses almak.",
+    "en": "Press just behind the fret wire for a clean note."
+   },
+   "how": {
+    "tr": "E telinde 1. perdeye işaret parmağınla bas. Cızırtı varsa parmağını perde teline yaklaştır; gereğinden fazla sıkma.",
+    "en": "Press the 1st fret of the E string with your index finger. If it buzzes, move closer to the fret wire; do not squeeze more than needed."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0h",
+      "E1h"
+     ],
+     [
+      "E0h",
+      "E1h"
+     ],
+     [
+      "E0h",
+      "E1h"
+     ],
+     [
+      "E1w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 55,
+    "target": 65
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "65 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 65 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 13
+   }
+  },
+  {
+   "id": "bass-s0-m03-02",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "A telinde iki ve üç",
+    "en": "Two and three on A"
+   },
+   "goal": {
+    "tr": "A telinde 2. ve 3. perdeyi bulmak.",
+    "en": "Find the 2nd and 3rd frets on the A string."
+   },
+   "how": {
+    "tr": "İşaret parmağı 2. perdede, serçe ya da yüzük parmağı 3. perdede. Elin kaymadan yalnız parmaklar hareket etsin.",
+    "en": "Index on the 2nd fret, ring or little finger on the 3rd. Move only the fingers, not the hand."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "A0q",
+      "A2q",
+      "A3h"
+     ],
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 72
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 14
+   }
+  },
+  {
+   "id": "bass-s0-m03-03",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "G ve C",
+    "en": "G and C"
+   },
+   "goal": {
+    "tr": "E telinde G, A telinde C sesini tanımak.",
+    "en": "Learn G on the E string and C on the A string."
+   },
+   "how": {
+    "tr": "3. perde E telinde G, A telinde C sesidir. Çalarken adlarını söyle.",
+    "en": "The 3rd fret is G on the E string and C on the A string. Say the names as you play."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3h",
+      "E3h"
+     ],
+     [
+      "A3h",
+      "A3h"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "G",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 15
+   }
+  },
+  {
+   "id": "bass-s0-m03-04",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "D telinde perdeler",
+    "en": "Frets on D"
+   },
+   "goal": {
+    "tr": "D telinde E ve F seslerini çalmak.",
+    "en": "Play E and F on the D string."
+   },
+   "how": {
+    "tr": "D telinde 2. perde E, 3. perde F sesidir. Boş D ile sırayla çal.",
+    "en": "The 2nd fret on D is E and the 3rd is F. Alternate them with the open D."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "D0q",
+      "D2q",
+      "D3q",
+      "D2q"
+     ],
+     [
+      "D0h",
+      "D2h"
+     ],
+     [
+      "D3q",
+      "D2q",
+      "D0h"
+     ],
+     [
+      "D0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 16
+   }
+  },
+  {
+   "id": "bass-s0-m03-05",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "G telinde perdeler",
+    "en": "Frets on G"
+   },
+   "goal": {
+    "tr": "G telinde A ve B seslerini çalmak.",
+    "en": "Play A and B on the G string."
+   },
+   "how": {
+    "tr": "G telinde 2. perde A, 4. perde B sesidir. Dördüncü perdede parmağını uzatmak yerine elini biraz kaydır.",
+    "en": "The 2nd fret on G is A and the 4th is B. Shift your hand a little instead of stretching to the 4th fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "G0q",
+      "G2q",
+      "G4q",
+      "G2q"
+     ],
+     [
+      "G0h",
+      "G2h"
+     ],
+     [
+      "G4q",
+      "G2q",
+      "G0h"
+     ],
+     [
+      "G0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 72
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 17
+   }
+  },
+  {
+   "id": "bass-s0-m03-06",
+   "module": {
+    "tr": "Sol el: ilk perdeler",
+    "en": "Left hand: first frets"
+   },
+   "title": {
+    "tr": "İlk küçük ezgi",
+    "en": "First little tune"
+   },
+   "goal": {
+    "tr": "Boş teller ve ilk perdelerle dört ölçülük bir parça çalmak.",
+    "en": "Play a four-bar piece with open strings and first frets."
+   },
+   "how": {
+    "tr": "Önce her ölçüyü ayrı çalış, sonra durmadan birleştir.",
+    "en": "Practise each bar alone, then join them without stopping."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E3q",
+      "A0q",
+      "A2q"
+     ],
+     [
+      "A3h",
+      "A2h"
+     ],
+     [
+      "D0q",
+      "D2q",
+      "D0q",
+      "A3q"
+     ],
+     [
+      "A2h",
+      "E3h"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 18
+   }
+  },
+  {
+   "id": "bass-s0-m04-01",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "Sol elle sustur",
+    "en": "Mute with the left hand"
+   },
+   "goal": {
+    "tr": "Perdeli sesi parmağı gevşeterek kesmek.",
+    "en": "Stop a fretted note by relaxing the finger."
+   },
+   "how": {
+    "tr": "Sesi çal, susta parmağını telden kaldırmadan gevşet.",
+    "en": "Play the note, then on the rest relax the finger without lifting it off the string."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "rq",
+      "A3q",
+      "rq"
+     ],
+     [
+      "A5q",
+      "rq",
+      "A5q",
+      "rq"
+     ],
+     [
+      "A3q",
+      "rq",
+      "A5q",
+      "rq"
+     ],
+     [
+      "A3h",
+      "rh"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 19
+   }
+  },
+  {
+   "id": "bass-s0-m04-02",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "Sağ elle sustur",
+    "en": "Mute with the right hand"
+   },
+   "goal": {
+    "tr": "Boş teli çeken parmakla kesmek.",
+    "en": "Stop an open string with the plucking hand."
+   },
+   "how": {
+    "tr": "Sus geldiğinde sıradaki parmağı tele dokundur.",
+    "en": "On the rest, touch the string with your next plucking finger."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "D0q",
+      "rq",
+      "D0q",
+      "rq"
+     ],
+     [
+      "A0q",
+      "rq",
+      "A0q",
+      "rq"
+     ],
+     [
+      "E0q",
+      "rq",
+      "E0q",
+      "rq"
+     ],
+     [
+      "E0h",
+      "rh"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 20
+   }
+  },
+  {
+   "id": "bass-s0-m04-03",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "Kalın telleri sustur",
+    "en": "Quiet the low strings"
+   },
+   "goal": {
+    "tr": "İnce telde çalarken kalın tellerin çınlamasını önlemek.",
+    "en": "Keep low strings silent while playing high ones."
+   },
+   "how": {
+    "tr": "G ve D telinde çalarken başparmağını alttaki kalın tele yasla.",
+    "en": "While playing the D and G strings, rest your thumb on the thicker string below."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "G0q",
+      "G2q",
+      "G0q",
+      "G2q"
+     ],
+     [
+      "D0q",
+      "D2q",
+      "D0q",
+      "D2q"
+     ],
+     [
+      "G2h",
+      "D2h"
+     ],
+     [
+      "G0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 21
+   }
+  },
+  {
+   "id": "bass-s0-m04-04",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "İnce telleri sustur",
+    "en": "Quiet the high strings"
+   },
+   "goal": {
+    "tr": "Kalın telde çalarken ince telleri sol elle kapatmak.",
+    "en": "Keep high strings silent with the left hand while playing low ones."
+   },
+   "how": {
+    "tr": "Boştaki parmaklarını D ve G tellerine hafifçe değdir.",
+    "en": "Let your spare fingers lie lightly on the D and G strings."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E1q",
+      "E0q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A2q",
+      "A0q"
+     ],
+     [
+      "E3h",
+      "A3h"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 22
+   }
+  },
+  {
+   "id": "bass-s0-m04-05",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "Kısa ve uzun",
+    "en": "Short and long"
+   },
+   "goal": {
+    "tr": "Aynı sesi bilerek kısa ya da uzun çalmak.",
+    "en": "Play the same note short or long on purpose."
+   },
+   "how": {
+    "tr": "İlk iki ölçüde her sesi hemen kes, son iki ölçüde sonuna kadar tut.",
+    "en": "Cut each note short in the first two bars and let it ring fully in the last two."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re"
+     ],
+     [
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 66,
+    "target": 84
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "84 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 84 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 23
+   }
+  },
+  {
+   "id": "bass-s0-m04-06",
+   "module": {
+    "tr": "Susturma",
+    "en": "Muting"
+   },
+   "title": {
+    "tr": "Temiz geçiş",
+    "en": "Clean changes"
+   },
+   "goal": {
+    "tr": "Tel değiştirirken önceki sesi bırakmamak.",
+    "en": "Leave no ringing note behind when changing strings."
+   },
+   "how": {
+    "tr": "Yeni sesi çalarken eskisini sustur; iki ses üst üste binmesin.",
+    "en": "Silence the old note as you play the new one so two notes never overlap."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "A0q",
+      "D0q",
+      "G0q"
+     ],
+     [
+      "G0q",
+      "D0q",
+      "A0q",
+      "E0q"
+     ],
+     [
+      "E0q",
+      "D0q",
+      "A0q",
+      "G0q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "76 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 76 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 24
+   }
+  },
+  {
+   "id": "bass-s0-m05-01",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "İki sesli yürüyüş",
+    "en": "Two-note march"
+   },
+   "goal": {
+    "tr": "E ve A seslerinde sağlam dörtlükler çalmak.",
+    "en": "Play solid quarter notes on E and A."
+   },
+   "how": {
+    "tr": "Her ölçünün ilk vuruşunu biraz belirgin çal.",
+    "en": "Lean a little on the first beat of each bar."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "E0h"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "E",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 25
+   }
+  },
+  {
+   "id": "bass-s0-m05-02",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "Üç kök",
+    "en": "Three roots"
+   },
+   "goal": {
+    "tr": "G, C ve D köklerini sırayla çalmak.",
+    "en": "Play the roots G, C and D in turn."
+   },
+   "how": {
+    "tr": "G E telinde 3. perde, C A telinde 3. perde, D A telinde 5. perde.",
+    "en": "G is the 3rd fret on E, C the 3rd fret on A and D the 5th fret on A."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 26
+   }
+  },
+  {
+   "id": "bass-s0-m05-03",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "Boş tel köprüsü",
+    "en": "Open-string bridge"
+   },
+   "goal": {
+    "tr": "El yer değiştirirken boş teli köprü olarak kullanmak.",
+    "en": "Use an open string to buy time while the hand moves."
+   },
+   "how": {
+    "tr": "Dördüncü vuruştaki boş tel çalarken sol elin sonraki perdeye gitsin.",
+    "en": "While the open string on beat four sounds, move your left hand to the next fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "A0q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "D0q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A0q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 27
+   }
+  },
+  {
+   "id": "bass-s0-m05-04",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "Üçlü vals",
+    "en": "Waltz in three"
+   },
+   "goal": {
+    "tr": "Üç vuruşlu ölçüde birinci vuruşu belli etmek.",
+    "en": "Mark the first beat in three-beat bars."
+   },
+   "how": {
+    "tr": "1 2 3 diye say; 1 güçlü, 2 ve 3 hafif olsun.",
+    "en": "Count 1 2 3 with a stronger 1 and lighter 2 and 3."
+   },
+   "play": {
+    "beatsPerBar": 3,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "E3h."
+     ]
+    ],
+    "chords": [
+     "C",
+     "G",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 28
+   }
+  },
+  {
+   "id": "bass-s0-m05-05",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "Sessiz giriş",
+    "en": "Quiet entry"
+   },
+   "goal": {
+    "tr": "Bir ölçü saydıktan sonra doğru anda girmek.",
+    "en": "Come in on time after counting a silent bar."
+   },
+   "how": {
+    "tr": "İlk ölçüde yalnız say, ikinci ölçünün birinde çal.",
+    "en": "Only count in the first bar and play on beat one of the second."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "rw"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "rw"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 66,
+    "target": 84
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "84 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 84 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 29
+   }
+  },
+  {
+   "id": "bass-s0-m05-06",
+   "module": {
+    "tr": "İlk parçalar",
+    "en": "First pieces"
+   },
+   "title": {
+    "tr": "İlk parçan",
+    "en": "Your first piece"
+   },
+   "goal": {
+    "tr": "Sekiz ölçülük bir parçayı baştan sona çalmak.",
+    "en": "Play an eight-bar piece from start to end."
+   },
+   "how": {
+    "tr": "Yanlış olursa durma; sayıyı koru ve sonraki ölçünün başında yakala.",
+    "en": "If you slip, do not stop; keep counting and rejoin at the next bar."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "A0q",
+      "A2q"
+     ],
+     [
+      "A3h",
+      "A3h"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "A0q",
+      "A2q"
+     ],
+     [
+      "A3h",
+      "rh"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "E3h",
+      "E3h"
+     ],
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 63,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-0",
+    "day": 30
+   }
+  }
+ ],
+ "test": {
+  "id": "bass-s0-test",
+  "title": {
+   "tr": "Seviye 0 testi",
+   "en": "Level 0 test"
+  },
+  "goal": {
+   "tr": "Bu seviyenin üç becerisini art arda göstermek.",
+   "en": "Show three skills of this stage in a row."
+  },
+  "pass": {
+   "tr": "Üç bölümün üçünü de geçiyorsun.",
+   "en": "You pass all three parts."
+  },
+  "parts": [
+   {
+    "title": {
+     "tr": "Dört telde i-m",
+     "en": "i-m across the strings"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E0q",
+       "E0q",
+       "A0q",
+       "A0q"
+      ],
+      [
+       "D0q",
+       "D0q",
+       "G0q",
+       "G0q"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 70,
+     "target": 70
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "70 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 70 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Sus ve susturma",
+     "en": "Rests and muting"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "A3q",
+       "rq",
+       "A3q",
+       "rq"
+      ],
+      [
+       "D0q",
+       "D0q",
+       "rh"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 66,
+     "target": 66
+    },
+    "pass": {
+     "by": "self",
+     "text": {
+      "tr": "66 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+      "en": "At 66 BPM you play it twice in a row and no string rings during the rests on playback."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "İlk perdeler",
+     "en": "First frets"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "E3q",
+       "A0q",
+       "A2q"
+      ],
+      [
+       "A3h",
+       "E3h"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 70,
+     "target": 70
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "70 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 70 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   }
+  ],
+  "programme": {
+   "name": "bass-stage-0",
+   "day": 31
+  }
+ }
+}

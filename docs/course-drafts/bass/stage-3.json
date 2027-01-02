@@ -1,0 +1,2291 @@
+{
+ "course": "bass",
+ "approval": "NOT APPROVED",
+ "stage": {
+  "number": 3,
+  "title": {
+   "tr": "Bas yürüyüşleri",
+   "en": "Bass lines"
+  }
+ },
+ "lessons": [
+  {
+   "id": "bass-s3-m01-01",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Do majör yukarı",
+    "en": "C major up"
+   },
+   "goal": {
+    "tr": "Do majör dizisini tek konumda çıkmak.",
+    "en": "Climb the C major scale in one position."
+   },
+   "how": {
+    "tr": "Orta parmak 3. perdede başlasın; her parmak kendi perdesinde kalsın.",
+    "en": "Start with the middle finger on fret 3 and keep one finger per fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A5q",
+      "D2q",
+      "D3q"
+     ],
+     [
+      "D5q",
+      "G2q",
+      "G4q",
+      "G5q"
+     ],
+     [
+      "G5q",
+      "G4q",
+      "G2q",
+      "D5q"
+     ],
+     [
+      "D3q",
+      "D2q",
+      "A5q",
+      "A3q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "G",
+     "C",
+     "F"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 1
+   }
+  },
+  {
+   "id": "bass-s3-m01-02",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Sol majör",
+    "en": "G major"
+   },
+   "goal": {
+    "tr": "Aynı parmak şeklini E telinden başlatmak.",
+    "en": "Start the same fingering from the E string."
+   },
+   "how": {
+    "tr": "Do majörün şekli bir tel aşağıda Sol majör olur.",
+    "en": "The C major shape, one string lower, gives G major."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E5q",
+      "A2q",
+      "A3q"
+     ],
+     [
+      "A5q",
+      "D2q",
+      "D4q",
+      "D5q"
+     ],
+     [
+      "D5q",
+      "D4q",
+      "D2q",
+      "A5q"
+     ],
+     [
+      "A3q",
+      "A2q",
+      "E5q",
+      "E3q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "G",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 2
+   }
+  },
+  {
+   "id": "bass-s3-m01-03",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Fa majör",
+    "en": "F major"
+   },
+   "goal": {
+    "tr": "Boş telleri kullanan bir diziyi temiz çalmak.",
+    "en": "Play a scale that uses open strings, cleanly."
+   },
+   "how": {
+    "tr": "Boş telden sonra sol el hazır beklesin; boş sesi sustur.",
+    "en": "Have the left hand ready after an open string and mute the open note."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E1q",
+      "E3q",
+      "A0q",
+      "A1q"
+     ],
+     [
+      "A3q",
+      "D0q",
+      "D2q",
+      "D3q"
+     ],
+     [
+      "D3q",
+      "D2q",
+      "D0q",
+      "A3q"
+     ],
+     [
+      "A1q",
+      "A0q",
+      "E3q",
+      "E1q"
+     ]
+    ],
+    "chords": [
+     "F",
+     "C",
+     "F",
+     "A#"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 3
+   }
+  },
+  {
+   "id": "bass-s3-m01-04",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Üçlü atlamalar",
+    "en": "Skipping in thirds"
+   },
+   "goal": {
+    "tr": "Diziyi birer atlayarak çalmak.",
+    "en": "Play the scale in broken thirds."
+   },
+   "how": {
+    "tr": "Do Mi, Re Fa diye ilerle; kulağın aralığı tanısın.",
+    "en": "Go C E, D F and so on; let your ear learn the gap."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "D2q",
+      "A5q",
+      "D3q"
+     ],
+     [
+      "D2q",
+      "D5q",
+      "D3q",
+      "G2q"
+     ],
+     [
+      "D5q",
+      "G4q",
+      "G2q",
+      "G5q"
+     ],
+     [
+      "G5h",
+      "D5h"
+     ]
+    ],
+    "chords": [
+     "C",
+     "E",
+     "G",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 4
+   }
+  },
+  {
+   "id": "bass-s3-m01-05",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Dizi ve ritim",
+    "en": "Scale with rhythm"
+   },
+   "goal": {
+    "tr": "Diziyi noktalı kalıpla çalmak.",
+    "en": "Play the scale with a dotted pattern."
+   },
+   "how": {
+    "tr": "Her iki notada uzun-kısa kalıbını koru.",
+    "en": "Keep long-short across each pair."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q.",
+      "A5e",
+      "D2q.",
+      "D3e"
+     ],
+     [
+      "D5q.",
+      "G2e",
+      "G4q.",
+      "G5e"
+     ],
+     [
+      "G5q.",
+      "G4e",
+      "G2q.",
+      "D5e"
+     ],
+     [
+      "D3q.",
+      "D2e",
+      "A5q",
+      "A3q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "G",
+     "C",
+     "F"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 5
+   }
+  },
+  {
+   "id": "bass-s3-m01-06",
+   "module": {
+    "tr": "Majör dizi",
+    "en": "Major scale"
+   },
+   "title": {
+    "tr": "Diziden yürüyüş",
+    "en": "From scale to line"
+   },
+   "goal": {
+    "tr": "Dizi seslerinden dört ölçülük bir çizgi kurmak.",
+    "en": "Build a four-bar line from scale notes."
+   },
+   "how": {
+    "tr": "Her ölçü akorun köküyle başlasın, diziyle yürüsün.",
+    "en": "Begin each bar on the chord root and walk through the scale."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A5q",
+      "D2q",
+      "D3q"
+     ],
+     [
+      "D3q",
+      "D2q",
+      "A5q",
+      "A3q"
+     ],
+     [
+      "D5q",
+      "D3q",
+      "D2q",
+      "A5q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "C",
+     "F",
+     "G",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 6
+   }
+  },
+  {
+   "id": "bass-s3-m02-01",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "La minör",
+    "en": "A minor"
+   },
+   "goal": {
+    "tr": "Doğal minör diziyi boş tellerle çalmak.",
+    "en": "Play the natural minor scale with open strings."
+   },
+   "how": {
+    "tr": "Majör diziyle farkı kulağınla dinle.",
+    "en": "Listen for how it differs from the major scale."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "D0q"
+     ],
+     [
+      "D2q",
+      "D3q",
+      "G0q",
+      "G2q"
+     ],
+     [
+      "G2q",
+      "G0q",
+      "D3q",
+      "D2q"
+     ],
+     [
+      "D0q",
+      "A3q",
+      "A2q",
+      "A0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 7
+   }
+  },
+  {
+   "id": "bass-s3-m02-02",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "Mi minör",
+    "en": "E minor"
+   },
+   "goal": {
+    "tr": "Minör şekli E telinden çalmak.",
+    "en": "Play the minor shape from the E string."
+   },
+   "how": {
+    "tr": "2. ve 3. perdeyi orta ve serçe parmakla al; elin kaymasın.",
+    "en": "Take frets 2 and 3 with middle and little finger without moving the hand."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E2q",
+      "E3q",
+      "A0q"
+     ],
+     [
+      "A2q",
+      "A3q",
+      "D0q",
+      "D2q"
+     ],
+     [
+      "D2q",
+      "D0q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "A0q",
+      "E3q",
+      "E2q",
+      "E0q"
+     ]
+    ],
+    "chords": [
+     "Em",
+     "Bm",
+     "Em",
+     "Am"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 8
+   }
+  },
+  {
+   "id": "bass-s3-m02-03",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "La minör pentatonik",
+    "en": "A minor pentatonic"
+   },
+   "goal": {
+    "tr": "Beş sesli şekli 5. perdede çalmak.",
+    "en": "Play the five-note shape at fret 5."
+   },
+   "how": {
+    "tr": "İşaret parmağı 5. perdede dursun; 7 ve 8 için yüzük ve serçe.",
+    "en": "Index stays on fret 5; ring and little finger take 7 and 8."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q",
+      "E8q",
+      "A5q",
+      "A7q"
+     ],
+     [
+      "D5q",
+      "D7q",
+      "G5q",
+      "D7q"
+     ],
+     [
+      "D5q",
+      "A7q",
+      "A5q",
+      "E8q"
+     ],
+     [
+      "E5w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "G",
+     "G",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 9
+   }
+  },
+  {
+   "id": "bass-s3-m02-04",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "Mi minör pentatonik",
+    "en": "E minor pentatonic"
+   },
+   "goal": {
+    "tr": "Boş tellerle pentatonik çalmak.",
+    "en": "Play pentatonic with open strings."
+   },
+   "how": {
+    "tr": "Her boş sesi bir sonraki ses gelirken sustur.",
+    "en": "Mute each open note as the next one arrives."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0e",
+      "E3e",
+      "A0e",
+      "A2e",
+      "D0e",
+      "D2e",
+      "A2e",
+      "D0e"
+     ],
+     [
+      "E0q",
+      "A0q",
+      "D0q",
+      "D2q"
+     ],
+     [
+      "D2e",
+      "D0e",
+      "A2e",
+      "A0e",
+      "E3e",
+      "A0e",
+      "E3q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 10
+   }
+  },
+  {
+   "id": "bass-s3-m02-05",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "Sol majör pentatonik",
+    "en": "G major pentatonic"
+   },
+   "goal": {
+    "tr": "Majör pentatoniğin parlak sesini tanımak.",
+    "en": "Hear the bright colour of major pentatonic."
+   },
+   "how": {
+    "tr": "Dizide dördüncü ve yedinci ses yoktur; bu yüzden rahat duyulur.",
+    "en": "It leaves out the fourth and seventh, which makes it easy on the ear."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E5q",
+      "A2q",
+      "A5q"
+     ],
+     [
+      "D2q",
+      "D5q",
+      "D2q",
+      "A5q"
+     ],
+     [
+      "A2q",
+      "A5q",
+      "A2q",
+      "E5q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "E",
+     "B",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 11
+   }
+  },
+  {
+   "id": "bass-s3-m02-06",
+   "module": {
+    "tr": "Minör ve pentatonik",
+    "en": "Minor and pentatonic"
+   },
+   "title": {
+    "tr": "Pentatonik çizgi",
+    "en": "Pentatonic line"
+   },
+   "goal": {
+    "tr": "Pentatonik seslerden bir eşlik kurmak.",
+    "en": "Make a backing line from pentatonic notes."
+   },
+   "how": {
+    "tr": "Az ses seç ve aynı ritmi tekrarla.",
+    "en": "Choose few notes and repeat one rhythm."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q.",
+      "E5e",
+      "E8q",
+      "A5q"
+     ],
+     [
+      "A5q.",
+      "A5e",
+      "A7q",
+      "D5q"
+     ],
+     [
+      "E5q.",
+      "E5e",
+      "E8q",
+      "A5q"
+     ],
+     [
+      "A7q",
+      "A5q",
+      "E8q",
+      "E5q"
+     ]
+    ],
+    "chords": [
+     "A",
+     "D",
+     "A",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 12
+   }
+  },
+  {
+   "id": "bass-s3-m03-01",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Majör üçlü",
+    "en": "Major triad"
+   },
+   "goal": {
+    "tr": "Kök, üçlü, beşli ve oktavı sırayla çalmak.",
+    "en": "Play root, third, fifth and octave in order."
+   },
+   "how": {
+    "tr": "Orta parmak kökte başlarsa üçlü işaret parmağına düşer.",
+    "en": "Start the root with the middle finger so the third falls under the index."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "D5q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "G5q"
+     ],
+     [
+      "A5q",
+      "D4q",
+      "D7q",
+      "G7q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 13
+   }
+  },
+  {
+   "id": "bass-s3-m03-02",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Minör üçlü",
+    "en": "Minor triad"
+   },
+   "goal": {
+    "tr": "Minör üçlünün bir perde farkını duymak.",
+    "en": "Hear the one-fret change of a minor third."
+   },
+   "how": {
+    "tr": "Üçlü bir perde geride; gerisi majörle aynı.",
+    "en": "The third sits one fret lower; the rest matches major."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E3q",
+      "A2q",
+      "D2q"
+     ],
+     [
+      "A0q",
+      "A3q",
+      "D2q",
+      "G2q"
+     ],
+     [
+      "A2q",
+      "A5q",
+      "D4q",
+      "G4q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": [
+     "Em",
+     "Am",
+     "Bm",
+     "Em"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 14
+   }
+  },
+  {
+   "id": "bass-s3-m03-03",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Majör ve minör karşılaştır",
+    "en": "Major against minor"
+   },
+   "goal": {
+    "tr": "Aynı kökte iki üçlüyü ayırt etmek.",
+    "en": "Tell the two triads apart on one root."
+   },
+   "how": {
+    "tr": "Önce majör, sonra minör çal; farkı adlandır.",
+    "en": "Play major then minor and name the difference."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A2q",
+      "A5h"
+     ],
+     [
+      "E3q",
+      "E6q",
+      "A5h"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5h"
+     ],
+     [
+      "A3q",
+      "D1q",
+      "D5h"
+     ]
+    ],
+    "chords": [
+     "G",
+     "Gm",
+     "C",
+     "Cm"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 15
+   }
+  },
+  {
+   "id": "bass-s3-m03-04",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Yedili akor sesleri",
+    "en": "Seventh chord tones"
+   },
+   "goal": {
+    "tr": "Dominant yedilinin dört sesini çalmak.",
+    "en": "Play the four notes of a dominant seventh."
+   },
+   "how": {
+    "tr": "Yedinci ses oktavın iki perde altındadır.",
+    "en": "The seventh is two frets below the octave."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "D3q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "G3q"
+     ],
+     [
+      "A5q",
+      "D4q",
+      "D7q",
+      "G5q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G7",
+     "C7",
+     "D7",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 16
+   }
+  },
+  {
+   "id": "bass-s3-m03-05",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Majör ve minör yedili",
+    "en": "Major and minor sevenths"
+   },
+   "goal": {
+    "tr": "Cmaj7 ve Dm7 akorlarının seslerini çalmak.",
+    "en": "Play the tones of Cmaj7 and Dm7."
+   },
+   "how": {
+    "tr": "Maj7 oktavın bir perde altında, minör yedili iki perde altındadır.",
+    "en": "Maj7 is one fret below the octave, the minor seventh two frets below."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "G4q"
+     ],
+     [
+      "A5q",
+      "A8q",
+      "D7q",
+      "G5q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "D4q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "Cmaj7",
+     "Dm7",
+     "Gmaj7",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 17
+   }
+  },
+  {
+   "id": "bass-s3-m03-06",
+   "module": {
+    "tr": "Akor sesleri",
+    "en": "Chord tones"
+   },
+   "title": {
+    "tr": "Üçlüyle eşlik",
+    "en": "Backing with triads"
+   },
+   "goal": {
+    "tr": "Akor seslerini bir ritim kalıbında kullanmak.",
+    "en": "Use chord tones inside a rhythm pattern."
+   },
+   "how": {
+    "tr": "Kökü vuruşta, üçlü ve beşliyi sona koy.",
+    "en": "Root on the beat, third and fifth later in the bar."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q.",
+      "E3e",
+      "A2q",
+      "A5q"
+     ],
+     [
+      "E0q.",
+      "E0e",
+      "E3q",
+      "A2q"
+     ],
+     [
+      "A3q.",
+      "A3e",
+      "D2q",
+      "D5q"
+     ],
+     [
+      "A5q.",
+      "A5e",
+      "D4q",
+      "D7q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 18
+   }
+  },
+  {
+   "id": "bass-s3-m04-01",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "Alttan yarım ses",
+    "en": "Half step from below"
+   },
+   "goal": {
+    "tr": "Hedef köke bir perde alttan girmek.",
+    "en": "Enter the target root from one fret below."
+   },
+   "how": {
+    "tr": "Yaklaşma sesi son vuruştadır; hedef bir sonraki birde.",
+    "en": "The approach note sits on beat four and the target on the next one."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A4q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "E2q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 19
+   }
+  },
+  {
+   "id": "bass-s3-m04-02",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "Üstten yarım ses",
+    "en": "Half step from above"
+   },
+   "goal": {
+    "tr": "Hedef köke bir perde üstten girmek.",
+    "en": "Enter the target root from one fret above."
+   },
+   "how": {
+    "tr": "Üstten gelişin gerilimini dinle ve hedefte bırak.",
+    "en": "Hear the tension from above and release it on the target."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "E2q"
+     ],
+     [
+      "E1q",
+      "E1q",
+      "E1q",
+      "E4q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "A4q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "C",
+     "F",
+     "G",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 20
+   }
+  },
+  {
+   "id": "bass-s3-m04-03",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "Dizi ile yaklaşma",
+    "en": "Approach by scale"
+   },
+   "goal": {
+    "tr": "Hedefe dizi sesleriyle yürümek.",
+    "en": "Walk to the target using scale notes."
+   },
+   "how": {
+    "tr": "Üçüncü ve dördüncü vuruş bir sonraki köke doğru adım adım gitsin.",
+    "en": "Let beats three and four step toward the next root."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E5q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "D0q",
+      "D2q"
+     ],
+     [
+      "D3q",
+      "D3q",
+      "D2q",
+      "D0q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "F",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 21
+   }
+  },
+  {
+   "id": "bass-s3-m04-04",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "İki yarım ses",
+    "en": "Two half steps"
+   },
+   "goal": {
+    "tr": "Hedefe iki kromatik adımla varmak.",
+    "en": "Arrive with two chromatic steps."
+   },
+   "how": {
+    "tr": "Üçüncü vuruştan başlayıp perde perde çık.",
+    "en": "Start on beat three and rise fret by fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "A1q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "E1q",
+      "E2q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "A3q",
+      "A4q"
+     ],
+     [
+      "A5w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "G",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 92 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 22
+   }
+  },
+  {
+   "id": "bass-s3-m04-05",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "Kuşatma",
+    "en": "Enclosure"
+   },
+   "goal": {
+    "tr": "Hedefi bir üstten bir alttan sarmak.",
+    "en": "Circle the target from above and below."
+   },
+   "how": {
+    "tr": "Önce üst perde, sonra alt perde, sonra hedef.",
+    "en": "Upper fret first, then lower, then the target."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3h",
+      "A4q",
+      "A2q"
+     ],
+     [
+      "A3h",
+      "D1q",
+      "A4q"
+     ],
+     [
+      "A5h",
+      "D2q",
+      "D0q"
+     ],
+     [
+      "D1w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "D#"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 23
+   }
+  },
+  {
+   "id": "bass-s3-m04-06",
+   "module": {
+    "tr": "Yaklaşma ve geçiş sesleri",
+    "en": "Approach and passing notes"
+   },
+   "title": {
+    "tr": "Yaklaşmalı eşlik",
+    "en": "Backing with approaches"
+   },
+   "goal": {
+    "tr": "Yaklaşma seslerini bir dizide kullanmak.",
+    "en": "Use approach notes through a progression."
+   },
+   "how": {
+    "tr": "Her ölçü sonunda farklı bir yaklaşma dene.",
+    "en": "Try a different approach at the end of each bar."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3q",
+      "E4q"
+     ],
+     [
+      "E0q",
+      "A2q",
+      "E0q",
+      "A4q"
+     ],
+     [
+      "A5q",
+      "D7q",
+      "A5q",
+      "E2q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "Em",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 24
+   }
+  },
+  {
+   "id": "bass-s3-m05-01",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "On iki ölçü",
+    "en": "Twelve bars"
+   },
+   "goal": {
+    "tr": "On iki ölçülük blues biçimini köklerle öğrenmek.",
+    "en": "Learn the twelve-bar form with roots."
+   },
+   "how": {
+    "tr": "Ölçüleri say: nerede D ve E geldiğini yüksek sesle söyle.",
+    "en": "Count the bars and say aloud where D and E arrive."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "D0q",
+      "D0q",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "D",
+     "D",
+     "A",
+     "A",
+     "E",
+     "D",
+     "A",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 25
+   }
+  },
+  {
+   "id": "bass-s3-m05-02",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "Blues dizisi",
+    "en": "Blues scale"
+   },
+   "goal": {
+    "tr": "Pentatoniğe eklenen mavi sesi çalmak.",
+    "en": "Play the blue note added to pentatonic."
+   },
+   "how": {
+    "tr": "6. perdedeki ses geçiş sesidir; üstünde durma.",
+    "en": "The note on fret 6 is a passing note; do not linger."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q",
+      "E8q",
+      "A5q",
+      "A6q"
+     ],
+     [
+      "A7q",
+      "D5q",
+      "D7q",
+      "D5q"
+     ],
+     [
+      "A7q",
+      "A6q",
+      "A5q",
+      "E8q"
+     ],
+     [
+      "E5w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "E",
+     "E",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 26
+   }
+  },
+  {
+   "id": "bass-s3-m05-03",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "Majör yürüyüş",
+    "en": "Walking in major"
+   },
+   "goal": {
+    "tr": "Dörtlüklerle akor seslerinden yürüyen bas kurmak.",
+    "en": "Walk in quarters using chord tones."
+   },
+   "how": {
+    "tr": "Her vuruşta bir ses; sesler eşit ve bağlı olsun.",
+    "en": "One note per beat, even and connected."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "D2q"
+     ],
+     [
+      "A5q",
+      "D4q",
+      "D7q",
+      "D4q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A2q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 120
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "120 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 120 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 27
+   }
+  },
+  {
+   "id": "bass-s3-m05-04",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "Yürüyüşte yaklaşma",
+    "en": "Walking with approaches"
+   },
+   "goal": {
+    "tr": "Dördüncü vuruşta sonraki köke yaklaşmak.",
+    "en": "Lead into the next root on beat four."
+   },
+   "how": {
+    "tr": "İlk üç ses akordan, dördüncüsü yarım ses komşudan gelsin.",
+    "en": "Three chord tones, then a half-step neighbour on four."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "D1q"
+     ],
+     [
+      "E1q",
+      "A0q",
+      "A3q",
+      "E2q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 116
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "116 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 116 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 28
+   }
+  },
+  {
+   "id": "bass-s3-m05-05",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "Blues yürüyüşü",
+    "en": "Blues walk"
+   },
+   "goal": {
+    "tr": "A blues'unda yürüyen bas çalmak.",
+    "en": "Walk through a blues in A."
+   },
+   "how": {
+    "tr": "Kök, üçlü, beşli, altılı kalıbı her akorda aynıdır.",
+    "en": "Root, third, fifth, sixth: the same shape on every chord."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "D0q",
+      "D4q",
+      "G2q",
+      "G4q"
+     ],
+     [
+      "D0q",
+      "D4q",
+      "G2q",
+      "G4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "E0q",
+      "E4q",
+      "A2q",
+      "A4q"
+     ],
+     [
+      "D0q",
+      "D4q",
+      "G2q",
+      "G4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2q",
+      "D4q"
+     ],
+     [
+      "E0q",
+      "E4q",
+      "A2q",
+      "E4q"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "D",
+     "D",
+     "A",
+     "A",
+     "E",
+     "D",
+     "A",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 116
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "116 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 116 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 29
+   }
+  },
+  {
+   "id": "bass-s3-m05-06",
+   "module": {
+    "tr": "Blues ve yürüyen bas",
+    "en": "Blues and walking bass"
+   },
+   "title": {
+    "tr": "İniş yürüyüşü",
+    "en": "Walking down"
+   },
+   "goal": {
+    "tr": "Akorlar arasında aşağı doğru yürümek.",
+    "en": "Walk downward between chords."
+   },
+   "how": {
+    "tr": "Her ses bir öncekinden aşağıda; vardığın kök sağlam olsun.",
+    "en": "Each note goes lower; land the root firmly."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "D5q",
+      "D4q",
+      "D2q",
+      "D0q"
+     ],
+     [
+      "A3q",
+      "A2q",
+      "A0q",
+      "E3q"
+     ],
+     [
+      "E1q",
+      "E3q",
+      "A0q",
+      "A2q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "F",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-3",
+    "day": 30
+   }
+  }
+ ],
+ "test": {
+  "id": "bass-s3-test",
+  "title": {
+   "tr": "Seviye 3 testi",
+   "en": "Level 3 test"
+  },
+  "goal": {
+   "tr": "Bu seviyenin üç becerisini art arda göstermek.",
+   "en": "Show three skills of this stage in a row."
+  },
+  "pass": {
+   "tr": "Üç bölümün üçünü de geçiyorsun.",
+   "en": "You pass all three parts."
+  },
+  "parts": [
+   {
+    "title": {
+     "tr": "Dizi",
+     "en": "Scale"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "A3q",
+       "A5q",
+       "D2q",
+       "D3q"
+      ],
+      [
+       "D5q",
+       "G2q",
+       "G4q",
+       "G5q"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 88,
+     "target": 88
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Akor sesleri",
+     "en": "Chord tones"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "A2q",
+       "A5q",
+       "D5q"
+      ],
+      [
+       "A0q",
+       "A3q",
+       "D2q",
+       "G2q"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 84,
+     "target": 84
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Yürüyen bas",
+     "en": "Walking"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "A2q",
+       "A5q",
+       "A4q"
+      ],
+      [
+       "A3w"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 100,
+     "target": 100
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   }
+  ],
+  "programme": {
+   "name": "bass-stage-3",
+   "day": 31
+  }
+ }
+}

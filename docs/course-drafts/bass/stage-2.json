@@ -1,0 +1,2654 @@
+{
+ "course": "bass",
+ "approval": "NOT APPROVED",
+ "stage": {
+  "number": 2,
+  "title": {
+   "tr": "Ritim kalıpları (groove)",
+   "en": "Grooves"
+  }
+ },
+ "lessons": [
+  {
+   "id": "bass-s2-m01-01",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Düz sekizlik",
+    "en": "Straight eighths"
+   },
+   "goal": {
+    "tr": "Sekiz eşit sesi yorulmadan sürdürmek.",
+    "en": "Keep eight even notes going without tiring."
+   },
+   "how": {
+    "tr": "Elin gevşek kalsın; sertleşirse dur ve dinlen.",
+    "en": "Keep the hand loose; stop and rest if it tightens."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "D",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 1
+   }
+  },
+  {
+   "id": "bass-s2-m01-02",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Vurgulu bir ve üç",
+    "en": "Accent one and three"
+   },
+   "goal": {
+    "tr": "Birinci ve üçüncü vuruşu öne çıkarmak.",
+    "en": "Bring out beats one and three."
+   },
+   "how": {
+    "tr": "Vurgulu sesleri biraz güçlü çek, ötekileri yumuşak tut.",
+    "en": "Pluck accented notes a little harder and keep the rest soft."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e"
+     ],
+     [
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e"
+     ],
+     [
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e"
+     ],
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 2
+   }
+  },
+  {
+   "id": "bass-s2-m01-03",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Kısa kısa sekizlik",
+    "en": "Clipped eighths"
+   },
+   "goal": {
+    "tr": "Sekizlikleri kısa ve aralıklı çalmak.",
+    "en": "Play short, separated eighth notes."
+   },
+   "how": {
+    "tr": "Her sesten sonra parmağını tele hemen geri koy.",
+    "en": "Put a finger back on the string right after each note."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5e",
+      "re",
+      "A5e",
+      "re",
+      "A5e",
+      "re",
+      "A5e",
+      "re"
+     ],
+     [
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re",
+      "A3e",
+      "re"
+     ],
+     [
+      "E3e",
+      "re",
+      "E3e",
+      "re",
+      "E3e",
+      "re",
+      "E3e",
+      "re"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5h"
+     ]
+    ],
+    "chords": [
+     "D",
+     "C",
+     "G",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "108 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 108 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 3
+   }
+  },
+  {
+   "id": "bass-s2-m01-04",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Son ve'de hazırlık",
+    "en": "Push the last 'and'"
+   },
+   "goal": {
+    "tr": "Son sekizlikte sonraki akora yaklaşmak.",
+    "en": "Use the last eighth to lead to the next chord."
+   },
+   "how": {
+    "tr": "Dördüncü vuruşun ve'sinde bir yarım ses alttan gel.",
+    "en": "On the 'and' of four, come from a half step below."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "A2e"
+     ],
+     [
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "A4e"
+     ],
+     [
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "E2e"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 108 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 4
+   }
+  },
+  {
+   "id": "bass-s2-m01-05",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Beşlili sürüş",
+    "en": "Drive with fifths"
+   },
+   "goal": {
+    "tr": "Sekizlik sürüşe beşli eklemek.",
+    "en": "Add the fifth to an eighth-note drive."
+   },
+   "how": {
+    "tr": "Üçüncü vuruşta beşliye çık, sonra köke dön.",
+    "en": "Go to the fifth on beat three, then return."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "A5e",
+      "A5e",
+      "E3e",
+      "E3e"
+     ],
+     [
+      "A3e",
+      "A3e",
+      "A3e",
+      "A3e",
+      "D5e",
+      "D5e",
+      "A3e",
+      "A3e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "A5e",
+      "A5e",
+      "E3e",
+      "E3e"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "A",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 5
+   }
+  },
+  {
+   "id": "bass-s2-m01-06",
+   "module": {
+    "tr": "Sekizlik sürüş",
+    "en": "Eighth-note drive"
+   },
+   "title": {
+    "tr": "Rock eşliği",
+    "en": "Rock backing"
+   },
+   "goal": {
+    "tr": "Sekiz ölçü boyunca sabit sürüş tutmak.",
+    "en": "Hold a steady drive for eight bars."
+   },
+   "how": {
+    "tr": "Davul ya da metronomla çal; ne öne kaç ne geride kal.",
+    "en": "Play with drums or a metronome; neither rush nor drag."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "E",
+     "A",
+     "D",
+     "E",
+     "E",
+     "A",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 90,
+    "target": 124
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "124 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 124 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 6
+   }
+  },
+  {
+   "id": "bass-s2-m02-01",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Noktalı dörtlük",
+    "en": "Dotted quarter"
+   },
+   "goal": {
+    "tr": "Noktalı dörtlük ve sekizliği doğru yere koymak.",
+    "en": "Place a dotted quarter and eighth correctly."
+   },
+   "how": {
+    "tr": "1 ve 2 ve diye say; ikinci ses ikinin ve'sinde gelir.",
+    "en": "Count 1 and 2 and; the second note lands on the 'and' of two."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q.",
+      "E3e",
+      "E3q.",
+      "E3e"
+     ],
+     [
+      "A3q.",
+      "A3e",
+      "A3q.",
+      "A3e"
+     ],
+     [
+      "A5q.",
+      "A5e",
+      "A5q.",
+      "A5e"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 7
+   }
+  },
+  {
+   "id": "bass-s2-m02-02",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Kalp atışı",
+    "en": "Heartbeat"
+   },
+   "goal": {
+    "tr": "Noktalı kalıbı kök ve beşliyle çalmak.",
+    "en": "Play the dotted pattern with root and fifth."
+   },
+   "how": {
+    "tr": "Uzun ses kökte, kısa ses beşlide olsun.",
+    "en": "Long note on the root, short note on the fifth."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q.",
+      "A5e",
+      "E3q.",
+      "A5e"
+     ],
+     [
+      "E0q.",
+      "A2e",
+      "E0q.",
+      "A2e"
+     ],
+     [
+      "A3q.",
+      "D5e",
+      "A3q.",
+      "D5e"
+     ],
+     [
+      "A5q.",
+      "D7e",
+      "A5h"
+     ]
+    ],
+    "chords": [
+     "G",
+     "Em",
+     "C",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 8
+   }
+  },
+  {
+   "id": "bass-s2-m02-03",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Bağlı ses",
+    "en": "Tied notes"
+   },
+   "goal": {
+    "tr": "Vuruş çizgisini aşan sesi tekrar çalmadan tutmak.",
+    "en": "Hold a note across the beat without replucking."
+   },
+   "how": {
+    "tr": "Bağ işaretli ses tek çekiştir; sayıyı sürdür.",
+    "en": "A tied note is plucked once; keep counting."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A0e",
+      "A0e~",
+      "A0q",
+      "A0q"
+     ],
+     [
+      "D0q",
+      "D0e",
+      "D0e~",
+      "D0q",
+      "D0q"
+     ],
+     [
+      "E0q",
+      "E0e",
+      "E0e~",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "D",
+     "E",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 9
+   }
+  },
+  {
+   "id": "bass-s2-m02-04",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Erken giren akor",
+    "en": "Anticipated change"
+   },
+   "goal": {
+    "tr": "Yeni akoru yarım vuruş erken çalmak.",
+    "en": "Hit the new chord half a beat early."
+   },
+   "how": {
+    "tr": "Dördüncü vuruşun ve'sinde yeni kökü çal ve birin üstüne taşı.",
+    "en": "Play the new root on the 'and' of four and let it carry over beat one."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3e",
+      "A3e~"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3e",
+      "A5e~"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5e",
+      "E3e~"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 10
+   }
+  },
+  {
+   "id": "bass-s2-m02-05",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Boşlukla senkop",
+    "en": "Syncopation with space"
+   },
+   "goal": {
+    "tr": "Vuruş arasındaki sesleri susla birlikte duyurmak.",
+    "en": "Let off-beat notes stand out against rests."
+   },
+   "how": {
+    "tr": "Önce ritmi elinle vur, sonra çal.",
+    "en": "Clap the rhythm first, then play it."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "re",
+      "A0e",
+      "rq",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "A0q",
+      "re",
+      "A0e",
+      "rq",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "D0q",
+      "re",
+      "D0e",
+      "rq",
+      "D0e",
+      "D0e"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "D",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "96 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 96 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 11
+   }
+  },
+  {
+   "id": "bass-s2-m02-06",
+   "module": {
+    "tr": "Nokta ve senkop",
+    "en": "Dots and syncopation"
+   },
+   "title": {
+    "tr": "Pop eşliği",
+    "en": "Pop backing"
+   },
+   "goal": {
+    "tr": "Noktalı ve bağlı kalıpları bir dizide kullanmak.",
+    "en": "Use dotted and tied patterns in a progression."
+   },
+   "how": {
+    "tr": "Her ölçüde aynı kalıp; yalnız kök değişir.",
+    "en": "Same pattern in every bar; only the root changes."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q.",
+      "E3e~",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "A5q.",
+      "A5e~",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "E0q.",
+      "E0e~",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A3q.",
+      "A3e~",
+      "A3q",
+      "A3q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "Em",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 108 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 12
+   }
+  },
+  {
+   "id": "bass-s2-m03-01",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "Dörde böl",
+    "en": "Split into four"
+   },
+   "goal": {
+    "tr": "Bir vuruşta dört eşit ses çalmak.",
+    "en": "Play four even notes in one beat."
+   },
+   "how": {
+    "tr": "Ta ka di mi diye say; parmak sırasını koru.",
+    "en": "Count one e and a; keep alternating."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0q",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0q"
+     ],
+     [
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0q",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0s",
+      "A0q"
+     ],
+     [
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0q",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0q"
+     ],
+     [
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0q",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0s",
+      "D0q"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "D",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 13
+   }
+  },
+  {
+   "id": "bass-s2-m03-02",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "Sekizlik artı iki",
+    "en": "Eighth and two"
+   },
+   "goal": {
+    "tr": "Bir sekizlik ve iki onaltılık kalıbını çalmak.",
+    "en": "Play an eighth followed by two sixteenths."
+   },
+   "how": {
+    "tr": "Uzun, kısa, kısa: her vuruşta aynı şekil.",
+    "en": "Long, short, short: the same shape on every beat."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s"
+     ],
+     [
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s",
+      "E3e",
+      "E3s",
+      "E3s"
+     ],
+     [
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 14
+   }
+  },
+  {
+   "id": "bass-s2-m03-03",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "İki artı sekizlik",
+    "en": "Two and an eighth"
+   },
+   "goal": {
+    "tr": "Kalıbı ters çevirmek.",
+    "en": "Turn the pattern around."
+   },
+   "how": {
+    "tr": "Kısa, kısa, uzun. Vuruşun başını vurgula.",
+    "en": "Short, short, long. Accent the start of the beat."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e"
+     ],
+     [
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e",
+      "A5s",
+      "A5s",
+      "A5e"
+     ],
+     [
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e",
+      "A3s",
+      "A3s",
+      "A3e"
+     ],
+     [
+      "A5w"
+     ]
+    ],
+    "chords": [
+     "D",
+     "D",
+     "C",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 15
+   }
+  },
+  {
+   "id": "bass-s2-m03-04",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "Oktavlı onaltılık",
+    "en": "Sixteenths with octaves"
+   },
+   "goal": {
+    "tr": "Onaltılık içinde oktava atlamak.",
+    "en": "Jump to the octave inside sixteenths."
+   },
+   "how": {
+    "tr": "Yavaş başla; tel atlarken sus kaçırma.",
+    "en": "Start slowly and do not clip notes when skipping a string."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5s",
+      "E5s",
+      "D7s",
+      "E5s",
+      "E5q",
+      "E5s",
+      "E5s",
+      "D7s",
+      "E5s",
+      "E5q"
+     ],
+     [
+      "E5s",
+      "E5s",
+      "D7s",
+      "E5s",
+      "E5q",
+      "E5s",
+      "E5s",
+      "D7s",
+      "E5s",
+      "E5q"
+     ],
+     [
+      "E3s",
+      "E3s",
+      "D5s",
+      "E3s",
+      "E3q",
+      "E3s",
+      "E3s",
+      "D5s",
+      "E3s",
+      "E3q"
+     ],
+     [
+      "E5w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "G",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 56,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 16
+   }
+  },
+  {
+   "id": "bass-s2-m03-05",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "Hayalet nota",
+    "en": "Ghost notes"
+   },
+   "goal": {
+    "tr": "Basmadan dokunarak vurmalı ses çıkarmak.",
+    "en": "Make a percussive note by touching without pressing."
+   },
+   "how": {
+    "tr": "x işaretinde sol parmaklar tele dokunur, bastırmaz.",
+    "en": "On x, the left fingers touch the string without pressing."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5e",
+      "Axe",
+      "A5e",
+      "Axe",
+      "A5e",
+      "Axe",
+      "A5e",
+      "Axe"
+     ],
+     [
+      "A3e",
+      "Axe",
+      "A3e",
+      "Axe",
+      "A3e",
+      "Axe",
+      "A3e",
+      "Axe"
+     ],
+     [
+      "E3e",
+      "Exe",
+      "E3e",
+      "Exe",
+      "E3e",
+      "Exe",
+      "E3e",
+      "Exe"
+     ],
+     [
+      "A5w"
+     ]
+    ],
+    "chords": [
+     "D",
+     "C",
+     "G",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Nota olan sesler perdeli, x olanlar boğuk tık gibi duyuluyor.",
+     "en": "Written notes ring with pitch and the x notes sound like dull clicks."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 17
+   }
+  },
+  {
+   "id": "bass-s2-m03-06",
+   "module": {
+    "tr": "Onaltılık",
+    "en": "Sixteenth notes"
+   },
+   "title": {
+    "tr": "Hafif funk",
+    "en": "Light funk"
+   },
+   "goal": {
+    "tr": "Onaltılık, sus ve hayalet notayı birleştirmek.",
+    "en": "Combine sixteenths, rests and ghost notes."
+   },
+   "how": {
+    "tr": "Az ses çal; boşluklar da ritmin parçasıdır.",
+    "en": "Play few notes; the gaps are part of the groove."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q",
+      "rs",
+      "Exs",
+      "D7e",
+      "rq",
+      "E3s",
+      "E5s",
+      "E5e"
+     ],
+     [
+      "E5q",
+      "rs",
+      "Exs",
+      "D7e",
+      "rq",
+      "E3s",
+      "E5s",
+      "E5e"
+     ],
+     [
+      "A5q",
+      "rs",
+      "Axs",
+      "G7e",
+      "rq",
+      "A3s",
+      "A5s",
+      "A5e"
+     ],
+     [
+      "E5w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "D",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 92
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "92 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 92 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 18
+   }
+  },
+  {
+   "id": "bass-s2-m04-01",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "Salınımlı sekizlik",
+    "en": "Shuffle eighths"
+   },
+   "goal": {
+    "tr": "Uzun-kısa salınımı hissetmek.",
+    "en": "Feel the long-short swing."
+   },
+   "how": {
+    "tr": "Vuruşu üçe böl, ilk iki parçayı bağla, üçüncüyü ayrı çal.",
+    "en": "Think in triplets: join the first two and play the third."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "shuffle",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e",
+      "D0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "D",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 19
+   }
+  },
+  {
+   "id": "bass-s2-m04-02",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "Shuffle kalıbı",
+    "en": "Shuffle pattern"
+   },
+   "goal": {
+    "tr": "Kök, beşli ve altılıyla salınımlı eşlik çalmak.",
+    "en": "Play a shuffle with root, fifth and sixth."
+   },
+   "how": {
+    "tr": "Her sesi iki kez çal; elin konumda kalsın.",
+    "en": "Play each note twice and keep your position."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "shuffle",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "G2e",
+      "G2e",
+      "G4e",
+      "G4e",
+      "G2e",
+      "G2e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "A2e",
+      "A2e",
+      "A4e",
+      "A4e",
+      "A2e",
+      "A2e"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "D",
+     "E",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 20
+   }
+  },
+  {
+   "id": "bass-s2-m04-03",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "Reggae geri vuruş",
+    "en": "Reggae off-beats"
+   },
+   "goal": {
+    "tr": "Birinci vuruşu boş bırakıp arkadan gelmek.",
+    "en": "Leave beat one empty and answer after it."
+   },
+   "how": {
+    "tr": "Birde say ama çalma; sesleri kalın ve yumuşak tut.",
+    "en": "Count beat one without playing; keep the tone round and soft."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "rq",
+      "A0e",
+      "A2e",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "rq",
+      "D0e",
+      "D2e",
+      "D3q",
+      "D2q"
+     ],
+     [
+      "rq",
+      "A0e",
+      "A2e",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "rq",
+      "E0e",
+      "E2e",
+      "E3q",
+      "E0q"
+     ]
+    ],
+    "chords": [
+     "Am",
+     "Dm",
+     "Am",
+     "Em"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 84
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "84 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 84 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 21
+   }
+  },
+  {
+   "id": "bass-s2-m04-04",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "İki ve dört",
+    "en": "Backbeat rests"
+   },
+   "goal": {
+    "tr": "İki ve dörtte susarak davula yer açmak.",
+    "en": "Rest on two and four to leave room for the drums."
+   },
+   "how": {
+    "tr": "Susu sağ elle sert değil, net yap.",
+    "en": "Mute cleanly with the right hand, not harshly."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3e",
+      "E3e",
+      "rq",
+      "E3e",
+      "E3e",
+      "rq"
+     ],
+     [
+      "A3e",
+      "A3e",
+      "rq",
+      "A3e",
+      "A3e",
+      "rq"
+     ],
+     [
+      "A5e",
+      "A5e",
+      "rq",
+      "A5e",
+      "A5e",
+      "rq"
+     ],
+     [
+      "E3q",
+      "rq",
+      "E3q",
+      "rq"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 112
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "112 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 112 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 22
+   }
+  },
+  {
+   "id": "bass-s2-m04-05",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "Yarım tempo",
+    "en": "Half-time feel"
+   },
+   "goal": {
+    "tr": "Yavaş hisli geniş bir kalıp çalmak.",
+    "en": "Play a broad pattern that feels half as fast."
+   },
+   "how": {
+    "tr": "Sayı aynı kalır; vurgu yalnız üçüncü vuruştadır.",
+    "en": "The count stays; only beat three is accented."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0h",
+      "rq",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "E3h",
+      "rq",
+      "E3e",
+      "E3e"
+     ],
+     [
+      "A0h",
+      "rq",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "G",
+     "A",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 92
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "92 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 92 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 23
+   }
+  },
+  {
+   "id": "bass-s2-m04-06",
+   "module": {
+    "tr": "Salınım ve geri vuruş",
+    "en": "Shuffle and off-beat"
+   },
+   "title": {
+    "tr": "Blues shuffle",
+    "en": "Blues shuffle"
+   },
+   "goal": {
+    "tr": "Salınımlı kalıbı on iki ölçülük blues dizisinde çalmak.",
+    "en": "Play the shuffle through a twelve-bar blues."
+   },
+   "how": {
+    "tr": "Ölçü sayısını kaybetme: dört A, iki D, iki A, E, D, iki A.",
+    "en": "Keep your place: four bars of A, two D, two A, E, D, two A."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "shuffle",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "G2e",
+      "G2e",
+      "G4e",
+      "G4e",
+      "G2e",
+      "G2e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "G2e",
+      "G2e",
+      "G4e",
+      "G4e",
+      "G2e",
+      "G2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "A2e",
+      "A2e",
+      "A4e",
+      "A4e",
+      "A2e",
+      "A2e"
+     ],
+     [
+      "D0e",
+      "D0e",
+      "G2e",
+      "G2e",
+      "G4e",
+      "G4e",
+      "G2e",
+      "G2e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "D2e",
+      "D2e",
+      "D4e",
+      "D4e",
+      "D2e",
+      "D2e"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "A",
+     "A",
+     "D",
+     "D",
+     "A",
+     "A",
+     "E",
+     "D",
+     "A",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 24
+   }
+  },
+  {
+   "id": "bass-s2-m05-01",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Disko oktavı",
+    "en": "Disco octaves"
+   },
+   "goal": {
+    "tr": "Alt sesi vuruşta, oktavı arada çalmak.",
+    "en": "Low note on the beat, octave in between."
+   },
+   "how": {
+    "tr": "Üst sesleri kısa tut; tempoyu artırmadan önce eşitle.",
+    "en": "Keep upper notes short and even them out before speeding up."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e"
+     ],
+     [
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e"
+     ],
+     [
+      "E1e",
+      "D3e",
+      "E1e",
+      "D3e",
+      "E1e",
+      "D3e",
+      "E1e",
+      "D3e"
+     ],
+     [
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e"
+     ]
+    ],
+    "chords": [
+     "A",
+     "G",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 90,
+    "target": 116
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "116 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 116 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 25
+   }
+  },
+  {
+   "id": "bass-s2-m05-02",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Motor ritmi",
+    "en": "Train beat"
+   },
+   "goal": {
+    "tr": "Dörtlük ve iki sekizliği birlikte sürdürmek.",
+    "en": "Keep quarter plus two eighths rolling."
+   },
+   "how": {
+    "tr": "Her iki vuruşta aynı şekli tekrarla.",
+    "en": "Repeat the same shape every two beats."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E0e",
+      "E0e",
+      "E0q",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "A0q",
+      "A0e",
+      "A0e",
+      "A0q",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E0q",
+      "E0e",
+      "E0e",
+      "E0q",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "A2q",
+      "A2e",
+      "A2e",
+      "A2q",
+      "A2e",
+      "A2e"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "E",
+     "B"
+    ]
+   },
+   "tempo": {
+    "start": 90,
+    "target": 120
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "120 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 120 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 26
+   }
+  },
+  {
+   "id": "bass-s2-m05-03",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Latin adımı",
+    "en": "Latin step"
+   },
+   "goal": {
+    "tr": "Bir buçuk, yarım, iki vuruşluk kalıbı çalmak.",
+    "en": "Play a dotted-quarter, eighth, half pattern."
+   },
+   "how": {
+    "tr": "İkinci ses beşlidir ve kısadır.",
+    "en": "The second note is the fifth and is short."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q.",
+      "D2e",
+      "D2h"
+     ],
+     [
+      "D0q.",
+      "G2e",
+      "G2h"
+     ],
+     [
+      "E0q.",
+      "A2e",
+      "A2h"
+     ],
+     [
+      "A0q.",
+      "D2e",
+      "D2h"
+     ]
+    ],
+    "chords": [
+     "Am",
+     "Dm",
+     "Em",
+     "Am"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 112 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 27
+   }
+  },
+  {
+   "id": "bass-s2-m05-04",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Ağır rock",
+    "en": "Heavy rock"
+   },
+   "goal": {
+    "tr": "Kalın seslerde güçlü ve kesik vurmak.",
+    "en": "Play firm, cut notes in the low register."
+   },
+   "how": {
+    "tr": "Güç sağ elden değil vurguyla gelsin; susları tam yap.",
+    "en": "Let accent, not force, give weight; make full rests."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0e",
+      "E0e",
+      "rq",
+      "E3e",
+      "E3e",
+      "rq"
+     ],
+     [
+      "E5q",
+      "E3q",
+      "E0h"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "rq",
+      "E3e",
+      "E3e",
+      "rq"
+     ],
+     [
+      "A0q",
+      "A0q",
+      "E0h"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "E",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "108 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 108 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 28
+   }
+  },
+  {
+   "id": "bass-s2-m05-05",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Yumuşak soul",
+    "en": "Soft soul"
+   },
+   "goal": {
+    "tr": "Akorun üçlüsüne uğrayan yumuşak bir kalıp çalmak.",
+    "en": "Play a gentle pattern touching the chord's third."
+   },
+   "how": {
+    "tr": "Bağlı gibi çal; sesleri sonuna kadar tut.",
+    "en": "Play smoothly and give each note its full length."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q.",
+      "A3e",
+      "D2q",
+      "A5q"
+     ],
+     [
+      "A0q.",
+      "A0e",
+      "A3q",
+      "D2q"
+     ],
+     [
+      "E1q.",
+      "E1e",
+      "A0q",
+      "A3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A2q",
+      "A5q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "Am",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 68,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 29
+   }
+  },
+  {
+   "id": "bass-s2-m05-06",
+   "module": {
+    "tr": "Tarzlar",
+    "en": "Styles"
+   },
+   "title": {
+    "tr": "Tarz turu",
+    "en": "Style round"
+   },
+   "goal": {
+    "tr": "Dört tarzı durmadan art arda çalmak.",
+    "en": "Play four styles back to back without stopping."
+   },
+   "how": {
+    "tr": "Her iki ölçüde tarz değişir; sayıyı taşı.",
+    "en": "The style changes every two bars; carry the count."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E0q.",
+      "E0e~",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "E0q.",
+      "E0e~",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "D0q.",
+      "G2e",
+      "G2h"
+     ],
+     [
+      "D0q.",
+      "G2e",
+      "G2h"
+     ],
+     [
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "E",
+     "E",
+     "D",
+     "D",
+     "A",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+     "en": "At 104 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-2",
+    "day": 30
+   }
+  }
+ ],
+ "test": {
+  "id": "bass-s2-test",
+  "title": {
+   "tr": "Seviye 2 testi",
+   "en": "Level 2 test"
+  },
+  "goal": {
+   "tr": "Bu seviyenin üç becerisini art arda göstermek.",
+   "en": "Show three skills of this stage in a row."
+  },
+  "pass": {
+   "tr": "Üç bölümün üçünü de geçiyorsun.",
+   "en": "You pass all three parts."
+  },
+  "parts": [
+   {
+    "title": {
+     "tr": "Sekizlik sürüş",
+     "en": "Eighth drive"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3e",
+       "E3e",
+       "E3e",
+       "E3e",
+       "E3e",
+       "E3e",
+       "E3e",
+       "E3e"
+      ],
+      [
+       "A3e",
+       "A3e",
+       "A3e",
+       "A3e",
+       "A3e",
+       "A3e",
+       "A3e",
+       "A3e"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 100,
+     "target": 100
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "100 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 100 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Senkop ve bağ",
+     "en": "Syncopation and ties"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "E3q",
+       "E3q",
+       "E3e",
+       "A3e~"
+      ],
+      [
+       "A3w"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 88,
+     "target": 88
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Salınım",
+     "en": "Shuffle"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "shuffle",
+     "bars": [
+      [
+       "A0e",
+       "A0e",
+       "D2e",
+       "D2e",
+       "D4e",
+       "D4e",
+       "D2e",
+       "D2e"
+      ],
+      [
+       "A0w"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 90,
+     "target": 90
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "90 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
+      "en": "At 90 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     }
+    }
+   }
+  ],
+  "programme": {
+   "name": "bass-stage-2",
+   "day": 31
+  }
+ }
+}
