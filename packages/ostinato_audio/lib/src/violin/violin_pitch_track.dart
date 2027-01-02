@@ -60,8 +60,8 @@ final class ViolinPitchTracker {
     }
     final size = (windowMs * sampleRate / 1000).round();
     final hop = math.max(1, (hopMs * sampleRate / 1000).round());
-    final yin = YinPitchSource(
-        minHz: minHz, maxHz: maxHz, threshold: threshold, deeperMultiple: true);
+    final yin =
+        YinPitchSource(minHz: minHz, maxHz: maxHz, threshold: threshold);
     final frames = <ViolinFrame>[];
     for (var start = 0; start + size <= samples.length; start += hop) {
       final reading = yin.analyze(samples.sublist(start, start + size),
