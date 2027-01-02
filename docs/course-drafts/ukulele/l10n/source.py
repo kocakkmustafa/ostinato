@@ -22,6 +22,8 @@ def strings():
             if f'{pair["tr"]} | {pair["en"]}' in listed:
                 out[key]["important"] = True
 
+    # The drafts carry no course title field; taken from the heading of the drafts' README.
+    add("course.title", {"tr": "Ukulele", "en": "Ukulele"})
     for n in range(5):
         for lesson in json.loads((DRAFTS / f"stage-{n}.json").read_text(encoding="utf-8")):
             for field in ("title", "goal", "text"):

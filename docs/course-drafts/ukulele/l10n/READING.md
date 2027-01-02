@@ -18,6 +18,8 @@ After the reading, Korean note lengths and seventh chords were set to the app's 
 
 The translations follow the English.
 
+- The drafts have no course title in Turkish or English; `course.title` ("Ukulele") comes from the README heading and
+  uses the app's own word in each language.
 - `uke-s1-04.text`: Turkish says G7 "wants to wait", English says it "wants to move on".
 - `uke-s1-30.text`: Turkish adds "once", English does not.
 - `uke-s3-09.text`: Turkish says to keep the finger in place in each chord, English says close by in each change.

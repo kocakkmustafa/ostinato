@@ -2,8 +2,9 @@
 
 Every text below is **NOT APPROVED** in each of the 12 language files (`ar de es-419 fr hi id it ja ko pl pt-BR zh-Hans`).
 Each is listed once, by its key and English text. A star marks the sentences that say what the app hears or
-that are about safety (`../FOUNDER-LIST.md`). The drafts have no course title of their own; the app already names the instrument.
+that are about safety (`../FOUNDER-LIST.md`). `course.title` is taken from the heading of the drafts' README; the app already names the instrument so.
 
+- `course.title`: Ukulele
 - `uke-s0-01.title`: Hold the ukulele
 - `uke-s0-01.goal`: Holds the ukulele comfortably, right hand playing, and sounds the four strings one by one.
 - `uke-s0-01.text`: Rest the body against your chest with your right forearm and support the neck lightly with your left hand. Keep your shoulders loose. Play the strings in turn with your thumb.

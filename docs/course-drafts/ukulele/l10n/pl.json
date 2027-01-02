@@ -2,6 +2,7 @@
  "approval": "NOT APPROVED",
  "locale": "pl",
  "texts": {
+  "course.title": "Ukulele",
   "uke-s0-01.title": "Jak trzymać ukulele",
   "uke-s0-01.goal": "Trzyma ukulele wygodnie, z prawą ręką w pozycji do gry, i wydobywa po kolei dźwięk z czterech strun.",
   "uke-s0-01.text": "Przytrzymaj pudło przy klatce piersiowej prawym przedramieniem, a gryf lekko podeprzyj lewą ręką. Nie spinaj ramion. Graj struny po kolei kciukiem.",
