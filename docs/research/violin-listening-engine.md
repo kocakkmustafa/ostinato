@@ -20,11 +20,11 @@ Notes (284), clean signal:
 
 | Measure | Result |
 |---|---|
-| Note read (a value in cents, nearest the named note) | 284 of 284 |
-| Reading against the named note, cents | 5th percentile -5.5, median 1.9, 95th 8.8 |
+| Note read (a value in cents, nearest the named note) | 281 of 284; 3 answered "unsteady" (the three recordings of E6 on the second string) |
+| Reading against the named note, cents | 5th percentile -5.5, median 1.9, 95th 8.7 |
 | Same recording played 20 cents higher: error of the difference | median 0.1, 95th 1.0, largest 2.1 cents |
-| One held note gives exactly one start | 251 of 284 |
-| Further starts on held notes | 52 "from silence", 4 "bow change" |
+| One held note gives exactly one start | 250 of 284 |
+| Further starts on held notes | 52 "from silence", 4 "bow change", 23 "note change" (all on the three E6 recordings above) |
 
 The second row is not an accuracy figure: nobody measured how in tune the players
 were. The third shows that a change of pitch is read to about 2 cents.
@@ -40,7 +40,13 @@ Joins **made by cutting two recorded notes together** (not played as a phrase):
 So a new stroke is recognised as a stroke in about 7 of 10 cases, and a slurred
 new note as a note change in about 95 of 100.
 
-Phone condition (120 Hz high-pass, noise 30 dB under the signal): still running when this was written.
+Phone condition (the same recordings with a 120 Hz high-pass and noise 30 dB
+under the signal): 281 of 284 read, the same 3 "unsteady"; cents 5th -5.5,
+median 1.9, 95th 8.8; shift error median 0.1, 95th 1.0, largest 2.1; exactly one
+start on 246 of 284 held notes (57 "from silence", 4 "bow change", 23 "note
+change"); new stroke and new note: bow change 129, from silence 84, note change
+38, missed 28; same note again: 139, 65, missed 77, note change 1; slur: note
+change 266, from silence 8, bow change 2, missed 3. This is a simulation, not a phone.
 
 Made-up signals (`test/violin_test.dart`): pitch within 3 cents from G3 to D6,
 vibrato read as its centre, a slide of a quarter second told from a finger change.
@@ -50,6 +56,9 @@ vibrato read as its centre, a slide of a quarter second told from a finger chang
 - **A bow change is not reliable enough to judge a learner by.** About 3 in 10
   made-up same-note strokes are missed. A very smooth real change, with no loss
   of level, cannot be heard at all.
+- On one high note and string (E6 on the second) the pitch jumps between E6 and
+  E7: no value in cents is given, and false note changes are reported. The voice
+  line's repair for such jumps is kept to that line by its own test.
 - A dip counts as a bow turning only when the sound also loses its period, or
   falls by 18 dB. Without that rule vibrato on held notes gave hundreds of false
   bow changes.
