@@ -83,7 +83,7 @@ def check_pass(lesson, stage, rules, heard, where):
     held = (rule.get("level"), rule.get("windowMs"), rule.get("onTimePercent"), rule.get("heardPercent"))
     if held != (level, window, percent, heard):
         errors.append(f"{where}: pass values {held}, the app has {(level, window, percent, heard)}")
-    numbers = {window, percent} | ({heard} if lesson["kind"] == "lesson" else set())
+    numbers = {window, percent, heard}
     for lang, value in sentence.items():
         if {int(n) for n in re.findall(r"\d+", value)} != numbers:
             errors.append(f"{where}: the {lang} pass sentence does not name {sorted(numbers)}")
