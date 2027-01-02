@@ -102,8 +102,7 @@ void main() {
       multiLine: true,
     ).allMatches(File('pubspec.yaml').readAsStringSync());
     final courses = {for (final m in packaged) m[1]!};
-    expect(courses, containsAll(['gtr', 'ear']));
-    expect(courses, isNot(contains('pno')), reason: 'piano stays closed');
+    expect(courses, {'gtr', 'ear', 'voc', 'pno'});
     for (final course in courses) {
       final withParts = Directory('content/v1/$course')
           .listSync()

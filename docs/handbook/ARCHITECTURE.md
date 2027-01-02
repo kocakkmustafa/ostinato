@@ -22,7 +22,7 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 | `first_minutes/` | "First three minutes" flow, shown once after the welcome |
 | `licenses/` | In-app licence page and generated third-party list (`licenses/ostinato_licenses.dart`) |
 | `parental_consent/` | Under-13 consent screens, controller, wait-token file (`parental_consent/consent_token_store.dart`) |
-| `piano/` | Hand observer for the piano (not opened in 2.0, `ostinatoOpenInstruments`) |
+| `piano/` | The piano course: the page of a written line with its judge, the tuning check, reading lines, the hand observer |
 | `practice/` | Practice loop, setup wizard, display preferences, camera lessons, own recording (`practice/loop/`, `practice/camera/`, `practice/own_recording/`, `practice/setup/`) |
 | `retention/` | Weekly goal card and store |
 | `screens/` | Library, course, lesson, review, onboarding and settings screens |
@@ -153,13 +153,13 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | Flag | Line | Value | What it gates |
 |---|---|---|---|
 | `ostinatoPaidFeaturesAvailable` | 6 | `true` | Subscriptions: account page, paid-access gate, membership page, purchase listener |
-| `ostinatoOpenInstruments` | 14 | `{'guitar', 'voice'}` | Which instrument courses open; the piano has no entry |
+| `ostinatoOpenInstruments` | 14 | `{'guitar', 'voice', 'piano'}` | Which instrument courses open |
 | `ostinatoEarTrainingOpen` | 21 | `true` | Ear-training course |
 | `ostinatoListenTryFixRepeatOpen` | 31 | `false` | Listen, try, fix, repeat loop in the practice result; opens only when the phone measurement passes both main cells (`docs/device-day/verdict/OST-009-VERDICT.md`), never on the computer runs |
 | `ostinatoTeenPurchasePolicy` | 39 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
 | `ostinatoProgressSyncAvailable` | 46 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
 
-The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 6, all literal `false` (the table above and `ostinatoAgeQuestionAtOpening`, `ostinatoMidiKeyboardAvailable`, `ostinatoMidiBluetoothAvailable`, `ostinatoCrashReportSenderConfigured`). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed, all literal `false`: the ones of the table above that say so, `ostinatoAgeQuestionAtOpening` and `ostinatoCrashReportSenderConfigured`. The voice course, the piano course and the keyboard by cable and over Bluetooth are open since 2026-12-31. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
 
 ## 5. Known gaps in this map
 

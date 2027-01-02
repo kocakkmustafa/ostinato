@@ -84,7 +84,7 @@ void main() {
 
   test('every way back names lessons of the course', () {
     var lists = 0;
-    for (final course in ['gtr', 'ear', 'voc']) {
+    for (final course in ['gtr', 'ear', 'voc', 'pno']) {
       final catalog = _course(course);
       for (final l in catalog.lessons) {
         final practice = l.lesson.practice;

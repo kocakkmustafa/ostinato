@@ -1,7 +1,7 @@
-// O2-092 (YENİ-24b / OST-017): the 345 course files of gtr and ear (338
-// lessons + 7 level tests) say only what the engine can do. Rules: path and
+// O2-092 (YENİ-24b / OST-017): the 745 course files of the four courses (731
+// lessons + 14 level tests) say only what the engine can do. Rules: path and
 // id, schema, a TRUE check label per lesson (measured by the microphone /
-// answered on screen / self-check), the seven tests' parts, the four
+// answered on screen / self-check), the level tests' parts, the seven
 // module-gate exceptions. Every rule is a function that returns one line per
 // violation, and a "bites" test feeds it a broken example that must fail.
 // Spec: roadmap §4.6 ("I practised", "I answered correctly" and "it measured
@@ -23,7 +23,7 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
 typedef Raw = Map<String, Object?>;
 
-const _courses = ['gtr', 'ear', 'voc'];
+const _courses = ['gtr', 'ear', 'voc', 'pno'];
 
 /// The level tests of the voice course. Their parts run on the voice screens
 /// (`VoiceTestPart`, `test/voice_parts_test.dart`), not as `sections`.
@@ -33,6 +33,10 @@ const _voiceTests = {
   'voc-s3-test',
   'voc-s4-test',
 };
+
+/// The level tests of the piano course: played on the piano page like its
+/// lessons (`test/o2_164_piano_task_test.dart`), no `sections` either.
+const _pianoTests = {'pno-s1-test', 'pno-s2-test', 'pno-s3-test'};
 
 /// The seven level tests with their own part flow (five guitar, two ear).
 const _tests = {
@@ -45,7 +49,7 @@ const _tests = {
   'ear-s2-test',
 };
 
-/// The five required gates that are not an `M!` checkpoint, each with why.
+/// The seven required gates that are not an `M!` checkpoint, each with why.
 /// `hasCheckpoint`: the unit owns an `M!` lesson that is not its gate (true)
 /// or none at all (false). Guard of the gate itself:
 /// test/module_gate_checkpoint_test.dart.
@@ -69,6 +73,14 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
   'voc-s1-m01-09': (
     reason: 'voice module 1: its only M! lesson (08) is before the warm-up',
     hasCheckpoint: true,
+  ),
+  'pno-s1-m01-08': (
+    reason: 'piano module 1: its only M! lesson (06) is before loose fingers',
+    hasCheckpoint: true,
+  ),
+  'pno-s3-m12-07': (
+    reason: 'the pedal checkpoint: notes measured, the foot is a self-check',
+    hasCheckpoint: false,
   ),
 };
 
@@ -106,6 +118,15 @@ const Map<String, int> _labelTable = {
   'voc screen->screen': 12,
   'voc camera->self': 1,
   'voc self->self': 3,
+  // The same holds for the piano page: its judge takes a connected keyboard or,
+  // for one key at a time, the microphone (`PianoTask`).
+  'pno mic->self': 112,
+  'pno mic->held': 11,
+  'pno mic->screen': 10,
+  'pno mic->flow': 5,
+  'pno screen->screen': 4,
+  'pno camera->self': 2,
+  'pno self->self': 16,
 };
 
 const _pyIds = r'''
@@ -114,7 +135,7 @@ spec = importlib.util.spec_from_file_location('cp', 'tool/count_practicable.py')
 cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 ids = []
-for c in ('gtr', 'ear', 'voc'):
+for c in ('gtr', 'ear', 'voc', 'pno'):
     for f in sorted(pathlib.Path('content/v1', c).glob('*.json')):
         d = json.loads(f.read_text('utf-8'))
         if cp.is_practicable(d):
@@ -567,8 +588,8 @@ void main() {
   };
 
   group('path and id', () {
-    const allTests = {..._tests, ..._voiceTests};
-    test('585 files: file counts equal the generated lesson counts', () {
+    const allTests = {..._tests, ..._voiceTests, ..._pianoTests};
+    test('745 files: file counts equal the generated lesson counts', () {
       final gen =
           (jsonDecode(
                     File(
@@ -581,7 +602,7 @@ void main() {
         final mine = files.keys.where((p) => p.contains('/$c/')).length;
         expect(mine, gen[c]['lessons'] + gen[c]['tests'], reason: c);
       }
-      expect(files.length, 585);
+      expect(files.length, 745);
     });
 
     test('every id equals its path, shape, markers, the level tests', () {
@@ -635,7 +656,7 @@ void main() {
   });
 
   group('schema', () {
-    test('all 585 files decode through the strict v1 rules', () {
+    test('all 745 files decode through the strict v1 rules', () {
       expect(_schemaViolations(files), isEmpty);
     });
 
@@ -656,7 +677,7 @@ void main() {
   });
 
   group('true measurement label', () {
-    test('124 of 585 are practicable; Dart and the Python port agree', () {
+    test('124 of 745 are practicable; Dart and the Python port agree', () {
       expect(practicable, hasLength(124));
       expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(124));
       expect(_labelViolations(lessons, practicable), isEmpty);
@@ -767,7 +788,7 @@ void main() {
         for (final e in files.entries)
           if (!e.key.contains('/voc/')) e.key: e.value,
       };
-      expect(here, hasLength(345));
+      expect(here, hasLength(505));
       expect(_partWordingViolations(here), isEmpty);
     });
 
@@ -1040,15 +1061,17 @@ void main() {
     );
   });
 
-  group('the five module-gate exceptions', () {
+  group('the seven module-gate exceptions', () {
     test('exactly gtr-s1-m01-08, ear-s1-m04-08, ear-s2-m05-06, ear-s2-m07-05, '
-        'voc-s1-m01-09', () {
+        'voc-s1-m01-09, pno-s1-m01-08, pno-s3-m12-07', () {
       expect(_exceptions.keys.toSet(), {
         'gtr-s1-m01-08',
         'ear-s1-m04-08',
         'ear-s2-m05-06',
         'ear-s2-m07-05',
         'voc-s1-m01-09',
+        'pno-s1-m01-08',
+        'pno-s3-m12-07',
       });
       for (final c in _courses) {
         expect(
