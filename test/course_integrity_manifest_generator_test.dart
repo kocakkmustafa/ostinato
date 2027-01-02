@@ -27,6 +27,7 @@ Future<Directory> _fixture() async {
     'content/v1/gtr/fixture.json',
     'content/v1/ear/fixture.json',
     'content/v1/voc/fixture.json',
+    'content/v1/pno/fixture.json',
   ]) {
     final file = File('${root.path}/$path');
     await file.parent.create(recursive: true);
@@ -112,8 +113,8 @@ void main() {
       final manifest = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
       expect(
         manifest['assets'],
-        hasLength(1 + 3),
-      ); // 1 kurs + gtr/ear/voc fixture
+        hasLength(1 + 4),
+      ); // 1 kurs + gtr/ear/voc/pno fixture
       for (final asset in manifest['assets'] as List) {
         final source = File('${root.path}/${asset['path']}').readAsBytesSync();
         expect(asset['byteLength'], source.length);

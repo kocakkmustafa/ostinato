@@ -1,0 +1,249 @@
+{
+ "course": "reading-theory",
+ "status": "NOT APPROVED",
+ "programme": {
+  "sessionsPerWeek": 4,
+  "minutes": [
+   10,
+   20
+  ]
+ },
+ "range": {
+  "low": "E2",
+  "high": "C6"
+ },
+ "pitchSpelling": "sounding pitch as spelled; the key signature decides what is printed",
+ "labels": {
+  "m2": {
+   "en": "minor second",
+   "tr": "küçük ikili"
+  },
+  "M2": {
+   "en": "major second",
+   "tr": "büyük ikili"
+  },
+  "m3": {
+   "en": "minor third",
+   "tr": "küçük üçlü"
+  },
+  "M3": {
+   "en": "major third",
+   "tr": "büyük üçlü"
+  },
+  "P4": {
+   "en": "perfect fourth",
+   "tr": "tam dörtlü"
+  },
+  "A4": {
+   "en": "augmented fourth",
+   "tr": "artık dörtlü"
+  },
+  "d5": {
+   "en": "diminished fifth",
+   "tr": "eksik beşli"
+  },
+  "P5": {
+   "en": "perfect fifth",
+   "tr": "tam beşli"
+  },
+  "m6": {
+   "en": "minor sixth",
+   "tr": "küçük altılı"
+  },
+  "M6": {
+   "en": "major sixth",
+   "tr": "büyük altılı"
+  },
+  "m7": {
+   "en": "minor seventh",
+   "tr": "küçük yedili"
+  },
+  "M7": {
+   "en": "major seventh",
+   "tr": "büyük yedili"
+  },
+  "P8": {
+   "en": "octave",
+   "tr": "sekizli (oktav)"
+  },
+  "maj": {
+   "en": "major",
+   "tr": "majör"
+  },
+  "min": {
+   "en": "minor",
+   "tr": "minör"
+  },
+  "dim": {
+   "en": "diminished",
+   "tr": "eksik"
+  },
+  "aug": {
+   "en": "augmented",
+   "tr": "artık"
+  },
+  "maj7": {
+   "en": "major seventh chord",
+   "tr": "majör yedili akor"
+  },
+  "dom7": {
+   "en": "dominant seventh chord",
+   "tr": "dominant yedili akor"
+  },
+  "min7": {
+   "en": "minor seventh chord",
+   "tr": "minör yedili akor"
+  },
+  "hdim7": {
+   "en": "half-diminished chord",
+   "tr": "yarı eksik yedili akor"
+  },
+  "dim7": {
+   "en": "diminished seventh chord",
+   "tr": "eksik yedili akor"
+  }
+ },
+ "noteNamesTr": {
+  "C": "do",
+  "D": "re",
+  "E": "mi",
+  "F": "fa",
+  "G": "sol",
+  "A": "la",
+  "B": "si"
+ },
+ "stages": [
+  {
+   "stage": 0,
+   "title": {
+    "en": "First steps",
+    "tr": "İlk adımlar"
+   },
+   "file": "stage-0.json",
+   "lessons": [
+    "rt-s0-01",
+    "rt-s0-02",
+    "rt-s0-03",
+    "rt-s0-04",
+    "rt-s0-05",
+    "rt-s0-06",
+    "rt-s0-test"
+   ]
+  },
+  {
+   "stage": 1,
+   "title": {
+    "en": "Basics",
+    "tr": "Temeller"
+   },
+   "file": "stage-1.json",
+   "lessons": [
+    "rt-s1-01",
+    "rt-s1-02",
+    "rt-s1-03",
+    "rt-s1-04",
+    "rt-s1-05",
+    "rt-s1-06",
+    "rt-s1-07",
+    "rt-s1-08",
+    "rt-s1-09",
+    "rt-s1-10",
+    "rt-s1-11",
+    "rt-s1-12",
+    "rt-s1-13",
+    "rt-s1-14",
+    "rt-s1-15",
+    "rt-s1-16",
+    "rt-s1-17",
+    "rt-s1-18",
+    "rt-s1-test"
+   ]
+  },
+  {
+   "stage": 2,
+   "title": {
+    "en": "Scales and keys",
+    "tr": "Diziler ve tonlar"
+   },
+   "file": "stage-2.json",
+   "lessons": [
+    "rt-s2-01",
+    "rt-s2-02",
+    "rt-s2-03",
+    "rt-s2-04",
+    "rt-s2-05",
+    "rt-s2-06",
+    "rt-s2-07",
+    "rt-s2-08",
+    "rt-s2-09",
+    "rt-s2-10",
+    "rt-s2-11",
+    "rt-s2-12",
+    "rt-s2-13",
+    "rt-s2-14",
+    "rt-s2-15",
+    "rt-s2-16",
+    "rt-s2-17",
+    "rt-s2-18",
+    "rt-s2-test"
+   ]
+  },
+  {
+   "stage": 3,
+   "title": {
+    "en": "Intervals and chords",
+    "tr": "Aralıklar ve akorlar"
+   },
+   "file": "stage-3.json",
+   "lessons": [
+    "rt-s3-01",
+    "rt-s3-02",
+    "rt-s3-03",
+    "rt-s3-04",
+    "rt-s3-05",
+    "rt-s3-06",
+    "rt-s3-07",
+    "rt-s3-08",
+    "rt-s3-09",
+    "rt-s3-10",
+    "rt-s3-11",
+    "rt-s3-12",
+    "rt-s3-13",
+    "rt-s3-14",
+    "rt-s3-15",
+    "rt-s3-16",
+    "rt-s3-17",
+    "rt-s3-18",
+    "rt-s3-test"
+   ]
+  },
+  {
+   "stage": 4,
+   "title": {
+    "en": "Harmony and form",
+    "tr": "Armoni ve biçim"
+   },
+   "file": "stage-4.json",
+   "lessons": [
+    "rt-s4-01",
+    "rt-s4-02",
+    "rt-s4-03",
+    "rt-s4-04",
+    "rt-s4-05",
+    "rt-s4-06",
+    "rt-s4-07",
+    "rt-s4-08",
+    "rt-s4-09",
+    "rt-s4-10",
+    "rt-s4-11",
+    "rt-s4-12",
+    "rt-s4-13",
+    "rt-s4-14",
+    "rt-s4-15",
+    "rt-s4-16",
+    "rt-s4-17",
+    "rt-s4-test"
+   ]
+  }
+ ]
+}

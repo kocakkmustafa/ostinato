@@ -2,12 +2,13 @@
 // product). The code that still handles "an instrument whose course is not
 // open" (the stage "other practice" layer, the closed-instrument route guard) stays in `lib/` for 2.x and must stay TESTED
 // (coverage). This helper builds a TEST-ONLY repository: the real
-// `library.json` plus two minimal `voice` and `piano` entries (a one- or
-// two-lesson "Foundations" course each; no measurement or reference data).
+// `library.json` plus three minimal `voice`, `piano` and `violin` entries (a one-
+// or two-lesson "Foundations" course each; no measurement or reference data).
 //
 // How: `ContentRepository.load()` reads `rootBundle`; for the duration of that
 // one call the `flutter/assets` channel answers `library.json` with the
-// fixture (and every other key from the real file on disk), then the channel
+// fixture, the posture contract with one more entry (no course, no contract in
+// the real file: the violin borrows the guitar's; and every other key from the real file on disk), then the channel
 // and the bundle cache are restored. Nothing under `lib/` or `assets/` changes.
 import 'dart:convert';
 import 'dart:io';
@@ -17,11 +18,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 
 const String _libraryKey = 'assets/content/library.json';
+const String _contractKey = 'assets/config/posture-contract.json';
 
-/// Of the two added entries the one whose course is closed in the release. The
-/// voice course is open (O2-158), but as a course of lessons with its own way
-/// in, not as an entry of `library.json`.
-const List<String> closedInstrumentFixtureIds = <String>['piano'];
+/// Of the three added entries the one whose course is closed in the release: an
+/// instrument this app has no course for. The voice and piano courses are open
+/// (O2-158, O2-164), but as courses of lessons with their own way in, not as
+/// entries of `library.json`.
+const List<String> closedInstrumentFixtureIds = <String>['violin'];
 
 Map<String, dynamic> _closedEntry(
   String id,
@@ -138,6 +141,23 @@ Future<ContentRepository> loadRepoWithClosedInstruments() async {
           },
         ],
       ),
+    )
+    ..add(
+      _closedEntry(
+        'violin',
+        'Violin',
+        gap: 'Test fixture, violin: nothing about a violin is judged here.',
+        starter: 'violin.foundations.posture',
+        lessons: <Map<String, dynamic>>[
+          <String, dynamic>{
+            'id': 'violin.foundations.posture',
+            'displayName': 'How you hold the violin',
+            'techniques': <String>[],
+            'focus': 'posture',
+            'minutes': 5,
+          },
+        ],
+      ),
     );
   return _loadWithLibrary(lib);
 }
@@ -159,25 +179,33 @@ Future<ContentRepository> loadRepoWithGuitarStarter(String lessonId) async {
 }
 
 Future<ContentRepository> _loadWithLibrary(Map<String, dynamic> lib) async {
-  final Uint8List fixture = Uint8List.fromList(utf8.encode(jsonEncode(lib)));
+  final contract =
+      jsonDecode(File(_contractKey).readAsStringSync()) as Map<String, dynamic>;
+  final fixtures = {
+    _libraryKey: utf8.encode(jsonEncode(lib)),
+    _contractKey: utf8.encode(
+      jsonEncode({
+        for (final id in closedInstrumentFixtureIds) id: contract['guitar'],
+        ...contract,
+      }),
+    ),
+  };
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMessageHandler('flutter/assets', (ByteData? message) async {
     final String key = Uri.decodeFull(
       utf8.decode(message!.buffer.asUint8List()),
     );
-    final Uint8List bytes = key == _libraryKey
-        ? fixture
-        : File(key).readAsBytesSync();
+    final Uint8List bytes = fixtures[key] ?? File(key).readAsBytesSync();
     return ByteData.sublistView(bytes);
   });
   rootBundle.evict(_libraryKey);
-  rootBundle.evict('assets/config/posture-contract.json');
+  rootBundle.evict(_contractKey);
   try {
     return await ContentRepository.load();
   } finally {
     messenger.setMockMessageHandler('flutter/assets', null);
     rootBundle.evict(_libraryKey);
-    rootBundle.evict('assets/config/posture-contract.json');
+    rootBundle.evict(_contractKey);
   }
 }

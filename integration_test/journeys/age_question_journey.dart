@@ -7,9 +7,8 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import '../support/journey.dart';
 
-/// The age question at the opening (O2-173) against the made-up account server.
-/// The switch is on for these journeys only; the shipped app has it off, which
-/// the first journey walks through. Made-up address and ages only.
+/// The age question at the opening (O2-173) against the made-up account server,
+/// as the app ships it. Made-up address and ages only.
 const _email = 'age-fixture@example.invalid';
 const _password = 'made-up-password';
 
@@ -58,22 +57,20 @@ Future<void> _answer(Journey j, int year) async {
 }
 
 void ageQuestionJourneys() {
-  journey('age question as shipped: an opening asks nothing', (j) async {
-    expect(ostinatoAgeQuestionAtOpening, isFalse);
+  journey('age question as shipped: nobody signed in is not asked', (j) async {
+    expect(ostinatoAgeQuestionAtOpening, isTrue);
     j.server.ageDeclarations = <Object>[];
     await j.start(welcomed: true, keepSession: true);
-    await _signIn(j);
-    expect(_notNow, findsNothing);
     await _openAgain(j);
     expect(_page, findsNothing);
-    await j.picture('age-0-switch-off');
+    await j.picture('age-0-signed-out');
   });
 
   journey('age question: asked at the opening until an age is stated', (
     j,
   ) async {
     j.server.ageDeclarations = <Object>[];
-    await j.start(welcomed: true, ageQuestion: true, keepSession: true);
+    await j.start(welcomed: true, keepSession: true);
     await _signIn(j);
 
     await _openAgain(j);
@@ -120,7 +117,7 @@ void ageQuestionJourneys() {
     j,
   ) async {
     j.server.ageDeclarations = <Object>[];
-    await j.start(welcomed: true, ageQuestion: true, keepSession: true);
+    await j.start(welcomed: true, keepSession: true);
     await _signIn(j);
     await _openAgain(j);
     await j.until(_question, 'the opening asks for the age');

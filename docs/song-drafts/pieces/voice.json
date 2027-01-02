@@ -1,0 +1,319 @@
+[
+ {
+  "id": "voice-1-own1",
+  "course": "voice",
+  "level": 1,
+  "kind": "own",
+  "title": "Morning Hum",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 66,
+  "notes": "C4:h D4:h | E4:w | E4:h D4:h | C4:w | D4:q E4:q F4:q E4:q | D4:w | E4:h D4:h | C4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-1-own2",
+  "course": "voice",
+  "level": 1,
+  "kind": "own",
+  "title": "Warm Tea",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 72,
+  "notes": "E4:h. | G4:h E4:q | F4:h D4:q | E4:h. | C4:q D4:q E4:q | G4:h F4:q | E4:q D4:q D4:q | C4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-1-clair",
+  "course": "voice",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Au clair de la lune",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q C4:q C4:q D4:q | E4:h D4:h | C4:q E4:q D4:q D4:q | C4:w | C4:q C4:q C4:q D4:q | E4:h D4:h | C4:q E4:q D4:q D4:q | C4:w",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-07",
+   "from": "degrees",
+   "tonic": "C4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1820; the print followed is from 1886",
+   "whyFree": "unknown composer; tune in print by 1820, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-07, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "rondes-1886"
+   ],
+   "firstPrint": 1820
+  }
+ },
+ {
+  "id": "voice-1-frere",
+  "course": "voice",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Frère Jacques",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q D4:q E4:q C4:q | C4:q D4:q E4:q C4:q | E4:q F4:q G4:h | E4:q F4:q G4:h | G4:e A4:e G4:e F4:e E4:q C4:q | G4:e A4:e G4:e F4:e E4:q C4:q | C4:q G3:q C4:h | C4:q G3:q C4:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-06",
+   "from": "degrees",
+   "tonic": "C4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1811; the print followed is from 1870, edited by J.-B. Weckerlin (died 1910)",
+   "whyFree": "unknown composer; tune in print by 1811, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-06, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "weckerlin-1870"
+   ],
+   "firstPrint": 1811
+  }
+ },
+ {
+  "id": "voice-1-vousdirai",
+  "course": "voice",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Ah! vous dirai-je, maman",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q C4:q G4:q G4:q | A4:q A4:q G4:h | F4:q F4:q E4:q E4:q | D4:q D4:q C4:h | G4:q G4:q F4:q F4:q | E4:q E4:q D4:h | G4:q G4:q F4:q F4:q | E4:q E4:q D4:h | C4:q C4:q G4:q G4:q | A4:q A4:q G4:h | F4:q F4:q E4:q E4:q | D4:q D4:q C4:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-07",
+   "from": "degrees",
+   "tonic": "C4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1761; the print followed is from 1811",
+   "whyFree": "unknown composer; tune in print by 1761, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-07, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "caveau-1811"
+   ],
+   "firstPrint": 1761
+  }
+ },
+ {
+  "id": "voice-2-own1",
+  "course": "voice",
+  "level": 2,
+  "kind": "own",
+  "title": "Open Door",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q E4:q G4:h | A4:q G4:q E4:h | F4:q D4:q G4:q F4:q | E4:w | G4:q A4:q G4:q E4:q | F4:h A4:h | G4:q E4:q D4:q D4:q | C4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-2-own2",
+  "course": "voice",
+  "level": 2,
+  "kind": "own",
+  "title": "Quiet Street",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 76,
+  "notes": "D4:q F#4:q A4:q | B4:h A4:q | G4:q E4:q G4:q | F#4:h. | A4:q F#4:q D4:q | E4:h G4:q | F#4:q E4:q C#4:q | D4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-2-ode",
+  "course": "voice",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | F#4:q. E4:e E4:h | F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | E4:q. D4:e D4:h | E4:q E4:q F#4:q D4:q | E4:q F#4:e G4:e F#4:q D4:q | E4:q F#4:e G4:e F#4:q E4:q | D4:q E4:q A3:h | F#4:q F#4:q G4:q A4:q | A4:q G4:q F#4:q E4:q | D4:q D4:q E4:q F#4:q | E4:q. D4:e D4:h",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-08",
+   "from": "degrees",
+   "tonic": "D4"
+  },
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "voice-3-own1",
+  "course": "voice",
+  "level": 3,
+  "kind": "own",
+  "title": "Across the Field",
+  "titleStatus": "NOT APPROVED",
+  "meter": "6/8",
+  "tempo": 56,
+  "notes": "C4:q F4:e A4:q. | G4:e A4:e Bb4:e A4:q. | C5:q A4:e F4:q D4:e | E4:e F4:e G4:e C4:q. | F4:q A4:e C5:q. | D5:e C5:e Bb4:e A4:q. | G4:e Bb4:e A4:e G4:q E4:e | F4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-3-own2",
+  "course": "voice",
+  "level": 3,
+  "kind": "own",
+  "title": "Late Train",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 84,
+  "notes": "A3:q C4:e D4:e E4:h | G4:q E4:e D4:e C4:h | F4:q. E4:e D4:q B3:q | E4:w | A4:q G4:e E4:e C5:h | B4:q A4:e G4:e E4:h | F4:q D4:q C4:q B3:q | A3:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-3-sakura",
+  "course": "voice",
+  "level": 3,
+  "kind": "public-domain",
+  "title": "Sakura Sakura",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 66,
+  "notes": "F4:q F4:q G4:h | F4:q F4:q G4:h | F4:q G4:q Ab4:q G4:q | F4:q G4:e F4:e Db4:h | C4:q Ab3:q C4:q Db4:q | C4:q C4:e Ab3:e G3:h | F4:q G4:q Ab4:q G4:q | F4:q G4:e F4:e Db4:h | C4:q Ab3:q C4:q Db4:q | C4:q C4:e Ab3:e G3:h | F4:q F4:q G4:h | F4:q F4:q G4:h | qr C4:q Db4:h | G4:e F4:e Db4:q C4:h",
+  "derivedFrom": {
+   "lesson": "voc-s4-m19-17",
+   "from": "degrees",
+   "tonic": "F4"
+  },
+  "proof": {
+   "composer": "Traditional (Japanese)",
+   "composerDied": "unknown",
+   "date": "printed 1888; Isawa (Izawa) Shuji, named with the collection, died in 1917. Words are not used",
+   "whyFree": "unknown composer; tune in print by 1888, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s4-m19-17, written from scale degrees with the first degree on F4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "koto-1888",
+    "y-sakura",
+    "y-isawa"
+   ],
+   "firstPrint": 1888
+  }
+ },
+ {
+  "id": "voice-4-own1",
+  "course": "voice",
+  "level": 4,
+  "kind": "own",
+  "title": "Wide Water",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 72,
+  "notes": "D4:q G4:q B4:q | A4:q F#4:e E4:e D4:q | G4:q D5:h | C5:e B4:e A4:h | B4:q E5:q D5:q | C5:q A4:e F#4:e D4:q | G4:e A4:e B4:e C5:e A4:q | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-4-own2",
+  "course": "voice",
+  "level": 4,
+  "kind": "own",
+  "title": "Summer Hill",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 92,
+  "notes": "E4:e G#4:e B4:q E5:h | D#5:e C#5:e B4:q G#4:h | A4:e C#5:e E5:q D#5:q B4:q | C#5:h qr B4:q | E5:q. D#5:e C#5:q A4:q | B4:q G#4:e E4:e F#4:h | A4:q F#4:e D#4:e B3:q F#4:q | E4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "voice-4-wiegenlied",
+  "course": "voice",
+  "level": 4,
+  "kind": "public-domain",
+  "title": "Wiegenlied, Op. 49 No. 4",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 66,
+  "notes": "qr qr F#4:e F#4:e | A4:q. F#4:e F#4:q | A4:q qr F#4:e A4:e | D5:q C#5:q. B4:e | B4:q A4:q E4:e F#4:e | G4:q E4:q E4:e F#4:e | G4:q qr E4:e G4:e | C#5:e B4:e A4:q C#5:q | D5:q qr D4:e D4:e | D5:h B4:e G4:e | A4:h F#4:e D4:e | G4:q A4:q B4:q | A4:h D4:e D4:e | D5:h B4:e G4:e | A4:h F#4:e D4:e | G4:q F#4:q E4:q | D4:h qr",
+  "derivedFrom": {
+   "lesson": "voc-s4-m19-06",
+   "from": "degrees",
+   "tonic": "D4"
+  },
+  "proof": {
+   "composer": "Johannes Brahms",
+   "composerDied": 1897,
+   "date": "1868. Words are not used",
+   "whyFree": "Brahms died in 1897, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s4-m19-06, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "brahms-op49",
+    "y-brahms"
+   ]
+  },
+  "pickup": true
+ }
+]

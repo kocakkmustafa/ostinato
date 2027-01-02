@@ -8,7 +8,7 @@ Aby otworzyć Ustawienia, dotknij „Gotowość” na ekranie głównym, a potem
 
 ## 1. Czym jest Ostinato i które instrumenty i kursy są otwarte?
 
-Ostinato to aplikacja do ćwiczenia muzyki od Yula Lab. Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W śpiewie potrafi zmierzyć tylko niektóre dźwięki; gdy nie potrafi, ekran o tym informuje, a dźwięk zaznaczasz samodzielnie. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu i kurs śpiewu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik. Kurs fortepianu nie jest w tej wersji otwarty. Strona każdego kursu pokazuje, ile ma on lekcji.
+Ostinato to aplikacja do ćwiczenia muzyki od Yula Lab. Mikrofon słucha dźwięków, które grasz lub śpiewasz, i rytmów, które klaszczesz, a aplikacja pokazuje, co usłyszała. W śpiewie potrafi zmierzyć tylko niektóre dźwięki; gdy nie potrafi, ekran o tym informuje, a dźwięk zaznaczasz samodzielnie. W tej wersji otwarte są kurs gitary, kurs kształcenia słuchu, kurs śpiewu i kurs fortepianu. Zadania ze śpiewaniem i mruczeniem w kursie śpiewu są dla osób, które mają co najmniej 18 lat. Lekcje tego kursu z czytaniem, słuchaniem, rytmem i quizami są dla osób w każdym wieku. Otwarty jest też stroik. Strona każdego kursu pokazuje, ile ma on lekcji.
 
 ## 2. Czy Ostinato jest w App Store i Google Play?
 
@@ -16,7 +16,7 @@ Ostinato jest oferowane w App Store. Strona sklepu na Twoim telefonie pokazuje, 
 
 ## 4. Co jest bezpłatne, a co wymaga członkostwa?
 
-Poziom 1 kursu gitary, kursu kształcenia słuchu i kursu śpiewu jest bezpłatny. Dalsze poziomy wymagają członkostwa. Stroik jest bezpłatny. Z bezpłatnych lekcji i stroika możesz korzystać bez konta. Konto jest potrzebne, aby rozpocząć lub przywrócić członkostwo. Członkostwo jest powiązane z Twoim kontem, więc działa na każdym urządzeniu, na którym się zalogujesz.
+Poziom 1 kursu gitary, kursu kształcenia słuchu, kursu śpiewu i kursu fortepianu jest bezpłatny. Dalsze poziomy wymagają członkostwa. Stroik jest bezpłatny. Z bezpłatnych lekcji i stroika możesz korzystać bez konta. Konto jest potrzebne, aby rozpocząć lub przywrócić członkostwo. Członkostwo jest powiązane z Twoim kontem, więc działa na każdym urządzeniu, na którym się zalogujesz.
 
 ## 5. Jak przywrócić zakup?
 
@@ -86,7 +86,7 @@ Aplikacja przechowuje wyniki lekcji, serię i cel tygodniowy w plikach na tym ur
 
 Na nowym telefonie albo po usunięciu i ponownym zainstalowaniu aplikacji Twoje postępy nie wracają same. Nie testowaliśmy przenoszenia postępów za pomocą kopii zapasowej telefonu. Członkostwo jest powiązane z Twoim kontem: zaloguj się i w razie potrzeby przywróć zakupy.
 
-Za pomocą „Skopiuj postępy” w Ustawieniach możesz skopiować wyniki lekcji, samokontrole i części testów jako tekst (JSON). Kopia nie zawiera serii ani celu tygodniowego. Ta wersja nie może wczytać kopii z powrotem do aplikacji. „Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie, podsumowania z kamery z lekcji o siedzeniu oraz wygodną wysokość dźwięku, wysokość mowy, skalę głosu i odpowiedź na pytanie o wiek zapisane dla kursu śpiewu. Jeśli śpiewanie jest teraz zamknięte, na przykład z powodu odpoczynku, zresetowanie nie otworzy go wcześniej. Seria i cel tygodniowy zostają. Zresetowania nie można cofnąć.
+Za pomocą „Skopiuj postępy” w Ustawieniach możesz skopiować wyniki lekcji, samokontrole i części testów jako tekst (JSON). Kopia nie zawiera serii ani celu tygodniowego. Ta wersja nie może wczytać kopii z powrotem do aplikacji. „Zresetuj postępy” w Ustawieniach usuwa z tego urządzenia postępy w lekcjach, samokontrole, zaliczone części testów, słabe punkty z kształcenia słuchu, takt czekający na ponowne zagranie, podsumowania z kamery z lekcji o siedzeniu oraz wygodną wysokość dźwięku, wysokość mowy, skalę głosu i odpowiedź na pytanie o wiek zapisane dla kursu śpiewu. Usuwany jest też zmierzony strój Twojego fortepianu. Jeśli śpiewanie jest teraz zamknięte, na przykład z powodu odpoczynku, zresetowanie nie otworzy go wcześniej. Seria i cel tygodniowy zostają. Zresetowania nie można cofnąć.
 
 Bez konta możesz otworzyć aplikację i ćwiczyć bezpłatne lekcje offline. Jeśli konto jest zalogowane, aplikacja otwiera się też offline, o ile w ciągu ostatnich siedmiu dni udało jej się sprawdzić Twoje konto na tym telefonie. Później przy uruchamianiu potrzebuje połączenia, a bez niego proponuje „Spróbuj ponownie” i „Kontynuuj jako gość”. Kontynuowanie jako gość wylogowuje Cię na tym telefonie. Postępy z tamtego konta zostają na telefonie i otworzą się ponownie, gdy się zalogujesz. Jeśli połączenie zniknie, gdy aplikacja jest otwarta, Twoja lekcja trwa dalej, a konto pozostaje zalogowane. Płatne lekcje też mogą przez jakiś czas pozostać otwarte. Nie licz na płatne lekcje offline. Jeśli „Kontynuuj jako gość” za pierwszym razem nic nie zrobi, dotknij jeszcze raz. Logowanie, przywracanie zakupu i usuwanie konta wymagają połączenia.
 
