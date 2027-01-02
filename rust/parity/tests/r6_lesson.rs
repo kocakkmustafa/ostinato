@@ -237,6 +237,18 @@ fn lesson_json(l: &V1Lesson) -> Value {
         l.repertoire.as_ref().map(|v| json!(v)),
     );
     put(&mut out, "legacy", l.legacy.as_ref().map(|v| json!(v)));
+    if let Some(p) = &l.programme {
+        let mut place = json!({
+            "stage": p.stage, "week": p.week, "session": p.session, "sessionsPerWeek": p.sessions_per_week,
+        });
+        put(
+            &mut place,
+            "sessionMinutes",
+            p.session_minutes.map(|(a, b)| json!([a, b])),
+        );
+        put(&mut place, "block", p.block.as_ref().map(|v| json!(v)));
+        out["practice"]["programme"] = place;
+    }
     out
 }
 

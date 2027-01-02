@@ -226,6 +226,21 @@ pub struct Practice {
     pub line: Option<KeyLine>,
 }
 
+/// Dersin haftalık programdaki yeri (Dart `V1Programme`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Programme {
+    pub stage: i64,
+    pub week: i64,
+    pub session: i64,
+    pub sessions_per_week: i64,
+    /// Bir çalışmanın en kısa ve en uzun süresi.
+    pub session_minutes: Option<(i64, i64)>,
+    pub block: Option<String>,
+}
+
+/// İlk dört kurstan sonra kayıtlı altı kurs (Dart `ostinatoNewCourses`).
+const NEW_COURSES: [&str; 6] = ["uke", "bas", "vln", "flt", "rhy", "rth"];
+
 /// Sık yanlış ve çözümü.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommonError {
@@ -254,6 +269,8 @@ pub struct V1Lesson {
     pub legacy: Option<String>,
     pub minutes: i64,
     pub expert_pending: bool,
+    /// `practice.programme`: yalnız yeni kursların derslerinde vardır.
+    pub programme: Option<Programme>,
 }
 
 const LESSON_KEYS: [&str; 14] = [
@@ -403,11 +420,11 @@ fn has(values: &[String], code: &str) -> bool {
     values.iter().any(|v| v == code)
 }
 
-/// `^(gtr|voc|pno|ear)-s([1-4])-(?:m\d{2}[ab]?-\d{2}|test(?:-[ab])?)$`: ders kodu ve seviye.
+/// Dart `V1Lesson.idPattern`: ders kodu ve seviye.
 #[must_use]
 pub fn parse_id(id: &str) -> Option<(&str, i64)> {
     let (course, rest) = id.split_once("-s")?;
-    if !["gtr", "voc", "pno", "ear"].contains(&course) {
+    if !NEW_COURSES.contains(&course) && !["gtr", "voc", "pno", "ear"].contains(&course) {
         return None;
     }
     let (level, rest) = rest.split_once('-')?;
@@ -676,6 +693,49 @@ fn hands(value: Option<&Json>) -> Read<Hands> {
     Ok(hands)
 }
 
+fn read_programme(value: &Json) -> Read<Programme> {
+    let m = Fields::read(
+        Some(value),
+        &["stage", "week", "session", "sessionsPerWeek"],
+        &["sessionMinutes", "block"],
+    )?;
+    let Some(stage) = m.int("stage", 0..=4) else {
+        return fail("programme.stage must be 0–4");
+    };
+    let Some(week) = m.int("week", 1..=52) else {
+        return fail("programme.week must be 1–52");
+    };
+    let Some(per) = m.int("sessionsPerWeek", 1..=7) else {
+        return fail("programme.sessionsPerWeek must be 1–7");
+    };
+    let Some(session) = m.int("session", 1..=per) else {
+        return fail("programme.session must fit the week");
+    };
+    let session_minutes = match m.get("sessionMinutes") {
+        None => None,
+        Some(span) => match span
+            .as_list()
+            .map(|l| l.iter().map(Json::as_int).collect::<Vec<_>>())
+        {
+            Some(v) => match v[..] {
+                [Some(low), Some(high)] if low >= 1 && high >= low && high <= 90 => {
+                    Some((low, high))
+                }
+                _ => return fail("programme.sessionMinutes: two numbers"),
+            },
+            None => return fail("programme.sessionMinutes: two numbers"),
+        },
+    };
+    Ok(Programme {
+        stage,
+        week,
+        session,
+        sessions_per_week: per,
+        session_minutes,
+        block: m.optional("block", string)?,
+    })
+}
+
 fn practice(value: Option<&Json>) -> Read<Practice> {
     let m = Fields::read(
         value,
@@ -821,7 +881,37 @@ impl V1Lesson {
         let Some((course, level)) = parse_id(&id) else {
             return fail(format!("Invalid v1 lesson id {id}"));
         };
-        let practice = practice(m.get("practice"))?;
+        // Yeni kurs program yerini `practice` içinde taşır; ortak zarf onu olduğu gibi geçirir.
+        let added = NEW_COURSES.contains(&course);
+        let mut programme = None;
+        let practice = if added {
+            let Some(raw) = m.get("practice") else {
+                return fail(format!("{id}: a lesson of this course needs a programme"));
+            };
+            let Some((_, place)) = raw
+                .as_object()
+                .and_then(|o| o.iter().find(|(k, _)| k == "programme"))
+            else {
+                return fail(format!("{id}: a lesson of this course needs a programme"));
+            };
+            let place = read_programme(place)?;
+            // Giriş aşamasının kendi seviyesi yoktur: 1. seviyenin `m00` modülü.
+            let entry = id.get(3..).is_some_and(|r| r.starts_with("-s1-m00-"));
+            if place.stage != if entry { 0 } else { level } {
+                return fail(format!("{id}: programme.stage differs from the id"));
+            }
+            programme = Some(place);
+            let rest = raw
+                .as_object()
+                .unwrap_or_default()
+                .iter()
+                .filter(|(k, _)| k != "programme")
+                .cloned()
+                .collect();
+            practice(Some(&Json::Object(rest)))?
+        } else {
+            practice(m.get("practice"))?
+        };
         let name = string(m.get("fallback"))?;
         let fallback = Fallback::ALL
             .into_iter()
@@ -831,8 +921,9 @@ impl V1Lesson {
             return fail(format!("{id}: fallback does not follow measurement"));
         }
         let explanation = list(m.get("explanation"), text)?;
-        if !(3..=6).contains(&explanation.len()) {
-            return fail(format!("{id}: explanation needs 3–6 points"));
+        let fewest = if added { 1 } else { 3 };
+        if !(fewest..=6).contains(&explanation.len()) {
+            return fail(format!("{id}: explanation needs {fewest}–6 points"));
         }
         let safety = list(m.get("safety"), string)?;
         if !has(&safety, "Ç") || !all_known(&safety, &SAFETY_CODES) {
@@ -846,7 +937,7 @@ impl V1Lesson {
             return fail(format!("{id}: commonErrors list"));
         }
         let common_errors = list(m.get("commonErrors"), common_error)?;
-        if !(1..=3).contains(&common_errors.len()) {
+        if common_errors.is_empty() && !added || common_errors.len() > 3 {
             return fail(format!("{id}: commonErrors needs 1–3 entries"));
         }
         let prerequisites = list(m.get("prerequisites"), string)?;
@@ -896,6 +987,7 @@ impl V1Lesson {
             legacy: m.optional("legacy", string)?,
             minutes,
             expert_pending,
+            programme,
             id,
         })
     }

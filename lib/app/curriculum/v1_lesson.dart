@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:motion_content/motion_content.dart'
     show MotionLessonEnvelope, MusicLessonExtension;
 
+import '../course/new_courses.dart';
 import '../guitar_journey.dart' show GuitarText;
 
 /// One v1 lesson body (contract: docs/v1-curriculum/00-ders-format-sozlesmesi.md
@@ -33,6 +34,7 @@ final class V1Lesson {
     required this.legacy,
     required this.minutes,
     required this.expertPending,
+    required this.programme,
   });
 
   final String id;
@@ -72,6 +74,10 @@ final class V1Lesson {
   final String? repertoire;
   final String? legacy;
   final int minutes;
+
+  /// Where the lesson stands in the practice programme (`practice.programme`):
+  /// every lesson of a [ostinatoNewCourses] course has one, no other does.
+  final V1Programme? programme;
 
   /// Pass thresholds are defaults until a music teacher signs them off.
   final bool expertPending;
@@ -178,11 +184,13 @@ final class V1Lesson {
       legacy: legacy,
       minutes: minutes,
       expertPending: expertPending,
+      programme: programme,
     );
   }
 
   static final RegExp idPattern = RegExp(
-    r'^(gtr|voc|pno|ear)-s([1-4])-(?:m\d{2}[ab]?-\d{2}|test(?:-[ab])?)$',
+    r'^(gtr|voc|pno|ear|uke|bas|vln|flt|rhy|rth)'
+    r'-s([1-4])-(?:m\d{2}[ab]?-\d{2}|test(?:-[ab])?)$',
   );
   static const Set<String> safetyCodes = {
     'Ç', 'G1', 'G2', 'G3', 'V1', 'V2', 'V3', 'V4', 'V5', 'P1', 'P2', 'E1', //
@@ -229,14 +237,35 @@ final class V1Lesson {
     final id = _string(m['id']);
     final match = idPattern.firstMatch(id);
     if (match == null) throw FormatException('Invalid v1 lesson id $id');
-    final practice = V1Practice.fromJson(m['practice']);
+    // A new course keeps its programme place inside `practice`, which the
+    // shared envelope carries as it is.
+    final added = ostinatoNewCourses.containsKey(match.group(1));
+    var body = m['practice'];
+    V1Programme? programme;
+    if (added) {
+      if (body is! Map || !body.containsKey('programme')) {
+        throw FormatException('$id: a lesson of this course needs a programme');
+      }
+      programme = V1Programme.fromJson(body['programme']);
+      body = <String, dynamic>{...body.cast<String, dynamic>()}
+        ..remove('programme');
+    }
+    // The entry stage has no level of its own: module `m00` of level 1.
+    final level = int.parse(match.group(2)!);
+    if (programme != null &&
+        programme.stage != (id.startsWith('-s1-m00-', 3) ? 0 : level)) {
+      throw FormatException('$id: programme.stage differs from the id');
+    }
+    final practice = V1Practice.fromJson(body);
     final fallback = V1Fallback.values.byName(_string(m['fallback']));
     if (fallback != V1Fallback.forMeasurement(practice.measurement)) {
       throw FormatException('$id: fallback does not follow measurement');
     }
+    // The drafts of the new courses have shorter pages.
     final explanation = _texts(m['explanation']);
-    if (explanation.length < 3 || explanation.length > 6) {
-      throw FormatException('$id: explanation needs 3–6 points');
+    final fewest = added ? 1 : 3;
+    if (explanation.length < fewest || explanation.length > 6) {
+      throw FormatException('$id: explanation needs $fewest–6 points');
     }
     final safety = _strings(m['safety']);
     if (!safety.contains('Ç') || !safetyCodes.containsAll(safety)) {
@@ -252,7 +281,7 @@ final class V1Lesson {
     final errors = rawErrors
         .map(V1CommonError.fromJson)
         .toList(growable: false);
-    if (errors.isEmpty || errors.length > 3) {
+    if (errors.isEmpty && !added || errors.length > 3) {
       throw FormatException('$id: commonErrors needs 1–3 entries');
     }
     final prerequisites = _strings(m['prerequisites']);
@@ -286,7 +315,7 @@ final class V1Lesson {
     return V1Lesson._(
       id: id,
       course: match.group(1)!,
-      level: int.parse(match.group(2)!),
+      level: level,
       title: _text(m['title']),
       goal: _text(m['goal']),
       explanation: explanation,
@@ -302,6 +331,7 @@ final class V1Lesson {
       legacy: m['legacy'] == null ? null : _string(m['legacy']),
       minutes: minutes,
       expertPending: expertPending,
+      programme: programme,
     );
   }
 }
@@ -522,6 +552,74 @@ final class V1Practice {
       tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
       pass: V1Pass.fromJson(m['pass']),
       drill: drill,
+    );
+  }
+}
+
+/// A lesson's place in the weekly practice programme; its length is
+/// [V1Lesson.minutes].
+final class V1Programme {
+  const V1Programme({
+    required this.stage,
+    required this.week,
+    required this.session,
+    required this.sessionsPerWeek,
+    this.sessionMinutes,
+    this.block,
+  });
+
+  /// 0 to 4. Stage 0 is written as module `m00` of level 1, the others as
+  /// their level.
+  final int stage;
+
+  /// Week of the stage, and session of the week, both from 1.
+  final int week, session;
+  final int sessionsPerWeek;
+
+  /// Shortest and longest length of one session, when the course says it.
+  final (int, int)? sessionMinutes;
+
+  /// The part of the session (warm-up, technique, piece…), when named.
+  final String? block;
+
+  factory V1Programme.fromJson(Object? json) {
+    final m = _object(
+      json,
+      {'stage', 'week', 'session', 'sessionsPerWeek'},
+      optional: {'sessionMinutes', 'block'},
+    );
+    final stage = m['stage'];
+    if (stage is! int || stage < 0 || stage > 4) {
+      throw const FormatException('programme.stage must be 0–4');
+    }
+    final week = m['week'], session = m['session'], per = m['sessionsPerWeek'];
+    if (week is! int || week < 1 || week > 52) {
+      throw const FormatException('programme.week must be 1–52');
+    }
+    if (per is! int || per < 1 || per > 7) {
+      throw const FormatException('programme.sessionsPerWeek must be 1–7');
+    }
+    if (session is! int || session < 1 || session > per) {
+      throw const FormatException('programme.session must fit the week');
+    }
+    (int, int)? minutes;
+    if (m['sessionMinutes'] case final span?) {
+      if (span case [
+        final int low,
+        final int high,
+      ] when low >= 1 && high >= low && high <= 90) {
+        minutes = (low, high);
+      } else {
+        throw const FormatException('programme.sessionMinutes: two numbers');
+      }
+    }
+    return V1Programme(
+      stage: stage,
+      week: week,
+      session: session,
+      sessionsPerWeek: per,
+      sessionMinutes: minutes,
+      block: m['block'] == null ? null : _string(m['block']),
     );
   }
 }

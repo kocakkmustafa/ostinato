@@ -123,6 +123,16 @@ Json lessonJson(V1Lesson l) {
           'task': _text(w.task),
           'goal': ?_text(w.goal),
         },
+      if (l.programme case final p?)
+        'programme': {
+          'stage': p.stage,
+          'week': p.week,
+          'session': p.session,
+          'sessionsPerWeek': p.sessionsPerWeek,
+          if (p.sessionMinutes case (final low, final high))
+            'sessionMinutes': [low, high],
+          'block': ?p.block,
+        },
     },
     'fallback': l.fallback.name,
     'safety': l.safety,

@@ -18,6 +18,12 @@ const Map<String, Set<String>> ostinatoV1FreeStages = {
   // "Level 1 of each course is free" (V1HomeCopy.welcomeNote).
   if (ostinatoVoiceAvailable) 'voc': {'s1'},
   if (ostinatoPianoAvailable) 'pno': {'s1'},
+  if (ostinatoUkuleleAvailable) 'uke': {'s1'},
+  if (ostinatoBassAvailable) 'bas': {'s1'},
+  if (ostinatoViolinAvailable) 'vln': {'s1'},
+  if (ostinatoFluteAvailable) 'flt': {'s1'},
+  if (ostinatoRhythmAvailable) 'rhy': {'s1'},
+  if (ostinatoReadingTheoryAvailable) 'rth': {'s1'},
 };
 
 final RegExp _v1LessonId = RegExp(r'^([a-z]+)-(s\d+)-');

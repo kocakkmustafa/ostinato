@@ -26,7 +26,23 @@ const Set<String> ostinatoOpenInstruments = {
 const List<String> ostinatoOpenedCourses = [
   if (ostinatoVoiceAvailable) 'voc',
   if (ostinatoPianoAvailable) 'pno',
+  if (ostinatoUkuleleAvailable) 'uke',
+  if (ostinatoBassAvailable) 'bas',
+  if (ostinatoViolinAvailable) 'vln',
+  if (ostinatoFluteAvailable) 'flt',
+  if (ostinatoRhythmAvailable) 'rhy',
+  if (ostinatoReadingTheoryAvailable) 'rth',
 ];
+
+/// The six courses registered ahead of their lessons
+/// (`course/new_courses.dart`), all closed: no home card, nothing packaged,
+/// nothing counted. Opening one: `docs/openings/README.md`.
+const bool ostinatoUkuleleAvailable = false;
+const bool ostinatoBassAvailable = false;
+const bool ostinatoViolinAvailable = false;
+const bool ostinatoFluteAvailable = false;
+const bool ostinatoRhythmAvailable = false;
+const bool ostinatoReadingTheoryAvailable = false;
 
 /// Founder decision 2026-11-03 ("first microphone measurement, then open"):
 /// the v1 ear training course (48 lessons + 2 level tests; `tool/count_lessons.py`) opens once its drills,
