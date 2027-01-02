@@ -110,10 +110,11 @@ def strum(chords, pattern, meter="4/4"):
             "bars": names, "shapes": {n: SHAPES[n] for n in names}}
 
 
-def pick(chords, strings, meter="4/4"):
+def pick(chords, strings, meter="4/4", checked_by="app"):
     """One eighth per token; a token such as 41 plucks strings 4 and 1 together."""
     names = chords.split()
     return {"type": "pick", "meter": meter, "slot": "1/8", "strings": strings.split(),
+            **({"checkedBy": checked_by} if checked_by != "app" else {}),
             "bars": names, "shapes": {n: SHAPES[n] for n in names}}
 
 

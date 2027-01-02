@@ -127,7 +127,7 @@ LESSONS = [
       ("Başparmakla bas sesi, sonra iki teli birlikte çalar.", "Plays a thumb note, then two strings together."),
       ("Başparmak 4. ve 3. telleri çalar. Çimdikte orta parmak 2. teli, yüzük parmağı 1. teli aynı anda çeker.",
        "The thumb plays strings 4 and 3. In the pinch the middle finger takes string 2 and the ring finger string 1 at the same moment."),
-      [pick("C C F G7", "4 - 21 - 3 - 21 -")], (60, 85), "notes", 10),
+      [pick("C C F G7", "4 - 21 - 3 - 21 -")], (60, 85), "self", 10),
     L(("Arpej ve vuruş arası", "Between picking and strumming"),
       ("İki ölçü arpej, iki ölçü vuruş arasında geçer.", "Switches between two bars of picking and two of strumming."),
       ("Vuruşa geçerken elini tellerin üstünde hazır tut.",
@@ -161,5 +161,5 @@ LESSONS = [
        "Do each part with a rested hand. Finish on two separate days if you need to."),
       [strum("C Am F G7 C G C7 F", "D-DU-UDU"),
        melody("4/4 C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | C5 G4 E4 C4"),
-       pick("C Am F G7", "4 3 2 1 4 3 2 1")], (60, 80), "test", 20),
+       pick("C Am F G7", "4 3 2 1 4 3 2 1")], (60, 75), "test", 20),
 ]

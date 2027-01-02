@@ -27,6 +27,8 @@ After a change: `python3 build.py && python3 check.py`.
 - `strum`: one chord per bar in `bars`, `shapes` (frets of strings 4,3,2,1), `pattern` per eighth
   (`D` down, `U` up, `X` muting strike, `-` no strike).
 - `pick`: as above; `strings` holds one token per eighth (`41` plucks strings 4 and 1 together).
+  `checkedBy` is `learner` for a part of a level test the app cannot judge. The app judges one note at a
+  time, so a line with two strings at once never gets the `notes` rule.
 - `melody`: `bars` of `note` (scientific pitch), `duration` (`w h q e t`, `.` dotted, `t` triplet eighth),
   `string`, `fret`; or `rest`.
 

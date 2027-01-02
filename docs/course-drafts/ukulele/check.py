@@ -80,6 +80,23 @@ def app_rules():
     return ["app rule differs, %s: app %s, drafts %s" % (k, a, d) for k, (a, d) in found.items() if a != d]
 
 
+def together(block):
+    """More than one note at a time, which the app cannot judge."""
+    return block["type"] == "strum" or (block["type"] == "pick" and any(len(t) > 1 for t in block["strings"]))
+
+
+def measured_errors(r):
+    """A note check is only promised for single notes. A strum in a test or a rhythm line is timed or
+    self-checked; a plucked pair in a test must be marked as the learner's own check."""
+    kind = r["pass"]["type"]
+    if kind == "notes" and any(together(b) for b in r["play"]):
+        return ["%s: note rule on more than one note at a time" % r["id"]]
+    if kind in ("test", "rhythm"):
+        return ["%s: measured part plucks two strings at once" % r["id"] for b in r["play"]
+                if b["type"] == "pick" and together(b) and b.get("checkedBy") != "learner"]
+    return []
+
+
 def main():
     errors, ids, titles = app_rules(), [], []
     errors += ["chord spelling: " + c for c in build.SHAPES if not chord_ok(c)]
@@ -112,6 +129,7 @@ def main():
                 errors.append(i + ": pass sentence differs from the rule of its stage")
             if r["approval"] != build.STATUS or not r["play"] or not 5 <= r["minutes"] <= 30:
                 errors.append(i + ": approval, play or minutes")
+            errors += measured_errors(r)
             if r["tempo"] is None:
                 if any(b["type"] != "tuning" for b in r["play"]):
                     errors.append(i + ": tempo missing")

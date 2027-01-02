@@ -74,7 +74,7 @@ LESSONS = [
       ("Her ölçüye çimdikle başlayıp arpejle sürdürür.", "Opens each bar with a pinch and carries on in arpeggio."),
       ("Birinci vuruşta 4 ve 1. telleri birlikte çek, sonra tek tek devam et.",
        "Pluck strings 4 and 1 together on beat one, then go on one at a time."),
-      [pick("Am Dm G7 C", "41 - 3 2 1 2 3 2")], (55, 75), "notes", 12),
+      [pick("Am Dm G7 C", "41 - 3 2 1 2 3 2")], (55, 75), "self", 12),
     L(("6/8 sallanışı", "The 6/8 sway"),
       ("6/8 ölçüde birinci ve dördüncü sekizliği belirterek çalar.", "Plays 6/8 leaning on the first and fourth eighths."),
       ("\"Bir iki üç, dört beş altı\" diye say. İki büyük sallanış hisset.",
@@ -159,5 +159,5 @@ LESSONS = [
        "Do the parts in order; retry any part you did not pass the next day."),
       [strum("C Dm Em A7 D7 G E7 Am A D", "D-D-DUDU"), strum("C Am F G7", "D-X-DUXU"),
        melody("4/4 G4 A4 B4 C5 | D5 E5 F#5 G5 | G5 E5 C5 A4 | G4:w"), pick("G Em C D7", "4 2 3 1 4 2 3 1")],
-      (65, 85), "test", 20),
+      (65, 80), "test", 20),
 ]

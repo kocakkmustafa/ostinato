@@ -105,7 +105,7 @@ LESSONS = [
       ("Ölçü başında bas teliyle ezgi sesini birlikte çeker.", "Plucks a bass string with the tune note at the start of a bar."),
       ("İlk vuruşta çimdik, sonra yalnız ezgi. Ezgi basın üstünde kalsın.",
        "Pinch on the first beat, then the tune alone. Keep the tune above the bass."),
-      [pick("C F G7 C", "31 - 2 - 1 - 2 -")], (55, 80), "notes", 12),
+      [pick("C F G7 C", "31 - 2 - 1 - 2 -")], (55, 80), "self", 12),
     # week 5: higher positions
     L(("Beşinci perde konumu", "Fifth fret position"),
       ("1. telde 3-8. perdelerdeki sesleri çalar.",
