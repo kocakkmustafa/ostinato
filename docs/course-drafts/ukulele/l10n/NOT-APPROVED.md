@@ -1,0 +1,467 @@
+# Ukulele course translations: sentences that are NOT APPROVED
+
+Every text below is **NOT APPROVED** in each of the 12 language files (`ar de es-419 fr hi id it ja ko pl pt-BR zh-Hans`).
+Each is listed once, by its key and English text. A star marks the sentences that say what the app hears or
+that are about safety (`../FOUNDER-LIST.md`). `course.title` is taken from the heading of the drafts' README; the app already names the instrument so.
+
+- `course.title`: Ukulele
+- `uke-s0-01.title`: Hold the ukulele
+- `uke-s0-01.goal`: Holds the ukulele comfortably, right hand playing, and sounds the four strings one by one.
+- `uke-s0-01.text`: Rest the body against your chest with your right forearm and support the neck lightly with your left hand. Keep your shoulders loose. Play the strings in turn with your thumb.
+- `uke-s0-02.title`: Names of the strings
+- `uke-s0-02.goal`: Names the number and note of all four strings.
+- `uke-s0-02.text`: The top string nearest your face is string 4 (G), the bottom one is string 1 (A). In order: G, C, E, A. The lowest sound is on string 3, not on the top string.
+- `uke-s0-03.title`: First tuning
+- `uke-s0-04.title`: Frets and fingers
+- `uke-s0-04.goal`: Uses fret numbers and left hand finger numbers.
+- `uke-s0-04.text`: The first space from the end of the neck is fret 1. Index is 1, middle 2, ring 3, little 4. Press with the fingertip just behind the fret wire. Use the index at fret 1, the middle finger at 2 and the ring finger at 3.
+- `uke-s0-05.title`: Count to four
+- `uke-s0-05.goal`: Counts a steady four beat and plays one string on each beat.
+- `uke-s0-05.text`: Count "one, two, three, four" out loud. Play once on each number. Do not speed up.
+- `uke-s0-06.title`: Read a chord box
+- `uke-s0-06.goal`: Reads string, fret and finger information from a chord box.
+- `uke-s0-06.text`: In a chord box the upright lines are strings, 4, 3, 2, 1 from the left. The level lines are frets and 0 means open. In C major your ring finger presses fret 3 of string 1.
+- `uke-s0-07.title`: Long and short notes
+- `uke-s0-07.goal`: Plays whole, half and quarter notes while counting.
+- `uke-s0-07.text`: A whole note rings for four beats, a half for two, a quarter for one. Play the string once and leave it until its time is up.
+- `uke-s0-08.title`: Count the rest
+- `uke-s0-08.goal`: Stops the string on a quarter rest and keeps counting.
+- `uke-s0-08.text`: On a rest the sound stops but the count goes on. Touch the strings lightly with the side of your right hand to stop them.
+- `uke-s0-09.title`: Thumb and index finger
+- `uke-s0-09.goal`: Plays strings 4 and 3 with the thumb and strings 2 and 1 with the index finger.
+- `uke-s0-09.text`: The thumb moves down and the index finger pulls up. A small movement is enough; keep your wrist relaxed.
+- `uke-s0-10.title`: Open string tune
+- `uke-s0-10.goal`: Plays a four bar tune on open strings without stopping.
+- `uke-s0-10.text`: Name the string for each note first, then play slowly. If you stumble, restart from that bar, not from the beginning.
+- `uke-s0-11.title`: First fretted note: D
+- `uke-s0-11.goal`: Sounds a clean D at fret 2 of string 3.
+- `uke-s0-11.text`: Press fret 2 of string 3 with your middle finger. If it buzzes, move closer to the fret wire instead of squeezing harder.
+- `uke-s0-12.title`: F and G
+- `uke-s0-12.goal`: Plays F and G on string 2 with fingers 1 and 3.
+- `uke-s0-12.text`: F is at fret 1 of string 2, played with the index finger. G is at fret 3, played with the ring finger. Keep the other fingers close to the string.
+- `uke-s0-13.title`: From C up to G
+- `uke-s0-13.goal`: Plays C, D, E, F, G going up and down.
+- `uke-s0-13.text`: C is open string 3 and D is its fret 2, with the middle finger. E is open string 2, F fret 1 with the index, G fret 3 with the ring finger.
+- `uke-s0-14.title`: A, B and C
+- `uke-s0-14.goal`: Plays A, B and high C on string 1.
+- `uke-s0-14.text`: A is open string 1. B is at fret 2 and C at fret 3. Use your middle finger for B and your ring finger for C.
+- `uke-s0-15.title`: First C scale
+- `uke-s0-15.goal`: Plays a one octave C major scale both ways.
+- `uke-s0-15.text`: The path is C, D, E, F, G, A, B, C. Let each note ring until the next one.
+- `uke-s0-16.title`: First chord: C
+- `uke-s0-16.goal`: Frets a C chord with one finger and makes all four strings ring.
+- `uke-s0-16.text`: Press fret 3 of string 1 with your ring finger. Check the strings one at a time. If one is muffled, arch your finger more.
+- `uke-s0-17.title`: The down stroke
+- `uke-s0-17.goal`: Plays one down stroke on each beat on a C chord.
+- `uke-s0-17.text`: Brush down with the nail of your index finger, near where the neck meets the body. Let the movement come from your wrist.
+- `uke-s0-18.title`: Muted rhythm
+- `uke-s0-18.goal`: Strums muted strings exactly on the count.
+- `uke-s0-18.text`: Lay your left hand lightly on the strings without pressing. Listen only to the rhythm: one down stroke per count.
+- `uke-s0-19.title`: Second chord: A minor
+- `uke-s0-19.goal`: Frets A minor and hears how it differs from C.
+- `uke-s0-19.text`: Press fret 2 of string 4 with your middle finger. Play C, then A minor, and listen to the colour.
+- `uke-s0-20.title`: Changing C and A minor
+- `uke-s0-20.goal`: Changes between C and A minor every two bars.
+- `uke-s0-20.text`: Get your finger ready on the last beat before the change. Start slowly and keep the rhythm going.
+- `uke-s0-21.title`: Steps going down
+- `uke-s0-21.goal`: Plays evenly spaced notes from G down to C.
+- `uke-s0-21.text`: Lift your fingers one at a time so the next note is ready. Keep every note equally strong.
+- `uke-s0-22.title`: Skipping notes
+- `uke-s0-22.goal`: Plays C, E, G, C, skipping notes of the scale.
+- `uke-s0-22.text`: These four notes build the C chord. Try the finger path silently first, then play.
+- `uke-s0-23.title`: Question and answer
+- `uke-s0-23.goal`: Answers a two bar question phrase with a two bar phrase.
+- `uke-s0-23.text`: The first two bars stay open; the last two come to rest on C. Listen for the difference.
+- `uke-s0-24.title`: Three beat time
+- `uke-s0-24.goal`: Counts and plays in 3/4 with a clear first beat.
+- `uke-s0-24.text`: Count "one, two, three" and play the one a little stronger.
+- `uke-s0-25.title`: Your own four notes
+- `uke-s0-25.goal`: Makes a bar from C, D, E and G and plays it twice the same way.
+- `uke-s0-25.text`: Play the example, then change the order. Remember your bar and repeat it.
+- `uke-s0-26.title`: Half beats
+- `uke-s0-26.goal`: Splits the beat and plays "one and two and".
+- `uke-s0-26.text`: Move down on the number and up on "and". Even spacing matters more than speed.
+- `uke-s0-27.title`: Down and up
+- `uke-s0-27.goal`: Keeps eighth note down and up strokes flowing on C.
+- `uke-s0-27.text`: Use the nail going down and the fingertip coming up. Keep the hand moving.
+- `uke-s0-28.title`: Two chords in arpeggio
+- `uke-s0-28.goal`: Links C and A minor by plucking single strings.
+- `uke-s0-28.text`: Hold the chord, then pluck 4, 3, 2, 1. Keep your finger down for the whole chord.
+- `uke-s0-29.title`: First little piece
+- `uke-s0-29.goal`: Plays eight bars of tune and chords from start to end.
+- `uke-s0-29.text`: Practise the tune and the chords apart. Join them slowly and do not stop.
+- `uke-s0-30.title`: Stage 0 level test
+- `uke-s0-30.goal`: Shows tuning, the C scale, two chords and counting.
+- `uke-s0-30.text`: Do the four parts in order. Note the part you stumble on and repeat the lessons of that week.
+- `uke-s1-01.title`: New chord: F
+- `uke-s1-01.goal`: Frets F with two fingers.
+- `uke-s1-01.text`: Hold A minor, then add your index finger at fret 1 of string 2. Listen to all four strings.
+- `uke-s1-02.title`: A minor and F
+- `uke-s1-02.goal`: Changes between A minor and F, keeping the middle finger down.
+- `uke-s1-02.text`: The middle finger stays put in both chords. Only the index finger goes down and up.
+- `uke-s1-03.title`: New chord: G7
+- `uke-s1-03.goal`: Frets G7 with three fingers.
+- `uke-s1-03.text`: Index at fret 1 of string 2, middle at fret 2 of string 3, ring at fret 2 of string 1. Try to place them together.
+- `uke-s1-04.title`: From G7 to C
+- `uke-s1-04.goal`: Moves from G7 to C and hears the feeling of arrival.
+- `uke-s1-04.text`: G7 wants to move on and C settles it. Carry your ring finger close to the strings as you change.
+- `uke-s1-05.title`: Four chord round
+- `uke-s1-05.goal`: Plays C, A minor, F and G7 in turn.
+- `uke-s1-05.text`: One bar for each chord. Think of the next chord on the fourth beat.
+- `uke-s1-06.title`: Down, then down-up
+- `uke-s1-06.goal`: Keeps up a down, down, down-up, down-up pattern on one chord.
+- `uke-s1-06.text`: Keep the hand moving where you do not strum; just miss the strings.
+- `uke-s1-07.title`: Island pattern: first half
+- `uke-s1-07.goal`: Counts and plays the "D, DU" half with its gap.
+- `uke-s1-07.text`: Count "one, two and": down on one, down on two, up on "and". Wait on three and four.
+- `uke-s1-08.title`: Island pattern
+- `uke-s1-08.goal`: Plays down, down-up, up-down-up for four bars without stopping.
+- `uke-s1-08.text`: Miss the strings on beat three while the hand still moves down. Try it on muted strings first.
+- `uke-s1-09.title`: Change chords with the pattern
+- `uke-s1-09.goal`: Changes between C and F while keeping the island pattern.
+- `uke-s1-09.text`: Your fingers may leave on the last up stroke; one open sounding stroke is fine.
+- `uke-s1-10.title`: Waltz strum
+- `uke-s1-10.goal`: Strums chords in 3/4 with a strong first beat.
+- `uke-s1-10.text`: Play beat one fuller and beats two and three lightly.
+- `uke-s1-11.title`: Thirds in the C scale
+- `uke-s1-11.goal`: Plays the C scale in skipping pairs.
+- `uke-s1-11.text`: Go C-E, D-F, E-G and on. Use the same finger numbers every time.
+- `uke-s1-12.title`: Scale in eighths
+- `uke-s1-12.goal`: Plays the C scale evenly in eighth notes.
+- `uke-s1-12.text`: Begin slowly. If a gap appears at a string change, lower the speed.
+- `uke-s1-13.title`: A tune with leaps
+- `uke-s1-13.goal`: Plays an eight bar tune mixing quarter and half notes.
+- `uke-s1-13.text`: Split it into two bar pieces. Add the next piece when one is clean.
+- `uke-s1-14.title`: Dotted rhythm
+- `uke-s1-14.goal`: Plays a dotted quarter and eighth pair while counting.
+- `uke-s1-14.text`: Count "one and two and". The first note lasts three parts, the second one part.
+- `uke-s1-15.title`: Smooth phrases
+- `uke-s1-15.goal`: Shapes a four bar phrase without gaps between notes.
+- `uke-s1-15.text`: Lift a finger only as the next note goes down. Leave a short breath at the end of the phrase.
+- `uke-s1-16.title`: New chord: G
+- `uke-s1-16.goal`: Frets G major with three fingers.
+- `uke-s1-16.text`: Index at fret 2 of string 3, middle at fret 2 of string 1, ring at fret 3 of string 2. Picture the triangle shape.
+- `uke-s1-17.title`: Changing C to G
+- `uke-s1-17.goal`: Changes between C and G without breaking the rhythm.
+- `uke-s1-17.text`: Lift your ring finger lightly from string 1 to string 2 rather than dragging it.
+- `uke-s1-18.title`: New chord: C7
+- `uke-s1-18.goal`: Frets C7 with one finger and leads it to F.
+- `uke-s1-18.text`: Index finger at fret 1 of string 1. Play F after C7 and hear the pull.
+- `uke-s1-19.title`: Three chords in F
+- `uke-s1-19.goal`: Plays eight bars with F, C7 and A minor.
+- `uke-s1-19.text`: Lift the F fingers together as you move to C7.
+- `uke-s1-20.title`: A round on G
+- `uke-s1-20.goal`: Keeps the pattern going with G, C and G7.
+- `uke-s1-20.text`: G7 and G use the same fingers in different places. Try the two back to back first.
+- `uke-s1-21.title`: Right hand: p, i, m, a
+- `uke-s1-21.goal`: Plays with one right hand finger per string.
+- `uke-s1-21.text`: p, the thumb, takes string 4; i, the index, string 3; m, the middle, string 2; a, the ring, string 1. Each finger makes a small move toward the palm.
+- `uke-s1-22.title`: Forward arpeggio
+- `uke-s1-22.goal`: Plays even 4-3-2-1 eighths through four chords.
+- `uke-s1-22.text`: Keep the right hand going through chord changes. The notes may ring over each other.
+- `uke-s1-23.title`: Reverse arpeggio
+- `uke-s1-23.goal`: Plays the 4-3-2-1-2-3 path in 3/4.
+- `uke-s1-23.text`: Six eighths make a bar. When you reach string 1, come back over strings 2 and 3.
+- `uke-s1-24.title`: Thumb and pinch
+- `uke-s1-24.goal`: Plays a thumb note, then two strings together.
+- `uke-s1-24.text`: The thumb plays strings 4 and 3. In the pinch the middle finger takes string 2 and the ring finger string 1 at the same moment.
+- `uke-s1-25.title`: Between picking and strumming
+- `uke-s1-25.goal`: Switches between two bars of picking and two of strumming.
+- `uke-s1-25.text`: Keep your hand ready over the strings as you switch to strumming.
+- `uke-s1-26.title`: Morning walk
+- `uke-s1-26.goal`: Plays an original eight bar tune at a steady speed.
+- `uke-s1-26.text`: Think of walking steps: every beat the same size.
+- `uke-s1-27.title`: Evening waltz
+- `uke-s1-27.goal`: Plays the tune and chord parts of a waltz.
+- `uke-s1-27.text`: Play the tune softly and the chords even more lightly. Reach fret 5 for D with your little finger.
+- `uke-s1-28.title`: Four chord song form
+- `uke-s1-28.goal`: Plays an eight bar chord line with the island pattern.
+- `uke-s1-28.text`: Use only down strokes the first time, then open up the pattern.
+- `uke-s1-29.title`: Getting ready for the test
+- `uke-s1-29.goal`: Works on the two hardest changes on their own.
+- `uke-s1-29.text`: Do each change slowly ten times. Notice which finger is late.
+- `uke-s1-30.title`: Stage 1 level test
+- `uke-s1-30.goal`: Shows chord changes, the island pattern, the C scale and an arpeggio.
+- `uke-s2-01.title`: New chord: D minor
+- `uke-s2-01.goal`: Frets D minor cleanly.
+- `uke-s2-01.text`: Hold F, then add your ring finger at fret 2 of string 3.
+- `uke-s2-02.title`: New chord: E minor
+- `uke-s2-02.goal`: Frets E minor with three fingers.
+- `uke-s2-02.text`: Ring finger at fret 4 of string 3, middle at fret 3 of string 2, index at fret 2 of string 1. String 4 stays open.
+- `uke-s2-03.title`: The C key family
+- `uke-s2-03.goal`: Plays C, D minor, E minor, F, G and A minor in turn.
+- `uke-s2-03.text`: These six chords belong together in the key of C. Compare the major and minor colours.
+- `uke-s2-04.title`: A gentle turnaround
+- `uke-s2-04.goal`: Plays C, A minor, D minor, G7 with a pattern.
+- `uke-s2-04.text`: The G7 in the last bar leads you back to the start.
+- `uke-s2-05.title`: The key of A minor
+- `uke-s2-05.goal`: Plays a minor progression with A minor, D minor and E7.
+- `uke-s2-05.text`: E7: index at fret 1 of string 4, middle at fret 2 of string 3, ring at fret 2 of string 1.
+- `uke-s2-06.title`: New chords: A and A7
+- `uke-s2-06.goal`: Plays A and A7 and tells them apart.
+- `uke-s2-06.text`: For A the middle finger takes fret 2 of string 4 and the index fret 1 of string 3. For A7 keep only the index.
+- `uke-s2-07.title`: New chord: D
+- `uke-s2-07.goal`: Frets strings 4, 3 and 2 at fret 2 for D major.
+- `uke-s2-07.text`: Index on string 4, middle on string 3, ring on string 2, all at fret 2. If they do not fit, bring your wrist forward a little. Let string 1 ring open.
+- `uke-s2-08.title`: New chord: D7
+- `uke-s2-08.goal`: Frets D7 and leads it to G.
+- `uke-s2-08.text`: Index, middle and ring take fret 2 on strings 4, 3 and 2; the little finger takes fret 3 on string 1. Listen to it settle on G.
+- `uke-s2-09.title`: The key of G
+- `uke-s2-09.goal`: Plays eight bars with G, E minor, C and D.
+- `uke-s2-09.text`: From E minor to C lift the fingers together; C needs only fret 3 of string 1.
+- `uke-s2-10.title`: The key of D
+- `uke-s2-10.goal`: Links D, G and A with the island pattern.
+- `uke-s2-10.text`: A and D both use fret 2 on string 4: middle finger for A, index for D. Stay close to the string as you swap.
+- `uke-s2-11.title`: The chunk
+- `uke-s2-11.goal`: Adds a short muting strike on beats two and four.
+- `uke-s2-11.text`: As you strum down, bring the edge of your palm onto the strings for a short dry sound.
+- `uke-s2-12.title`: Accent off the beat
+- `uke-s2-12.goal`: Plays a syncopated pattern by stressing the up stroke.
+- `uke-s2-12.text`: In "DU-U" let the "and" after beat two stand out. Count out loud.
+- `uke-s2-13.title`: Alternating picking
+- `uke-s2-13.goal`: Keeps a 4-2-3-1 pattern through four chords.
+- `uke-s2-13.text`: The thumb alternates between strings 4 and 3 while the index and middle fingers take the upper strings.
+- `uke-s2-14.title`: Pinch and arpeggio
+- `uke-s2-14.goal`: Opens each bar with a pinch and carries on in arpeggio.
+- `uke-s2-14.text`: Pluck strings 4 and 1 together on beat one, then go on one at a time.
+- `uke-s2-15.title`: The 6/8 sway
+- `uke-s2-15.goal`: Plays 6/8 leaning on the first and fourth eighths.
+- `uke-s2-15.text`: Count "one two three, four five six". Feel two big swings.
+- `uke-s2-16.title`: Meet F sharp
+- `uke-s2-16.goal`: Plays the G major scale with F sharp.
+- `uke-s2-16.text`: The scale starts on open string 4, then climbs string 1. Shift your index to fret 5 for D, take E at fret 7, shift again for F sharp at fret 9 and high G at fret 10. Take E with the ring finger, F sharp with the index and G with the middle.
+- `uke-s2-17.title`: The low end of G
+- `uke-s2-17.goal`: Plays the notes of G major from the C string up.
+- `uke-s2-17.text`: Climb D, E, F sharp, G. F sharp is at fret 2 of string 2, between E and G.
+- `uke-s2-18.title`: F scale and B flat
+- `uke-s2-18.goal`: Plays the F major scale with B flat.
+- `uke-s2-18.text`: B flat is at fret 1 of string 1. The scale climbs from F to high F and comes back. C is at fret 3, D at 5, E at 7 and high F at 8. Take D with the index, E with the ring and F with the little finger.
+- `uke-s2-19.title`: Two bar phrases in C
+- `uke-s2-19.goal`: Plays phrases that mix eighths and quarters without a break.
+- `uke-s2-19.text`: Breathe every two bars without letting the sound stop.
+- `uke-s2-20.title`: Triplets
+- `uke-s2-20.goal`: Splits one beat into three even notes.
+- `uke-s2-20.text`: Say "tri-po-let" with three even parts. Return to plain quarters and hear the difference.
+- `uke-s2-21.title`: Know the chord by ear
+- `uke-s2-21.goal`: Tells major from minor by ear on the same root.
+- `uke-s2-21.text`: Play A and A minor in turn. Then close your eyes and name what you hear.
+- `uke-s2-22.title`: Four bars from memory
+- `uke-s2-22.goal`: Plays a short tune without looking.
+- `uke-s2-22.text`: Memorise one bar at a time, then join them. Glance at the page once where you get stuck.
+- `uke-s2-23.title`: Soft and loud
+- `uke-s2-23.goal`: Plays the same phrase once softly and once strongly.
+- `uke-s2-23.text`: Do not speed up when loud or slow down when soft.
+- `uke-s2-24.title`: Strum while you count
+- `uke-s2-24.goal`: Keeps counting aloud while changing chords.
+- `uke-s2-24.text`: If your count slips, make the pattern simpler, then open it up again.
+- `uke-s2-25.title`: Let the open strings ring
+- `uke-s2-25.goal`: Lets open strings ring under a melody.
+- `uke-s2-25.text`: Hold a fretted note until the next one. Take care not to touch an open string by accident.
+- `uke-s2-26.title`: Harbour song
+- `uke-s2-26.goal`: Plays an original eight bar tune in a minor key.
+- `uke-s2-26.text`: Hold the long notes to the end; that is where the calm comes from. The bar before last has G sharp: fret 4 of string 2, little finger.
+- `uke-s2-27.title`: Crossing the bridge
+- `uke-s2-27.goal`: Changes pattern between the two sections of a chord piece.
+- `uke-s2-27.text`: Island pattern in the first section, chunk in the second. Think ahead to the new section.
+- `uke-s2-28.title`: A picked lullaby
+- `uke-s2-28.goal`: Plays eight bars of soft 3/4 arpeggio.
+- `uke-s2-28.text`: Lift your fingertips only a little for a round tone.
+- `uke-s2-29.title`: Round of three keys
+- `uke-s2-29.goal`: Plays short cadences in the keys of C, G and F.
+- `uke-s2-29.text`: Stop on the last chord of each key and listen for the sense of home.
+- `uke-s2-30.title`: Stage 2 level test
+- `uke-s2-30.goal`: Shows the new chords, the chunk, the G scale and picking.
+- `uke-s2-30.text`: Do the parts in order; retry any part you did not pass the next day.
+- `uke-s3-01.title`: The barre finger
+- `uke-s3-01.goal`: Holds two strings at fret 1 with a flat index finger.
+- `uke-s3-01.text`: Lay your index finger flat across strings 1 and 2. Keep your thumb behind the neck, opposite the index.
+- `uke-s3-02.title`: New chord: B flat
+- `uke-s3-02.goal`: Frets B flat with a half barre.
+- `uke-s3-02.text`: The index holds fret 1 on strings 1 and 2, the middle finger takes fret 2 on string 3 and the ring finger fret 3 on string 4.
+- `uke-s3-03.title`: The key of F complete
+- `uke-s3-03.goal`: Plays a progression with F, B flat, C7 and D minor.
+- `uke-s3-03.text`: Prepare the move to B flat early: set the index finger down first.
+- `uke-s3-04.title`: New chord: G minor
+- `uke-s3-04.goal`: Frets G minor and links it to D minor.
+- `uke-s3-04.text`: Middle finger at fret 2 of string 3, ring at fret 3 of string 2, index at fret 1 of string 1. String 4 stays open.
+- `uke-s3-05.title`: New chord: B minor
+- `uke-s3-05.goal`: Frets B minor with a full barre.
+- `uke-s3-06.title`: Suspended fourth
+- `uke-s3-06.goal`: Plays a sus4 chord and resolves it to major.
+- `uke-s3-06.text`: Csus4: fret 1 string 2 (index), fret 3 string 1 (ring). Dsus4: fret 2 string 3 (index), fret 3 string 2 (middle). Gsus4 adds fret 3 string 1 (ring). Asus4: fret 2 on strings 4 and 3 (middle, ring).
+- `uke-s3-07.title`: Major seventh colours
+- `uke-s3-07.goal`: Frets C major seventh and F major seventh.
+- `uke-s3-07.text`: C major seventh: middle finger at fret 2 of string 1. F major seventh: middle at fret 2 of string 4, little at fret 4 of string 3, index at fret 1 of string 2, ring at fret 3 of string 1.
+- `uke-s3-08.title`: Minor seventh loop
+- `uke-s3-08.goal`: Keeps a loop of A, D and E minor sevenths.
+- `uke-s3-08.text`: A minor seventh is four open strings. D minor seventh: middle finger at fret 2 of string 4, ring at fret 2 of string 3, index at fret 1 of string 2, little at fret 3 of string 1. E minor seventh: index at fret 2 of string 3, middle at fret 2 of string 1.
+- `uke-s3-09.title`: Two five one
+- `uke-s3-09.goal`: Links D minor seventh, G7 and C major seventh in C.
+- `uke-s3-09.text`: In each change find the finger that moves least and keep it close.
+- `uke-s3-10.title`: F sharp minor and the key of A
+- `uke-s3-10.goal`: Plays A, F sharp minor, D and E7.
+- `uke-s3-10.text`: F sharp minor: middle finger at fret 2 of string 4, index at fret 1 of string 3, ring at fret 2 of string 2. String 1 stays open.
+- `uke-s3-11.title`: Twelve bar blues
+- `uke-s3-11.goal`: Counts and plays a twelve bar blues in C.
+- `uke-s3-11.text`: Four bars of C7, two of F, two of C7, one of G7, one of F, two of C7. Count the bars in your head.
+- `uke-s3-12.title`: Swung strum
+- `uke-s3-12.goal`: Plays eighth notes long-short, with swing.
+- `uke-s3-12.text`: Make the first eighth a little long and the "and" a little short. The page stays the same, the feel changes.
+- `uke-s3-13.title`: Pentatonic in A minor
+- `uke-s3-13.goal`: Plays the A minor pentatonic scale both ways.
+- `uke-s3-13.text`: A, C, D, E, G, all on string 1: open and frets 3, 5, 7 and 10. Shift your hand as you climb. With no half steps, any order sounds smooth. Use the index at fret 5 and the ring finger at 7; shift again for fret 10.
+- `uke-s3-14.title`: Pentatonic in C major
+- `uke-s3-14.goal`: Plays a four bar phrase in C major pentatonic.
+- `uke-s3-14.text`: C, D, E, G, A. Play the scale first, then the phrase.
+- `uke-s3-15.title`: Your own blues answer
+- `uke-s3-15.goal`: Builds a pentatonic answer to a two bar question.
+- `uke-s3-15.text`: Play the sample answer, then change the last two bars yourself. End on A.
+- `uke-s3-16.title`: Alternating thumb
+- `uke-s3-16.goal`: Moves the thumb between strings 4 and 3 on every beat.
+- `uke-s3-16.text`: Practise the thumb alone first. Add the other fingers once it runs like a clock.
+- `uke-s3-17.title`: The note in between
+- `uke-s3-17.goal`: Places upper notes between the beats over a steady thumb.
+- `uke-s3-17.text`: The upper note falls on "and". Count the place of every note slowly.
+- `uke-s3-18.title`: Four finger roll
+- `uke-s3-18.goal`: Flows through p-i-m-a quickly and evenly.
+- `uke-s3-18.text`: Every note of the roll should be heard on its own. Only then raise the speed.
+- `uke-s3-19.title`: The fan stroke
+- `uke-s3-19.goal`: Spreads a chord by opening the fingers one after another.
+- `uke-s3-19.text`: Let the fingers touch the strings in turn from little finger to index; make one fan at the start of each bar.
+- `uke-s3-20.title`: Tune over a bass
+- `uke-s3-20.goal`: Plucks a bass string with the tune note at the start of a bar.
+- `uke-s3-20.text`: Pinch on the first beat, then the tune alone. Keep the tune above the bass.
+- `uke-s3-21.title`: Fifth fret position
+- `uke-s3-21.goal`: Plays the notes at frets 3 to 8 of string 1.
+- `uke-s3-21.text`: Keep your index at fret 5: D with the index, E with the ring, F with the little finger. Slide back to fret 3 for C.
+- `uke-s3-22.title`: Shift positions
+- `uke-s3-22.goal`: Shifts from first to fifth position without a gap.
+- `uke-s3-22.text`: In fifth position the index is at fret 5, the ring finger at 7, the little finger at 8. Move your hand while an open string sounds and look at the target fret.
+- `uke-s3-23.title`: Slide between notes
+- `uke-s3-23.goal`: Joins two notes by sliding without lifting the finger.
+- `uke-s3-24.title`: Hammer-on and pull-off
+- `uke-s3-24.goal`: Sounds a second note with the left hand alone.
+- `uke-s3-24.text`: Use the middle finger for D and B and the index for F. Hammer down firmly; for a pull-off, drag the string slightly as you let go.
+- `uke-s3-25.title`: Chord notes along the neck
+- `uke-s3-25.goal`: Plays the notes of A minor from first position up to the top A.
+- `uke-s3-25.text`: Walk through A, C and E and finish on the A at fret 12. Listen to the colour low and high.
+- `uke-s3-26.title`: Rain waltz
+- `uke-s3-26.goal`: Plays a minor waltz as tune and arpeggio.
+- `uke-s3-26.text`: Hum the tune in your head during the arpeggio and keep both parts at one speed.
+- `uke-s3-27.title`: Narrow street blues
+- `uke-s3-27.goal`: Plays an original twelve bar blues tune.
+- `uke-s3-27.text`: Each four bars are one phrase. Echo the first in the second and close in the third.
+- `uke-s3-28.title`: Syncopated song pattern
+- `uke-s3-28.goal`: Keeps a syncopated pattern with its gaps for eight bars.
+- `uke-s3-28.text`: Miss the strings at the start of beats two and three. Put the weight on the "and"s.
+- `uke-s3-29.title`: Barre stamina
+- `uke-s3-29.text`: Play four bars, rest your hand for four. If notes choke from tiredness, stop for today.
+- `uke-s3-30.title`: Stage 3 level test
+- `uke-s3-30.goal`: Shows barre and colour chords, the blues, alternating thumb and higher positions.
+- `uke-s4-01.title`: Build a scale anywhere
+- `uke-s4-01.goal`: Builds D major from the order of whole and half steps.
+- `uke-s4-01.text`: The order is whole, whole, half, whole, whole, whole, half. D major has two sharps, F and C.
+- `uke-s4-02.title`: Transpose from C to D
+- `uke-s4-02.goal`: Plays the same progression a whole step higher.
+- `uke-s4-02.text`: C, F, G7 become D, G, A7. Write the pairs down first, then play.
+- `uke-s4-03.title`: Circle of fifths
+- `uke-s4-03.goal`: Moves round the circle of fifths with seventh chords.
+- `uke-s4-03.text`: Each chord pulls to the next. Go E, A, D, G sevenths and arrive on C.
+- `uke-s4-04.title`: Relative minor
+- `uke-s4-04.goal`: Moves between a major key and its relative minor.
+- `uke-s4-04.text`: C major and A minor share their notes; the centre changes. End a phrase in each.
+- `uke-s4-05.title`: Hear the degrees
+- `uke-s4-05.goal`: Tells the first, fourth and fifth degrees by ear.
+- `uke-s4-05.text`: Play C, F and G7 in mixed order and say how each one feels to you.
+- `uke-s4-06.title`: Tune on top
+- `uke-s4-06.goal`: Keeps C and F chords held while the tune sounds on string 1.
+- `uke-s4-06.text`: Pluck the chord notes lightly and the tune on string 1 clearly.
+- `uke-s4-07.title`: Chords and tune: first phrase
+- `uke-s4-07.goal`: Plays the chords of a phrase first, then its tune.
+- `uke-s4-07.text`: First brush the chords of the four bars with your thumb. Then play the four bar tune that fits them, note by note.
+- `uke-s4-08.title`: Two notes together
+- `uke-s4-08.goal`: Builds a line in pairs by plucking two strings together.
+- `uke-s4-08.text`: Sound both notes at once and equally. Slow down if one is late.
+- `uke-s4-09.title`: Campanella arpeggio
+- `uke-s4-09.goal`: Lets chord notes ring over each other across strings.
+- `uke-s4-09.text`: Take neighbouring notes from different strings so they blend. Do not lift a finger early.
+- `uke-s4-10.title`: A tune that breathes
+- `uke-s4-10.goal`: Slows at phrase ends in a tune and returns to speed.
+- `uke-s4-10.text`: Stretch only at the end of a phrase, then go back to the first speed.
+- `uke-s4-11.title`: One finger tremolo
+- `uke-s4-11.goal`: Makes fast, even repeats on one string with the index finger.
+- `uke-s4-11.text`: Keep the move small and the wrist loose. Lower the speed if it turns uneven.
+- `uke-s4-12.title`: Triplet roll
+- `uke-s4-12.goal`: Flows an index down, thumb down, index up triplet on one string.
+- `uke-s4-12.text`: Hold fret 3 of string 1 with your ring finger. Try the triplet slowly first; the three sounds should be evenly spaced.
+- `uke-s4-13.title`: Accents inside the strum
+- `uke-s4-13.goal`: Places accents 3-3-2 inside flowing eighths.
+- `uke-s4-13.text`: Accent the first, fourth and seventh eighths. Whisper the rest.
+- `uke-s4-14.title`: Tight groove
+- `uke-s4-14.goal`: Builds a tight rhythm from chunks and up strokes.
+- `uke-s4-14.text`: Keep the chunk dry and the up stroke short. Settle it on muted strings first.
+- `uke-s4-15.title`: Speed ladder
+- `uke-s4-15.goal`: Raises the speed of one scale step by step and keeps it clean.
+- `uke-s4-15.text`: After two clean runs add five beats per minute. Step back once it breaks.
+- `uke-s4-16.title`: The twelfth fret
+- `uke-s4-16.goal`: Climbs string 1 to fret 12 and hears the octave.
+- `uke-s4-16.text`: The A at fret 12 is an octave above the open string. Play them one after the other.
+- `uke-s4-17.title`: From C to the top A
+- `uke-s4-17.goal`: Plays the long scale from the lowest C to the top A.
+- `uke-s4-17.text`: Plan two shifts and use the same finger each time. With twelve frets the top note is A, so turn back there.
+- `uke-s4-18.title`: Pentatonic up high
+- `uke-s4-18.goal`: Plays the pentatonic on string 1 from the open A up to fret 12.
+- `uke-s4-18.text`: C is at fret 3, D at 5, E at 7, G at 10 and A at 12. Keep the sound going as you shift.
+- `uke-s4-19.title`: Ear over fingers
+- `uke-s4-19.goal`: Finds a short phrase on the strings by ear.
+- `uke-s4-20.title`: Sight reading
+- `uke-s4-20.goal`: Plays four unseen bars without stopping.
+- `uke-s4-20.text`: Check the meter and the highest note before you start. If you slip, keep counting and go on.
+- `uke-s4-21.title`: Intro and ending
+- `uke-s4-21.goal`: Adds a two bar intro and a clear ending to a chord piece.
+- `uke-s4-21.text`: Use the piece's last two chords as the intro. To end, strum C once and let it ring.
+- `uke-s4-22.title`: One song, three backings
+- `uke-s4-22.goal`: Plays one progression as strum, chunk and arpeggio.
+- `uke-s4-22.text`: Only the right hand changes each time. You decide which one suits the piece.
+- `uke-s4-23.title`: Recover without stopping
+- `uke-s4-23.goal`: Keeps the beat after a slip and joins at the next bar.
+- `uke-s4-23.text`: Play the piece once from start to end and do not stop. Work on the bar that tripped you afterwards.
+- `uke-s4-24.title`: Make a set list
+- `uke-s4-24.goal`: Plays three short pieces in a row with pauses.
+- `uke-s4-24.text`: Choose one calm, one quick and one picked piece. Breathe between them.
+- `uke-s4-25.title`: Write your own piece
+- `uke-s4-25.goal`: Makes an eight bar progression with a tune.
+- `uke-s4-25.text`: Start and end on C as in the example. Pick the chords first, then begin each bar on a chord note.
+- `uke-s4-26.title`: Lighthouse
+- `uke-s4-26.goal`: Plays an original piece with a picked part and a strummed part.
+- `uke-s4-26.text`: Keep the picked part calm and the strummed part open. Hold the speed across the join.
+- `uke-s4-27.title`: Downhill
+- `uke-s4-27.goal`: Plays a long quick tune cleanly.
+- `uke-s4-27.text`: Learn it slowly by heart, then speed up step by step.
+- `uke-s4-28.title`: Last stage piece
+- `uke-s4-28.goal`: Plays a piece with 3/4 and 4/4 sections from memory.
+- `uke-s4-28.text`: Breathe for a beat before the meter changes and set the new count in your head.
+- `uke-s4-29.title`: Check before the final
+- `uke-s4-29.goal`: Reviews chosen hard spots from all five stages.
+- `uke-s4-29.text`: Check the barre change, the island pattern, the long scale and chord melody one at a time.
+- `uke-s4-30.title`: Stage 4 final test
+- `uke-s4-30.goal`: Shows transposing, chord melody, speed and the upper neck.
+- `uke-s4-30.text`: You may spread the parts over two days; check the tuning before each. You mark the part that plucks two strings together.
+- `pass.self.s0` *: You do the steps of the lesson and mark the result yourself.
+- `pass.notes.s0` *: Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 80% of those are the right note. Passing at the target tempo completes the lesson.
+- `uke-s0-03.goal` *: Tunes the four strings to G4, C4, E4, A4 with a tuner.
+- `uke-s0-03.text` *: Turn the peg a little at a time and play the string after each turn. Tighten if the note is low, loosen if it is high. Do not force a string set you cannot identify.
+- `pass.tuner.s0` *: Each of the four strings shows as in tune on the tuner, no more than 5 cents away.
+- `pass.rhythm.s0` *: Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 75% of those are on time. Passing at the target tempo completes the lesson.
+- `pass.chord.s0` *: Every string of each chord rings clearly when played one by one, and you play the pattern twice without stopping. You check this yourself.
+- `pass.test.s0` *: Every measured part is passed at the target tempo by its own rule; you mark the part the app cannot measure.
+- `uke-s1-30.text` *: Do each part with a rested hand. Finish on two separate days if you need to.
+- `pass.rhythm.s2` *: Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 80% of those are on time. Passing at the target tempo completes the lesson.
+- `pass.notes.s2` *: Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 85% of those are the right note. Passing at the target tempo completes the lesson.
+- `uke-s3-05.text` *: The index lies across all four strings at fret 2 and the ring finger reaches fret 4 on string 4. If it hurts, let go and rest.
+- `uke-s3-23.text` *: Play the first note and slide to the target fret while keeping pressure. Check it by ear. Slide with your ring finger.
+- `uke-s3-29.goal` *: Keeps barre chords clean with rests between sets.
+- `uke-s3-30.text` *: Do the parts in order. Take a break if your hand tires, then go on.
+- `pass.notes.s4` *: Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 90% of those are the right note. Passing at the target tempo completes the lesson.
+- `pass.rhythm.s4` *: Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 85% of those are on time. Passing at the target tempo completes the lesson.
+- `uke-s4-19.text` *: Know the first note and search for the rest by ear. Open the page only after trying.
