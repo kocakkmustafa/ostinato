@@ -1,0 +1,2066 @@
+{
+ "course.title": {
+  "en": "Electric bass",
+  "tr": "Bas gitar"
+ },
+ "pass.sound": {
+  "en": "At the target {target} BPM at least {acc}% of the judged notes are right and at least {heard}% of the notes are heard.",
+  "tr": "{target} BPM hedef hızda, karar verilen notalarda en az %{acc} doğruluk var ve notaların en az %{heard}'i duyulmuş."
+ },
+ "pass.opens": {
+  "en": "The same result at the opening {start} BPM opens the next lesson.",
+  "tr": "Aynı sonuç {start} BPM açılış hızında sonraki dersi açar."
+ },
+ "pass.mute": {
+  "en": "At {bpm} BPM you play it twice in a row and no string rings during the rests on playback.",
+  "tr": "{bpm} BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor."
+ },
+ "bass-s0.title": {
+  "en": "Start: right hand and first notes",
+  "tr": "Başlangıç: sağ el ve ilk sesler"
+ },
+ "bass-s0-m01.module": {
+  "en": "Set-up and first sound",
+  "tr": "Kurulum ve ilk ses"
+ },
+ "bass-s0-m01-01.title": {
+  "en": "Holding the bass",
+  "tr": "Bası tut"
+ },
+ "bass-s0-m01-01.goal": {
+  "en": "Hold the bass comfortably while sitting and learn the four string names.",
+  "tr": "Bası otururken rahatça tutmak ve dört telin adını öğrenmek."
+ },
+ "bass-s0-m01-01.how": {
+  "en": "Rest the bass on your leg, angle the neck slightly up and keep your shoulders loose. Pluck E, A, D, G from thick to thin, saying each name.",
+  "tr": "Bası bacağına yerleştir, sapı biraz yukarı kaldır, omuzların gevşek olsun. Kalından inceye E, A, D, G tellerini söyleyerek birer kez çek."
+ },
+ "bass-s0-m01-01.pass": {
+  "en": "You can name the four strings without looking and pluck the right one.",
+  "tr": "Dört telin adını bakmadan söyleyip doğru teli çekiyorsun."
+ },
+ "bass-s0-m01-02.title": {
+  "en": "Tuning",
+  "tr": "Akort"
+ },
+ "bass-s0-m01-02.goal": {
+  "en": "Bring the four open strings to pitch with a tuner.",
+  "tr": "Dört boş teli akort cihazıyla doğru sese getirmek."
+ },
+ "bass-s0-m01-02.how": {
+  "en": "Play one string at a time into the tuner and turn the peg slowly until it shows E, A, D, G. The target is low and deep; do not tighten a string an octave higher.",
+  "tr": "Akort cihazında her teli tek tek çal ve E, A, D, G görünene kadar mandalı yavaşça çevir. Hedef ses kalın ve derindir; teli bir oktav yukarı germe."
+ },
+ "bass-s0-m01-02.pass": {
+  "en": "The tuner shows all four strings in tune.",
+  "tr": "Dört telin dördü de akort cihazında doğru görünüyor."
+ },
+ "bass-s0-m01-03.title": {
+  "en": "Thumb anchor",
+  "tr": "Başparmak dayanağı"
+ },
+ "bass-s0-m01-03.goal": {
+  "en": "Rest the right thumb and make a first clean note with the index finger.",
+  "tr": "Sağ başparmağı sabit tutup işaret parmağıyla ilk temiz sesi çıkarmak."
+ },
+ "bass-s0-m01-03.how": {
+  "en": "Rest your thumb on the pickup. Pluck with the index finger and let it come to rest against the next thicker string.",
+  "tr": "Başparmağını manyetiğin üstüne koy. İşaret parmağınla teli çek; parmak bir üstteki tele yaslanarak dursun."
+ },
+ "bass-s0-m01-04.title": {
+  "en": "Two fingers in turn",
+  "tr": "İki parmak sırayla"
+ },
+ "bass-s0-m01-04.goal": {
+  "en": "Alternate the index and middle fingers.",
+  "tr": "İşaret ve orta parmağı sırayla kullanmak."
+ },
+ "bass-s0-m01-04.how": {
+  "en": "Pluck index, middle, index, middle. Make both fingers sound equally strong.",
+  "tr": "İşaret, orta, işaret, orta diye sırayla çek. İki parmağın sesi aynı güçte olsun."
+ },
+ "bass-s0-m01-05.title": {
+  "en": "Even volume",
+  "tr": "Ses gücü"
+ },
+ "bass-s0-m01-05.goal": {
+  "en": "Make every note equally loud.",
+  "tr": "Her vuruşu aynı yükseklikte duyurmak."
+ },
+ "bass-s0-m01-05.how": {
+  "en": "Let the amplifier make the volume, not a hard pluck. Play slowly until all notes sound even.",
+  "tr": "Sesi telden sertçe değil, amfiden al. Bütün sesler eşit duyulana kadar yavaş çal."
+ },
+ "bass-s0-m01-06.title": {
+  "en": "Across four strings",
+  "tr": "Dört telde gezinti"
+ },
+ "bass-s0-m01-06.goal": {
+  "en": "Keep the right hand relaxed while changing strings.",
+  "tr": "Sağ eli tel değiştirirken rahat tutmak."
+ },
+ "bass-s0-m01-06.how": {
+  "en": "Play four notes on each string. Keep the thumb in place, or let it slide gently, as you change strings.",
+  "tr": "Her telde dört ses çal. Tel değişirken başparmak yerinde kalsın ya da nazikçe kaysın."
+ },
+ "bass-s0-m02.module": {
+  "en": "Pulse and rests",
+  "tr": "Nabız ve sus"
+ },
+ "bass-s0-m02-01.title": {
+  "en": "Count to four",
+  "tr": "Dörde say"
+ },
+ "bass-s0-m02-01.goal": {
+  "en": "Play quarter notes while counting.",
+  "tr": "Dörtlük nabzı sayarak çalmak."
+ },
+ "bass-s0-m02-01.how": {
+  "en": "Tap your foot and count 1 2 3 4. Play one note on each count.",
+  "tr": "Ayağınla vur ve 1 2 3 4 diye say. Her sayıda bir ses çal."
+ },
+ "bass-s0-m02-02.title": {
+  "en": "Long notes",
+  "tr": "Uzun sesler"
+ },
+ "bass-s0-m02-02.goal": {
+  "en": "Hold whole and half notes for their full length.",
+  "tr": "Birlik ve ikilik sesleri süresi kadar tutmak."
+ },
+ "bass-s0-m02-02.how": {
+  "en": "Let a whole note ring for four counts and a half note for two.",
+  "tr": "Birlik sesi dört, ikilik sesi iki sayı boyunca çınlat."
+ },
+ "bass-s0-m02-03.title": {
+  "en": "Rests count too",
+  "tr": "Sus da sayılır"
+ },
+ "bass-s0-m02-03.goal": {
+  "en": "Mute during a rest and keep counting.",
+  "tr": "Susta teli susturup saymaya devam etmek."
+ },
+ "bass-s0-m02-03.how": {
+  "en": "On a rest, place a finger back on the string so it stops, and keep counting.",
+  "tr": "Sus geldiğinde parmağını tele geri koy; ses kesilsin ama sayman sürsün."
+ },
+ "bass-s0-m02-04.title": {
+  "en": "Rest on four",
+  "tr": "Son vuruşta sus"
+ },
+ "bass-s0-m02-04.goal": {
+  "en": "Leave a clean rest at the end of the bar.",
+  "tr": "Ölçü sonundaki susu temiz bırakmak."
+ },
+ "bass-s0-m02-04.how": {
+  "en": "Play three notes, mute on four and enter the next bar on time.",
+  "tr": "Üç ses çal, dörtte sustur. Sonraki ölçüye zamanında gir."
+ },
+ "bass-s0-m02-05.title": {
+  "en": "First eighth notes",
+  "tr": "İlk sekizlikler"
+ },
+ "bass-s0-m02-05.goal": {
+  "en": "Fit two even notes into one beat.",
+  "tr": "Bir vuruşa iki eşit ses sığdırmak."
+ },
+ "bass-s0-m02-05.how": {
+  "en": "Count one and two and. Never break the finger alternation.",
+  "tr": "Bir ve iki ve diye say. Parmakların sırayı hiç bozmasın."
+ },
+ "bass-s0-m02-06.title": {
+  "en": "Pulse round",
+  "tr": "Nabız turu"
+ },
+ "bass-s0-m02-06.goal": {
+  "en": "Mix whole, half, quarter and eighth notes.",
+  "tr": "Birlik, ikilik, dörtlük ve sekizliği karıştırmak."
+ },
+ "bass-s0-m02-06.how": {
+  "en": "Keep the count steady while note lengths change.",
+  "tr": "Süre değişirken sayma hızını değiştirme."
+ },
+ "bass-s0-m03.module": {
+  "en": "Left hand: first frets",
+  "tr": "Sol el: ilk perdeler"
+ },
+ "bass-s0-m03-01.title": {
+  "en": "Pressing a fret",
+  "tr": "Perdeye basmak"
+ },
+ "bass-s0-m03-01.goal": {
+  "en": "Press just behind the fret wire for a clean note.",
+  "tr": "Perde telinin hemen gerisine basıp temiz ses almak."
+ },
+ "bass-s0-m03-01.how": {
+  "en": "Press the 1st fret of the E string with your index finger. If it buzzes, move closer to the fret wire; do not squeeze more than needed.",
+  "tr": "E telinde 1. perdeye işaret parmağınla bas. Cızırtı varsa parmağını perde teline yaklaştır; gereğinden fazla sıkma."
+ },
+ "bass-s0-m03-02.title": {
+  "en": "Two and three on A",
+  "tr": "A telinde iki ve üç"
+ },
+ "bass-s0-m03-02.goal": {
+  "en": "Find the 2nd and 3rd frets on the A string.",
+  "tr": "A telinde 2. ve 3. perdeyi bulmak."
+ },
+ "bass-s0-m03-02.how": {
+  "en": "Index on the 2nd fret, ring or little finger on the 3rd. Move only the fingers, not the hand.",
+  "tr": "İşaret parmağı 2. perdede, serçe ya da yüzük parmağı 3. perdede. Elin kaymadan yalnız parmaklar hareket etsin."
+ },
+ "bass-s0-m03-03.title": {
+  "en": "G and C",
+  "tr": "G ve C"
+ },
+ "bass-s0-m03-03.goal": {
+  "en": "Learn G on the E string and C on the A string.",
+  "tr": "E telinde G, A telinde C sesini tanımak."
+ },
+ "bass-s0-m03-03.how": {
+  "en": "The 3rd fret is G on the E string and C on the A string. Say the names as you play.",
+  "tr": "3. perde E telinde G, A telinde C sesidir. Çalarken adlarını söyle."
+ },
+ "bass-s0-m03-04.title": {
+  "en": "Frets on D",
+  "tr": "D telinde perdeler"
+ },
+ "bass-s0-m03-04.goal": {
+  "en": "Play E and F on the D string.",
+  "tr": "D telinde E ve F seslerini çalmak."
+ },
+ "bass-s0-m03-04.how": {
+  "en": "The 2nd fret on D is E and the 3rd is F. Alternate them with the open D.",
+  "tr": "D telinde 2. perde E, 3. perde F sesidir. Boş D ile sırayla çal."
+ },
+ "bass-s0-m03-05.title": {
+  "en": "Frets on G",
+  "tr": "G telinde perdeler"
+ },
+ "bass-s0-m03-05.goal": {
+  "en": "Play A and B on the G string.",
+  "tr": "G telinde A ve B seslerini çalmak."
+ },
+ "bass-s0-m03-05.how": {
+  "en": "The 2nd fret on G is A and the 4th is B. Shift your hand a little instead of stretching to the 4th fret.",
+  "tr": "G telinde 2. perde A, 4. perde B sesidir. Dördüncü perdede parmağını uzatmak yerine elini biraz kaydır."
+ },
+ "bass-s0-m03-06.title": {
+  "en": "First little tune",
+  "tr": "İlk küçük ezgi"
+ },
+ "bass-s0-m03-06.goal": {
+  "en": "Play a four-bar piece with open strings and first frets.",
+  "tr": "Boş teller ve ilk perdelerle dört ölçülük bir parça çalmak."
+ },
+ "bass-s0-m03-06.how": {
+  "en": "Practise each bar alone, then join them without stopping.",
+  "tr": "Önce her ölçüyü ayrı çalış, sonra durmadan birleştir."
+ },
+ "bass-s0-m04.module": {
+  "en": "Muting",
+  "tr": "Susturma"
+ },
+ "bass-s0-m04-01.title": {
+  "en": "Mute with the left hand",
+  "tr": "Sol elle sustur"
+ },
+ "bass-s0-m04-01.goal": {
+  "en": "Stop a fretted note by relaxing the finger.",
+  "tr": "Perdeli sesi parmağı gevşeterek kesmek."
+ },
+ "bass-s0-m04-01.how": {
+  "en": "Play the note, then on the rest relax the finger without lifting it off the string.",
+  "tr": "Sesi çal, susta parmağını telden kaldırmadan gevşet."
+ },
+ "bass-s0-m04-02.title": {
+  "en": "Mute with the right hand",
+  "tr": "Sağ elle sustur"
+ },
+ "bass-s0-m04-02.goal": {
+  "en": "Stop an open string with the plucking hand.",
+  "tr": "Boş teli çeken parmakla kesmek."
+ },
+ "bass-s0-m04-02.how": {
+  "en": "On the rest, touch the string with your next plucking finger.",
+  "tr": "Sus geldiğinde sıradaki parmağı tele dokundur."
+ },
+ "bass-s0-m04-03.title": {
+  "en": "Quiet the low strings",
+  "tr": "Kalın telleri sustur"
+ },
+ "bass-s0-m04-03.goal": {
+  "en": "Keep low strings silent while playing high ones.",
+  "tr": "İnce telde çalarken kalın tellerin çınlamasını önlemek."
+ },
+ "bass-s0-m04-03.how": {
+  "en": "While playing the D and G strings, rest your thumb on the thicker string below.",
+  "tr": "G ve D telinde çalarken başparmağını alttaki kalın tele yasla."
+ },
+ "bass-s0-m04-03.pass": {
+  "en": "On playback only the notes you play are heard; the low strings stay silent.",
+  "tr": "Kayıtta yalnız çaldığın sesler duyuluyor; kalın teller çınlamıyor."
+ },
+ "bass-s0-m04-04.title": {
+  "en": "Quiet the high strings",
+  "tr": "İnce telleri sustur"
+ },
+ "bass-s0-m04-04.goal": {
+  "en": "Keep high strings silent with the left hand while playing low ones.",
+  "tr": "Kalın telde çalarken ince telleri sol elle kapatmak."
+ },
+ "bass-s0-m04-04.how": {
+  "en": "Let your spare fingers lie lightly on the D and G strings.",
+  "tr": "Boştaki parmaklarını D ve G tellerine hafifçe değdir."
+ },
+ "bass-s0-m04-04.pass": {
+  "en": "On playback only the notes you play are heard; the high strings stay silent.",
+  "tr": "Kayıtta yalnız çaldığın sesler duyuluyor; ince teller çınlamıyor."
+ },
+ "bass-s0-m04-05.title": {
+  "en": "Short and long",
+  "tr": "Kısa ve uzun"
+ },
+ "bass-s0-m04-05.goal": {
+  "en": "Play the same note short or long on purpose.",
+  "tr": "Aynı sesi bilerek kısa ya da uzun çalmak."
+ },
+ "bass-s0-m04-05.how": {
+  "en": "Cut each note short in the first two bars and let it ring fully in the last two.",
+  "tr": "İlk iki ölçüde her sesi hemen kes, son iki ölçüde sonuna kadar tut."
+ },
+ "bass-s0-m04-06.title": {
+  "en": "Clean changes",
+  "tr": "Temiz geçiş"
+ },
+ "bass-s0-m04-06.goal": {
+  "en": "Leave no ringing note behind when changing strings.",
+  "tr": "Tel değiştirirken önceki sesi bırakmamak."
+ },
+ "bass-s0-m04-06.how": {
+  "en": "Silence the old note as you play the new one so two notes never overlap.",
+  "tr": "Yeni sesi çalarken eskisini sustur; iki ses üst üste binmesin."
+ },
+ "bass-s0-m04-06.pass": {
+  "en": "On playback no note rings over the next one.",
+  "tr": "Kayıtta hiçbir ses bir sonrakinin üstüne binmiyor."
+ },
+ "bass-s0-m05.module": {
+  "en": "First pieces",
+  "tr": "İlk parçalar"
+ },
+ "bass-s0-m05-01.title": {
+  "en": "Two-note march",
+  "tr": "İki sesli yürüyüş"
+ },
+ "bass-s0-m05-01.goal": {
+  "en": "Play solid quarter notes on E and A.",
+  "tr": "E ve A seslerinde sağlam dörtlükler çalmak."
+ },
+ "bass-s0-m05-01.how": {
+  "en": "Lean a little on the first beat of each bar.",
+  "tr": "Her ölçünün ilk vuruşunu biraz belirgin çal."
+ },
+ "bass-s0-m05-02.title": {
+  "en": "Three roots",
+  "tr": "Üç kök"
+ },
+ "bass-s0-m05-02.goal": {
+  "en": "Play the roots G, C and D in turn.",
+  "tr": "G, C ve D köklerini sırayla çalmak."
+ },
+ "bass-s0-m05-02.how": {
+  "en": "G is the 3rd fret on E, C the 3rd fret on A and D the 5th fret on A.",
+  "tr": "G E telinde 3. perde, C A telinde 3. perde, D A telinde 5. perde."
+ },
+ "bass-s0-m05-03.title": {
+  "en": "Open-string bridge",
+  "tr": "Boş tel köprüsü"
+ },
+ "bass-s0-m05-03.goal": {
+  "en": "Use an open string to buy time while the hand moves.",
+  "tr": "El yer değiştirirken boş teli köprü olarak kullanmak."
+ },
+ "bass-s0-m05-03.how": {
+  "en": "While the open string on beat four sounds, move your left hand to the next fret.",
+  "tr": "Dördüncü vuruştaki boş tel çalarken sol elin sonraki perdeye gitsin."
+ },
+ "bass-s0-m05-04.title": {
+  "en": "Waltz in three",
+  "tr": "Üçlü vals"
+ },
+ "bass-s0-m05-04.goal": {
+  "en": "Mark the first beat in three-beat bars.",
+  "tr": "Üç vuruşlu ölçüde birinci vuruşu belli etmek."
+ },
+ "bass-s0-m05-04.how": {
+  "en": "Count 1 2 3 with a stronger 1 and lighter 2 and 3.",
+  "tr": "1 2 3 diye say; 1 güçlü, 2 ve 3 hafif olsun."
+ },
+ "bass-s0-m05-05.title": {
+  "en": "Quiet entry",
+  "tr": "Sessiz giriş"
+ },
+ "bass-s0-m05-05.goal": {
+  "en": "Come in on time after counting a silent bar.",
+  "tr": "Bir ölçü saydıktan sonra doğru anda girmek."
+ },
+ "bass-s0-m05-05.how": {
+  "en": "Only count in the first bar and play on beat one of the second.",
+  "tr": "İlk ölçüde yalnız say, ikinci ölçünün birinde çal."
+ },
+ "bass-s0-m05-06.title": {
+  "en": "Your first piece",
+  "tr": "İlk parçan"
+ },
+ "bass-s0-m05-06.goal": {
+  "en": "Play an eight-bar piece from start to end.",
+  "tr": "Sekiz ölçülük bir parçayı baştan sona çalmak."
+ },
+ "bass-s0-m05-06.how": {
+  "en": "If you slip, do not stop; keep counting and rejoin at the next bar.",
+  "tr": "Yanlış olursa durma; sayıyı koru ve sonraki ölçünün başında yakala."
+ },
+ "bass-s0-test.title": {
+  "en": "Level 0 test",
+  "tr": "Seviye 0 testi"
+ },
+ "bass-s0-test.goal": {
+  "en": "Show three skills of this stage in a row.",
+  "tr": "Bu seviyenin üç becerisini art arda göstermek."
+ },
+ "bass-s0-test.pass": {
+  "en": "You pass all three parts.",
+  "tr": "Üç bölümün üçünü de geçiyorsun."
+ },
+ "bass-s0-test.part1.title": {
+  "en": "i-m across the strings",
+  "tr": "Dört telde i-m"
+ },
+ "bass-s0-test.part2.title": {
+  "en": "Rests and muting",
+  "tr": "Sus ve susturma"
+ },
+ "bass-s0-test.part3.title": {
+  "en": "First frets",
+  "tr": "İlk perdeler"
+ },
+ "bass-s1.title": {
+  "en": "Roots and fifths",
+  "tr": "Kök ve beşli"
+ },
+ "bass-s1-m01.module": {
+  "en": "Fret map",
+  "tr": "Perde haritası"
+ },
+ "bass-s1-m01-01.title": {
+  "en": "Natural notes on E",
+  "tr": "E telinde doğal sesler"
+ },
+ "bass-s1-m01-01.goal": {
+  "en": "Find E, F, G and A on the E string.",
+  "tr": "E telinde E, F, G, A seslerini bulmak."
+ },
+ "bass-s1-m01-01.how": {
+  "en": "Play frets 0, 1, 3 and 5, saying the note names.",
+  "tr": "0, 1, 3 ve 5. perdeleri adlarını söyleyerek çal."
+ },
+ "bass-s1-m01-02.title": {
+  "en": "Higher on E",
+  "tr": "E telinde yukarı"
+ },
+ "bass-s1-m01-02.goal": {
+  "en": "Reach B and C on the E string.",
+  "tr": "E telinde B ve C seslerine çıkmak."
+ },
+ "bass-s1-m01-02.how": {
+  "en": "Fret 7 is B and fret 8 is C. Move the hand there in one motion.",
+  "tr": "7. perde B, 8. perde C. Elini perde perde değil, tek hamlede taşı."
+ },
+ "bass-s1-m01-03.title": {
+  "en": "Natural notes on A",
+  "tr": "A telinde doğal sesler"
+ },
+ "bass-s1-m01-03.goal": {
+  "en": "Find A, B, C, D and E on the A string.",
+  "tr": "A telinde A, B, C, D, E seslerini bulmak."
+ },
+ "bass-s1-m01-03.how": {
+  "en": "Play frets 0, 2, 3, 5 and 7 with their names.",
+  "tr": "0, 2, 3, 5 ve 7. perdeleri adlarıyla çal."
+ },
+ "bass-s1-m01-04.title": {
+  "en": "One note, two places",
+  "tr": "Aynı ses iki yerde"
+ },
+ "bass-s1-m01-04.goal": {
+  "en": "Find an open string's note at the 5th fret of the string below.",
+  "tr": "Boş telin sesini komşu telin 5. perdesinde bulmak."
+ },
+ "bass-s1-m01-04.how": {
+  "en": "E fret 5 matches open A, and A fret 5 matches open D. Listen and compare.",
+  "tr": "E telinde 5. perde boş A ile, A telinde 5. perde boş D ile aynıdır. Dinleyip karşılaştır."
+ },
+ "bass-s1-m01-05.title": {
+  "en": "Sharps and flats",
+  "tr": "Diyez ve bemol"
+ },
+ "bass-s1-m01-05.goal": {
+  "en": "Learn the frets between natural notes.",
+  "tr": "İki doğal ses arasındaki perdeleri tanımak."
+ },
+ "bass-s1-m01-05.how": {
+  "en": "Each fret is a half step. Walk up frets 1 to 5 on the E string.",
+  "tr": "Her perde yarım sestir. E telinde 1'den 5'e sırayla çık."
+ },
+ "bass-s1-m01-06.title": {
+  "en": "Root hunt",
+  "tr": "Kök avı"
+ },
+ "bass-s1-m01-06.goal": {
+  "en": "Find the root as soon as you see a chord name.",
+  "tr": "Akor adını görünce kök sesi hemen bulmak."
+ },
+ "bass-s1-m01-06.how": {
+  "en": "Say each bar's chord aloud, then play its root.",
+  "tr": "Her ölçünün akorunu yüksek sesle söyle, sonra kökünü çal."
+ },
+ "bass-s1-m02.module": {
+  "en": "Playing the root",
+  "tr": "Kök sesle eşlik"
+ },
+ "bass-s1-m02-01.title": {
+  "en": "From whole to quarter",
+  "tr": "Birlikten dörtlüğe"
+ },
+ "bass-s1-m02-01.goal": {
+  "en": "Play one progression sparsely, then busily.",
+  "tr": "Aynı akor dizisini seyrek ve sık çalmak."
+ },
+ "bass-s1-m02-01.how": {
+  "en": "Give each chord one long note, then four short ones.",
+  "tr": "Önce her akora bir uzun ses, sonra dört kısa ses ver."
+ },
+ "bass-s1-m02-02.title": {
+  "en": "Four chords, roots",
+  "tr": "Dört akor, kökler"
+ },
+ "bass-s1-m02-02.goal": {
+  "en": "Play roots for G, D, E minor, C.",
+  "tr": "G, D, E minör, C dizisini köklerle çalmak."
+ },
+ "bass-s1-m02-02.how": {
+  "en": "Change on beat one and prepare the hand on the last beat.",
+  "tr": "Akor değişimini ölçünün birinde yap; son vuruşta elini hazırla."
+ },
+ "bass-s1-m02-03.title": {
+  "en": "Two-beat changes",
+  "tr": "İki vuruşluk değişim"
+ },
+ "bass-s1-m02-03.goal": {
+  "en": "Change chords halfway through a bar.",
+  "tr": "Ölçü ortasında akor değiştirmek."
+ },
+ "bass-s1-m02-03.how": {
+  "en": "Each root lasts two beats. Think one note ahead.",
+  "tr": "Her kök iki vuruş sürer. Bir sonraki sesi önceden düşün."
+ },
+ "bass-s1-m02-04.title": {
+  "en": "Eighth-note roots",
+  "tr": "Sekizlik kökler"
+ },
+ "bass-s1-m02-04.goal": {
+  "en": "Drive roots in even eighth notes.",
+  "tr": "Kök sesleri eşit sekizliklerle sürmek."
+ },
+ "bass-s1-m02-04.how": {
+  "en": "Start slowly; keep alternation and even volume.",
+  "tr": "Önce yavaş çal; parmak sırasını ve ses eşitliğini koru."
+ },
+ "bass-s1-m02-05.title": {
+  "en": "Looking ahead",
+  "tr": "Akora erken bakış"
+ },
+ "bass-s1-m02-05.goal": {
+  "en": "Prepare the next root during an open note.",
+  "tr": "Bir sonraki kökü boş tel sırasında hazırlamak."
+ },
+ "bass-s1-m02-05.how": {
+  "en": "Play an open string on the 'and' of four and move your hand meanwhile.",
+  "tr": "Dördüncü vuruşun ve'sinde boş teli çal, elini o sırada taşı."
+ },
+ "bass-s1-m02-06.title": {
+  "en": "Root song",
+  "tr": "Kök parçası"
+ },
+ "bass-s1-m02-06.goal": {
+  "en": "Play an eight-bar backing without stopping.",
+  "tr": "Sekiz ölçülük bir eşliği kesmeden çalmak."
+ },
+ "bass-s1-m02-06.how": {
+  "en": "Play stronger from bar five, then soften toward the end.",
+  "tr": "Beşinci ölçüden itibaren daha güçlü çal, sona doğru yumuşa."
+ },
+ "bass-s1-m03.module": {
+  "en": "The fifth",
+  "tr": "Beşli"
+ },
+ "bass-s1-m03-01.title": {
+  "en": "The fifth shape",
+  "tr": "Beşli şekli"
+ },
+ "bass-s1-m03-01.goal": {
+  "en": "Go one string higher and two frets up for the fifth.",
+  "tr": "Kökten beşliye bir tel yukarı, iki perde ileri gitmek."
+ },
+ "bass-s1-m03-01.how": {
+  "en": "Root under the index finger, fifth under the ring finger. Memorise the shape.",
+  "tr": "Kök işaret parmağında, beşli yüzük parmağında. Şekli ezberle."
+ },
+ "bass-s1-m03-02.title": {
+  "en": "Root-fifth quarters",
+  "tr": "Kök-beşli dörtlükler"
+ },
+ "bass-s1-m03-02.goal": {
+  "en": "Alternate root and fifth.",
+  "tr": "Kök ve beşliyi sırayla çalmak."
+ },
+ "bass-s1-m03-02.how": {
+  "en": "Silence the root as you move to the fifth.",
+  "tr": "Beşliye geçerken kök sesi sustur."
+ },
+ "bass-s1-m03-03.title": {
+  "en": "Fifths from open strings",
+  "tr": "Boş telde beşli"
+ },
+ "bass-s1-m03-03.goal": {
+  "en": "Find the fifth of an open root at the 2nd fret.",
+  "tr": "Boş tel köklerin beşlisini 2. perdede bulmak."
+ },
+ "bass-s1-m03-03.how": {
+  "en": "The fifth of E is A fret 2, and of A it is D fret 2.",
+  "tr": "E'nin beşlisi A telinde 2. perde, A'nınki D telinde 2. perdedir."
+ },
+ "bass-s1-m03-04.title": {
+  "en": "The low fifth",
+  "tr": "Kalın beşli"
+ },
+ "bass-s1-m03-04.goal": {
+  "en": "Play the fifth below the root, same fret on the thicker string.",
+  "tr": "Beşliyi kökün altında, aynı perdede kalın telde çalmak."
+ },
+ "bass-s1-m03-04.how": {
+  "en": "Below a root on A, the fifth sits on the E string at the same fret.",
+  "tr": "A telindeki kökün alt beşlisi E telinde aynı perdededir."
+ },
+ "bass-s1-m03-05.title": {
+  "en": "Two-beat feel",
+  "tr": "İkili vuruş"
+ },
+ "bass-s1-m03-05.goal": {
+  "en": "Play root on one and fifth on three, leaving space.",
+  "tr": "Bir ve üçte kök ve beşli çalıp arada boşluk bırakmak."
+ },
+ "bass-s1-m03-05.how": {
+  "en": "Mute on two and four so the line breathes.",
+  "tr": "İki ve dörtte sesi kes; nefes gibi duyulsun."
+ },
+ "bass-s1-m03-06.title": {
+  "en": "Root-fifth round",
+  "tr": "Kök-beşli turu"
+ },
+ "bass-s1-m03-06.goal": {
+  "en": "Move the fifth shape across four chords.",
+  "tr": "Dört akorda beşli şeklini taşımak."
+ },
+ "bass-s1-m03-06.how": {
+  "en": "Slide the hand from chord to chord keeping the shape.",
+  "tr": "Şekli bozmadan elini akordan akora kaydır."
+ },
+ "bass-s1-m04.module": {
+  "en": "The octave",
+  "tr": "Oktav"
+ },
+ "bass-s1-m04-01.title": {
+  "en": "The octave shape",
+  "tr": "Oktav şekli"
+ },
+ "bass-s1-m04-01.goal": {
+  "en": "Find the octave two strings up and two frets higher.",
+  "tr": "Kökün oktavını iki tel yukarıda, iki perde ileride bulmak."
+ },
+ "bass-s1-m04-01.how": {
+  "en": "Index on the root, little finger on the octave. Mute the string between.",
+  "tr": "İşaret parmağı kökte, serçe parmak oktavda. Aradaki teli sustur."
+ },
+ "bass-s1-m04-02.title": {
+  "en": "Octave jumps",
+  "tr": "Oktav zıplaması"
+ },
+ "bass-s1-m04-02.goal": {
+  "en": "Alternate root and octave cleanly.",
+  "tr": "Kök ve oktavı sırayla temiz çalmak."
+ },
+ "bass-s1-m04-02.how": {
+  "en": "Use one finger for the low string and the other for the high one.",
+  "tr": "Bir parmakla kalın teli, öbürüyle ince teli çek."
+ },
+ "bass-s1-m04-03.title": {
+  "en": "Open-string octaves",
+  "tr": "Boş tel oktavı"
+ },
+ "bass-s1-m04-03.goal": {
+  "en": "Play the octave of an open root at the 2nd fret.",
+  "tr": "Boş kökün oktavını 2. perdede çalmak."
+ },
+ "bass-s1-m04-03.how": {
+  "en": "E's octave is D fret 2 and A's octave is G fret 2.",
+  "tr": "E'nin oktavı D telinde 2. perde, A'nınki G telinde 2. perdedir."
+ },
+ "bass-s1-m04-04.title": {
+  "en": "Root, fifth, octave",
+  "tr": "Kök-beşli-oktav"
+ },
+ "bass-s1-m04-04.goal": {
+  "en": "Play all three notes from one hand position.",
+  "tr": "Üç sesi tek el konumunda çalmak."
+ },
+ "bass-s1-m04-04.how": {
+  "en": "Go up root, fifth, octave and back through the fifth. Keep the hand still.",
+  "tr": "Yukarı kök, beşli, oktav; aşağı beşli. Elin yerinde kalsın."
+ },
+ "bass-s1-m04-05.title": {
+  "en": "Eighth-note octaves",
+  "tr": "Sekizlik oktav"
+ },
+ "bass-s1-m04-05.goal": {
+  "en": "Bounce octaves in eighth notes.",
+  "tr": "Oktavı sekizliklerle hafifçe sıçratmak."
+ },
+ "bass-s1-m04-05.how": {
+  "en": "Play the low note a little stronger and the high one short.",
+  "tr": "Alt sesi biraz güçlü, üst sesi kısa çal."
+ },
+ "bass-s1-m04-06.title": {
+  "en": "Octave backing",
+  "tr": "Oktavlı eşlik"
+ },
+ "bass-s1-m04-06.goal": {
+  "en": "Put root and octave into a backing line.",
+  "tr": "Kök ve oktavı bir eşliğe yerleştirmek."
+ },
+ "bass-s1-m04-06.how": {
+  "en": "Use the octave on the fourth beat of each bar.",
+  "tr": "Oktavı her ölçünün dördüncü vuruşunda kullan."
+ },
+ "bass-s1-m05.module": {
+  "en": "Root-fifth songs",
+  "tr": "Kök-beşli parçalar"
+ },
+ "bass-s1-m05-01.title": {
+  "en": "Road song",
+  "tr": "Yol şarkısı"
+ },
+ "bass-s1-m05-01.goal": {
+  "en": "Play a two-chord root-fifth backing.",
+  "tr": "İki akorluk kök-beşli eşliği çalmak."
+ },
+ "bass-s1-m05-01.how": {
+  "en": "Keep the tempo steady and look one bar ahead.",
+  "tr": "Tempo sabit; akor değişimine bir ölçü önceden bak."
+ },
+ "bass-s1-m05-02.title": {
+  "en": "Country dance",
+  "tr": "Köy dansı"
+ },
+ "bass-s1-m05-02.goal": {
+  "en": "Play a brisk two-beat backing with short notes.",
+  "tr": "Hızlı iki vuruşlu eşliği kesik çalmak."
+ },
+ "bass-s1-m05-02.how": {
+  "en": "Keep every note short and the rests clear.",
+  "tr": "Her sesi kısa tut, suslar net olsun."
+ },
+ "bass-s1-m05-03.title": {
+  "en": "Slow ballad",
+  "tr": "Yavaş balad"
+ },
+ "bass-s1-m05-03.goal": {
+  "en": "Connect long roots and fifths smoothly.",
+  "tr": "Uzun kök ve beşlileri yumuşak bağlamak."
+ },
+ "bass-s1-m05-03.how": {
+  "en": "Move to the fifth on beat three and hold it to the end.",
+  "tr": "Üçüncü vuruşta beşliye geç, sesi sonuna kadar tut."
+ },
+ "bass-s1-m05-04.title": {
+  "en": "Waltz backing",
+  "tr": "Vals eşliği"
+ },
+ "bass-s1-m05-04.goal": {
+  "en": "Play root, fifth, octave in three time.",
+  "tr": "Üç vuruşlu ölçüde kök, beşli, oktav çalmak."
+ },
+ "bass-s1-m05-04.how": {
+  "en": "Strong first beat, light second and third.",
+  "tr": "Birinci vuruş güçlü, öbür ikisi hafif."
+ },
+ "bass-s1-m05-05.title": {
+  "en": "Minor walk",
+  "tr": "Minör yürüyüş"
+ },
+ "bass-s1-m05-05.goal": {
+  "en": "Use the same fifth shape on minor chords.",
+  "tr": "Minör akorlarda da aynı beşli şeklini kullanmak."
+ },
+ "bass-s1-m05-05.how": {
+  "en": "The fifth is the same in major and minor; only the chord differs.",
+  "tr": "Beşli majör ve minörde aynıdır; yalnız akorun adı değişir."
+ },
+ "bass-s1-m05-06.title": {
+  "en": "Stage piece",
+  "tr": "Seviye parçası"
+ },
+ "bass-s1-m05-06.goal": {
+  "en": "Combine root, fifth and octave in one piece.",
+  "tr": "Kök, beşli ve oktavı tek parçada birleştirmek."
+ },
+ "bass-s1-m05-06.how": {
+  "en": "Work four bars at a time, then join all eight.",
+  "tr": "Önce dörder ölçü çalış, sonra sekizini birleştir."
+ },
+ "bass-s1-test.title": {
+  "en": "Level 1 test",
+  "tr": "Seviye 1 testi"
+ },
+ "bass-s1-test.part1.title": {
+  "en": "Finding roots",
+  "tr": "Kök bulma"
+ },
+ "bass-s1-test.part3.title": {
+  "en": "Two-beat with rests",
+  "tr": "Suslu iki vuruş"
+ },
+ "bass-s2.title": {
+  "en": "Grooves",
+  "tr": "Ritim kalıpları (groove)"
+ },
+ "bass-s2-m01.module": {
+  "en": "Eighth-note drive",
+  "tr": "Sekizlik sürüş"
+ },
+ "bass-s2-m01-01.title": {
+  "en": "Straight eighths",
+  "tr": "Düz sekizlik"
+ },
+ "bass-s2-m01-01.goal": {
+  "en": "Keep eight even notes going without tiring.",
+  "tr": "Sekiz eşit sesi yorulmadan sürdürmek."
+ },
+ "bass-s2-m01-01.how": {
+  "en": "Keep the hand loose; stop and rest if it tightens.",
+  "tr": "Elin gevşek kalsın; sertleşirse dur ve dinlen."
+ },
+ "bass-s2-m01-02.title": {
+  "en": "Accent one and three",
+  "tr": "Vurgulu bir ve üç"
+ },
+ "bass-s2-m01-02.goal": {
+  "en": "Bring out beats one and three.",
+  "tr": "Birinci ve üçüncü vuruşu öne çıkarmak."
+ },
+ "bass-s2-m01-02.how": {
+  "en": "Pluck accented notes a little harder and keep the rest soft.",
+  "tr": "Vurgulu sesleri biraz güçlü çek, ötekileri yumuşak tut."
+ },
+ "bass-s2-m01-03.title": {
+  "en": "Clipped eighths",
+  "tr": "Kısa kısa sekizlik"
+ },
+ "bass-s2-m01-03.goal": {
+  "en": "Play short, separated eighth notes.",
+  "tr": "Sekizlikleri kısa ve aralıklı çalmak."
+ },
+ "bass-s2-m01-03.how": {
+  "en": "Put a finger back on the string right after each note.",
+  "tr": "Her sesten sonra parmağını tele hemen geri koy."
+ },
+ "bass-s2-m01-04.title": {
+  "en": "Push the last 'and'",
+  "tr": "Son ve'de hazırlık"
+ },
+ "bass-s2-m01-04.goal": {
+  "en": "Use the last eighth to lead to the next chord.",
+  "tr": "Son sekizlikte sonraki akora yaklaşmak."
+ },
+ "bass-s2-m01-04.how": {
+  "en": "On the 'and' of four, come from a half step below.",
+  "tr": "Dördüncü vuruşun ve'sinde bir yarım ses alttan gel."
+ },
+ "bass-s2-m01-05.title": {
+  "en": "Drive with fifths",
+  "tr": "Beşlili sürüş"
+ },
+ "bass-s2-m01-05.goal": {
+  "en": "Add the fifth to an eighth-note drive.",
+  "tr": "Sekizlik sürüşe beşli eklemek."
+ },
+ "bass-s2-m01-05.how": {
+  "en": "Go to the fifth on beat three, then return.",
+  "tr": "Üçüncü vuruşta beşliye çık, sonra köke dön."
+ },
+ "bass-s2-m01-06.title": {
+  "en": "Rock backing",
+  "tr": "Rock eşliği"
+ },
+ "bass-s2-m01-06.goal": {
+  "en": "Hold a steady drive for eight bars.",
+  "tr": "Sekiz ölçü boyunca sabit sürüş tutmak."
+ },
+ "bass-s2-m01-06.how": {
+  "en": "Play with drums or a metronome; neither rush nor drag.",
+  "tr": "Davul ya da metronomla çal; ne öne kaç ne geride kal."
+ },
+ "bass-s2-m02.module": {
+  "en": "Dots and syncopation",
+  "tr": "Nokta ve senkop"
+ },
+ "bass-s2-m02-01.title": {
+  "en": "Dotted quarter",
+  "tr": "Noktalı dörtlük"
+ },
+ "bass-s2-m02-01.goal": {
+  "en": "Place a dotted quarter and eighth correctly.",
+  "tr": "Noktalı dörtlük ve sekizliği doğru yere koymak."
+ },
+ "bass-s2-m02-01.how": {
+  "en": "Count 1 and 2 and; the second note lands on the 'and' of two.",
+  "tr": "1 ve 2 ve diye say; ikinci ses ikinin ve'sinde gelir."
+ },
+ "bass-s2-m02-02.title": {
+  "en": "Heartbeat",
+  "tr": "Kalp atışı"
+ },
+ "bass-s2-m02-02.goal": {
+  "en": "Play the dotted pattern with root and fifth.",
+  "tr": "Noktalı kalıbı kök ve beşliyle çalmak."
+ },
+ "bass-s2-m02-02.how": {
+  "en": "Long note on the root, short note on the fifth.",
+  "tr": "Uzun ses kökte, kısa ses beşlide olsun."
+ },
+ "bass-s2-m02-03.title": {
+  "en": "Tied notes",
+  "tr": "Bağlı ses"
+ },
+ "bass-s2-m02-03.goal": {
+  "en": "Hold a note across the beat without replucking.",
+  "tr": "Vuruş çizgisini aşan sesi tekrar çalmadan tutmak."
+ },
+ "bass-s2-m02-03.how": {
+  "en": "A tied note is plucked once; keep counting.",
+  "tr": "Bağ işaretli ses tek çekiştir; sayıyı sürdür."
+ },
+ "bass-s2-m02-04.title": {
+  "en": "Anticipated change",
+  "tr": "Erken giren akor"
+ },
+ "bass-s2-m02-04.goal": {
+  "en": "Hit the new chord half a beat early.",
+  "tr": "Yeni akoru yarım vuruş erken çalmak."
+ },
+ "bass-s2-m02-04.how": {
+  "en": "Play the new root on the 'and' of four and let it carry over beat one.",
+  "tr": "Dördüncü vuruşun ve'sinde yeni kökü çal ve birin üstüne taşı."
+ },
+ "bass-s2-m02-05.title": {
+  "en": "Syncopation with space",
+  "tr": "Boşlukla senkop"
+ },
+ "bass-s2-m02-05.goal": {
+  "en": "Let off-beat notes stand out against rests.",
+  "tr": "Vuruş arasındaki sesleri susla birlikte duyurmak."
+ },
+ "bass-s2-m02-05.how": {
+  "en": "Clap the rhythm first, then play it.",
+  "tr": "Önce ritmi elinle vur, sonra çal."
+ },
+ "bass-s2-m02-06.title": {
+  "en": "Pop backing",
+  "tr": "Pop eşliği"
+ },
+ "bass-s2-m02-06.goal": {
+  "en": "Use dotted and tied patterns in a progression.",
+  "tr": "Noktalı ve bağlı kalıpları bir dizide kullanmak."
+ },
+ "bass-s2-m02-06.how": {
+  "en": "Same pattern in every bar; only the root changes.",
+  "tr": "Her ölçüde aynı kalıp; yalnız kök değişir."
+ },
+ "bass-s2-m03.module": {
+  "en": "Sixteenth notes",
+  "tr": "Onaltılık"
+ },
+ "bass-s2-m03-01.title": {
+  "en": "Split into four",
+  "tr": "Dörde böl"
+ },
+ "bass-s2-m03-01.goal": {
+  "en": "Play four even notes in one beat.",
+  "tr": "Bir vuruşta dört eşit ses çalmak."
+ },
+ "bass-s2-m03-01.how": {
+  "en": "Count one e and a; keep alternating.",
+  "tr": "Ta ka di mi diye say; parmak sırasını koru."
+ },
+ "bass-s2-m03-02.title": {
+  "en": "Eighth and two",
+  "tr": "Sekizlik artı iki"
+ },
+ "bass-s2-m03-02.goal": {
+  "en": "Play an eighth followed by two sixteenths.",
+  "tr": "Bir sekizlik ve iki onaltılık kalıbını çalmak."
+ },
+ "bass-s2-m03-02.how": {
+  "en": "Long, short, short: the same shape on every beat.",
+  "tr": "Uzun, kısa, kısa: her vuruşta aynı şekil."
+ },
+ "bass-s2-m03-03.title": {
+  "en": "Two and an eighth",
+  "tr": "İki artı sekizlik"
+ },
+ "bass-s2-m03-03.goal": {
+  "en": "Turn the pattern around.",
+  "tr": "Kalıbı ters çevirmek."
+ },
+ "bass-s2-m03-03.how": {
+  "en": "Short, short, long. Accent the start of the beat.",
+  "tr": "Kısa, kısa, uzun. Vuruşun başını vurgula."
+ },
+ "bass-s2-m03-04.title": {
+  "en": "Sixteenths with octaves",
+  "tr": "Oktavlı onaltılık"
+ },
+ "bass-s2-m03-04.goal": {
+  "en": "Jump to the octave inside sixteenths.",
+  "tr": "Onaltılık içinde oktava atlamak."
+ },
+ "bass-s2-m03-04.how": {
+  "en": "Start slowly and do not clip notes when skipping a string.",
+  "tr": "Yavaş başla; tel atlarken notaları yarıda kesme."
+ },
+ "bass-s2-m03-05.title": {
+  "en": "Ghost notes",
+  "tr": "Hayalet nota"
+ },
+ "bass-s2-m03-05.goal": {
+  "en": "Make a percussive note by touching without pressing.",
+  "tr": "Basmadan dokunarak vurmalı ses çıkarmak."
+ },
+ "bass-s2-m03-05.how": {
+  "en": "On x, the left fingers touch the string without pressing.",
+  "tr": "x işaretinde sol parmaklar tele dokunur, bastırmaz."
+ },
+ "bass-s2-m03-05.pass": {
+  "en": "Written notes ring with pitch and the x notes sound like dull clicks.",
+  "tr": "Nota olan sesler perdeli, x olanlar boğuk tık gibi duyuluyor."
+ },
+ "bass-s2-m03-06.title": {
+  "en": "Light funk",
+  "tr": "Hafif funk"
+ },
+ "bass-s2-m03-06.goal": {
+  "en": "Combine sixteenths, rests and ghost notes.",
+  "tr": "Onaltılık, sus ve hayalet notayı birleştirmek."
+ },
+ "bass-s2-m03-06.how": {
+  "en": "Play few notes; the gaps are part of the groove.",
+  "tr": "Az ses çal; boşluklar da ritmin parçasıdır."
+ },
+ "bass-s2-m04.module": {
+  "en": "Shuffle and off-beat",
+  "tr": "Salınım ve geri vuruş"
+ },
+ "bass-s2-m04-01.title": {
+  "en": "Shuffle eighths",
+  "tr": "Salınımlı sekizlik"
+ },
+ "bass-s2-m04-01.goal": {
+  "en": "Feel the long-short swing.",
+  "tr": "Uzun-kısa salınımı hissetmek."
+ },
+ "bass-s2-m04-01.how": {
+  "en": "Think in triplets: join the first two and play the third.",
+  "tr": "Vuruşu üçe böl, ilk iki parçayı bağla, üçüncüyü ayrı çal."
+ },
+ "bass-s2-m04-02.title": {
+  "en": "Shuffle pattern",
+  "tr": "Shuffle kalıbı"
+ },
+ "bass-s2-m04-02.goal": {
+  "en": "Play a shuffle with root, fifth and sixth.",
+  "tr": "Kök, beşli ve altılıyla salınımlı eşlik çalmak."
+ },
+ "bass-s2-m04-02.how": {
+  "en": "Play each note twice and keep your position.",
+  "tr": "Her sesi iki kez çal; elin konumda kalsın."
+ },
+ "bass-s2-m04-03.title": {
+  "en": "Reggae off-beats",
+  "tr": "Reggae geri vuruş"
+ },
+ "bass-s2-m04-03.goal": {
+  "en": "Leave beat one empty and answer after it.",
+  "tr": "Birinci vuruşu boş bırakıp arkadan gelmek."
+ },
+ "bass-s2-m04-03.how": {
+  "en": "Count beat one without playing; keep the tone round and soft.",
+  "tr": "Birde say ama çalma; sesleri kalın ve yumuşak tut."
+ },
+ "bass-s2-m04-04.title": {
+  "en": "Backbeat rests",
+  "tr": "İki ve dört"
+ },
+ "bass-s2-m04-04.goal": {
+  "en": "Rest on two and four to leave room for the drums.",
+  "tr": "İki ve dörtte susarak davula yer açmak."
+ },
+ "bass-s2-m04-04.how": {
+  "en": "Mute cleanly with the right hand, not harshly.",
+  "tr": "Susu sağ elle sert değil, net yap."
+ },
+ "bass-s2-m04-05.title": {
+  "en": "Half-time feel",
+  "tr": "Yarım tempo"
+ },
+ "bass-s2-m04-05.goal": {
+  "en": "Play a broad pattern that feels half as fast.",
+  "tr": "Yavaş hisli geniş bir kalıp çalmak."
+ },
+ "bass-s2-m04-05.how": {
+  "en": "The count stays; only beat three is accented.",
+  "tr": "Sayı aynı kalır; vurgu yalnız üçüncü vuruştadır."
+ },
+ "bass-s2-m04-06.title": {
+  "en": "Blues shuffle",
+  "tr": "Blues shuffle"
+ },
+ "bass-s2-m04-06.goal": {
+  "en": "Play the shuffle through a twelve-bar blues.",
+  "tr": "Salınımlı kalıbı on iki ölçülük blues dizisinde çalmak."
+ },
+ "bass-s2-m04-06.how": {
+  "en": "Keep your place: four bars of A, two D, two A, E, D, two A.",
+  "tr": "Ölçü sayısını kaybetme: dört A, iki D, iki A, E, D, iki A."
+ },
+ "bass-s2-m05.module": {
+  "en": "Styles",
+  "tr": "Tarzlar"
+ },
+ "bass-s2-m05-01.title": {
+  "en": "Disco octaves",
+  "tr": "Disko oktavı"
+ },
+ "bass-s2-m05-01.goal": {
+  "en": "Low note on the beat, octave in between.",
+  "tr": "Alt sesi vuruşta, oktavı arada çalmak."
+ },
+ "bass-s2-m05-01.how": {
+  "en": "Keep upper notes short and even them out before speeding up.",
+  "tr": "Üst sesleri kısa tut; tempoyu artırmadan önce eşitle."
+ },
+ "bass-s2-m05-02.title": {
+  "en": "Train beat",
+  "tr": "Motor ritmi"
+ },
+ "bass-s2-m05-02.goal": {
+  "en": "Keep quarter plus two eighths rolling.",
+  "tr": "Dörtlük ve iki sekizliği birlikte sürdürmek."
+ },
+ "bass-s2-m05-02.how": {
+  "en": "Repeat the same shape every two beats.",
+  "tr": "Her iki vuruşta aynı şekli tekrarla."
+ },
+ "bass-s2-m05-03.title": {
+  "en": "Latin step",
+  "tr": "Latin adımı"
+ },
+ "bass-s2-m05-03.goal": {
+  "en": "Play a dotted-quarter, eighth, half pattern.",
+  "tr": "Bir buçuk, yarım, iki vuruşluk kalıbı çalmak."
+ },
+ "bass-s2-m05-03.how": {
+  "en": "The second note is the fifth and is short.",
+  "tr": "İkinci ses beşlidir ve kısadır."
+ },
+ "bass-s2-m05-04.title": {
+  "en": "Heavy rock",
+  "tr": "Ağır rock"
+ },
+ "bass-s2-m05-04.goal": {
+  "en": "Play firm, cut notes in the low register.",
+  "tr": "Kalın seslerde güçlü ve kesik vurmak."
+ },
+ "bass-s2-m05-04.how": {
+  "en": "Let accent, not force, give weight; make full rests.",
+  "tr": "Güç sağ elden değil vurguyla gelsin; susları tam yap."
+ },
+ "bass-s2-m05-05.title": {
+  "en": "Soft soul",
+  "tr": "Yumuşak soul"
+ },
+ "bass-s2-m05-05.goal": {
+  "en": "Play a gentle pattern touching the chord's third.",
+  "tr": "Akorun üçlüsüne uğrayan yumuşak bir kalıp çalmak."
+ },
+ "bass-s2-m05-05.how": {
+  "en": "Play smoothly and give each note its full length.",
+  "tr": "Bağlı gibi çal; sesleri sonuna kadar tut."
+ },
+ "bass-s2-m05-06.title": {
+  "en": "Style round",
+  "tr": "Tarz turu"
+ },
+ "bass-s2-m05-06.goal": {
+  "en": "Play four styles back to back without stopping.",
+  "tr": "Dört tarzı durmadan art arda çalmak."
+ },
+ "bass-s2-m05-06.how": {
+  "en": "The style changes every two bars; carry the count.",
+  "tr": "Her iki ölçüde tarz değişir; sayıyı taşı."
+ },
+ "bass-s2-test.title": {
+  "en": "Level 2 test",
+  "tr": "Seviye 2 testi"
+ },
+ "bass-s2-test.part1.title": {
+  "en": "Eighth drive",
+  "tr": "Sekizlik sürüş"
+ },
+ "bass-s2-test.part2.title": {
+  "en": "Syncopation and ties",
+  "tr": "Senkop ve bağ"
+ },
+ "bass-s2-test.part3.title": {
+  "en": "Shuffle",
+  "tr": "Salınım"
+ },
+ "bass-s3.title": {
+  "en": "Bass lines",
+  "tr": "Bas yürüyüşleri"
+ },
+ "bass-s3-m01.module": {
+  "en": "Major scale",
+  "tr": "Majör dizi"
+ },
+ "bass-s3-m01-01.title": {
+  "en": "C major up",
+  "tr": "Do majör yukarı"
+ },
+ "bass-s3-m01-01.goal": {
+  "en": "Climb the C major scale in one position.",
+  "tr": "Do majör dizisini tek konumda çıkmak."
+ },
+ "bass-s3-m01-01.how": {
+  "en": "Start with the middle finger on fret 3 and keep one finger per fret.",
+  "tr": "Orta parmak 3. perdede başlasın; her parmak kendi perdesinde kalsın."
+ },
+ "bass-s3-m01-02.title": {
+  "en": "G major",
+  "tr": "Sol majör"
+ },
+ "bass-s3-m01-02.goal": {
+  "en": "Start the same fingering from the E string.",
+  "tr": "Aynı parmak şeklini E telinden başlatmak."
+ },
+ "bass-s3-m01-02.how": {
+  "en": "The C major shape, one string lower, gives G major.",
+  "tr": "Do majörün şekli bir tel aşağıda Sol majör olur."
+ },
+ "bass-s3-m01-03.title": {
+  "en": "F major",
+  "tr": "Fa majör"
+ },
+ "bass-s3-m01-03.goal": {
+  "en": "Play a scale that uses open strings, cleanly.",
+  "tr": "Boş telleri kullanan bir diziyi temiz çalmak."
+ },
+ "bass-s3-m01-03.how": {
+  "en": "Have the left hand ready after an open string and mute the open note.",
+  "tr": "Boş telden sonra sol el hazır beklesin; boş sesi sustur."
+ },
+ "bass-s3-m01-04.title": {
+  "en": "Skipping in thirds",
+  "tr": "Üçlü atlamalar"
+ },
+ "bass-s3-m01-04.goal": {
+  "en": "Play the scale in broken thirds.",
+  "tr": "Diziyi birer atlayarak çalmak."
+ },
+ "bass-s3-m01-04.how": {
+  "en": "Go C E, D F and so on; let your ear learn the gap.",
+  "tr": "Do Mi, Re Fa diye ilerle; kulağın aralığı tanısın."
+ },
+ "bass-s3-m01-05.title": {
+  "en": "Scale with rhythm",
+  "tr": "Dizi ve ritim"
+ },
+ "bass-s3-m01-05.goal": {
+  "en": "Play the scale with a dotted pattern.",
+  "tr": "Diziyi noktalı kalıpla çalmak."
+ },
+ "bass-s3-m01-05.how": {
+  "en": "Keep long-short across each pair.",
+  "tr": "Her iki notada uzun-kısa kalıbını koru."
+ },
+ "bass-s3-m01-06.title": {
+  "en": "From scale to line",
+  "tr": "Diziden yürüyüş"
+ },
+ "bass-s3-m01-06.goal": {
+  "en": "Build a four-bar line from scale notes.",
+  "tr": "Dizi seslerinden dört ölçülük bir çizgi kurmak."
+ },
+ "bass-s3-m01-06.how": {
+  "en": "Begin each bar on the chord root and walk through the scale.",
+  "tr": "Her ölçü akorun köküyle başlasın, diziyle yürüsün."
+ },
+ "bass-s3-m02.module": {
+  "en": "Minor and pentatonic",
+  "tr": "Minör ve pentatonik"
+ },
+ "bass-s3-m02-01.title": {
+  "en": "A minor",
+  "tr": "La minör"
+ },
+ "bass-s3-m02-01.goal": {
+  "en": "Play the natural minor scale with open strings.",
+  "tr": "Doğal minör diziyi boş tellerle çalmak."
+ },
+ "bass-s3-m02-01.how": {
+  "en": "Listen for how it differs from the major scale.",
+  "tr": "Majör diziyle farkı kulağınla dinle."
+ },
+ "bass-s3-m02-02.title": {
+  "en": "E minor",
+  "tr": "Mi minör"
+ },
+ "bass-s3-m02-02.goal": {
+  "en": "Play the minor shape from the E string.",
+  "tr": "Minör şekli E telinden çalmak."
+ },
+ "bass-s3-m02-02.how": {
+  "en": "Take frets 2 and 3 with middle and little finger without moving the hand.",
+  "tr": "2. ve 3. perdeyi orta ve serçe parmakla al; elin kaymasın."
+ },
+ "bass-s3-m02-03.title": {
+  "en": "A minor pentatonic",
+  "tr": "La minör pentatonik"
+ },
+ "bass-s3-m02-03.goal": {
+  "en": "Play the five-note shape at fret 5.",
+  "tr": "Beş sesli şekli 5. perdede çalmak."
+ },
+ "bass-s3-m02-03.how": {
+  "en": "Index stays on fret 5; ring and little finger take 7 and 8.",
+  "tr": "İşaret parmağı 5. perdede dursun; 7 ve 8 için yüzük ve serçe."
+ },
+ "bass-s3-m02-04.title": {
+  "en": "E minor pentatonic",
+  "tr": "Mi minör pentatonik"
+ },
+ "bass-s3-m02-04.goal": {
+  "en": "Play pentatonic with open strings.",
+  "tr": "Boş tellerle pentatonik çalmak."
+ },
+ "bass-s3-m02-04.how": {
+  "en": "Mute each open note as the next one arrives.",
+  "tr": "Her boş sesi bir sonraki ses gelirken sustur."
+ },
+ "bass-s3-m02-05.title": {
+  "en": "G major pentatonic",
+  "tr": "Sol majör pentatonik"
+ },
+ "bass-s3-m02-05.goal": {
+  "en": "Hear the bright colour of major pentatonic.",
+  "tr": "Majör pentatoniğin parlak sesini tanımak."
+ },
+ "bass-s3-m02-05.how": {
+  "en": "It leaves out the fourth and seventh, which makes it easy on the ear.",
+  "tr": "Dizide dördüncü ve yedinci ses yoktur; bu yüzden rahat duyulur."
+ },
+ "bass-s3-m02-06.title": {
+  "en": "Pentatonic line",
+  "tr": "Pentatonik çizgi"
+ },
+ "bass-s3-m02-06.goal": {
+  "en": "Make a backing line from pentatonic notes.",
+  "tr": "Pentatonik seslerden bir eşlik kurmak."
+ },
+ "bass-s3-m02-06.how": {
+  "en": "Choose few notes and repeat one rhythm.",
+  "tr": "Az ses seç ve aynı ritmi tekrarla."
+ },
+ "bass-s3-m03.module": {
+  "en": "Chord tones",
+  "tr": "Akor sesleri"
+ },
+ "bass-s3-m03-01.title": {
+  "en": "Major triad",
+  "tr": "Majör üçlü"
+ },
+ "bass-s3-m03-01.goal": {
+  "en": "Play root, third, fifth and octave in order.",
+  "tr": "Kök, üçlü, beşli ve oktavı sırayla çalmak."
+ },
+ "bass-s3-m03-01.how": {
+  "en": "Start the root with the middle finger so the third falls under the index.",
+  "tr": "Orta parmak kökte başlarsa üçlü işaret parmağına düşer."
+ },
+ "bass-s3-m03-02.title": {
+  "en": "Minor triad",
+  "tr": "Minör üçlü"
+ },
+ "bass-s3-m03-02.goal": {
+  "en": "Hear the one-fret change of a minor third.",
+  "tr": "Minör üçlünün bir perde farkını duymak."
+ },
+ "bass-s3-m03-02.how": {
+  "en": "The third sits one fret lower; the rest matches major.",
+  "tr": "Üçlü bir perde geride; gerisi majörle aynı."
+ },
+ "bass-s3-m03-03.title": {
+  "en": "Major against minor",
+  "tr": "Majör ve minör karşılaştır"
+ },
+ "bass-s3-m03-03.goal": {
+  "en": "Tell the two triads apart on one root.",
+  "tr": "Aynı kökte iki üçlüyü ayırt etmek."
+ },
+ "bass-s3-m03-03.how": {
+  "en": "Play major then minor and name the difference.",
+  "tr": "Önce majör, sonra minör çal; farkı adlandır."
+ },
+ "bass-s3-m03-04.title": {
+  "en": "Seventh chord tones",
+  "tr": "Yedili akor sesleri"
+ },
+ "bass-s3-m03-04.goal": {
+  "en": "Play the four notes of a dominant seventh.",
+  "tr": "Dominant yedilinin dört sesini çalmak."
+ },
+ "bass-s3-m03-04.how": {
+  "en": "The seventh is two frets below the octave.",
+  "tr": "Yedinci ses oktavın iki perde altındadır."
+ },
+ "bass-s3-m03-05.title": {
+  "en": "Major and minor sevenths",
+  "tr": "Majör ve minör yedili"
+ },
+ "bass-s3-m03-05.goal": {
+  "en": "Play the tones of Cmaj7, Dm7 and Gmaj7.",
+  "tr": "Cmaj7, Dm7 ve Gmaj7 akorlarının seslerini çalmak."
+ },
+ "bass-s3-m03-05.how": {
+  "en": "Maj7 is one fret below the octave, the minor seventh two frets below.",
+  "tr": "Maj7 oktavın bir perde altında, minör yedili iki perde altındadır."
+ },
+ "bass-s3-m03-06.title": {
+  "en": "Backing with triads",
+  "tr": "Üçlüyle eşlik"
+ },
+ "bass-s3-m03-06.goal": {
+  "en": "Use chord tones inside a rhythm pattern.",
+  "tr": "Akor seslerini bir ritim kalıbında kullanmak."
+ },
+ "bass-s3-m03-06.how": {
+  "en": "Root on the beat, third and fifth later in the bar.",
+  "tr": "Kökü vuruşta, üçlü ve beşliyi sona koy."
+ },
+ "bass-s3-m04.module": {
+  "en": "Approach and passing notes",
+  "tr": "Yaklaşma ve geçiş sesleri"
+ },
+ "bass-s3-m04-01.title": {
+  "en": "Half step from below",
+  "tr": "Alttan yarım ses"
+ },
+ "bass-s3-m04-01.goal": {
+  "en": "Enter the target root from one fret below.",
+  "tr": "Hedef köke bir perde alttan girmek."
+ },
+ "bass-s3-m04-01.how": {
+  "en": "The approach note sits on beat four and the target on the next one.",
+  "tr": "Yaklaşma sesi son vuruştadır; hedef bir sonraki birde."
+ },
+ "bass-s3-m04-02.title": {
+  "en": "Half step from above",
+  "tr": "Üstten yarım ses"
+ },
+ "bass-s3-m04-02.goal": {
+  "en": "Enter the target root from one fret above.",
+  "tr": "Hedef köke bir perde üstten girmek."
+ },
+ "bass-s3-m04-02.how": {
+  "en": "Hear the tension from above and release it on the target.",
+  "tr": "Üstten gelişin gerilimini dinle ve hedefte bırak."
+ },
+ "bass-s3-m04-03.title": {
+  "en": "Approach by scale",
+  "tr": "Dizi ile yaklaşma"
+ },
+ "bass-s3-m04-03.goal": {
+  "en": "Walk to the target using scale notes.",
+  "tr": "Hedefe dizi sesleriyle yürümek."
+ },
+ "bass-s3-m04-03.how": {
+  "en": "Let beats three and four step toward the next root.",
+  "tr": "Üçüncü ve dördüncü vuruş bir sonraki köke doğru adım adım gitsin."
+ },
+ "bass-s3-m04-04.title": {
+  "en": "Two half steps",
+  "tr": "İki yarım ses"
+ },
+ "bass-s3-m04-04.goal": {
+  "en": "Arrive with two chromatic steps.",
+  "tr": "Hedefe iki kromatik adımla varmak."
+ },
+ "bass-s3-m04-04.how": {
+  "en": "Start on beat three and rise fret by fret.",
+  "tr": "Üçüncü vuruştan başlayıp perde perde çık."
+ },
+ "bass-s3-m04-05.title": {
+  "en": "Enclosure",
+  "tr": "Kuşatma"
+ },
+ "bass-s3-m04-05.goal": {
+  "en": "Circle the target from above and below.",
+  "tr": "Hedefi bir üstten bir alttan sarmak."
+ },
+ "bass-s3-m04-05.how": {
+  "en": "Upper fret first, then lower, then the target.",
+  "tr": "Önce üst perde, sonra alt perde, sonra hedef."
+ },
+ "bass-s3-m04-06.title": {
+  "en": "Backing with approaches",
+  "tr": "Yaklaşmalı eşlik"
+ },
+ "bass-s3-m04-06.goal": {
+  "en": "Use approach notes through a progression.",
+  "tr": "Yaklaşma seslerini bir dizide kullanmak."
+ },
+ "bass-s3-m04-06.how": {
+  "en": "Try a different approach at the end of each bar.",
+  "tr": "Her ölçü sonunda farklı bir yaklaşma dene."
+ },
+ "bass-s3-m05.module": {
+  "en": "Blues and walking bass",
+  "tr": "Blues ve yürüyen bas"
+ },
+ "bass-s3-m05-01.title": {
+  "en": "Twelve bars",
+  "tr": "On iki ölçü"
+ },
+ "bass-s3-m05-01.goal": {
+  "en": "Learn the twelve-bar form with roots.",
+  "tr": "On iki ölçülük blues biçimini köklerle öğrenmek."
+ },
+ "bass-s3-m05-01.how": {
+  "en": "Count the bars and say aloud where D and E arrive.",
+  "tr": "Ölçüleri say: nerede D ve E geldiğini yüksek sesle söyle."
+ },
+ "bass-s3-m05-02.title": {
+  "en": "Blues scale",
+  "tr": "Blues dizisi"
+ },
+ "bass-s3-m05-02.goal": {
+  "en": "Play the blue note added to pentatonic.",
+  "tr": "Pentatoniğe eklenen mavi sesi çalmak."
+ },
+ "bass-s3-m05-02.how": {
+  "en": "The note on fret 6 is a passing note; do not linger.",
+  "tr": "6. perdedeki ses geçiş sesidir; üstünde durma."
+ },
+ "bass-s3-m05-03.title": {
+  "en": "Walking in major",
+  "tr": "Majör yürüyüş"
+ },
+ "bass-s3-m05-03.goal": {
+  "en": "Walk in quarters using chord tones.",
+  "tr": "Dörtlüklerle akor seslerinden yürüyen bas kurmak."
+ },
+ "bass-s3-m05-03.how": {
+  "en": "One note per beat, even and connected.",
+  "tr": "Her vuruşta bir ses; sesler eşit ve bağlı olsun."
+ },
+ "bass-s3-m05-04.title": {
+  "en": "Walking with approaches",
+  "tr": "Yürüyüşte yaklaşma"
+ },
+ "bass-s3-m05-04.goal": {
+  "en": "Lead into the next root on beat four.",
+  "tr": "Dördüncü vuruşta sonraki köke yaklaşmak."
+ },
+ "bass-s3-m05-04.how": {
+  "en": "Three chord tones, then a half-step neighbour on four.",
+  "tr": "İlk üç ses akordan, dördüncüsü yarım ses komşudan gelsin."
+ },
+ "bass-s3-m05-05.title": {
+  "en": "Blues walk",
+  "tr": "Blues yürüyüşü"
+ },
+ "bass-s3-m05-05.goal": {
+  "en": "Walk through a blues in A.",
+  "tr": "A blues'unda yürüyen bas çalmak."
+ },
+ "bass-s3-m05-05.how": {
+  "en": "Root, third, fifth, sixth: the same shape on every chord.",
+  "tr": "Kök, üçlü, beşli, altılı kalıbı her akorda aynıdır."
+ },
+ "bass-s3-m05-06.title": {
+  "en": "Walking down",
+  "tr": "İniş yürüyüşü"
+ },
+ "bass-s3-m05-06.goal": {
+  "en": "Walk downward between chords.",
+  "tr": "Akorlar arasında aşağı doğru yürümek."
+ },
+ "bass-s3-m05-06.how": {
+  "en": "Inside each bar every note goes lower; land the root firmly.",
+  "tr": "Her ölçünün içinde her ses bir öncekinden aşağıda; vardığın kök sağlam olsun."
+ },
+ "bass-s3-test.title": {
+  "en": "Level 3 test",
+  "tr": "Seviye 3 testi"
+ },
+ "bass-s3-test.part1.title": {
+  "en": "Scale",
+  "tr": "Dizi"
+ },
+ "bass-s3-test.part3.title": {
+  "en": "Walking",
+  "tr": "Yürüyen bas"
+ },
+ "bass-s4.title": {
+  "en": "Combined lines",
+  "tr": "Birleşik yürüyüşler"
+ },
+ "bass-s4-m01.module": {
+  "en": "Higher on the neck",
+  "tr": "Sapın üst bölgesi"
+ },
+ "bass-s4-m01-01.title": {
+  "en": "The twelfth fret",
+  "tr": "On ikinci perde"
+ },
+ "bass-s4-m01-01.goal": {
+  "en": "See that fret 12 is the octave of the open string.",
+  "tr": "12. perdenin boş telin oktavı olduğunu görmek."
+ },
+ "bass-s4-m01-01.how": {
+  "en": "Play the open note then fret 12 on each string and compare.",
+  "tr": "Her telde boş sesi, sonra 12. perdeyi çal ve karşılaştır."
+ },
+ "bass-s4-m01-02.title": {
+  "en": "Seventh-fret position",
+  "tr": "Yedinci perde konumu"
+ },
+ "bass-s4-m01-02.goal": {
+  "en": "Find notes with the hand at fret 7.",
+  "tr": "El 7. perdede durarak sesleri bulmak."
+ },
+ "bass-s4-m01-02.how": {
+  "en": "One finger per fret: 7, 8, 9, 10.",
+  "tr": "Parmak başına bir perde: 7, 8, 9, 10."
+ },
+ "bass-s4-m01-03.title": {
+  "en": "C major higher up",
+  "tr": "Do majör üst konum"
+ },
+ "bass-s4-m01-03.goal": {
+  "en": "Play C major starting on the E string.",
+  "tr": "Do majör dizisini E telinden çalmak."
+ },
+ "bass-s4-m01-03.how": {
+  "en": "C is at fret 8 on E here; the shape does not change.",
+  "tr": "C burada E telinde 8. perdedir; şekil aynı kalır."
+ },
+ "bass-s4-m01-04.title": {
+  "en": "One line, two places",
+  "tr": "Aynı çizgi iki konumda"
+ },
+ "bass-s4-m01-04.goal": {
+  "en": "Play the same notes in two places.",
+  "tr": "Aynı sesleri iki farklı yerde çalmak."
+ },
+ "bass-s4-m01-04.how": {
+  "en": "First two bars low, last two high; listen to the tone.",
+  "tr": "İlk iki ölçü aşağıda, son ikisi yukarıda; ses tınısını dinle."
+ },
+ "bass-s4-m01-05.title": {
+  "en": "Shifting",
+  "tr": "Konum değiştir"
+ },
+ "bass-s4-m01-05.goal": {
+  "en": "Move far while an open string sounds.",
+  "tr": "Boş tel sırasında uzak konuma geçmek."
+ },
+ "bass-s4-m01-05.how": {
+  "en": "Look at the target fret before you move.",
+  "tr": "Gözünle hedef perdeye önceden bak."
+ },
+ "bass-s4-m01-06.title": {
+  "en": "Root-fifth up high",
+  "tr": "Yüksekte kök-beşli"
+ },
+ "bass-s4-m01-06.goal": {
+  "en": "Take the known shape above fret 7.",
+  "tr": "Bildiğin şekli 7. perde üstüne taşımak."
+ },
+ "bass-s4-m01-06.how": {
+  "en": "The shape stays; only the fret numbers grow.",
+  "tr": "Şekil değişmez; yalnız perde numarası büyür."
+ },
+ "bass-s4-m02.module": {
+  "en": "Walking two-five-one",
+  "tr": "İki-beş-bir yürüyüşü"
+ },
+ "bass-s4-m02-01.title": {
+  "en": "Two-five-one roots",
+  "tr": "II-V-I kökleri"
+ },
+ "bass-s4-m02-01.goal": {
+  "en": "Hear the roots of Dm7, G7, Cmaj7.",
+  "tr": "Dm7, G7, Cmaj7 dizisinin köklerini duymak."
+ },
+ "bass-s4-m02-01.how": {
+  "en": "Give each chord a long note and listen for the resolution.",
+  "tr": "Her akora bir uzun ses ver ve çözülmeyi dinle."
+ },
+ "bass-s4-m02-02.title": {
+  "en": "Two-five-one chord tones",
+  "tr": "II-V-I akor sesleri"
+ },
+ "bass-s4-m02-02.goal": {
+  "en": "Play root, third, fifth, seventh on each.",
+  "tr": "Her akorda kök, üçlü, beşli, yedili çalmak."
+ },
+ "bass-s4-m02-02.how": {
+  "en": "Listen to the seventh of each chord.",
+  "tr": "Her akorun yedinci sesini dinle."
+ },
+ "bass-s4-m02-03.title": {
+  "en": "Walking two-five-one",
+  "tr": "II-V-I yürüyüşü"
+ },
+ "bass-s4-m02-03.goal": {
+  "en": "Walk without a break using approaches.",
+  "tr": "Yaklaşma sesleriyle kesintisiz yürümek."
+ },
+ "bass-s4-m02-03.how": {
+  "en": "Beat four always neighbours the next root.",
+  "tr": "Dördüncü vuruş her zaman sonraki köke komşu olsun."
+ },
+ "bass-s4-m02-04.title": {
+  "en": "In another key",
+  "tr": "Başka tonda"
+ },
+ "bass-s4-m02-04.goal": {
+  "en": "Move the shape to Am7, D7, Gmaj7.",
+  "tr": "Aynı şekli Am7, D7, Gmaj7 dizisine taşımak."
+ },
+ "bass-s4-m02-04.how": {
+  "en": "Find the frets from the chord names, not from memory of the last key.",
+  "tr": "Perdeleri ezberden değil akor adından bul."
+ },
+ "bass-s4-m02-05.title": {
+  "en": "Minor two-five",
+  "tr": "Minör iki-beş"
+ },
+ "bass-s4-m02-05.goal": {
+  "en": "Walk through Bm7b5, E7, Am.",
+  "tr": "Bm7b5, E7, Am akorlarında yürümek."
+ },
+ "bass-s4-m02-05.how": {
+  "en": "The fifth of the first chord is a half step low.",
+  "tr": "İlk akorun beşlisi yarım ses alçaktır."
+ },
+ "bass-s4-m02-06.title": {
+  "en": "Walk eight bars",
+  "tr": "Sekiz ölçü yürü"
+ },
+ "bass-s4-m02-06.goal": {
+  "en": "Walk two keys back to back.",
+  "tr": "İki tonu art arda durmadan yürümek."
+ },
+ "bass-s4-m02-06.how": {
+  "en": "Keep the form in mind: four bars of C, four of G.",
+  "tr": "Biçimi aklında tut: dört ölçü C, dört ölçü G."
+ },
+ "bass-s4-m03.module": {
+  "en": "Fills and variation",
+  "tr": "Dolgu ve çeşitleme"
+ },
+ "bass-s4-m03-01.title": {
+  "en": "Every fourth bar",
+  "tr": "Dört ölçüde bir"
+ },
+ "bass-s4-m03-01.goal": {
+  "en": "Put a short fill in bar four.",
+  "tr": "Dördüncü ölçüye kısa bir dolgu koymak."
+ },
+ "bass-s4-m03-01.how": {
+  "en": "Keep three bars the same; fill the last two beats.",
+  "tr": "İlk üç ölçü aynı kalsın; dolgu sondaki iki vuruşta."
+ },
+ "bass-s4-m03-02.title": {
+  "en": "Scale fill",
+  "tr": "Dizi dolgusu"
+ },
+ "bass-s4-m03-02.goal": {
+  "en": "Build a fill that steps to the next root.",
+  "tr": "Dolguyu sonraki köke giden diziyle kurmak."
+ },
+ "bass-s4-m03-02.how": {
+  "en": "End the fill next to the target.",
+  "tr": "Dolgunun son sesi hedefin komşusu olsun."
+ },
+ "bass-s4-m03-03.title": {
+  "en": "Octave fill",
+  "tr": "Oktav dolgusu"
+ },
+ "bass-s4-m03-03.goal": {
+  "en": "Make a short call and answer with octaves.",
+  "tr": "Oktavla kısa bir soru-cevap yapmak."
+ },
+ "bass-s4-m03-03.how": {
+  "en": "The first bar asks and the second answers.",
+  "tr": "Birinci ölçü soru, ikinci ölçü cevap."
+ },
+ "bass-s4-m03-04.title": {
+  "en": "Rhythm variation",
+  "tr": "Ritim çeşitlemesi"
+ },
+ "bass-s4-m03-04.goal": {
+  "en": "Play the same notes in three rhythms.",
+  "tr": "Aynı sesleri üç ritimle çalmak."
+ },
+ "bass-s4-m03-04.how": {
+  "en": "Notes stay; say each bar's rhythm before playing.",
+  "tr": "Sesler değişmez; her ölçünün ritmini önceden söyle."
+ },
+ "bass-s4-m03-05.title": {
+  "en": "The silent fill",
+  "tr": "Boşluk dolgusu"
+ },
+ "bass-s4-m03-05.goal": {
+  "en": "Choose silence as the fill.",
+  "tr": "Dolgu yerine bilerek susmak."
+ },
+ "bass-s4-m03-05.how": {
+  "en": "Listen for two beats at the end of bar four.",
+  "tr": "Dördüncü ölçünün sonunda iki vuruş dinle."
+ },
+ "bass-s4-m03-06.title": {
+  "en": "Eight bars with variation",
+  "tr": "Sekiz ölçülük çeşitleme"
+ },
+ "bass-s4-m03-06.goal": {
+  "en": "Enrich one pattern with two fills.",
+  "tr": "Bir kalıbı iki dolguyla zenginleştirmek."
+ },
+ "bass-s4-m03-06.how": {
+  "en": "Small fill in bar four, bigger one in bar eight.",
+  "tr": "Dördüncü ölçüde küçük, sekizincide büyük dolgu."
+ },
+ "bass-s4-m04.module": {
+  "en": "Dynamics and articulation",
+  "tr": "Dinamik ve artikülasyon"
+ },
+ "bass-s4-m04-01.title": {
+  "en": "Soft to strong",
+  "tr": "Yumuşaktan güçlüye"
+ },
+ "bass-s4-m04-01.goal": {
+  "en": "Grow the volume bar by bar.",
+  "tr": "Ses gücünü ölçü ölçü artırmak."
+ },
+ "bass-s4-m04-01.how": {
+  "en": "Shape volume with finger travel, not force; keep the tempo.",
+  "tr": "Gücü sertlikle değil, parmağın yoluyla ayarla; tempo aynı kalsın."
+ },
+ "bass-s4-m04-01.pass": {
+  "en": "On playback each of the four bars is louder than the one before.",
+  "tr": "Dört ölçü dinlenince her biri bir öncekinden güçlü duyuluyor."
+ },
+ "bass-s4-m04-02.title": {
+  "en": "Hammer-on",
+  "tr": "Çekiç vuruşu"
+ },
+ "bass-s4-m04-02.goal": {
+  "en": "Sound a second note by tapping a left finger down.",
+  "tr": "Sol parmağı vurarak ikinci sesi çıkarmak."
+ },
+ "bass-s4-m04-02.how": {
+  "en": "In each pair pluck the first note only; drop a finger two frets higher.",
+  "tr": "Her çiftte yalnız ilk sesi çek; ikinciyi parmağını iki perde yukarıya indirerek çıkar."
+ },
+ "bass-s4-m04-02.pass": {
+  "en": "The second note is clear without the right hand touching the string.",
+  "tr": "İkinci ses tele sağ el dokunmadan net duyuluyor."
+ },
+ "bass-s4-m04-03.title": {
+  "en": "Pull-off",
+  "tr": "Koparma"
+ },
+ "bass-s4-m04-03.goal": {
+  "en": "Sound the lower note by pulling the finger aside.",
+  "tr": "Parmağı yana çekerek alttaki sesi çıkarmak."
+ },
+ "bass-s4-m04-03.how": {
+  "en": "Set both fingers first, then lift the upper one with a small sideways tug.",
+  "tr": "İki parmağı da baştan bas, sonra üsttekini tele sürterek kaldır."
+ },
+ "bass-s4-m04-04.title": {
+  "en": "Slide",
+  "tr": "Kaydırma"
+ },
+ "bass-s4-m04-04.goal": {
+  "en": "Slide with the finger down from one note to another.",
+  "tr": "Parmağı bastırarak bir sesten ötekine kaymak."
+ },
+ "bass-s4-m04-04.how": {
+  "en": "Keep pressure and stop exactly on the target fret.",
+  "tr": "Baskıyı koru; hedef perdede tam dur."
+ },
+ "bass-s4-m04-04.pass": {
+  "en": "The slide is audible and the note stays clean on the target.",
+  "tr": "Kaydırma duyuluyor ve ses hedef perdede temiz kalıyor."
+ },
+ "bass-s4-m04-05.title": {
+  "en": "Short against long",
+  "tr": "Kesik ve uzun"
+ },
+ "bass-s4-m04-05.goal": {
+  "en": "Mix cut and held notes in one line.",
+  "tr": "Bir çizgide kesik ve tutulan sesleri karıştırmak."
+ },
+ "bass-s4-m04-05.how": {
+  "en": "Cut where there are rests and play long notes in full.",
+  "tr": "Suslu yerlerde kesik, uzun yazılan yerde dolu çal."
+ },
+ "bass-s4-m04-06.title": {
+  "en": "Expressive piece",
+  "tr": "İfadeli parça"
+ },
+ "bass-s4-m04-06.goal": {
+  "en": "Use accents, slides, hammer-ons and rests in one piece.",
+  "tr": "Vurgu, kaydırma, çekiç vuruşu ve susu bir parçada kullanmak."
+ },
+ "bass-s4-m04-06.how": {
+  "en": "Accent the first note of each bar and mark what the bar does before you start.",
+  "tr": "Her ölçünün ilk sesini vurgula ve ne yapacağını önceden işaretle."
+ },
+ "bass-s4-m04-06.pass": {
+  "en": "Each written slide, hammer-on and rest can be picked out on playback.",
+  "tr": "Yazılan her kaydırma, çekiç vuruşu ve sus kayıtta ayırt ediliyor."
+ },
+ "bass-s4-m05.module": {
+  "en": "Chord charts and your own line",
+  "tr": "Akor şeması ve kendi çizgin"
+ },
+ "bass-s4-m05-01.title": {
+  "en": "Reading a chart",
+  "tr": "Şemayı okumak"
+ },
+ "bass-s4-m05-01.goal": {
+  "en": "Play roots from chord names alone.",
+  "tr": "Yalnız akor adlarından kök çalmak."
+ },
+ "bass-s4-m05-01.how": {
+  "en": "Cover the notes, find the roots from the chords, then check.",
+  "tr": "Önce yalnız akorlara bakıp kökleri bul; notalar yanıttır."
+ },
+ "bass-s4-m05-02.title": {
+  "en": "Root-fifth from a chart",
+  "tr": "Şemadan kök-beşli"
+ },
+ "bass-s4-m05-02.goal": {
+  "en": "Fit root and fifth to every chord on a chart.",
+  "tr": "Şemadaki her akora kök ve beşli uydurmak."
+ },
+ "bass-s4-m05-02.how": {
+  "en": "Find flat chords from the neighbouring fret.",
+  "tr": "Bemollü akoru komşu perdeden bul."
+ },
+ "bass-s4-m05-03.title": {
+  "en": "Three layers",
+  "tr": "Üç kat çizgi"
+ },
+ "bass-s4-m05-03.goal": {
+  "en": "Play one chart as roots, root-fifth and walking.",
+  "tr": "Aynı şemayı kök, kök-beşli ve yürüyüş olarak çalmak."
+ },
+ "bass-s4-m05-03.how": {
+  "en": "Add a layer each time round without losing the form.",
+  "tr": "Her turda bir kat ekle; biçimi kaybetme."
+ },
+ "bass-s4-m05-04.title": {
+  "en": "Verse and chorus",
+  "tr": "Nakarat ve kıta"
+ },
+ "bass-s4-m05-04.goal": {
+  "en": "Give two sections two patterns.",
+  "tr": "İki bölüme iki farklı kalıp vermek."
+ },
+ "bass-s4-m05-04.how": {
+  "en": "Play sparsely in the verse and drive eighths in the chorus.",
+  "tr": "Kıtada seyrek, nakaratta sekizlik sürüş çal."
+ },
+ "bass-s4-m05-05.title": {
+  "en": "Your own two bars",
+  "tr": "Kendi iki ölçün"
+ },
+ "bass-s4-m05-05.goal": {
+  "en": "Write two bars of your own over given chords.",
+  "tr": "Verilen akorlara iki ölçülük kendi çizgini kurmak."
+ },
+ "bass-s4-m05-05.how": {
+  "en": "Play the example, then keep the roots on beat one, change the rest and record it.",
+  "tr": "Örneği çal, sonra kökleri birde tutup gerisini değiştir ve kaydet."
+ },
+ "bass-s4-m05-05.pass": {
+  "en": "Your two bars start each chord on the root and you can repeat them the same way.",
+  "tr": "Kendi iki ölçün her akorda kökle başlıyor ve tekrarında aynı çalınıyor."
+ },
+ "bass-s4-m05-06.title": {
+  "en": "Closing piece",
+  "tr": "Bitirme parçası"
+ },
+ "bass-s4-m05-06.goal": {
+  "en": "Use roots, fifths, chord tones, approaches and fills in one piece.",
+  "tr": "Kök, beşli, akor sesi, yaklaşma ve dolguyu tek parçada çalmak."
+ },
+ "bass-s4-m05-06.how": {
+  "en": "Work in four-bar parts, then record and listen.",
+  "tr": "Önce dörder ölçü çalış; sonra kaydet ve dinle."
+ },
+ "bass-s4-test.title": {
+  "en": "Level 4 test",
+  "tr": "Seviye 4 testi"
+ },
+ "bass-s4-test.part1.title": {
+  "en": "Two-five-one walk",
+  "tr": "II-V-I yürüyüşü"
+ },
+ "bass-s4-test.part2.title": {
+  "en": "Articulation",
+  "tr": "Artikülasyon"
+ },
+ "bass-s4-test.part2.pass": {
+  "en": "The written hammer-on, pull-off and slide can be picked out on playback.",
+  "tr": "Yazılan çekiç vuruşu, koparma ve kaydırma kayıtta ayırt ediliyor."
+ },
+ "bass-s4-test.part3.title": {
+  "en": "Line from a chart",
+  "tr": "Şemadan çizgi"
+ }
+}
