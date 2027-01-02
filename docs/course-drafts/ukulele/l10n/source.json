@@ -1,0 +1,1860 @@
+{
+ "uke-s0-01.title": {
+  "en": "Hold the ukulele",
+  "tr": "Ukuleleyi tut"
+ },
+ "uke-s0-01.goal": {
+  "en": "Holds the ukulele comfortably, right hand playing, and sounds the four strings one by one.",
+  "tr": "Sağ elle çalan duruşta ukuleleyi rahat tutar ve dört teli tek tek duyurur."
+ },
+ "uke-s0-01.text": {
+  "en": "Rest the body against your chest with your right forearm and support the neck lightly with your left hand. Keep your shoulders loose. Play the strings in turn with your thumb.",
+  "tr": "Gövdeyi sağ ön kolunla göğsüne yasla, sapı sol elinle hafifçe destekle. Omuzların gevşek kalsın. Telleri başparmağınla sırayla çal."
+ },
+ "uke-s0-02.title": {
+  "en": "Names of the strings",
+  "tr": "Tellerin adları"
+ },
+ "uke-s0-02.goal": {
+  "en": "Names the number and note of all four strings.",
+  "tr": "Dört telin numarasını ve notasını söyler."
+ },
+ "uke-s0-02.text": {
+  "en": "The top string nearest your face is string 4 (G), the bottom one is string 1 (A). In order: G, C, E, A. The lowest sound is on string 3, not on the top string.",
+  "tr": "Sana en yakın üstteki tel 4. teldir (Sol), en alttaki 1. teldir (La). Sırayla Sol, Do, Mi, La. En kalın ses en üstte değil, 3. teldedir."
+ },
+ "uke-s0-03.title": {
+  "en": "First tuning",
+  "tr": "İlk akort"
+ },
+ "uke-s0-04.title": {
+  "en": "Frets and fingers",
+  "tr": "Perdeler ve parmaklar"
+ },
+ "uke-s0-04.goal": {
+  "en": "Uses fret numbers and left hand finger numbers.",
+  "tr": "Perde numaralarını ve sol el parmak numaralarını kullanır."
+ },
+ "uke-s0-04.text": {
+  "en": "The first space from the end of the neck is fret 1. Index is 1, middle 2, ring 3, little 4. Press with the fingertip just behind the fret wire. Use the index at fret 1, the middle finger at 2 and the ring finger at 3.",
+  "tr": "Sapın ucundaki ilk aralık 1. perdedir. İşaret 1, orta 2, yüzük 3, serçe 4. Perde telinin hemen arkasına, parmak ucuyla bas. 1. perdeye işaret, 2.'ye orta, 3.'ye yüzük parmağı."
+ },
+ "uke-s0-05.title": {
+  "en": "Count to four",
+  "tr": "Dörde kadar say"
+ },
+ "uke-s0-05.goal": {
+  "en": "Counts a steady four beat and plays one string on each beat.",
+  "tr": "Sabit hızda dörtlük vuruş sayar ve her vuruşta bir tel çalar."
+ },
+ "uke-s0-05.text": {
+  "en": "Count \"one, two, three, four\" out loud. Play once on each number. Do not speed up.",
+  "tr": "Yüksek sesle \"bir, iki, üç, dört\" diye say. Her sayıda tek bir vuruş olsun. Hızlanma."
+ },
+ "uke-s0-06.title": {
+  "en": "Read a chord box",
+  "tr": "Akor kutusunu oku"
+ },
+ "uke-s0-06.goal": {
+  "en": "Reads string, fret and finger information from a chord box.",
+  "tr": "Akor çizimindeki tel, perde ve parmak bilgisini okur."
+ },
+ "uke-s0-06.text": {
+  "en": "In a chord box the upright lines are strings, 4, 3, 2, 1 from the left. The level lines are frets and 0 means open. In C major your ring finger presses fret 3 of string 1.",
+  "tr": "Çizimde dikey çizgiler tellerdir: soldan sağa 4, 3, 2, 1. Yatay çizgiler perdelerdir, 0 açık tel demektir. Do majörde yüzük parmağın 1. telin 3. perdesine basar."
+ },
+ "uke-s0-07.title": {
+  "en": "Long and short notes",
+  "tr": "Uzun ve kısa sesler"
+ },
+ "uke-s0-07.goal": {
+  "en": "Plays whole, half and quarter notes while counting.",
+  "tr": "Birlik, ikilik ve dörtlük sesleri sayarak çalar."
+ },
+ "uke-s0-07.text": {
+  "en": "A whole note rings for four beats, a half for two, a quarter for one. Play the string once and leave it until its time is up.",
+  "tr": "Birlik nota dört vuruş çınlar, ikilik iki, dörtlük bir vuruş. Teli bir kez çal, süresi bitene kadar dokunma."
+ },
+ "uke-s0-08.title": {
+  "en": "Count the rest",
+  "tr": "Susmayı say"
+ },
+ "uke-s0-08.goal": {
+  "en": "Stops the string on a quarter rest and keeps counting.",
+  "tr": "Dörtlük susta teli elinle susturur ve saymayı sürdürür."
+ },
+ "uke-s0-08.text": {
+  "en": "On a rest the sound stops but the count goes on. Touch the strings lightly with the side of your right hand to stop them.",
+  "tr": "Susta ses durur ama sayma durmaz. Sağ elinin yanını tellere hafifçe koyarak sustur."
+ },
+ "uke-s0-09.title": {
+  "en": "Thumb and index finger",
+  "tr": "Başparmak ve işaret parmağı"
+ },
+ "uke-s0-09.goal": {
+  "en": "Plays strings 4 and 3 with the thumb and strings 2 and 1 with the index finger.",
+  "tr": "4. ve 3. telleri başparmakla, 2. ve 1. telleri işaret parmağıyla çalar."
+ },
+ "uke-s0-09.text": {
+  "en": "The thumb moves down and the index finger pulls up. A small movement is enough; keep your wrist relaxed.",
+  "tr": "Başparmak aşağı doğru, işaret parmağı yukarı doğru çeker. Küçük hareket yeter; bileğin rahat kalsın."
+ },
+ "uke-s0-10.title": {
+  "en": "Open string tune",
+  "tr": "Açık tel ezgisi"
+ },
+ "uke-s0-10.goal": {
+  "en": "Plays a four bar tune on open strings without stopping.",
+  "tr": "Yalnız açık tellerle dört ölçülük bir ezgiyi durmadan çalar."
+ },
+ "uke-s0-10.text": {
+  "en": "Name the string for each note first, then play slowly. If you stumble, restart from that bar, not from the beginning.",
+  "tr": "Önce notaların hangi telde olduğunu söyle, sonra yavaşça çal. Takılırsan baştan değil, o ölçünün başından al."
+ },
+ "uke-s0-11.title": {
+  "en": "First fretted note: D",
+  "tr": "İlk basılan nota: Re"
+ },
+ "uke-s0-11.goal": {
+  "en": "Sounds a clean D at fret 2 of string 3.",
+  "tr": "3. telin 2. perdesinde Re sesini temiz çıkarır."
+ },
+ "uke-s0-11.text": {
+  "en": "Press fret 2 of string 3 with your middle finger. If it buzzes, move closer to the fret wire instead of squeezing harder.",
+  "tr": "Orta parmağınla 3. telin 2. perdesine bas. Ses cızırdıyorsa parmağını perde teline yaklaştır, daha fazla sıkma."
+ },
+ "uke-s0-12.title": {
+  "en": "F and G",
+  "tr": "Fa ve Sol"
+ },
+ "uke-s0-12.goal": {
+  "en": "Plays F and G on string 2 with fingers 1 and 3.",
+  "tr": "2. telde Fa ve Sol seslerini 1. ve 3. parmakla çalar."
+ },
+ "uke-s0-12.text": {
+  "en": "F is at fret 1 of string 2, played with the index finger. G is at fret 3, played with the ring finger. Keep the other fingers close to the string.",
+  "tr": "Fa 2. telin 1. perdesindedir, işaret parmağıyla bas. Sol aynı telin 3. perdesindedir, yüzük parmağıyla bas. Boştaki parmakları tele yakın tut."
+ },
+ "uke-s0-13.title": {
+  "en": "From C up to G",
+  "tr": "Do'dan Sol'e"
+ },
+ "uke-s0-13.goal": {
+  "en": "Plays C, D, E, F, G going up and down.",
+  "tr": "Do, Re, Mi, Fa, Sol seslerini çıkıcı ve inici çalar."
+ },
+ "uke-s0-13.text": {
+  "en": "C is open string 3 and D is its fret 2, with the middle finger. E is open string 2, F fret 1 with the index, G fret 3 with the ring finger.",
+  "tr": "Do açık 3. tel, Re aynı telin 2. perdesidir (orta parmak). Mi açık 2. tel, Fa 1. perde (işaret), Sol 3. perdedir (yüzük)."
+ },
+ "uke-s0-14.title": {
+  "en": "A, B and C",
+  "tr": "La, Si ve Do"
+ },
+ "uke-s0-14.goal": {
+  "en": "Plays A, B and high C on string 1.",
+  "tr": "1. telde La, Si ve ince Do seslerini çalar."
+ },
+ "uke-s0-14.text": {
+  "en": "A is open string 1. B is at fret 2 and C at fret 3. Use your middle finger for B and your ring finger for C.",
+  "tr": "La açık 1. teldir. Si 2. perdede, Do 3. perdededir. Si için orta, Do için yüzük parmağını kullan."
+ },
+ "uke-s0-15.title": {
+  "en": "First C scale",
+  "tr": "İlk Do dizisi"
+ },
+ "uke-s0-15.goal": {
+  "en": "Plays a one octave C major scale both ways.",
+  "tr": "Bir oktav Do majör dizisini iki yönde çalar."
+ },
+ "uke-s0-15.text": {
+  "en": "The path is C, D, E, F, G, A, B, C. Let each note ring until the next one.",
+  "tr": "Yol: Do, Re, Mi, Fa, Sol, La, Si, Do. Her sesi bir sonrakine kadar çınlat."
+ },
+ "uke-s0-16.title": {
+  "en": "First chord: C",
+  "tr": "İlk akor: Do"
+ },
+ "uke-s0-16.goal": {
+  "en": "Frets a C chord with one finger and makes all four strings ring.",
+  "tr": "Do akorunu tek parmakla basar ve dört teli net duyurur."
+ },
+ "uke-s0-16.text": {
+  "en": "Press fret 3 of string 1 with your ring finger. Check the strings one at a time. If one is muffled, arch your finger more.",
+  "tr": "Yüzük parmağınla 1. telin 3. perdesine bas. Telleri tek tek çalıp kontrol et. Boğuk tel varsa parmağını dikleştir."
+ },
+ "uke-s0-17.title": {
+  "en": "The down stroke",
+  "tr": "Aşağı vuruş"
+ },
+ "uke-s0-17.goal": {
+  "en": "Plays one down stroke on each beat on a C chord.",
+  "tr": "Do akorunda her vuruşta bir aşağı vuruş yapar."
+ },
+ "uke-s0-17.text": {
+  "en": "Brush down with the nail of your index finger, near where the neck meets the body. Let the movement come from your wrist.",
+  "tr": "İşaret parmağının tırnağıyla, sapın gövdeye birleştiği yere yakın, aşağı doğru tara. Hareket bileğinden gelsin."
+ },
+ "uke-s0-18.title": {
+  "en": "Muted rhythm",
+  "tr": "Susturulmuş ritim"
+ },
+ "uke-s0-18.goal": {
+  "en": "Strums muted strings exactly on the count.",
+  "tr": "Telleri susturarak vuruşları sayıyla aynı anda çalar."
+ },
+ "uke-s0-18.text": {
+  "en": "Lay your left hand lightly on the strings without pressing. Listen only to the rhythm: one down stroke per count.",
+  "tr": "Sol elini tellere basmadan hafifçe koy. Yalnız ritmi duy: her sayıda bir aşağı vuruş."
+ },
+ "uke-s0-19.title": {
+  "en": "Second chord: A minor",
+  "tr": "İkinci akor: La minör"
+ },
+ "uke-s0-19.goal": {
+  "en": "Frets A minor and hears how it differs from C.",
+  "tr": "La minör akorunu basar ve Do ile sesini ayırt eder."
+ },
+ "uke-s0-19.text": {
+  "en": "Press fret 2 of string 4 with your middle finger. Play C, then A minor, and listen to the colour.",
+  "tr": "Orta parmağınla 4. telin 2. perdesine bas. Önce Do, sonra La minör çal ve rengini dinle."
+ },
+ "uke-s0-20.title": {
+  "en": "Changing C and A minor",
+  "tr": "Do ve La minör geçişi"
+ },
+ "uke-s0-20.goal": {
+  "en": "Changes between C and A minor every two bars.",
+  "tr": "Her iki ölçüde bir Do ile La minör arasında geçer."
+ },
+ "uke-s0-20.text": {
+  "en": "Get your finger ready on the last beat before the change. Start slowly and keep the rhythm going.",
+  "tr": "Geçişten önceki son vuruşta parmağını hazırla. Yavaş başla; ritim durmasın."
+ },
+ "uke-s0-21.title": {
+  "en": "Steps going down",
+  "tr": "İnen basamaklar"
+ },
+ "uke-s0-21.goal": {
+  "en": "Plays evenly spaced notes from G down to C.",
+  "tr": "Sol'den Do'ya inen sesleri eşit aralıkla çalar."
+ },
+ "uke-s0-21.text": {
+  "en": "Lift your fingers one at a time so the next note is ready. Keep every note equally strong.",
+  "tr": "Parmaklarını sırayla kaldır, bir sonraki ses hazır olsun. Her ses aynı güçte çıksın."
+ },
+ "uke-s0-22.title": {
+  "en": "Skipping notes",
+  "tr": "Atlayan sesler"
+ },
+ "uke-s0-22.goal": {
+  "en": "Plays C, E, G, C, skipping notes of the scale.",
+  "tr": "Bir ses atlayarak Do, Mi, Sol, Do sırasını çalar."
+ },
+ "uke-s0-22.text": {
+  "en": "These four notes build the C chord. Try the finger path silently first, then play.",
+  "tr": "Bu dört ses Do akorunu kurar. Parmak yolunu önce sessizce dene, sonra çal."
+ },
+ "uke-s0-23.title": {
+  "en": "Question and answer",
+  "tr": "Soru ve cevap"
+ },
+ "uke-s0-23.goal": {
+  "en": "Answers a two bar question phrase with a two bar phrase.",
+  "tr": "İki ölçülük bir soru cümlesine iki ölçülük cevap çalar."
+ },
+ "uke-s0-23.text": {
+  "en": "The first two bars stay open; the last two come to rest on C. Listen for the difference.",
+  "tr": "İlk iki ölçü havada kalır, son iki ölçü Do'da biter. Aradaki farkı dinle."
+ },
+ "uke-s0-24.title": {
+  "en": "Three beat time",
+  "tr": "Üçlü ölçü"
+ },
+ "uke-s0-24.goal": {
+  "en": "Counts and plays in 3/4 with a clear first beat.",
+  "tr": "3/4 ölçüde ilk vuruşu belirterek sayar ve çalar."
+ },
+ "uke-s0-24.text": {
+  "en": "Count \"one, two, three\" and play the one a little stronger.",
+  "tr": "\"Bir, iki, üç\" diye say; bir sayısını biraz daha güçlü çal."
+ },
+ "uke-s0-25.title": {
+  "en": "Your own four notes",
+  "tr": "Kendi dört notan"
+ },
+ "uke-s0-25.goal": {
+  "en": "Makes a bar from C, D, E and G and plays it twice the same way.",
+  "tr": "Do, Re, Mi, Sol ile kendi bir ölçüsünü kurar ve iki kez aynen çalar."
+ },
+ "uke-s0-25.text": {
+  "en": "Play the example, then change the order. Remember your bar and repeat it.",
+  "tr": "Aşağıdaki örneği çal, sonra sıralamayı değiştir. Kurduğun ölçüyü aklında tut ve tekrarla."
+ },
+ "uke-s0-26.title": {
+  "en": "Half beats",
+  "tr": "Yarım vuruşlar"
+ },
+ "uke-s0-26.goal": {
+  "en": "Splits the beat and plays \"one and two and\".",
+  "tr": "Vuruşu ikiye bölerek \"bir ve iki ve\" diye çalar."
+ },
+ "uke-s0-26.text": {
+  "en": "Move down on the number and up on \"and\". Even spacing matters more than speed.",
+  "tr": "Sayıda aşağı, \"ve\"de yukarı hareket et. Eşit aralık hızdan önemlidir."
+ },
+ "uke-s0-27.title": {
+  "en": "Down and up",
+  "tr": "Aşağı ve yukarı"
+ },
+ "uke-s0-27.goal": {
+  "en": "Keeps eighth note down and up strokes flowing on C.",
+  "tr": "Do akorunda sekizlik aşağı-yukarı vuruşları akıtır."
+ },
+ "uke-s0-27.text": {
+  "en": "Use the nail going down and the fingertip coming up. Keep the hand moving.",
+  "tr": "Aşağıda tırnak, yukarıda parmak ucu tele değsin. El hiç durmasın."
+ },
+ "uke-s0-28.title": {
+  "en": "Two chords in arpeggio",
+  "tr": "Arpej ile iki akor"
+ },
+ "uke-s0-28.goal": {
+  "en": "Links C and A minor by plucking single strings.",
+  "tr": "Do ve La minörü tek tek telleri çalarak bağlar."
+ },
+ "uke-s0-28.text": {
+  "en": "Hold the chord, then pluck 4, 3, 2, 1. Keep your finger down for the whole chord.",
+  "tr": "Akoru bas, sonra 4, 3, 2, 1 sırasıyla çal. Akor boyunca parmağını kaldırma."
+ },
+ "uke-s0-29.title": {
+  "en": "First little piece",
+  "tr": "İlk küçük parça"
+ },
+ "uke-s0-29.goal": {
+  "en": "Plays eight bars of tune and chords from start to end.",
+  "tr": "Ezgi ve akor bölümünden oluşan sekiz ölçüyü baştan sona çalar."
+ },
+ "uke-s0-29.text": {
+  "en": "Practise the tune and the chords apart. Join them slowly and do not stop.",
+  "tr": "Önce ezgiyi, sonra akorları ayrı çalış. Birleştirirken yavaş başla ve durma."
+ },
+ "uke-s0-30.title": {
+  "en": "Stage 0 level test",
+  "tr": "Basamak 0 seviye testi"
+ },
+ "uke-s0-30.goal": {
+  "en": "Shows tuning, the C scale, two chords and counting.",
+  "tr": "Akort, Do dizisi, iki akor ve sayma becerisini gösterir."
+ },
+ "uke-s0-30.text": {
+  "en": "Do the four parts in order. Note the part you stumble on and repeat the lessons of that week.",
+  "tr": "Dört bölümü sırayla yap. Takıldığın bölümü not et ve o haftanın dersini bir kez daha çalış."
+ },
+ "uke-s1-01.title": {
+  "en": "New chord: F",
+  "tr": "Yeni akor: Fa"
+ },
+ "uke-s1-01.goal": {
+  "en": "Frets F with two fingers.",
+  "tr": "Fa akorunu iki parmakla basar."
+ },
+ "uke-s1-01.text": {
+  "en": "Hold A minor, then add your index finger at fret 1 of string 2. Listen to all four strings.",
+  "tr": "La minörü bas, sonra işaret parmağını 2. telin 1. perdesine ekle. Dört teli tek tek dinle."
+ },
+ "uke-s1-02.title": {
+  "en": "A minor and F",
+  "tr": "La minör ve Fa"
+ },
+ "uke-s1-02.goal": {
+  "en": "Changes between A minor and F, keeping the middle finger down.",
+  "tr": "Orta parmağı yerinde tutarak La minör ile Fa arasında geçer."
+ },
+ "uke-s1-02.text": {
+  "en": "The middle finger stays put in both chords. Only the index finger goes down and up.",
+  "tr": "İki akorda orta parmak aynı yerde kalır. Yalnız işaret parmağı inip kalkar."
+ },
+ "uke-s1-03.title": {
+  "en": "New chord: G7",
+  "tr": "Yeni akor: Sol yedili"
+ },
+ "uke-s1-03.goal": {
+  "en": "Frets G7 with three fingers.",
+  "tr": "Sol yedili akorunu üç parmakla basar."
+ },
+ "uke-s1-03.text": {
+  "en": "Index at fret 1 of string 2, middle at fret 2 of string 3, ring at fret 2 of string 1. Try to place them together.",
+  "tr": "İşaret parmağı 2. telde 1. perde, orta 3. telde 2., yüzük 1. telde 2. perde. Parmakları birlikte yerleştirmeyi dene."
+ },
+ "uke-s1-04.title": {
+  "en": "From G7 to C",
+  "tr": "Sol yediliden Do'ya"
+ },
+ "uke-s1-04.goal": {
+  "en": "Moves from G7 to C and hears the feeling of arrival.",
+  "tr": "Sol yediliden Do'ya geçer ve dönüşün bitiş hissini duyar."
+ },
+ "uke-s1-04.text": {
+  "en": "G7 wants to move on and C settles it. Carry your ring finger close to the strings as you change.",
+  "tr": "Sol yedili beklemek ister, Do rahatlatır. Geçerken yüzük parmağını tele yakın taşı."
+ },
+ "uke-s1-05.title": {
+  "en": "Four chord round",
+  "tr": "Dört akorlu tur"
+ },
+ "uke-s1-05.goal": {
+  "en": "Plays C, A minor, F and G7 in turn.",
+  "tr": "Do, La minör, Fa ve Sol yediliyi sırayla çalar."
+ },
+ "uke-s1-05.text": {
+  "en": "One bar for each chord. Think of the next chord on the fourth beat.",
+  "tr": "Her akora bir ölçü. Bir sonraki akoru dördüncü vuruşta düşün."
+ },
+ "uke-s1-06.title": {
+  "en": "Down, then down-up",
+  "tr": "Aşağı ve aşağı-yukarı"
+ },
+ "uke-s1-06.goal": {
+  "en": "Keeps up a down, down, down-up, down-up pattern on one chord.",
+  "tr": "\"D, D, DU, DU\" kalıbını tek akorda sürdürür."
+ },
+ "uke-s1-06.text": {
+  "en": "Keep the hand moving where you do not strum; just miss the strings.",
+  "tr": "Vurmadığın yerde de elin hareket etsin; yalnız tele değmesin."
+ },
+ "uke-s1-07.title": {
+  "en": "Island pattern: first half",
+  "tr": "Ada kalıbı: ilk yarı"
+ },
+ "uke-s1-07.goal": {
+  "en": "Counts and plays the \"D, DU\" half with its gap.",
+  "tr": "\"D, DU\" parçasını boşluklarıyla sayar ve çalar."
+ },
+ "uke-s1-07.text": {
+  "en": "Count \"one, two and\": down on one, down on two, up on \"and\". Wait on three and four.",
+  "tr": "\"Bir, iki ve\" diye say: birde aşağı, ikide aşağı, \"ve\"de yukarı. Üçte ve dörtte bekle."
+ },
+ "uke-s1-08.title": {
+  "en": "Island pattern",
+  "tr": "Ada kalıbı"
+ },
+ "uke-s1-08.goal": {
+  "en": "Plays down, down-up, up-down-up for four bars without stopping.",
+  "tr": "\"D, DU, UDU\" kalıbını durmadan dört ölçü çalar."
+ },
+ "uke-s1-08.text": {
+  "en": "Miss the strings on beat three while the hand still moves down. Try it on muted strings first.",
+  "tr": "Üçüncü vuruşta tele değme, el yine aşağı gitsin. Önce susturulmuş tellerle dene."
+ },
+ "uke-s1-09.title": {
+  "en": "Change chords with the pattern",
+  "tr": "Kalıpla akor değiştir"
+ },
+ "uke-s1-09.goal": {
+  "en": "Changes between C and F while keeping the island pattern.",
+  "tr": "Ada kalıbını sürdürürken Do ve Fa arasında geçer."
+ },
+ "uke-s1-09.text": {
+  "en": "Your fingers may leave on the last up stroke; one open sounding stroke is fine.",
+  "tr": "Son yukarı vuruşta parmakların kalkabilir; bir açık vuruş duyulması sorun değil."
+ },
+ "uke-s1-10.title": {
+  "en": "Waltz strum",
+  "tr": "Vals vuruşu"
+ },
+ "uke-s1-10.goal": {
+  "en": "Strums chords in 3/4 with a strong first beat.",
+  "tr": "3/4 ölçüde güçlü ilk vuruşla akor çalar."
+ },
+ "uke-s1-10.text": {
+  "en": "Play beat one fuller and beats two and three lightly.",
+  "tr": "Birde biraz dolgun, ikide ve üçte hafif vur."
+ },
+ "uke-s1-11.title": {
+  "en": "Thirds in the C scale",
+  "tr": "Do dizisinde üçlü adımlar"
+ },
+ "uke-s1-11.goal": {
+  "en": "Plays the C scale in skipping pairs.",
+  "tr": "Do dizisini bir ses atlayarak çalar."
+ },
+ "uke-s1-11.text": {
+  "en": "Go C-E, D-F, E-G and on. Use the same finger numbers every time.",
+  "tr": "Do-Mi, Re-Fa, Mi-Sol diye ilerle. Parmak numaralarını her seferinde aynı tut."
+ },
+ "uke-s1-12.title": {
+  "en": "Scale in eighths",
+  "tr": "Sekizlik dizi"
+ },
+ "uke-s1-12.goal": {
+  "en": "Plays the C scale evenly in eighth notes.",
+  "tr": "Do dizisini sekizliklerle eşit aralıkla çalar."
+ },
+ "uke-s1-12.text": {
+  "en": "Begin slowly. If a gap appears at a string change, lower the speed.",
+  "tr": "Yavaş başla. Tel geçişinde boşluk oluşuyorsa hızı düşür."
+ },
+ "uke-s1-13.title": {
+  "en": "A tune with leaps",
+  "tr": "Sıçramalı ezgi"
+ },
+ "uke-s1-13.goal": {
+  "en": "Plays an eight bar tune mixing quarter and half notes.",
+  "tr": "Dörtlük ve ikilik karışık sekiz ölçülük bir ezgiyi çalar."
+ },
+ "uke-s1-13.text": {
+  "en": "Split it into two bar pieces. Add the next piece when one is clean.",
+  "tr": "İkişer ölçülük parçalara böl. Her parça temiz olunca sonrakini ekle."
+ },
+ "uke-s1-14.title": {
+  "en": "Dotted rhythm",
+  "tr": "Noktalı ritim"
+ },
+ "uke-s1-14.goal": {
+  "en": "Plays a dotted quarter and eighth pair while counting.",
+  "tr": "Noktalı dörtlük ve sekizlik çiftini sayarak çalar."
+ },
+ "uke-s1-14.text": {
+  "en": "Count \"one and two and\". The first note lasts three parts, the second one part.",
+  "tr": "\"Bir ve iki ve\" diye say. İlk ses üç parça, ikinci ses bir parça sürer."
+ },
+ "uke-s1-15.title": {
+  "en": "Smooth phrases",
+  "tr": "Bağlı cümleler"
+ },
+ "uke-s1-15.goal": {
+  "en": "Shapes a four bar phrase without gaps between notes.",
+  "tr": "Sesleri kesmeden dört ölçülük bir cümle kurar."
+ },
+ "uke-s1-15.text": {
+  "en": "Lift a finger only as the next note goes down. Leave a short breath at the end of the phrase.",
+  "tr": "Parmağını ancak sıradaki sese basarken kaldır. Cümle sonunda kısa bir nefes bırak."
+ },
+ "uke-s1-16.title": {
+  "en": "New chord: G",
+  "tr": "Yeni akor: Sol"
+ },
+ "uke-s1-16.goal": {
+  "en": "Frets G major with three fingers.",
+  "tr": "Sol majör akorunu üç parmakla basar."
+ },
+ "uke-s1-16.text": {
+  "en": "Index at fret 2 of string 3, middle at fret 2 of string 1, ring at fret 3 of string 2. Picture the triangle shape.",
+  "tr": "İşaret 3. telde 2. perde, orta 1. telde 2., yüzük 2. telde 3. perde. Üçgen biçimini gözünde canlandır."
+ },
+ "uke-s1-17.title": {
+  "en": "Changing C to G",
+  "tr": "Do'dan Sol'e geçiş"
+ },
+ "uke-s1-17.goal": {
+  "en": "Changes between C and G without breaking the rhythm.",
+  "tr": "Do ile Sol arasında ritmi bozmadan geçer."
+ },
+ "uke-s1-17.text": {
+  "en": "Lift your ring finger lightly from string 1 to string 2 rather than dragging it.",
+  "tr": "Yüzük parmağını 1. telden 2. tele kaydırmadan, hafifçe kaldırıp koy."
+ },
+ "uke-s1-18.title": {
+  "en": "New chord: C7",
+  "tr": "Yeni akor: Do yedili"
+ },
+ "uke-s1-18.goal": {
+  "en": "Frets C7 with one finger and leads it to F.",
+  "tr": "Do yedili akorunu tek parmakla basar ve Fa'ya bağlar."
+ },
+ "uke-s1-18.text": {
+  "en": "Index finger at fret 1 of string 1. Play F after C7 and hear the pull.",
+  "tr": "İşaret parmağı 1. telin 1. perdesinde. Do yediliden sonra Fa çal ve çekimi dinle."
+ },
+ "uke-s1-19.title": {
+  "en": "Three chords in F",
+  "tr": "Fa tonunda üç akor"
+ },
+ "uke-s1-19.goal": {
+  "en": "Plays eight bars with F, C7 and A minor.",
+  "tr": "Fa, Do yedili ve La minör ile sekiz ölçü çalar."
+ },
+ "uke-s1-19.text": {
+  "en": "Lift the F fingers together as you move to C7.",
+  "tr": "Fa'da kalan parmakları Do yediliye geçerken birlikte kaldır."
+ },
+ "uke-s1-20.title": {
+  "en": "A round on G",
+  "tr": "Sol ailesiyle tur"
+ },
+ "uke-s1-20.goal": {
+  "en": "Keeps the pattern going with G, C and G7.",
+  "tr": "Sol, Do ve Sol yedili ile kalıbı sürdürür."
+ },
+ "uke-s1-20.text": {
+  "en": "G7 and G use the same fingers in different places. Try the two back to back first.",
+  "tr": "Sol yedili ile Sol aynı parmakları farklı yerde kullanır. İkisini önce ardı ardına dene."
+ },
+ "uke-s1-21.title": {
+  "en": "Right hand: p, i, m, a",
+  "tr": "Sağ el: p, i, m, a"
+ },
+ "uke-s1-21.goal": {
+  "en": "Plays with one right hand finger per string.",
+  "tr": "Sağ elde her parmağa bir tel vererek çalar."
+ },
+ "uke-s1-21.text": {
+  "en": "p, the thumb, takes string 4; i, the index, string 3; m, the middle, string 2; a, the ring, string 1. Each finger makes a small move toward the palm.",
+  "tr": "p başparmak 4. tele, i işaret 3. tele, m orta 2. tele, a yüzük 1. tele bakar. Parmaklar avuca doğru küçük bir hareket yapar."
+ },
+ "uke-s1-22.title": {
+  "en": "Forward arpeggio",
+  "tr": "İleri arpej"
+ },
+ "uke-s1-22.goal": {
+  "en": "Plays even 4-3-2-1 eighths through four chords.",
+  "tr": "4-3-2-1 sekizliklerini dört akor boyunca eşit çalar."
+ },
+ "uke-s1-22.text": {
+  "en": "Keep the right hand going through chord changes. The notes may ring over each other.",
+  "tr": "Akor değişirken sağ el durmasın. Sesler birbirinin üstüne çınlayabilir."
+ },
+ "uke-s1-23.title": {
+  "en": "Reverse arpeggio",
+  "tr": "Geri arpej"
+ },
+ "uke-s1-23.goal": {
+  "en": "Plays the 4-3-2-1-2-3 path in 3/4.",
+  "tr": "4-3-2-1-2-3 yolunu 3/4 ölçüde çalar."
+ },
+ "uke-s1-23.text": {
+  "en": "Six eighths make a bar. When you reach string 1, come back over strings 2 and 3.",
+  "tr": "Altı sekizlik bir ölçü eder. 1. tele gelince 2. ve 3. tele doğru geri dön."
+ },
+ "uke-s1-24.title": {
+  "en": "Thumb and pinch",
+  "tr": "Başparmak ve çimdik"
+ },
+ "uke-s1-24.goal": {
+  "en": "Plays a thumb note, then two strings together.",
+  "tr": "Başparmakla bas sesi, sonra iki teli birlikte çalar."
+ },
+ "uke-s1-24.text": {
+  "en": "The thumb plays strings 4 and 3. In the pinch the middle finger takes string 2 and the ring finger string 1 at the same moment.",
+  "tr": "Başparmak 4. ve 3. telleri çalar. Çimdikte orta parmak 2. teli, yüzük parmağı 1. teli aynı anda çeker."
+ },
+ "uke-s1-25.title": {
+  "en": "Between picking and strumming",
+  "tr": "Arpej ve vuruş arası"
+ },
+ "uke-s1-25.goal": {
+  "en": "Switches between two bars of picking and two of strumming.",
+  "tr": "İki ölçü arpej, iki ölçü vuruş arasında geçer."
+ },
+ "uke-s1-25.text": {
+  "en": "Keep your hand ready over the strings as you switch to strumming.",
+  "tr": "Vuruşa geçerken elini tellerin üstünde hazır tut."
+ },
+ "uke-s1-26.title": {
+  "en": "Morning walk",
+  "tr": "Sabah yürüyüşü"
+ },
+ "uke-s1-26.goal": {
+  "en": "Plays an original eight bar tune at a steady speed.",
+  "tr": "Sekiz ölçülük özgün bir ezgiyi sabit hızda çalar."
+ },
+ "uke-s1-26.text": {
+  "en": "Think of walking steps: every beat the same size.",
+  "tr": "Yürüyüş adımı gibi düşün: her vuruş aynı boyda."
+ },
+ "uke-s1-27.title": {
+  "en": "Evening waltz",
+  "tr": "Akşam valsi"
+ },
+ "uke-s1-27.goal": {
+  "en": "Plays the tune and chord parts of a waltz.",
+  "tr": "3/4 ölçüde ezgi ve akor bölümlerini çalar."
+ },
+ "uke-s1-27.text": {
+  "en": "Play the tune softly and the chords even more lightly. Reach fret 5 for D with your little finger.",
+  "tr": "Ezgiyi yumuşak, akorları daha da hafif çal. Re için serçe parmağını 5. perdeye uzat."
+ },
+ "uke-s1-28.title": {
+  "en": "Four chord song form",
+  "tr": "Dört akorlu şarkı kalıbı"
+ },
+ "uke-s1-28.goal": {
+  "en": "Plays an eight bar chord line with the island pattern.",
+  "tr": "Sekiz ölçülük akor dizisini ada kalıbıyla çalar."
+ },
+ "uke-s1-28.text": {
+  "en": "Use only down strokes the first time, then open up the pattern.",
+  "tr": "İlk turda yalnız aşağı vur, ikinci turda kalıbı aç."
+ },
+ "uke-s1-29.title": {
+  "en": "Getting ready for the test",
+  "tr": "Test hazırlığı"
+ },
+ "uke-s1-29.goal": {
+  "en": "Works on the two hardest changes on their own.",
+  "tr": "Zorlandığı iki geçişi ayrı ayrı çalışır."
+ },
+ "uke-s1-29.text": {
+  "en": "Do each change slowly ten times. Notice which finger is late.",
+  "tr": "Her geçişi on kez yavaşça yap. Hangi parmağın geciktiğini fark et."
+ },
+ "uke-s1-30.title": {
+  "en": "Stage 1 level test",
+  "tr": "Basamak 1 seviye testi"
+ },
+ "uke-s1-30.goal": {
+  "en": "Shows chord changes, the island pattern, the C scale and an arpeggio.",
+  "tr": "Akor geçişleri, ada kalıbı, Do dizisi ve arpeji gösterir."
+ },
+ "uke-s2-01.title": {
+  "en": "New chord: D minor",
+  "tr": "Yeni akor: Re minör"
+ },
+ "uke-s2-01.goal": {
+  "en": "Frets D minor cleanly.",
+  "tr": "Re minör akorunu temiz basar."
+ },
+ "uke-s2-01.text": {
+  "en": "Hold F, then add your ring finger at fret 2 of string 3.",
+  "tr": "Fa akorunu bas, sonra yüzük parmağını 3. telin 2. perdesine ekle."
+ },
+ "uke-s2-02.title": {
+  "en": "New chord: E minor",
+  "tr": "Yeni akor: Mi minör"
+ },
+ "uke-s2-02.goal": {
+  "en": "Frets E minor with three fingers.",
+  "tr": "Mi minör akorunu üç parmakla basar."
+ },
+ "uke-s2-02.text": {
+  "en": "Ring finger at fret 4 of string 3, middle at fret 3 of string 2, index at fret 2 of string 1. String 4 stays open.",
+  "tr": "Yüzük parmağı 3. telde 4. perdeye, orta parmak 2. telde 3. perdeye, işaret parmağı 1. telde 2. perdeye basar. 4. tel açık kalır."
+ },
+ "uke-s2-03.title": {
+  "en": "The C key family",
+  "tr": "Do tonunun ailesi"
+ },
+ "uke-s2-03.goal": {
+  "en": "Plays C, D minor, E minor, F, G and A minor in turn.",
+  "tr": "Do, Re minör, Mi minör, Fa, Sol ve La minörü sırayla çalar."
+ },
+ "uke-s2-03.text": {
+  "en": "These six chords belong together in the key of C. Compare the major and minor colours.",
+  "tr": "Bu altı akor Do tonunda birlikte kullanılır. Majör ve minör renkleri karşılaştır."
+ },
+ "uke-s2-04.title": {
+  "en": "A gentle turnaround",
+  "tr": "Yumuşak dönüş"
+ },
+ "uke-s2-04.goal": {
+  "en": "Plays C, A minor, D minor, G7 with a pattern.",
+  "tr": "Do, La minör, Re minör, Sol yedili dizisini kalıpla çalar."
+ },
+ "uke-s2-04.text": {
+  "en": "The G7 in the last bar leads you back to the start.",
+  "tr": "Son ölçüdeki Sol yedili seni başa döndürür."
+ },
+ "uke-s2-05.title": {
+  "en": "The key of A minor",
+  "tr": "La minör tonu"
+ },
+ "uke-s2-05.goal": {
+  "en": "Plays a minor progression with A minor, D minor and E7.",
+  "tr": "La minör, Re minör ve Mi yedili ile minör bir dizi çalar."
+ },
+ "uke-s2-05.text": {
+  "en": "E7: index at fret 1 of string 4, middle at fret 2 of string 3, ring at fret 2 of string 1.",
+  "tr": "Mi yedili: işaret 4. telde 1. perde, orta 3. telde 2., yüzük 1. telde 2. perde."
+ },
+ "uke-s2-06.title": {
+  "en": "New chords: A and A7",
+  "tr": "Yeni akor: La ve La yedili"
+ },
+ "uke-s2-06.goal": {
+  "en": "Plays A and A7 and tells them apart.",
+  "tr": "La ve La yedili akorlarını ayırt ederek çalar."
+ },
+ "uke-s2-06.text": {
+  "en": "For A the middle finger takes fret 2 of string 4 and the index fret 1 of string 3. For A7 keep only the index.",
+  "tr": "La için orta parmak 4. telde 2. perdeye, işaret parmağı 3. telde 1. perdeye basar. La yedilide yalnız işaret parmağı kalır."
+ },
+ "uke-s2-07.title": {
+  "en": "New chord: D",
+  "tr": "Yeni akor: Re"
+ },
+ "uke-s2-07.goal": {
+  "en": "Frets strings 4, 3 and 2 at fret 2 for D major.",
+  "tr": "Re majör akorunda 4, 3 ve 2. telleri 2. perdede basar."
+ },
+ "uke-s2-07.text": {
+  "en": "Index on string 4, middle on string 3, ring on string 2, all at fret 2. If they do not fit, bring your wrist forward a little. Let string 1 ring open.",
+  "tr": "İşaret 4. telde, orta 3. telde, yüzük 2. telde; üçü de 2. perdede. Sığmıyorsa bileğini biraz öne al. 1. tel açık çınlasın."
+ },
+ "uke-s2-08.title": {
+  "en": "New chord: D7",
+  "tr": "Yeni akor: Re yedili"
+ },
+ "uke-s2-08.goal": {
+  "en": "Frets D7 and leads it to G.",
+  "tr": "Re yedili akorunu basar ve Sol'e bağlar."
+ },
+ "uke-s2-08.text": {
+  "en": "Index, middle and ring take fret 2 on strings 4, 3 and 2; the little finger takes fret 3 on string 1. Listen to it settle on G.",
+  "tr": "İşaret, orta ve yüzük parmağı 4, 3 ve 2. tellerde 2. perdeye, serçe parmak 1. telde 3. perdeye basar. Sol'e geçince çözülüşü dinle."
+ },
+ "uke-s2-09.title": {
+  "en": "The key of G",
+  "tr": "Sol tonu"
+ },
+ "uke-s2-09.goal": {
+  "en": "Plays eight bars with G, E minor, C and D.",
+  "tr": "Sol, Mi minör, Do ve Re ile sekiz ölçü çalar."
+ },
+ "uke-s2-09.text": {
+  "en": "From E minor to C lift the fingers together; C needs only fret 3 of string 1.",
+  "tr": "Mi minörden Do'ya geçerken parmakları birlikte kaldır; Do için yalnız 1. telin 3. perdesine bas."
+ },
+ "uke-s2-10.title": {
+  "en": "The key of D",
+  "tr": "Re tonu"
+ },
+ "uke-s2-10.goal": {
+  "en": "Links D, G and A with the island pattern.",
+  "tr": "Re, Sol ve La akorlarını ada kalıbıyla bağlar."
+ },
+ "uke-s2-10.text": {
+  "en": "A and D both use fret 2 on string 4: middle finger for A, index for D. Stay close to the string as you swap.",
+  "tr": "La ile Re'nin ikisinde de 4. telin 2. perdesi var: La'da orta, Re'de işaret parmağı basar. Parmak değiştirirken tele yakın kal."
+ },
+ "uke-s2-11.title": {
+  "en": "The chunk",
+  "tr": "Susturma vuruşu"
+ },
+ "uke-s2-11.goal": {
+  "en": "Adds a short muting strike on beats two and four.",
+  "tr": "İkinci ve dördüncü vuruşta kısa bir susturma vuruşu yapar."
+ },
+ "uke-s2-11.text": {
+  "en": "As you strum down, bring the edge of your palm onto the strings for a short dry sound.",
+  "tr": "Aşağı vururken avucunun kenarını da tellere indir; kısa ve kuru bir ses çıkar."
+ },
+ "uke-s2-12.title": {
+  "en": "Accent off the beat",
+  "tr": "Vuruş arası vurgu"
+ },
+ "uke-s2-12.goal": {
+  "en": "Plays a syncopated pattern by stressing the up stroke.",
+  "tr": "Yukarı vuruşu vurgulayarak senkoplu bir kalıp çalar."
+ },
+ "uke-s2-12.text": {
+  "en": "In \"DU-U\" let the \"and\" after beat two stand out. Count out loud.",
+  "tr": "\"DU-U\" parçasında ikinci vuruşun \"ve\"si öne çıksın. Saymayı sesli yap."
+ },
+ "uke-s2-13.title": {
+  "en": "Alternating picking",
+  "tr": "Karışık parmak kalıbı"
+ },
+ "uke-s2-13.goal": {
+  "en": "Keeps a 4-2-3-1 pattern through four chords.",
+  "tr": "4-2-3-1 kalıbını dört akor boyunca sürdürür."
+ },
+ "uke-s2-13.text": {
+  "en": "The thumb alternates between strings 4 and 3 while the index and middle fingers take the upper strings.",
+  "tr": "Başparmak 4 ve 3. teller arasında, işaret ve orta üst seslerde dolaşır."
+ },
+ "uke-s2-14.title": {
+  "en": "Pinch and arpeggio",
+  "tr": "Çimdik ve arpej"
+ },
+ "uke-s2-14.goal": {
+  "en": "Opens each bar with a pinch and carries on in arpeggio.",
+  "tr": "Her ölçüye çimdikle başlayıp arpejle sürdürür."
+ },
+ "uke-s2-14.text": {
+  "en": "Pluck strings 4 and 1 together on beat one, then go on one at a time.",
+  "tr": "Birinci vuruşta 4 ve 1. telleri birlikte çek, sonra tek tek devam et."
+ },
+ "uke-s2-15.title": {
+  "en": "The 6/8 sway",
+  "tr": "6/8 sallanışı"
+ },
+ "uke-s2-15.goal": {
+  "en": "Plays 6/8 leaning on the first and fourth eighths.",
+  "tr": "6/8 ölçüde birinci ve dördüncü sekizliği belirterek çalar."
+ },
+ "uke-s2-15.text": {
+  "en": "Count \"one two three, four five six\". Feel two big swings.",
+  "tr": "\"Bir iki üç, dört beş altı\" diye say. İki büyük sallanış hisset."
+ },
+ "uke-s2-16.title": {
+  "en": "Meet F sharp",
+  "tr": "Fa diyez ile tanış"
+ },
+ "uke-s2-16.goal": {
+  "en": "Plays the G major scale with F sharp.",
+  "tr": "Sol majör dizisini Fa diyez sesiyle çalar."
+ },
+ "uke-s2-16.text": {
+  "en": "The scale starts on open string 4, then climbs string 1. Shift your index to fret 5 for D, take E at fret 7, shift again for F sharp at fret 9 and high G at fret 10. Take E with the ring finger, F sharp with the index and G with the middle.",
+  "tr": "Dizi açık 4. teldeki Sol ile başlar, sonra 1. telde yükselir. İşaretle Re için 5. perdeye kay, Mi 7. perdededir; yine kayıp Fa diyezi 9., ince Sol'ü 10. perdede çal. Mi yüzük, Fa diyez işaret, Sol orta parmakla."
+ },
+ "uke-s2-17.title": {
+  "en": "The low end of G",
+  "tr": "Alt Sol dizisi"
+ },
+ "uke-s2-17.goal": {
+  "en": "Plays the notes of G major from the C string up.",
+  "tr": "Do telinden başlayan Sol dizisi seslerini temiz çalar."
+ },
+ "uke-s2-17.text": {
+  "en": "Climb D, E, F sharp, G. F sharp is at fret 2 of string 2, between E and G.",
+  "tr": "Re, Mi, Fa diyez, Sol diye çık. Fa diyez 2. telin 2. perdesinde, Mi ile Sol arasındadır."
+ },
+ "uke-s2-18.title": {
+  "en": "F scale and B flat",
+  "tr": "Fa dizisi ve Si bemol"
+ },
+ "uke-s2-18.goal": {
+  "en": "Plays the F major scale with B flat.",
+  "tr": "Fa majör dizisini Si bemol ile çalar."
+ },
+ "uke-s2-18.text": {
+  "en": "B flat is at fret 1 of string 1. The scale climbs from F to high F and comes back. C is at fret 3, D at 5, E at 7 and high F at 8. Take D with the index, E with the ring and F with the little finger.",
+  "tr": "Si bemol 1. telin 1. perdesindedir. Dizi Fa'dan ince Fa'ya çıkıp geri iner. Do 3., Re 5., Mi 7., ince Fa 8. perdededir. Re işaret, Mi yüzük, Fa serçe parmakla."
+ },
+ "uke-s2-19.title": {
+  "en": "Two bar phrases in C",
+  "tr": "Do'da iki ölçülük cümleler"
+ },
+ "uke-s2-19.goal": {
+  "en": "Plays phrases that mix eighths and quarters without a break.",
+  "tr": "Sekizlik ve dörtlük karışık cümleleri durmadan çalar."
+ },
+ "uke-s2-19.text": {
+  "en": "Breathe every two bars without letting the sound stop.",
+  "tr": "Her iki ölçüde bir nefes al; ses kesilmesin."
+ },
+ "uke-s2-20.title": {
+  "en": "Triplets",
+  "tr": "Üçleme"
+ },
+ "uke-s2-20.goal": {
+  "en": "Splits one beat into three even notes.",
+  "tr": "Bir vuruşu üç eşit sese böler."
+ },
+ "uke-s2-20.text": {
+  "en": "Say \"tri-po-let\" with three even parts. Return to plain quarters and hear the difference.",
+  "tr": "\"Ta-ki-ta\" de; üç ses eşit olsun. Sonra düz dörtlüğe dön ve farkı duy."
+ },
+ "uke-s2-21.title": {
+  "en": "Know the chord by ear",
+  "tr": "Akoru kulaktan tanı"
+ },
+ "uke-s2-21.goal": {
+  "en": "Tells major from minor by ear on the same root.",
+  "tr": "Aynı kökte majör ve minör akoru duyarak ayırır."
+ },
+ "uke-s2-21.text": {
+  "en": "Play A and A minor in turn. Then close your eyes and name what you hear.",
+  "tr": "La ile La minörü sırayla çal. Sonra gözlerini kapatıp hangisini bastığını dinleyerek söyle."
+ },
+ "uke-s2-22.title": {
+  "en": "Four bars from memory",
+  "tr": "Ezberden dört ölçü"
+ },
+ "uke-s2-22.goal": {
+  "en": "Plays a short tune without looking.",
+  "tr": "Kısa bir ezgiyi bakmadan çalar."
+ },
+ "uke-s2-22.text": {
+  "en": "Memorise one bar at a time, then join them. Glance at the page once where you get stuck.",
+  "tr": "Ölçüleri tek tek ezberle, sonra birleştir. Takıldığın yerde yazıya bir kez bak."
+ },
+ "uke-s2-23.title": {
+  "en": "Soft and loud",
+  "tr": "Hafif ve güçlü"
+ },
+ "uke-s2-23.goal": {
+  "en": "Plays the same phrase once softly and once strongly.",
+  "tr": "Aynı cümleyi bir kez hafif, bir kez güçlü çalar."
+ },
+ "uke-s2-23.text": {
+  "en": "Do not speed up when loud or slow down when soft.",
+  "tr": "Güçlü çalarken hızlanma, hafif çalarken yavaşlama."
+ },
+ "uke-s2-24.title": {
+  "en": "Strum while you count",
+  "tr": "Söyleyerek vur"
+ },
+ "uke-s2-24.goal": {
+  "en": "Keeps counting aloud while changing chords.",
+  "tr": "Akor değiştirirken vuruşları yüksek sesle saymayı sürdürür."
+ },
+ "uke-s2-24.text": {
+  "en": "If your count slips, make the pattern simpler, then open it up again.",
+  "tr": "Sayman bozulursa kalıbı sadeleştir, sonra yeniden aç."
+ },
+ "uke-s2-25.title": {
+  "en": "Let the open strings ring",
+  "tr": "Boş tel çınlaması"
+ },
+ "uke-s2-25.goal": {
+  "en": "Lets open strings ring under a melody.",
+  "tr": "Ezgi çalarken açık telleri çınlatır."
+ },
+ "uke-s2-25.text": {
+  "en": "Hold a fretted note until the next one. Take care not to touch an open string by accident.",
+  "tr": "Bastığın parmağı sonraki notaya kadar tut. Açık teli parmağınla kazayla susturma."
+ },
+ "uke-s2-26.title": {
+  "en": "Harbour song",
+  "tr": "Rıhtım şarkısı"
+ },
+ "uke-s2-26.goal": {
+  "en": "Plays an original eight bar tune in a minor key.",
+  "tr": "Sekiz ölçülük özgün bir minör ezgiyi çalar."
+ },
+ "uke-s2-26.text": {
+  "en": "Hold the long notes to the end; that is where the calm comes from. The bar before last has G sharp: fret 4 of string 2, little finger.",
+  "tr": "Uzun sesleri sonuna kadar tut; ezginin sakinliği buradan gelir. Sondan bir önceki ölçüde Sol diyez var: 2. telin 4. perdesi, serçe parmak."
+ },
+ "uke-s2-27.title": {
+  "en": "Crossing the bridge",
+  "tr": "Köprü geçişi"
+ },
+ "uke-s2-27.goal": {
+  "en": "Changes pattern between the two sections of a chord piece.",
+  "tr": "İki bölümlü bir akor parçasında kalıp değiştirir."
+ },
+ "uke-s2-27.text": {
+  "en": "Island pattern in the first section, chunk in the second. Think ahead to the new section.",
+  "tr": "İlk bölümde ada kalıbı, ikinci bölümde susturma vuruşu. Bölüm başını önceden düşün."
+ },
+ "uke-s2-28.title": {
+  "en": "A picked lullaby",
+  "tr": "Parmakla ninni"
+ },
+ "uke-s2-28.goal": {
+  "en": "Plays eight bars of soft 3/4 arpeggio.",
+  "tr": "3/4 arpejle sekiz ölçüyü yumuşakça çalar."
+ },
+ "uke-s2-28.text": {
+  "en": "Lift your fingertips only a little for a round tone.",
+  "tr": "Parmak ucunu az kaldır; ses yuvarlak çıksın."
+ },
+ "uke-s2-29.title": {
+  "en": "Round of three keys",
+  "tr": "Üç ton turu"
+ },
+ "uke-s2-29.goal": {
+  "en": "Plays short cadences in the keys of C, G and F.",
+  "tr": "Do, Sol ve Fa tonlarında kısa kadanslar çalar."
+ },
+ "uke-s2-29.text": {
+  "en": "Stop on the last chord of each key and listen for the sense of home.",
+  "tr": "Her tonda son akora geldiğinde durup evde olma hissini dinle."
+ },
+ "uke-s2-30.title": {
+  "en": "Stage 2 level test",
+  "tr": "Basamak 2 seviye testi"
+ },
+ "uke-s2-30.goal": {
+  "en": "Shows the new chords, the chunk, the G scale and picking.",
+  "tr": "Yeni akorları, susturma vuruşunu, Sol dizisini ve parmak kalıbını gösterir."
+ },
+ "uke-s2-30.text": {
+  "en": "Do the parts in order; retry any part you did not pass the next day.",
+  "tr": "Bölümleri sırayla yap; geçemediğin bölümü ertesi gün yeniden dene."
+ },
+ "uke-s3-01.title": {
+  "en": "The barre finger",
+  "tr": "Baskı parmağı"
+ },
+ "uke-s3-01.goal": {
+  "en": "Holds two strings at fret 1 with a flat index finger.",
+  "tr": "İşaret parmağıyla 1. perdede iki teli birden temiz basar."
+ },
+ "uke-s3-01.text": {
+  "en": "Lay your index finger flat across strings 1 and 2. Keep your thumb behind the neck, opposite the index.",
+  "tr": "İşaret parmağını 1. ve 2. tellere yatır. Baş parmağın sapın arkasında, işaretin karşısında dursun."
+ },
+ "uke-s3-02.title": {
+  "en": "New chord: B flat",
+  "tr": "Yeni akor: Si bemol"
+ },
+ "uke-s3-02.goal": {
+  "en": "Frets B flat with a half barre.",
+  "tr": "Si bemol akorunu yarım baskıyla basar."
+ },
+ "uke-s3-02.text": {
+  "en": "The index holds fret 1 on strings 1 and 2, the middle finger takes fret 2 on string 3 and the ring finger fret 3 on string 4.",
+  "tr": "İşaret 1. ve 2. telde 1. perdeyi tutar, orta 3. telde 2., yüzük 4. telde 3. perdeye basar."
+ },
+ "uke-s3-03.title": {
+  "en": "The key of F complete",
+  "tr": "Fa tonu tamam"
+ },
+ "uke-s3-03.goal": {
+  "en": "Plays a progression with F, B flat, C7 and D minor.",
+  "tr": "Fa, Si bemol, Do yedili ve Re minörle dizi çalar."
+ },
+ "uke-s3-03.text": {
+  "en": "Prepare the move to B flat early: set the index finger down first.",
+  "tr": "Si bemole geçişi önceden hazırla: işaret parmağı önce yerleşsin."
+ },
+ "uke-s3-04.title": {
+  "en": "New chord: G minor",
+  "tr": "Yeni akor: Sol minör"
+ },
+ "uke-s3-04.goal": {
+  "en": "Frets G minor and links it to D minor.",
+  "tr": "Sol minör akorunu basar ve Re minöre bağlar."
+ },
+ "uke-s3-04.text": {
+  "en": "Middle finger at fret 2 of string 3, ring at fret 3 of string 2, index at fret 1 of string 1. String 4 stays open.",
+  "tr": "Orta parmak 3. telde 2. perdeye, yüzük 2. telde 3. perdeye, işaret 1. telde 1. perdeye basar. 4. tel açık kalır."
+ },
+ "uke-s3-05.title": {
+  "en": "New chord: B minor",
+  "tr": "Yeni akor: Si minör"
+ },
+ "uke-s3-05.goal": {
+  "en": "Frets B minor with a full barre.",
+  "tr": "Si minör akorunu tam baskıyla basar."
+ },
+ "uke-s3-06.title": {
+  "en": "Suspended fourth",
+  "tr": "Askıda dörtlü"
+ },
+ "uke-s3-06.goal": {
+  "en": "Plays a sus4 chord and resolves it to major.",
+  "tr": "Sus4 akorunu majöre çözerek çalar."
+ },
+ "uke-s3-06.text": {
+  "en": "Csus4: fret 1 string 2 (index), fret 3 string 1 (ring). Dsus4: fret 2 string 3 (index), fret 3 string 2 (middle). Gsus4 adds fret 3 string 1 (ring). Asus4: fret 2 on strings 4 and 3 (middle, ring).",
+  "tr": "Csus4: 2. telde 1. perde (işaret), 1. telde 3. (yüzük). Dsus4: 3. telde 2. (işaret), 2. telde 3. (orta). Gsus4 buna 1. telde 3. perdeyi ekler (yüzük). Asus4: 4. ve 3. telde 2. perde (orta, yüzük)."
+ },
+ "uke-s3-07.title": {
+  "en": "Major seventh colours",
+  "tr": "Majör yedili renkler"
+ },
+ "uke-s3-07.goal": {
+  "en": "Frets C major seventh and F major seventh.",
+  "tr": "Do majör yedili ve Fa majör yediliyi basar."
+ },
+ "uke-s3-07.text": {
+  "en": "C major seventh: middle finger at fret 2 of string 1. F major seventh: middle at fret 2 of string 4, little at fret 4 of string 3, index at fret 1 of string 2, ring at fret 3 of string 1.",
+  "tr": "Do majör yedili: orta parmak 1. telde 2. perdede. Fa majör yedili: orta 4. telde 2., serçe 3. telde 4., işaret 2. telde 1., yüzük 1. telde 3. perde."
+ },
+ "uke-s3-08.title": {
+  "en": "Minor seventh loop",
+  "tr": "Minör yedili döngüsü"
+ },
+ "uke-s3-08.goal": {
+  "en": "Keeps a loop of A, D and E minor sevenths.",
+  "tr": "La, Re ve Mi minör yedilileri sürer."
+ },
+ "uke-s3-08.text": {
+  "en": "A minor seventh is four open strings. D minor seventh: middle finger at fret 2 of string 4, ring at fret 2 of string 3, index at fret 1 of string 2, little at fret 3 of string 1. E minor seventh: index at fret 2 of string 3, middle at fret 2 of string 1.",
+  "tr": "La minör yedili dört açık teldir. Re minör yedili: orta 4. telde 2., yüzük 3. telde 2., işaret 2. telde 1., serçe 1. telde 3. perde. Mi minör yedili: işaret 3. telde 2., orta 1. telde 2. perde."
+ },
+ "uke-s3-09.title": {
+  "en": "Two five one",
+  "tr": "İki beş bir"
+ },
+ "uke-s3-09.goal": {
+  "en": "Links D minor seventh, G7 and C major seventh in C.",
+  "tr": "Do tonunda Re minör yedili, Sol yedili, Do majör yedili bağlar."
+ },
+ "uke-s3-09.text": {
+  "en": "In each change find the finger that moves least and keep it close.",
+  "tr": "Her akorda en az hareket eden parmağı bul ve onu yerinde tut."
+ },
+ "uke-s3-10.title": {
+  "en": "F sharp minor and the key of A",
+  "tr": "Fa diyez minör ile La tonu"
+ },
+ "uke-s3-10.goal": {
+  "en": "Plays A, F sharp minor, D and E7.",
+  "tr": "La, Fa diyez minör, Re ve Mi yediliyle çalar."
+ },
+ "uke-s3-10.text": {
+  "en": "F sharp minor: middle finger at fret 2 of string 4, index at fret 1 of string 3, ring at fret 2 of string 2. String 1 stays open.",
+  "tr": "Fa diyez minör: orta parmak 4. telde 2. perdede, işaret 3. telde 1., yüzük 2. telde 2. perdede. 1. tel açık kalır."
+ },
+ "uke-s3-11.title": {
+  "en": "Twelve bar blues",
+  "tr": "On iki ölçülük blues"
+ },
+ "uke-s3-11.goal": {
+  "en": "Counts and plays a twelve bar blues in C.",
+  "tr": "Do tonunda on iki ölçülük blues dizisini sayarak çalar."
+ },
+ "uke-s3-11.text": {
+  "en": "Four bars of C7, two of F, two of C7, one of G7, one of F, two of C7. Count the bars in your head.",
+  "tr": "Dört ölçü Do yedili, iki Fa, iki Do yedili, bir Sol yedili, bir Fa, iki Do yedili. Ölçüleri içinden say."
+ },
+ "uke-s3-12.title": {
+  "en": "Swung strum",
+  "tr": "Salınımlı vuruş"
+ },
+ "uke-s3-12.goal": {
+  "en": "Plays eighth notes long-short, with swing.",
+  "tr": "Sekizlikleri uzun-kısa salınımla çalar."
+ },
+ "uke-s3-12.text": {
+  "en": "Make the first eighth a little long and the \"and\" a little short. The page stays the same, the feel changes.",
+  "tr": "İlk sekizlik biraz uzun, \"ve\" biraz kısa. Yazı aynı kalır, his değişir."
+ },
+ "uke-s3-13.title": {
+  "en": "Pentatonic in A minor",
+  "tr": "Beş sesli dizi: La minör"
+ },
+ "uke-s3-13.goal": {
+  "en": "Plays the A minor pentatonic scale both ways.",
+  "tr": "La minör pentatonik dizisini iki yönde çalar."
+ },
+ "uke-s3-13.text": {
+  "en": "A, C, D, E, G, all on string 1: open and frets 3, 5, 7 and 10. Shift your hand as you climb. With no half steps, any order sounds smooth. Use the index at fret 5 and the ring finger at 7; shift again for fret 10.",
+  "tr": "La, Do, Re, Mi, Sol; hepsi 1. telde: açık, 3., 5., 7. ve 10. perde. Yukarı çıkarken elini kaydır. Yarım ses olmadığı için her sıralama yumuşak duyulur. 5. perdede işaret, 7.'de yüzük; 10. perdeye elini kaydır."
+ },
+ "uke-s3-14.title": {
+  "en": "Pentatonic in C major",
+  "tr": "Beş sesli dizi: Do majör"
+ },
+ "uke-s3-14.goal": {
+  "en": "Plays a four bar phrase in C major pentatonic.",
+  "tr": "Do majör pentatonikle dört ölçülük cümle çalar."
+ },
+ "uke-s3-14.text": {
+  "en": "C, D, E, G, A. Play the scale first, then the phrase.",
+  "tr": "Do, Re, Mi, Sol, La. Önce diziyi, sonra cümleyi çal."
+ },
+ "uke-s3-15.title": {
+  "en": "Your own blues answer",
+  "tr": "Kendi blues cevabın"
+ },
+ "uke-s3-15.goal": {
+  "en": "Builds a pentatonic answer to a two bar question.",
+  "tr": "İki ölçülük bir soruya pentatonikle cevap kurar."
+ },
+ "uke-s3-15.text": {
+  "en": "Play the sample answer, then change the last two bars yourself. End on A.",
+  "tr": "Örnek cevabı çal, sonra son iki ölçüyü kendin değiştir. La ile bitir."
+ },
+ "uke-s3-16.title": {
+  "en": "Alternating thumb",
+  "tr": "Dönüşümlü başparmak"
+ },
+ "uke-s3-16.goal": {
+  "en": "Moves the thumb between strings 4 and 3 on every beat.",
+  "tr": "Başparmağı her vuruşta 4 ve 3. tel arasında gezdirir."
+ },
+ "uke-s3-16.text": {
+  "en": "Practise the thumb alone first. Add the other fingers once it runs like a clock.",
+  "tr": "Önce yalnız başparmağı çalış. Saat gibi sabit olunca diğer parmakları ekle."
+ },
+ "uke-s3-17.title": {
+  "en": "The note in between",
+  "tr": "Arada kalan ses"
+ },
+ "uke-s3-17.goal": {
+  "en": "Places upper notes between the beats over a steady thumb.",
+  "tr": "Başparmak sabitken üst sesleri vuruş aralarına yerleştirir."
+ },
+ "uke-s3-17.text": {
+  "en": "The upper note falls on \"and\". Count the place of every note slowly.",
+  "tr": "Üst ses \"ve\"ye düşer. Yavaşta her sesin yerini say."
+ },
+ "uke-s3-18.title": {
+  "en": "Four finger roll",
+  "tr": "Dört parmak yuvarlaması"
+ },
+ "uke-s3-18.goal": {
+  "en": "Flows through p-i-m-a quickly and evenly.",
+  "tr": "p-i-m-a sırasını hızlı ve eşit akıtır."
+ },
+ "uke-s3-18.text": {
+  "en": "Every note of the roll should be heard on its own. Only then raise the speed.",
+  "tr": "Yuvarlamada her ses ayrı duyulmalı. Hızı ancak böyle olunca artır."
+ },
+ "uke-s3-19.title": {
+  "en": "The fan stroke",
+  "tr": "Yelpaze vuruşu"
+ },
+ "uke-s3-19.goal": {
+  "en": "Spreads a chord by opening the fingers one after another.",
+  "tr": "Akoru parmakları sırayla açarak yayar."
+ },
+ "uke-s3-19.text": {
+  "en": "Let the fingers touch the strings in turn from little finger to index; make one fan at the start of each bar.",
+  "tr": "Serçeden işarete doğru parmaklar sırayla tele değsin; ölçü başında tek bir yelpaze yap."
+ },
+ "uke-s3-20.title": {
+  "en": "Tune over a bass",
+  "tr": "Ezgi ve bas birlikte"
+ },
+ "uke-s3-20.goal": {
+  "en": "Plucks a bass string with the tune note at the start of a bar.",
+  "tr": "Ölçü başında bas teliyle ezgi sesini birlikte çeker."
+ },
+ "uke-s3-20.text": {
+  "en": "Pinch on the first beat, then the tune alone. Keep the tune above the bass.",
+  "tr": "İlk vuruşta çimdik, sonra yalnız ezgi. Ezgi basın üstünde kalsın."
+ },
+ "uke-s3-21.title": {
+  "en": "Fifth fret position",
+  "tr": "Beşinci perde konumu"
+ },
+ "uke-s3-21.goal": {
+  "en": "Plays the notes at frets 3 to 8 of string 1.",
+  "tr": "1. telde 3-8. perdelerdeki sesleri çalar."
+ },
+ "uke-s3-21.text": {
+  "en": "Keep your index at fret 5: D with the index, E with the ring, F with the little finger. Slide back to fret 3 for C.",
+  "tr": "İşaret parmağın 5. perdede dursun: Re işaret, Mi yüzük, Fa serçe. Do için elini 3. perdeye geri kaydır."
+ },
+ "uke-s3-22.title": {
+  "en": "Shift positions",
+  "tr": "Konum değiştir"
+ },
+ "uke-s3-22.goal": {
+  "en": "Shifts from first to fifth position without a gap.",
+  "tr": "İlk konumdan beşinci konuma boşluksuz geçer."
+ },
+ "uke-s3-22.text": {
+  "en": "In fifth position the index is at fret 5, the ring finger at 7, the little finger at 8. Move your hand while an open string sounds and look at the target fret.",
+  "tr": "Beşinci konumda işaret 5., yüzük 7., serçe 8. perdededir. Açık tel çalarken elini kaydır; gözün gideceğin perdede olsun."
+ },
+ "uke-s3-23.title": {
+  "en": "Slide between notes",
+  "tr": "Kayarak bağla"
+ },
+ "uke-s3-23.goal": {
+  "en": "Joins two notes by sliding without lifting the finger.",
+  "tr": "İki notayı parmağı kaldırmadan kayarak bağlar."
+ },
+ "uke-s3-24.title": {
+  "en": "Hammer-on and pull-off",
+  "tr": "Çekiç ve koparma"
+ },
+ "uke-s3-24.goal": {
+  "en": "Sounds a second note with the left hand alone.",
+  "tr": "Sağ el vurmadan sol elle ikinci sesi çıkarır."
+ },
+ "uke-s3-24.text": {
+  "en": "Use the middle finger for D and B and the index for F. Hammer down firmly; for a pull-off, drag the string slightly as you let go.",
+  "tr": "Re ve Si için orta, Fa için işaret parmağını kullan. Çekiçte parmağı hızla indir, koparmada teli hafifçe aşağı çekerek bırak."
+ },
+ "uke-s3-25.title": {
+  "en": "Chord notes along the neck",
+  "tr": "Akor sesleri sap boyunca"
+ },
+ "uke-s3-25.goal": {
+  "en": "Plays the notes of A minor from first position up to the top A.",
+  "tr": "La minörün seslerini alt konumdan en üst La'ya kadar çalar."
+ },
+ "uke-s3-25.text": {
+  "en": "Walk through A, C and E and finish on the A at fret 12. Listen to the colour low and high.",
+  "tr": "La, Do, Mi seslerini sırayla gez ve en sonda 12. perdedeki La'ya çık. Alt ve üst seslerin rengini dinle."
+ },
+ "uke-s3-26.title": {
+  "en": "Rain waltz",
+  "tr": "Yağmur valsi"
+ },
+ "uke-s3-26.goal": {
+  "en": "Plays a minor waltz as tune and arpeggio.",
+  "tr": "Minör bir valsi ezgi ve arpejle çalar."
+ },
+ "uke-s3-26.text": {
+  "en": "Hum the tune in your head during the arpeggio and keep both parts at one speed.",
+  "tr": "Arpejde ezgiyi aklında söyle; iki bölümün hızı aynı olsun."
+ },
+ "uke-s3-27.title": {
+  "en": "Narrow street blues",
+  "tr": "Dar sokak blues'u"
+ },
+ "uke-s3-27.goal": {
+  "en": "Plays an original twelve bar blues tune.",
+  "tr": "On iki ölçülük özgün bir blues ezgisi çalar."
+ },
+ "uke-s3-27.text": {
+  "en": "Each four bars are one phrase. Echo the first in the second and close in the third.",
+  "tr": "Her dört ölçü bir cümledir. İkinci cümleyi birinciye benzet, üçüncüde kapat."
+ },
+ "uke-s3-28.title": {
+  "en": "Syncopated song pattern",
+  "tr": "Senkoplu şarkı kalıbı"
+ },
+ "uke-s3-28.goal": {
+  "en": "Keeps a syncopated pattern with its gaps for eight bars.",
+  "tr": "Senkoplu kalıbı boşluklarıyla sekiz ölçü sürdürür."
+ },
+ "uke-s3-28.text": {
+  "en": "Miss the strings at the start of beats two and three. Put the weight on the \"and\"s.",
+  "tr": "İkinci ve üçüncü vuruşun başında el tele değmeden geçer. Vurguyu \"ve\"lere koy."
+ },
+ "uke-s3-29.title": {
+  "en": "Barre stamina",
+  "tr": "Baskı dayanıklılığı"
+ },
+ "uke-s3-29.text": {
+  "en": "Play four bars, rest your hand for four. If notes choke from tiredness, stop for today.",
+  "tr": "Dört ölçü çal, dört ölçü elini bırak. Yorgunlukta ses boğulursa bugünlük yeter."
+ },
+ "uke-s3-30.title": {
+  "en": "Stage 3 level test",
+  "tr": "Basamak 3 seviye testi"
+ },
+ "uke-s3-30.goal": {
+  "en": "Shows barre and colour chords, the blues, alternating thumb and higher positions.",
+  "tr": "Baskılı ve renkli akorları, blues dizisini, dönüşümlü başparmağı ve üst konumu gösterir."
+ },
+ "uke-s4-01.title": {
+  "en": "Build a scale anywhere",
+  "tr": "Diziyi her yerden kur"
+ },
+ "uke-s4-01.goal": {
+  "en": "Builds D major from the order of whole and half steps.",
+  "tr": "Tam ve yarım ses sırasıyla Re majör dizisini kurar."
+ },
+ "uke-s4-01.text": {
+  "en": "The order is whole, whole, half, whole, whole, whole, half. D major has two sharps, F and C.",
+  "tr": "Sıra: tam, tam, yarım, tam, tam, tam, yarım. Re'de iki diyez çıkar: Fa ve Do."
+ },
+ "uke-s4-02.title": {
+  "en": "Transpose from C to D",
+  "tr": "Şarkıyı taşı: Do'dan Re'ye"
+ },
+ "uke-s4-02.goal": {
+  "en": "Plays the same progression a whole step higher.",
+  "tr": "Aynı akor dizisini bir tam ses yukarıdan çalar."
+ },
+ "uke-s4-02.text": {
+  "en": "C, F, G7 become D, G, A7. Write the pairs down first, then play.",
+  "tr": "Do, Fa, Sol yedili yerine Re, Sol, La yedili gelir. Önce eşleştirmeyi yaz, sonra çal."
+ },
+ "uke-s4-03.title": {
+  "en": "Circle of fifths",
+  "tr": "Beşliler çemberi"
+ },
+ "uke-s4-03.goal": {
+  "en": "Moves round the circle of fifths with seventh chords.",
+  "tr": "Yedili akorlarla beşliler çemberinde ilerler."
+ },
+ "uke-s4-03.text": {
+  "en": "Each chord pulls to the next. Go E, A, D, G sevenths and arrive on C.",
+  "tr": "Her akor bir sonrakine çekilir. Mi, La, Re, Sol yediliden Do'ya var."
+ },
+ "uke-s4-04.title": {
+  "en": "Relative minor",
+  "tr": "İlgili minör"
+ },
+ "uke-s4-04.goal": {
+  "en": "Moves between a major key and its relative minor.",
+  "tr": "Aynı seslerle majör ve ilgili minör arasında geçer."
+ },
+ "uke-s4-04.text": {
+  "en": "C major and A minor share their notes; the centre changes. End a phrase in each.",
+  "tr": "Do majör ve La minör aynı sesleri kullanır; ağırlık merkezi değişir. Her ikisinde cümleyi bitir."
+ },
+ "uke-s4-05.title": {
+  "en": "Hear the degrees",
+  "tr": "Akor kulağı: derece duy"
+ },
+ "uke-s4-05.goal": {
+  "en": "Tells the first, fourth and fifth degrees by ear.",
+  "tr": "Bir, dört ve beş derecelerini duyarak ayırır."
+ },
+ "uke-s4-05.text": {
+  "en": "Play C, F and G7 in mixed order and say how each one feels to you.",
+  "tr": "Do, Fa, Sol yediliyi karışık sırayla çal ve her birinin sende bıraktığı hissi söyle."
+ },
+ "uke-s4-06.title": {
+  "en": "Tune on top",
+  "tr": "Ezgi üst telde"
+ },
+ "uke-s4-06.goal": {
+  "en": "Keeps C and F chords held while the tune sounds on string 1.",
+  "tr": "Do ve Fa akorlarını tutarken ezgiyi 1. telde duyurur."
+ },
+ "uke-s4-06.text": {
+  "en": "Pluck the chord notes lightly and the tune on string 1 clearly.",
+  "tr": "Akor seslerini hafif, 1. teldeki ezgiyi belirgin çek."
+ },
+ "uke-s4-07.title": {
+  "en": "Chords and tune: first phrase",
+  "tr": "Akor ve ezgi: ilk cümle"
+ },
+ "uke-s4-07.goal": {
+  "en": "Plays the chords of a phrase first, then its tune.",
+  "tr": "Bir cümlenin önce akorlarını, sonra ezgisini çalar."
+ },
+ "uke-s4-07.text": {
+  "en": "First brush the chords of the four bars with your thumb. Then play the four bar tune that fits them, note by note.",
+  "tr": "Önce dört ölçünün akorlarını başparmakla tara. Sonra aynı akorlara uyan dört ölçülük ezgiyi tek tek çal."
+ },
+ "uke-s4-08.title": {
+  "en": "Two notes together",
+  "tr": "İki ses birlikte"
+ },
+ "uke-s4-08.goal": {
+  "en": "Builds a line in pairs by plucking two strings together.",
+  "tr": "İki teli birlikte çekerek eşlikli bir hat kurar."
+ },
+ "uke-s4-08.text": {
+  "en": "Sound both notes at once and equally. Slow down if one is late.",
+  "tr": "İki ses aynı anda ve aynı güçte çıksın. Biri geç kalıyorsa yavaşla."
+ },
+ "uke-s4-09.title": {
+  "en": "Campanella arpeggio",
+  "tr": "Campanella arpeji"
+ },
+ "uke-s4-09.goal": {
+  "en": "Lets chord notes ring over each other across strings.",
+  "tr": "Akor seslerini farklı tellerde üst üste çınlatır."
+ },
+ "uke-s4-09.text": {
+  "en": "Take neighbouring notes from different strings so they blend. Do not lift a finger early.",
+  "tr": "Art arda sesler farklı tellerden gelsin ve birbirine karışsın. Bastığın parmağı erken kaldırma."
+ },
+ "uke-s4-10.title": {
+  "en": "A tune that breathes",
+  "tr": "Nefes alan ezgi"
+ },
+ "uke-s4-10.goal": {
+  "en": "Slows at phrase ends in a tune and returns to speed.",
+  "tr": "Ezgide cümle sonlarında yavaşlayıp ilk hıza döner."
+ },
+ "uke-s4-10.text": {
+  "en": "Stretch only at the end of a phrase, then go back to the first speed.",
+  "tr": "Yalnız cümle sonunda hafifçe genişlet; sonraki cümlede ilk hıza dön."
+ },
+ "uke-s4-11.title": {
+  "en": "One finger tremolo",
+  "tr": "Tek parmak tremolo"
+ },
+ "uke-s4-11.goal": {
+  "en": "Makes fast, even repeats on one string with the index finger.",
+  "tr": "İşaret parmağıyla tek telde hızlı ve eşit tekrar yapar."
+ },
+ "uke-s4-11.text": {
+  "en": "Keep the move small and the wrist loose. Lower the speed if it turns uneven.",
+  "tr": "Hareket küçük olsun; bilek gevşek. Eşitlik bozulursa hızı düşür."
+ },
+ "uke-s4-12.title": {
+  "en": "Triplet roll",
+  "tr": "Üçlü yuvarlama"
+ },
+ "uke-s4-12.goal": {
+  "en": "Flows an index down, thumb down, index up triplet on one string.",
+  "tr": "Tek telde işaret aşağı, başparmak aşağı, işaret yukarı üçlüsünü akıtır."
+ },
+ "uke-s4-12.text": {
+  "en": "Hold fret 3 of string 1 with your ring finger. Try the triplet slowly first; the three sounds should be evenly spaced.",
+  "tr": "Yüzük parmağınla 1. telin 3. perdesini tut. Üçlüyü önce yavaşça dene; üç ses eşit aralıklı duyulmalı."
+ },
+ "uke-s4-13.title": {
+  "en": "Accents inside the strum",
+  "tr": "Vuruşun içinde vurgu"
+ },
+ "uke-s4-13.goal": {
+  "en": "Places accents 3-3-2 inside flowing eighths.",
+  "tr": "Akan sekizliklerde vurguyu 3-3-2 sırasına koyar."
+ },
+ "uke-s4-13.text": {
+  "en": "Accent the first, fourth and seventh eighths. Whisper the rest.",
+  "tr": "Birinci, dördüncü ve yedinci sekizliği güçlü vur. Diğerleri fısıltı gibi olsun."
+ },
+ "uke-s4-14.title": {
+  "en": "Tight groove",
+  "tr": "Sert susturmalı groove"
+ },
+ "uke-s4-14.goal": {
+  "en": "Builds a tight rhythm from chunks and up strokes.",
+  "tr": "Susturma ve yukarı vuruşlarla sıkı bir ritim kurar."
+ },
+ "uke-s4-14.text": {
+  "en": "Keep the chunk dry and the up stroke short. Settle it on muted strings first.",
+  "tr": "Susturma kuru, yukarı vuruş kısa olsun. Önce susturulmuş tellerde otur."
+ },
+ "uke-s4-15.title": {
+  "en": "Speed ladder",
+  "tr": "Hız merdiveni"
+ },
+ "uke-s4-15.goal": {
+  "en": "Raises the speed of one scale step by step and keeps it clean.",
+  "tr": "Aynı diziyi adım adım hızlandırıp temizliği korur."
+ },
+ "uke-s4-15.text": {
+  "en": "After two clean runs add five beats per minute. Step back once it breaks.",
+  "tr": "Temiz iki tekrardan sonra dakikada beş vuruş artır. Bozulunca bir basamak geri in."
+ },
+ "uke-s4-16.title": {
+  "en": "The twelfth fret",
+  "tr": "On ikinci perde"
+ },
+ "uke-s4-16.goal": {
+  "en": "Climbs string 1 to fret 12 and hears the octave.",
+  "tr": "1. telde 12. perdeye kadar çıkar ve oktavı duyar."
+ },
+ "uke-s4-16.text": {
+  "en": "The A at fret 12 is an octave above the open string. Play them one after the other.",
+  "tr": "12. perdedeki La, açık telin bir oktav üstüdür. İkisini art arda çal."
+ },
+ "uke-s4-17.title": {
+  "en": "From C to the top A",
+  "tr": "Do'dan en üst La'ya"
+ },
+ "uke-s4-17.goal": {
+  "en": "Plays the long scale from the lowest C to the top A.",
+  "tr": "En alttaki Do'dan en üst La'ya uzun diziyi çalar."
+ },
+ "uke-s4-17.text": {
+  "en": "Plan two shifts and use the same finger each time. With twelve frets the top note is A, so turn back there.",
+  "tr": "İki kayma noktası planla ve her seferinde aynı parmakla kay. On iki perdede en yüksek ses La'dır; oradan geri dön."
+ },
+ "uke-s4-18.title": {
+  "en": "Pentatonic up high",
+  "tr": "Üst konum pentatonik"
+ },
+ "uke-s4-18.goal": {
+  "en": "Plays the pentatonic on string 1 from the open A up to fret 12.",
+  "tr": "Pentatoniği 1. telde açık La'dan 12. perdeye kadar çalar."
+ },
+ "uke-s4-18.text": {
+  "en": "C is at fret 3, D at 5, E at 7, G at 10 and A at 12. Keep the sound going as you shift.",
+  "tr": "Do 3., Re 5., Mi 7., Sol 10., La 12. perdededir. Elini kaydırırken sesi kesme."
+ },
+ "uke-s4-19.title": {
+  "en": "Ear over fingers",
+  "tr": "Parmak yerine kulak"
+ },
+ "uke-s4-19.goal": {
+  "en": "Finds a short phrase on the strings by ear.",
+  "tr": "Duyduğu kısa cümleyi teli arayarak bulur."
+ },
+ "uke-s4-20.title": {
+  "en": "Sight reading",
+  "tr": "İlk bakışta çal"
+ },
+ "uke-s4-20.goal": {
+  "en": "Plays four unseen bars without stopping.",
+  "tr": "Daha önce görmediği dört ölçüyü durmadan çalar."
+ },
+ "uke-s4-20.text": {
+  "en": "Check the meter and the highest note before you start. If you slip, keep counting and go on.",
+  "tr": "Başlamadan ölçüye ve en yüksek sese bak. Takılsan da say ve devam et."
+ },
+ "uke-s4-21.title": {
+  "en": "Intro and ending",
+  "tr": "Giriş ve bitiş"
+ },
+ "uke-s4-21.goal": {
+  "en": "Adds a two bar intro and a clear ending to a chord piece.",
+  "tr": "Akor parçasına iki ölçülük giriş ve net bir bitiş ekler."
+ },
+ "uke-s4-21.text": {
+  "en": "Use the piece's last two chords as the intro. To end, strum C once and let it ring.",
+  "tr": "Girişte parçanın son iki akorunu çal. Bitişte Do akorunu bir kez vur ve çınlamaya bırak."
+ },
+ "uke-s4-22.title": {
+  "en": "One song, three backings",
+  "tr": "Aynı şarkı, üç eşlik"
+ },
+ "uke-s4-22.goal": {
+  "en": "Plays one progression as strum, chunk and arpeggio.",
+  "tr": "Bir akor dizisini vuruş, susturma ve arpejle ayrı ayrı çalar."
+ },
+ "uke-s4-22.text": {
+  "en": "Only the right hand changes each time. You decide which one suits the piece.",
+  "tr": "Her turda yalnız sağ el değişir. Hangisinin parçaya yakıştığına sen karar ver."
+ },
+ "uke-s4-23.title": {
+  "en": "Recover without stopping",
+  "tr": "Durmadan toparlan"
+ },
+ "uke-s4-23.goal": {
+  "en": "Keeps the beat after a slip and joins at the next bar.",
+  "tr": "Hata anında ritmi sürdürüp sonraki ölçüye katılır."
+ },
+ "uke-s4-23.text": {
+  "en": "Play the piece once from start to end and do not stop. Work on the bar that tripped you afterwards.",
+  "tr": "Parçayı baştan sona bir kez çal; ne olursa olsun durma. Sonra takıldığın ölçüyü ayrıca çalış."
+ },
+ "uke-s4-24.title": {
+  "en": "Make a set list",
+  "tr": "Program kur"
+ },
+ "uke-s4-24.goal": {
+  "en": "Plays three short pieces in a row with pauses.",
+  "tr": "Üç kısa parçayı ara vererek art arda çalar."
+ },
+ "uke-s4-24.text": {
+  "en": "Choose one calm, one quick and one picked piece. Breathe between them.",
+  "tr": "Biri sakin, biri hızlı, biri parmakla olsun. Aralarda derin bir nefes al."
+ },
+ "uke-s4-25.title": {
+  "en": "Write your own piece",
+  "tr": "Kendi parçanı kur"
+ },
+ "uke-s4-25.goal": {
+  "en": "Makes an eight bar progression with a tune.",
+  "tr": "Sekiz ölçülük bir akor dizisi ve ezgi kurar."
+ },
+ "uke-s4-25.text": {
+  "en": "Start and end on C as in the example. Pick the chords first, then begin each bar on a chord note.",
+  "tr": "Örnekteki gibi Do ile başla ve bitir. Önce akorları seç, sonra her ölçüde akorun bir sesiyle başla."
+ },
+ "uke-s4-26.title": {
+  "en": "Lighthouse",
+  "tr": "Fener"
+ },
+ "uke-s4-26.goal": {
+  "en": "Plays an original piece with a picked part and a strummed part.",
+  "tr": "Akorlu ve parmaklı iki bölümlü özgün bir parça çalar."
+ },
+ "uke-s4-26.text": {
+  "en": "Keep the picked part calm and the strummed part open. Hold the speed across the join.",
+  "tr": "Parmak bölümünü sakin, vuruş bölümünü açık çal. Geçişte hız değişmesin."
+ },
+ "uke-s4-27.title": {
+  "en": "Downhill",
+  "tr": "Yokuş aşağı"
+ },
+ "uke-s4-27.goal": {
+  "en": "Plays a long quick tune cleanly.",
+  "tr": "Hızlı ve uzun bir ezgiyi temiz çalar."
+ },
+ "uke-s4-27.text": {
+  "en": "Learn it slowly by heart, then speed up step by step.",
+  "tr": "Yavaş hızda ezberle, sonra basamak basamak artır."
+ },
+ "uke-s4-28.title": {
+  "en": "Last stage piece",
+  "tr": "Son sahne"
+ },
+ "uke-s4-28.goal": {
+  "en": "Plays a piece with 3/4 and 4/4 sections from memory.",
+  "tr": "3/4 ve 4/4 bölümlü bir parçayı ezberden çalar."
+ },
+ "uke-s4-28.text": {
+  "en": "Breathe for a beat before the meter changes and set the new count in your head.",
+  "tr": "Ölçü değişiminden önce bir vuruş nefes al ve yeni sayıyı içinden kur."
+ },
+ "uke-s4-29.title": {
+  "en": "Check before the final",
+  "tr": "Testten önce yokla"
+ },
+ "uke-s4-29.goal": {
+  "en": "Reviews chosen hard spots from all five stages.",
+  "tr": "Beş basamaktan seçilmiş zor noktaları gözden geçirir."
+ },
+ "uke-s4-29.text": {
+  "en": "Check the barre change, the island pattern, the long scale and chord melody one at a time.",
+  "tr": "Baskılı geçişi, ada kalıbını, uzun diziyi ve akorlu ezgiyi ayrı ayrı yokla."
+ },
+ "uke-s4-30.title": {
+  "en": "Stage 4 final test",
+  "tr": "Basamak 4 bitirme testi"
+ },
+ "uke-s4-30.goal": {
+  "en": "Shows transposing, chord melody, speed and the upper neck.",
+  "tr": "Taşıma, akorlu ezgi, hız ve üst konum becerisini gösterir."
+ },
+ "uke-s4-30.text": {
+  "en": "You may spread the parts over two days; check the tuning before each. You mark the part that plucks two strings together.",
+  "tr": "Bölümleri iki güne yayabilirsin; her birinden önce akordu kontrol et. İki telin birlikte çekildiği bölümü sen işaretlersin."
+ },
+ "pass.self.s0": {
+  "en": "You do the steps of the lesson and mark the result yourself.",
+  "tr": "Dersteki adımları yaparsın ve sonucu kendin işaretlersin.",
+  "important": true
+ },
+ "pass.notes.s0": {
+  "en": "Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 80% of those are the right note. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %80'i doğru nota olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "uke-s0-03.goal": {
+  "en": "Tunes the four strings to G4, C4, E4, A4 with a tuner.",
+  "tr": "Akort aletiyle dört teli Sol4, Do4, Mi4, La4 sesine getirir.",
+  "important": true
+ },
+ "uke-s0-03.text": {
+  "en": "Turn the peg a little at a time and play the string after each turn. Tighten if the note is low, loosen if it is high. Do not force a string set you cannot identify.",
+  "tr": "Burguyu azar azar çevir ve her dönüşten sonra teli çal. Ses alçaksa teli sıkılaştır, yüksekse gevşet. Hangi tel takımı olduğunu bilmiyorsan zorlama.",
+  "important": true
+ },
+ "pass.tuner.s0": {
+  "en": "Each of the four strings shows as in tune on the tuner, no more than 5 cents away.",
+  "tr": "Dört telin her biri akort aletinde akortlu görünür; fark en çok 5 cent olur.",
+  "important": true
+ },
+ "pass.rhythm.s0": {
+  "en": "Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 75% of those are on time. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %75'i zamanında olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "pass.chord.s0": {
+  "en": "Every string of each chord rings clearly when played one by one, and you play the pattern twice without stopping. You check this yourself.",
+  "tr": "Her akorun tellerini tek tek çalınca hepsi net duyulur ve kalıbı durmadan iki kez çalarsın. Bunu sen kontrol edersin.",
+  "important": true
+ },
+ "pass.test.s0": {
+  "en": "Every measured part is passed at the target tempo by its own rule; you mark the part the app cannot measure.",
+  "tr": "Ölçülen her bölüm hedef tempoda, kendi ölçütüyle geçilir; uygulamanın ölçemediği bölümü sen işaretlersin.",
+  "important": true
+ },
+ "uke-s1-30.text": {
+  "en": "Do each part with a rested hand. Finish on two separate days if you need to.",
+  "tr": "Her bölümü bir kez dinlenmiş elle yap. Gerekirse iki ayrı günde tamamla.",
+  "important": true
+ },
+ "pass.rhythm.s2": {
+  "en": "Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 80% of those are on time. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %80'i zamanında olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "pass.notes.s2": {
+  "en": "Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 85% of those are the right note. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %85'i doğru nota olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "uke-s3-05.text": {
+  "en": "The index lies across all four strings at fret 2 and the ring finger reaches fret 4 on string 4. If it hurts, let go and rest.",
+  "tr": "İşaret dört tele 2. perdede yatar, yüzük 4. telde 4. perdeye uzanır. Acı duyarsan bırak ve dinlen.",
+  "important": true
+ },
+ "uke-s3-23.text": {
+  "en": "Play the first note and slide to the target fret while keeping pressure. Check it by ear. Slide with your ring finger.",
+  "tr": "İlk sesi çal, basıncı koruyarak hedef perdeye kay. Bunu kulağınla kontrol et. Yüzük parmağınla kaydır.",
+  "important": true
+ },
+ "uke-s3-29.goal": {
+  "en": "Keeps barre chords clean with rests between sets.",
+  "tr": "Baskılı akorları dinlenme aralarıyla temiz tutar.",
+  "important": true
+ },
+ "uke-s3-30.text": {
+  "en": "Do the parts in order. Take a break if your hand tires, then go on.",
+  "tr": "Bölümleri sırayla yap. Elin yorulursa ara ver ve sonra sürdür.",
+  "important": true
+ },
+ "pass.notes.s4": {
+  "en": "Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 90% of those are the right note. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %90'ı doğru nota olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "pass.rhythm.s4": {
+  "en": "Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 85% of those are on time. Passing at the target tempo completes the lesson.",
+  "tr": "Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %85'i zamanında olur. Hedef tempoda geçince ders tamamlanır.",
+  "important": true
+ },
+ "uke-s4-19.text": {
+  "en": "Know the first note and search for the rest by ear. Open the page only after trying.",
+  "tr": "İlk notayı bil, gerisini kulağınla ara. Yazıyı ancak denedikten sonra aç.",
+  "important": true
+ }
+}
