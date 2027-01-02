@@ -1,9 +1,17 @@
 # Lesson-data lessons left unchanged (ORD-OSTINATO-109, 2027-01-02)
 
 The study (`TABLE.md`, packages D1 and D2) named 29 guitar lessons and no ear lesson.
-One got its line: `gtr-s1-m01-06`. The other 28 stay as they are, because a
-sentence of the lesson would have to change with it. No sentence a person reads was
-added or changed here.
+None got a line in this order: one would undo a learner's finished mark, and 28 need a
+sentence changed. No lesson, test or sentence a person reads was changed.
+
+## A learner's finished mark (1)
+
+`gtr-s1-m01-06` ("One clear sound") needs lesson data only: a line of the 12 open
+strings in mixed order, each one twice. With it the lesson becomes a measured one, and
+a learner of release 1.0.2 who had marked it done by their own report sees it as
+"repeat with measurement" and no longer counted. `test/o2_142_catalogue_move_test.dart`
+holds that nothing marked done is lost, so the lesson stays a self-check. ORD-070 needs
+the same care for every lesson it makes measured that 1.0.2 let a learner mark done.
 
 ## D1: the text lets the learner choose the line (3)
 

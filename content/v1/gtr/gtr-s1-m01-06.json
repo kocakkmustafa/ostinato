@@ -41,7 +41,6 @@
       "en": "Play open strings 12 times in mixed order. Use all six strings, each one twice. Play each one cleanly, let it ring, then stop it before the next.",
       "tr": "Açık telleri karışık sırayla 12 kez çal. Altı telin hepsini kullan, her birini iki kez. Her birini temiz çal, çınlamaya bırak, sonrakinden önce sustur."
     },
-    "sequence": "E4:w | A2:w | G3:w | E2:w | B3:w | D3:w | E4:w | E2:w | G3:w | B3:w | A2:w | D3:w",
     "pass": { "levelDefault": true }
   },
   "fallback": "selfCheck",

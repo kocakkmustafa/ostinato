@@ -329,7 +329,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     // Fresh install: the chip follows "Start next lesson" (YENİ-20).
-    expect(find.byKey(const Key('v1-course-next-gtr-s1-m01-06')), findsOne);
+    expect(find.byKey(const Key('v1-course-next-gtr-s1-m01-07')), findsOne);
     expect(find.text('Sıradaki'), findsOneWidget);
   });
 
@@ -449,7 +449,10 @@ void main() {
     expect(chip('gtr-s1-m01-02'), 'Checklist · camera hint');
     expect(chip('gtr-s1-m01-03'), 'Checklist · camera mirror');
     expect(chip('gtr-s1-m01-04'), 'Tuner');
-    expect(chip('gtr-s1-m01-06'), 'With the microphone');
+    expect(
+      chip('gtr-s1-m01-06'),
+      'Self-check · no mic feedback in this lesson',
+    );
     expect(chip('gtr-s1-m01-07'), 'With the microphone');
     expect(find.text('Open · 0 of 13 done'), findsOneWidget);
     // Module 4 is locked; its chord lessons are self-checks and its gate is
@@ -474,22 +477,10 @@ void main() {
   ) async {
     _tall(tester);
     final checks = _MemoryChecks();
-    // Every lesson of Module 1 without a reference is now heard by the app, so
-    // the self-check page is shown with m01-06 as it is without its line.
-    final unheard = V1CourseCatalog([
-      for (final l in bundled())
-        if (l.id == 'gtr-s1-m01-06')
-          V1Lesson.fromJson(
-            _json(l.id)
-              ..update('practice', (p) => (p as Map)..remove('sequence')),
-          )
-        else
-          l,
-    ]);
     await tester.pumpWidget(
       practiceHost(
         V1PracticeListScreen(
-          catalog: Future.value(unheard),
+          catalog: Future.value(course),
           progressFactory: (_) => _MemoryProgress(),
           checksFactory: (_) => checks,
           setupStore: _visitedSetup(),
@@ -506,7 +497,7 @@ void main() {
     );
     // It names no reference, so the page speaks of none (O2-164).
     expect(find.byKey(const Key('v1-reader-reference')), findsNothing);
-    final lesson = unheard.lesson('gtr-s1-m01-06')!.lesson;
+    final lesson = course.lesson('gtr-s1-m01-06')!.lesson;
     expect(find.text(lesson.goal.en), findsOneWidget);
     for (final item in lesson.selfCheck) {
       expect(find.text(item.en), findsOneWidget);
