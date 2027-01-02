@@ -1,5 +1,5 @@
 """Checks the translations: source.json matches the drafts; every language has the same keys; numbers and
-placeholders equal the English text; every file says NOT APPROVED. Run: python3 check.py"""
+placeholders equal the English text (digits inside the app's own term names aside); every file says NOT APPROVED. Run: python3 check.py"""
 import json
 import re
 import sys
@@ -18,6 +18,10 @@ def marks(text):
     plain = "".join(str(int(c)) if c.isdecimal() else c for c in text)
     plain = re.sub(r"(?<=\d),(?=\d)", ".", plain)
     return Counter(re.findall(r"\{\w+\}|\d+(?:\.\d+)?", plain))
+
+
+# The app's Korean names for note lengths and seventh chords carry a digit that English spells out.
+APP_TERMS = {"ko": r"(?<!\d)(?:2|4|8|16)분(?=음표|쉼표)|[장단]7(?=화음)"}
 
 
 def main():
@@ -44,7 +48,7 @@ def main():
         for key in strings.keys() & texts.keys():
             if not isinstance(texts[key], str) or not texts[key].strip():
                 errors.append(f"{language}: empty {key}")
-            elif marks(texts[key]) != marks(strings[key]["en"]):
+            elif marks(re.sub(APP_TERMS.get(language, "$^"), "", texts[key])) != marks(strings[key]["en"]):
                 errors.append(f"{language}: numbers differ in {key}: "
                               f"{dict(marks(strings[key]['en']))} != {dict(marks(texts[key]))}")
     for line in sorted(errors):
