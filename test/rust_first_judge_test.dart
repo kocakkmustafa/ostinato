@@ -96,6 +96,39 @@ void main() {
       });
     }
 
+    test('blown and lowest bass notes are Dart\'s, and no failure', () async {
+      final j = RustFirstJudge(
+        rust: (_) => fail('the bridge was asked'),
+        dart: _dart,
+      );
+      for (final r in [
+        NoteJudgeRequest(
+          samples: request.samples,
+          sampleRate: request.sampleRate,
+          kind: request.kind,
+          expectedMidi: 72,
+          expectedIndex: request.expectedIndex,
+          searchFrom: request.searchFrom,
+          searchTo: request.searchTo,
+          analysisMs: request.analysisMs,
+          config: const JudgeConfig(sustainedTone: true),
+        ),
+        NoteJudgeRequest(
+          samples: request.samples,
+          sampleRate: request.sampleRate,
+          kind: request.kind,
+          expectedMidi: 28,
+          expectedIndex: request.expectedIndex,
+          searchFrom: request.searchFrom,
+          searchTo: request.searchTo,
+          analysisMs: request.analysisMs,
+        ),
+      ]) {
+        expect(await j.analyze(r), same(_dartSays));
+      }
+      expect((j.fallbacks, j.closed), (0, false));
+    });
+
     test('single failures between good answers do not close it', () async {
       var asked = 0;
       final j = RustFirstJudge(
