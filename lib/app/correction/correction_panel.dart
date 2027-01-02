@@ -65,8 +65,7 @@ class _CorrectionPanelState extends State<CorrectionPanel>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    // Fault put in on purpose: nothing is said after the take.
-    if (MediaQuery.accessibleNavigationOf(context)) unawaited(_say());
+    if (!MediaQuery.accessibleNavigationOf(context)) unawaited(_say());
   }
 
   @override
