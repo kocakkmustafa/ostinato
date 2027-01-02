@@ -168,7 +168,9 @@ def judge_rule(d, t):
             return ('self-check', 'C2', 'Chord strums and changes; the learner counts.')
     if course == 'ear':
         if t['sections']:
-            return ('clap', 'A', 'Clapping and on-screen parts decide the test; sung parts are own checks.')
+            if 'clap' in t['sections']:
+                return ('clap', 'A', 'Clapping and on-screen parts decide the test; sung parts are own checks.')
+            return ('screen answer', 'A', 'On-screen parts decide the test; the sung part is an own check.')
         if 'A5' in p['engineSteps']:
             return ('sung pitch', 'C6', 'The on-screen alternative is checked; the singing is not.'
                     if t['drillReady'] else 'Singing is not checked.')

@@ -15,7 +15,7 @@ checks in another way.
 2. **161 lessons have no check of any kind:** 130 guitar, 31 singing, no ear lesson.
 3. **Singing is compared but mostly without a verdict for higher voices.** The voice
    reader is proven for low notes (under E3) and short middle notes only
-   (`tool/voice_pilot/LIMITS.md`, `voiceProven` in `voice_judge.dart`). In 148 singing
+   (`tool/voice_pilot/LIMITS.md`, `voiceProven` in `voice_judge.dart`). In 149 singing
    lessons every written note lasts 0.5 s or longer at the opening tempo, so a verdict
    can only come for a low voice. The app says "mostly low ones" and lets the person
    mark the rest. Widening the proof (package C7) moves more than any lesson data.
@@ -37,7 +37,8 @@ checks in another way.
 | sung pitch | `judgeVoice` in `voice_judge.dart` | `test/o2_155_voice_rules_test.dart`, `test/voice_not_measured_test.dart` | proven note classes only; no note beginnings |
 
 ## Work packages
-Letters and sizes: end of `TABLE.md`. Suggested order:
+Letters and sizes: end of `TABLE.md`. The way "self-check" (48) is what a lesson is today;
+19 C2 and 5 C9 rows among them could change with new code, 24 rows (S) stay. Suggested order:
 - ORD-OSTINATO-109 (guitar and ear, lesson data): D1 (4) now; D2 (25) only after the
   ringing-string measurement. D2 also changes `engineSteps` (A4 to A2), so the port in
   `tool/count_practicable.py` and both pinned numbers move. Ear has nothing here.

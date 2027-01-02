@@ -220,7 +220,7 @@ Written by `build.py`; do not edit by hand. Read `REPORT.md` first. A package le
 | `ear-s2-m08-03` | Key signatures C, G and F: Look at the key signature and choose the key: C, G or F major. | screen answers (drill) | screen answer | A | Answered on the screen today; the count of checked lessons leaves it out. |
 | `ear-s2-m08-04` | Three-note melodic dictation: Hear the cadence and the three notes, then place notes 2 and 3 on the staff. | screen answers (drill) | screen answer | A | Answered on the screen today; the count of checked lessons leaves it out. |
 | `ear-s2-m08-05` | Sight-sing four bars: Choose four stepwise lines, four bars each, in C, G or F major from sheet music you have. | screen answers (drill) | self-check | S | Sung from sheet music of the learner; the on-screen version is answered instead. |
-| `ear-s2-m08-06` | Musicianship checkpoint: Part 1: answer 6 questions (3 on major or minor triads, 3 on the key from the signature). | test in parts: drill | clap | A | Clapping and on-screen parts decide the test; sung parts are own checks. |
+| `ear-s2-m08-06` | Musicianship checkpoint: Part 1: answer 6 questions (3 on major or minor triads, 3 on the key from the signature). | test in parts: drill | screen answer | A | On-screen parts decide the test; the sung part is an own check. |
 | `ear-s2-m08-07` | Major, minor or dominant seventh?: Hear the chord and choose: major, minor or dominant seventh. | screen answers (drill) | screen answer | A | Answered on the screen today; the count of checked lessons leaves it out. |
 | `ear-s2-m08-08` | Key signatures in the bass clef: Look at the key signature in the bass clef and choose the key: C, G or F major. | screen answers (drill) | screen answer | A | Answered on the screen today; the count of checked lessons leaves it out. |
 | `ear-s2-m08-09` | Dictation on do, mi and sol: Hear the cadence and the three notes, then place notes 2 and 3 on the staff. | screen answers (drill) | screen answer | A | Answered on the screen today; the count of checked lessons leaves it out. |
@@ -472,8 +472,8 @@ Written by `build.py`; do not edit by hand. Read `REPORT.md` first. A package le
 |---|---|---|---|---|
 | single note | 61 | 0 | 0 | 61 |
 | rhythm | 48 | 0 | 7 | 55 |
-| clap | 0 | 3 | 0 | 3 |
-| screen answer | 25 | 40 | 12 | 77 |
+| clap | 0 | 2 | 0 | 2 |
+| screen answer | 25 | 41 | 12 | 78 |
 | sung pitch | 0 | 13 | 204 | 217 |
 | self-check | 30 | 1 | 17 | 48 |
 | total | 164 | 57 | 240 | 461 |
