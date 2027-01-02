@@ -51,6 +51,7 @@ final class ViolinStartDetector {
     this.minNoteUs = 90000,
     this.minSlideUs = 60000,
     this.minGapUs = 90000,
+    this.restSemitones = 0.15,
   });
 
   final ViolinPitchTracker tracker;
@@ -86,6 +87,12 @@ final class ViolinStartDetector {
 
   /// Two events nearer than this are one.
   final int minGapUs;
+
+  /// A finger rests on a note when the smoothed pitch stays within this for
+  /// [minNoteUs]. A slide passes through the notes between without resting, so
+  /// they are not reported; one slower than about 1.7 semitones a second looks
+  /// like resting and is not told apart.
+  final double restSemitones;
 
   static const int _envelopeHopUs = 5000;
 
@@ -140,9 +147,27 @@ final class ViolinStartDetector {
     final notes = _notes(frames, silenceDb);
     final events = <ViolinStart>[];
     for (final stroke in strokes) {
+      // Only a note of this stroke: it has to sound between the stroke and the
+      // next one, or the next silence. A stroke too short for a note has none.
+      var until = tStartUs + envelope.length * _envelopeHopUs;
+      for (var i = (stroke.tUs - tStartUs) ~/ _envelopeHopUs;
+          i < envelope.length;
+          i++) {
+        if (envelope[i] < silenceDb) {
+          until = time(i);
+          break;
+        }
+      }
+      for (final s in strokes) {
+        if (s.tUs > stroke.tUs) {
+          until = math.min(until, s.tUs);
+          break;
+        }
+      }
       int? midi;
       for (final n in notes) {
-        if (n.endUs > stroke.tUs + minNoteUs ~/ 2) {
+        if (math.min(n.endUs, until) - math.max(n.startUs, stroke.tUs) >=
+            minNoteUs ~/ 2) {
           midi = n.midi;
           break;
         }
@@ -155,7 +180,8 @@ final class ViolinStartDetector {
       if (to.midi == from.midi) continue;
       // A stroke at the change already tells of it.
       if (strokes.any((s) =>
-          s.tUs >= from.endUs - minGapUs && s.tUs <= to.startUs + minGapUs)) {
+          s.tUs >= from.restEndUs - minGapUs &&
+          s.tUs <= to.restStartUs + minGapUs)) {
         continue;
       }
       final between = _timeBetween(frames, from, to);
@@ -246,12 +272,17 @@ final class ViolinStartDetector {
     var last = -1;
     void close() {
       if (first >= 0 && (last - first + 1) * stepUs >= minNoteUs) {
-        final values = [
-          for (var i = first; i <= last; i++)
-            if (smooth[i] != null) smooth[i]!
-        ]..sort();
-        notes.add(_Note(frames[first].tUs, frames[last].tUs,
-            values[values.length ~/ 2].round()));
+        final rest = _resting(smooth, first, last, minNoteUs ~/ stepUs);
+        if (rest.isNotEmpty) {
+          final values = [for (final i in rest) smooth[i]!]..sort();
+          notes.add(_Note(
+            frames[first].tUs,
+            frames[last].tUs,
+            frames[rest.first].tUs,
+            frames[rest.last].tUs,
+            values[values.length ~/ 2].round(),
+          ));
+        }
       }
       first = -1;
     }
@@ -271,6 +302,28 @@ final class ViolinStartDetector {
     return notes;
   }
 
+  /// The frames of [first]..[last] that lie in a run of [run] frames over which
+  /// the pitch stays within [restSemitones].
+  List<int> _resting(List<double?> pitch, int first, int last, int run) {
+    final out = <int>[];
+    var done = first;
+    for (var a = first; a + run - 1 <= last; a++) {
+      double? lo, hi;
+      for (var i = a; i < a + run; i++) {
+        final v = pitch[i];
+        if (v == null) continue;
+        lo = lo == null ? v : math.min(lo, v);
+        hi = hi == null ? v : math.max(hi, v);
+      }
+      if (lo == null || hi! - lo > restSemitones) continue;
+      for (var i = math.max(a, done); i < a + run; i++) {
+        if (pitch[i] != null) out.add(i);
+      }
+      done = a + run;
+    }
+    return out;
+  }
+
   /// When the raw pitch was between two notes, clear of both by a quarter of
   /// the way.
   ({int fromUs, int lengthUs}) _timeBetween(
@@ -280,7 +333,8 @@ final class ViolinStartDetector {
     int? start;
     var count = 0;
     for (final f in frames) {
-      if (f.tUs < from.endUs - smoothUs || f.tUs > to.startUs + smoothUs) {
+      if (f.tUs < from.restEndUs - smoothUs ||
+          f.tUs > to.restStartUs + smoothUs) {
         continue;
       }
       final hz = f.hz;
@@ -291,11 +345,14 @@ final class ViolinStartDetector {
         count++;
       }
     }
-    return (fromUs: start ?? to.startUs, lengthUs: count * stepUs);
+    return (fromUs: start ?? to.restStartUs, lengthUs: count * stepUs);
   }
 }
 
 final class _Note {
-  const _Note(this.startUs, this.endUs, this.midi);
-  final int startUs, endUs, midi;
+  const _Note(
+      this.startUs, this.endUs, this.restStartUs, this.restEndUs, this.midi);
+
+  /// The whole stretch, and the part of it where the finger rested.
+  final int startUs, endUs, restStartUs, restEndUs, midi;
 }

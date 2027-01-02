@@ -188,6 +188,42 @@ void main() {
           isEmpty);
     });
 
+    for (final (to, seconds) in [
+      (71, 0.3),
+      (71, 0.5),
+      (73, 0.5),
+      (73, 0.8),
+      (74, 1.2),
+    ]) {
+      test('a slide to $to over $seconds s is one slide to where it lands', () {
+        double glide(double t) =>
+            69 + (to - 69) * ((t - 0.5) / seconds).clamp(0.0, 1.0);
+        final s = _starts(_play(seconds + 1.1, glide));
+        expect(s.map((e) => e.kind),
+            [ViolinStartKind.fromSilence, ViolinStartKind.slide]);
+        expect(s.first.midi, 69);
+        expect(s.last.midi, to);
+      });
+    }
+
+    for (final ms in [50, 70]) {
+      test('a stroke of $ms ms does not borrow the next note', () {
+        final s = _starts([
+          ..._rest(0.3),
+          ..._play(ms / 1000, _held(69)),
+          ..._rest(0.4),
+          ..._play(0.8, _held(74)),
+        ]);
+        expect(s.map((e) => e.midi), [null, 74]);
+      });
+    }
+
+    test('a slurred run of short notes keeps each note', () {
+      final s = _starts(_play(
+          1.2, (t) => t < 0.5 ? 69 : (t < 0.62 ? 71 : (t < 0.74 ? 73 : 74))));
+      expect(s.map((e) => e.midi), [69, 71, 73, 74]);
+    });
+
     test('a start says what it is', () {
       expect(
           const ViolinStart(tUs: 1500000, kind: ViolinStartKind.slide, midi: 69)
