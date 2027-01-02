@@ -10,7 +10,7 @@
   "tempo": 66,
   "notes": "C4:h D4:h | E4:w | E4:h D4:h | C4:w | D4:q E4:q F4:q E4:q | D4:w | E4:h D4:h | C4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -29,7 +29,7 @@
   "tempo": 72,
   "notes": "E4:h. | G4:h E4:q | F4:h D4:q | E4:h. | C4:q D4:q E4:q | G4:h F4:q | E4:q D4:q D4:q | C4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -73,18 +73,18 @@
   "titleStatus": "NOT APPROVED",
   "meter": "4/4",
   "tempo": 80,
-  "notes": "D4:q E4:q F#4:q D4:q | D4:q E4:q F#4:q D4:q | F#4:q G4:q A4:h | F#4:q G4:q A4:h | A4:e B4:e A4:e G4:e F#4:q D4:q | A4:e B4:e A4:e G4:e F#4:q D4:q | D4:q A3:q D4:h | D4:q A3:q D4:h",
+  "notes": "C4:q D4:q E4:q C4:q | C4:q D4:q E4:q C4:q | E4:q F4:q G4:h | E4:q F4:q G4:h | G4:e A4:e G4:e F4:e E4:q C4:q | G4:e A4:e G4:e F4:e E4:q C4:q | C4:q G3:q C4:h | C4:q G3:q C4:h",
   "derivedFrom": {
    "lesson": "voc-s1-m04-06",
    "from": "degrees",
-   "tonic": "D4"
+   "tonic": "C4"
   },
   "proof": {
    "composer": "Traditional (French)",
    "composerDied": "unknown",
    "date": "in print by 1811; the print followed is from 1870, edited by J.-B. Weckerlin (died 1910)",
    "whyFree": "unknown composer; tune in print by 1811, so any term counted from publication has long ended",
-   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-06, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-06, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
    "sources": [
     "weckerlin-1870"
    ],
@@ -129,7 +129,7 @@
   "tempo": 80,
   "notes": "C4:q E4:q G4:h | A4:q G4:q E4:h | F4:q D4:q G4:q F4:q | E4:w | G4:q A4:q G4:q E4:q | F4:h A4:h | G4:q E4:q D4:q D4:q | C4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -148,7 +148,7 @@
   "tempo": 76,
   "notes": "D4:q F#4:q A4:q | B4:h A4:q | G4:q E4:q G4:q | F#4:h. | A4:q F#4:q D4:q | E4:h G4:q | F#4:q E4:q C#4:q | D4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -179,7 +179,7 @@
    "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
    "sources": [
     "horn-ode",
-    "y-brahms"
+    "y-beethoven"
    ]
   }
  },
@@ -194,7 +194,7 @@
   "tempo": 56,
   "notes": "C4:q F4:e A4:q. | G4:e A4:e Bb4:e A4:q. | C5:q A4:e F4:q D4:e | E4:e F4:e G4:e C4:q. | F4:q A4:e C5:q. | D5:e C5:e Bb4:e A4:q. | G4:e Bb4:e A4:e G4:q E4:e | F4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -213,7 +213,7 @@
   "tempo": 84,
   "notes": "A3:q C4:e D4:e E4:h | G4:q E4:e D4:e C4:h | F4:q. E4:e D4:q B3:q | E4:w | A4:q G4:e E4:e C5:h | B4:q A4:e G4:e E4:h | F4:q D4:q C4:q B3:q | A3:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -239,7 +239,7 @@
   "proof": {
    "composer": "Traditional (Japanese)",
    "composerDied": "unknown",
-   "date": "printed 1888; the committee's director Isawa (Izawa) Shuji died in 1917. Words are not used",
+   "date": "printed 1888; Isawa (Izawa) Shuji, named with the collection, died in 1917. Words are not used",
    "whyFree": "unknown composer; tune in print by 1888, so any term counted from publication has long ended",
    "arrangement": "Our own draft: one melody line taken from our lesson voc-s4-m19-17, written from scale degrees with the first degree on F4. No fingering, harmony, dynamics or words from any edition.",
    "sources": [
@@ -259,9 +259,9 @@
   "titleStatus": "NOT APPROVED",
   "meter": "3/4",
   "tempo": 72,
-  "notes": "D4:q B4:h | A4:q G4:e E4:e D4:q | G4:q D5:h | C5:e B4:e A4:h | B4:q E5:q D5:q | C5:q A4:e F#4:e D4:q | G4:e A4:e B4:e C5:e A4:q | G4:h.",
+  "notes": "D4:q G4:q B4:q | A4:q F#4:e E4:e D4:q | G4:q D5:h | C5:e B4:e A4:h | B4:q E5:q D5:q | C5:q A4:e F#4:e D4:q | G4:e A4:e B4:e C5:e A4:q | G4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -280,7 +280,7 @@
   "tempo": 92,
   "notes": "E4:e G#4:e B4:q E5:h | D#5:e C#5:e B4:q G#4:h | A4:e C#5:e E5:q D#5:q B4:q | C#5:h qr B4:q | E5:q. D#5:e C#5:q A4:q | B4:q G#4:e E4:e F#4:h | A4:q F#4:e D#4:e B3:q F#4:q | E4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",

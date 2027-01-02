@@ -10,7 +10,7 @@
   "tempo": 66,
   "notes": "D4:h A4:h | D4:h A4:h | A4:q A4:q E5:h | A4:w | D4:q D4:q A4:q A4:q | E5:h A4:h | D4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -29,7 +29,7 @@
   "tempo": 72,
   "notes": "A4:q B4:q A4:h | E5:q F#5:q E5:h | A4:q A4:q B4:q B4:q | A4:w | D4:q E4:q D4:h | A4:q B4:q A4:h | D4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -75,7 +75,7 @@
   "tempo": 84,
   "notes": "D4:q E4:q F#4:q | G4:h F#4:q | E4:q F#4:q G4:q | A4:h. | B4:q A4:q G4:q | F#4:h D4:q | E4:q G4:q E4:q | D4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -94,7 +94,7 @@
   "tempo": 72,
   "notes": "E4:h G4:q B4:q | A4:h F#4:h | G4:q F#4:q E4:q B3:q | D#4:w | E4:h B4:q C5:q | B4:h G4:h | A4:q G4:q F#4:q D#4:q | E4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -130,47 +130,9 @@
   }
  },
  {
-  "id": "violin-3-own1",
+  "id": "violin-2-ode",
   "course": "violin",
-  "level": 3,
-  "kind": "own",
-  "title": "Harvest Reel",
-  "titleStatus": "NOT APPROVED",
-  "meter": "2/4",
-  "tempo": 88,
-  "notes": "D5:e A4:e F#4:e A4:e | B4:e G4:e D5:q | C#5:e A4:e E4:e A4:e | D5:e F#5:e A5:q | B5:e G5:e E5:e G5:e | A5:e F#5:e D5:q | E5:e C#5:e A4:e C#5:e | D5:h",
-  "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
-   "composerDied": "not applicable",
-   "date": "2027-01-02",
-   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
-   "arrangement": "Our own.",
-   "sources": []
-  }
- },
- {
-  "id": "violin-3-own2",
-  "course": "violin",
-  "level": 3,
-  "kind": "own",
-  "title": "Snowfall",
-  "titleStatus": "NOT APPROVED",
-  "meter": "3/4",
-  "tempo": 80,
-  "notes": "G5:h E5:q | D5:q B4:q G4:q | C5:h E5:q | D5:h. | E5:q G5:q B5:q | A5:q F#5:q D5:q | C5:q A4:q F#4:q | G4:h.",
-  "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
-   "composerDied": "not applicable",
-   "date": "2027-01-02",
-   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
-   "arrangement": "Our own.",
-   "sources": []
-  }
- },
- {
-  "id": "violin-3-ode",
-  "course": "violin",
-  "level": 3,
+  "level": 2,
   "kind": "public-domain",
   "title": "Ode to Joy, theme",
   "titleStatus": "NOT APPROVED",
@@ -190,8 +152,46 @@
    "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on D4. No fingering, harmony, dynamics or words from any edition.",
    "sources": [
     "horn-ode",
-    "y-brahms"
+    "y-beethoven"
    ]
+  }
+ },
+ {
+  "id": "violin-3-own1",
+  "course": "violin",
+  "level": 3,
+  "kind": "own",
+  "title": "Harvest Reel",
+  "titleStatus": "NOT APPROVED",
+  "meter": "2/4",
+  "tempo": 88,
+  "notes": "D5:e A4:e F#4:e A4:e | B4:e G4:e D5:q | C#5:e A4:e E4:e A4:e | D5:e F#5:e A5:q | B5:e G5:e E5:e G5:e | A5:e F#5:e D5:q | E5:e C#5:e A4:e C#5:e | D5:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "violin-3-own2",
+  "course": "violin",
+  "level": 3,
+  "kind": "own",
+  "title": "Snowfall",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 80,
+  "notes": "G5:h E5:q | D5:q B4:q G4:q | C5:h E5:q | D5:h. | E5:q G5:q B5:q | A5:q F#5:q D5:q | C5:q A4:q F#4:q | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
   }
  },
  {
@@ -205,7 +205,7 @@
   "tempo": 58,
   "notes": "G4:e B4:e D5:e G5:q. | F#5:e A5:e D6:e A5:q. | B5:e G5:e E5:e C5:q E5:e | D5:q. B4:q. | E5:e G5:e C6:e B5:q A5:e | G5:e D5:e B4:e G4:q. | A4:e C5:e E5:e F#5:e D5:e A4:e | G4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -224,7 +224,7 @@
   "tempo": 96,
   "notes": "A4:e C5:e E5:e A5:e G#5:q E5:q | F5:e D5:e A4:e D5:e F5:h | G5:e E5:e C5:e E5:e G5:q C6:q | B5:h G#5:h | A5:e E5:e C5:e A4:e D5:q F5:q | E5:e B4:e G#4:e E4:e B4:h | C5:q A4:e E4:e D5:q B4:q | A4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",

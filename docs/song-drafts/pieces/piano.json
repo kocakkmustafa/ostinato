@@ -10,7 +10,7 @@
   "tempo": 72,
   "notes": "C4:h D4:h | E4:q D4:q C4:h | E4:h F4:h | G4:q F4:q E4:h | G4:q E4:q F4:q D4:q | C4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -30,7 +30,7 @@
   "tempo": 66,
   "notes": "E4:h C4:q | D4:h. | F4:h D4:q | E4:h. | G4:h E4:q | F4:q E4:q D4:q | C4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -77,7 +77,7 @@
   "tempo": 80,
   "notes": "G4:q E4:q C4:q E4:q | A4:h F4:h | G4:q B4:q D5:q B4:q | C5:w | E5:q C5:q A4:q C5:q | D5:h G4:h | F4:q A4:q D4:q F4:q | E4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -97,7 +97,7 @@
   "tempo": 88,
   "notes": "A4:q C5:q B4:q | A4:h E4:q | F4:q A4:q D5:q | C5:h. | B4:q D5:q F4:q | E4:q A4:q C5:q | B4:h G#4:q | A4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -105,6 +105,37 @@
    "sources": []
   },
   "lowerLine": "A2:h. | C3:h. | D3:h. | A2:h. | D3:h. | A2:h. | E3:h. | A2:h."
+ },
+ {
+  "id": "piano-2-czerny",
+  "course": "piano",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8)",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h",
+  "derivedFrom": {
+   "lesson": "pno-s3-m14-10",
+   "from": "pitches",
+   "bars": [
+    1,
+    8
+   ],
+   "semitones": 0
+  },
+  "proof": {
+   "composer": "Carl Czerny",
+   "composerDied": 1857,
+   "date": "about 1850",
+   "whyFree": "Czerny died in 1857, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-10, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "czerny-599",
+    "y-czerny"
+   ]
+  }
  },
  {
   "id": "piano-2-turk",
@@ -144,7 +175,7 @@
   "tempo": 96,
   "notes": "D5:e B4:e G4:e B4:e D5:q G5:q | E5:e C5:e A4:e C5:e E5:h | F#5:e D5:e A4:e D5:e F#5:q A5:q | G5:q D5:q B4:h | C5:e E5:e G5:e E5:e C5:q A4:q | B4:e D5:e G5:e D5:e B4:h | A4:e C5:e E5:e C5:e F#4:q A4:q | G4:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -164,7 +195,7 @@
   "tempo": 58,
   "notes": "F4:e A4:e C5:e F5:q. | E5:e C5:e G4:e C5:q. | D5:e Bb4:e F4:e D5:q C5:e | C5:q. A4:q. | Bb4:e D5:e G5:e F5:q E5:e | F5:e C5:e A4:e F4:q. | G4:e Bb4:e D5:e C5:e Bb4:e E4:e | F4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -172,37 +203,6 @@
    "sources": []
   },
   "lowerLine": "F3:h. | C3:h. | Bb2:h. | F3:h. | G3:h. | F3:h. | C3:h. | F2:h."
- },
- {
-  "id": "piano-3-czerny",
-  "course": "piano",
-  "level": 3,
-  "kind": "public-domain",
-  "title": "Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8)",
-  "titleStatus": "NOT APPROVED",
-  "meter": "4/4",
-  "tempo": 80,
-  "notes": "C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h",
-  "derivedFrom": {
-   "lesson": "pno-s3-m14-10",
-   "from": "pitches",
-   "bars": [
-    1,
-    8
-   ],
-   "semitones": 0
-  },
-  "proof": {
-   "composer": "Carl Czerny",
-   "composerDied": 1857,
-   "date": "about 1850",
-   "whyFree": "Czerny died in 1857, more than 100 years ago",
-   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-10, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
-   "sources": [
-    "czerny-599",
-    "y-czerny"
-   ]
-  }
  },
  {
   "id": "piano-4-own1",
@@ -215,14 +215,14 @@
   "tempo": 100,
   "notes": "E5:e D5:e C5:e B4:e A4:q | C5:e B4:e A4:e G#4:e E4:q | F4:e A4:e D5:e F5:e E5:e D5:e | E5:h. | G5:e F5:e E5:e D5:e C5:q | F5:e E5:e D5:e C5:e B4:q | C5:e A4:e E5:e C5:e B4:e G#4:e | A4:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
    "arrangement": "Our own.",
    "sources": []
   },
-  "lowerLine": "A2:q E3:q A3:q | E2:q B2:q E3:q | D3:q A3:q F3:q | C3:q G#3:q B3:q | C3:q G3:q E3:q | D3:q G3:q F3:q | E3:h E2:q | A2:h."
+  "lowerLine": "A2:q E3:q A3:q | E2:q B2:q E3:q | D3:q A3:q F3:q | E3:q G#3:q B3:q | C3:q G3:q E3:q | D3:q G3:q F3:q | E3:h E2:q | A2:h."
  },
  {
   "id": "piano-4-own2",
@@ -235,7 +235,7 @@
   "tempo": 108,
   "notes": "D5:q. F#5:e A5:q F#5:q | G5:e F#5:e E5:e D5:e B4:h | C#5:q. E5:e A5:q G5:q | F#5:h D5:h | B4:e D5:e G5:e B5:e A5:q G5:q | F#5:e D5:e B5:q A5:h | G5:e E5:e C#5:e E5:e A4:q C#5:q | D5:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",

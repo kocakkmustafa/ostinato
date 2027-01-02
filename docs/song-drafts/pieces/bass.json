@@ -10,7 +10,7 @@
   "tempo": 72,
   "notes": "E2:h E2:h | A1:h A1:h | E2:q E2:q G2:h | A2:h G2:h | E2:q G2:q A1:q A1:q | E2:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -29,7 +29,7 @@
   "tempo": 76,
   "notes": "G2:q G2:q D2:h | E2:q E2:q B1:h | C2:q C2:q D2:q D2:q | G1:w | E2:h D2:q B1:q | G1:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -75,7 +75,7 @@
   "tempo": 88,
   "notes": "C2:q E2:q G2:q E2:q | A1:q C2:q E2:h | F2:q A2:q C3:q A2:q | G2:h D2:h | E2:q G2:q B2:q G2:q | A2:q E2:q C2:h | D2:q F2:q G1:q B1:q | C2:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -94,7 +94,7 @@
   "tempo": 84,
   "notes": "D2:h A1:q | D2:q F2:q A2:q | G2:h D2:q | G2:q Bb2:q D3:q | A2:q E2:q C#2:q | A1:h E2:q | F2:q E2:q A1:q | D2:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -140,7 +140,7 @@
   "tempo": 92,
   "notes": "E2:q. E2:e G2:q A2:q | B2:e A2:e G2:q E2:h | A1:q. A1:e C2:q E2:q | D2:e C2:e B1:q~q qr | E2:q. G2:e B2:q D3:q | C3:e B2:e A2:q E2:h | B1:q D#2:q F#2:q A2:q | E2:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -159,7 +159,7 @@
   "tempo": 100,
   "notes": "G1:e B1:e D2:e E2:e G2:q E2:q | C2:e E2:e G2:e A2:e C3:q A2:q | D2:e F#2:e A2:e B2:e D3:q A2:q | G2:q D2:q G1:h | E2:e G2:e B2:e G2:e E2:q B1:q | C2:e G2:e C3:e G2:e A2:q E2:q | D2:q A1:q D2:e E2:e F#2:q | G2:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -190,7 +190,7 @@
    "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on G2. No fingering, harmony, dynamics or words from any edition.",
    "sources": [
     "horn-ode",
-    "y-brahms"
+    "y-beethoven"
    ]
   }
  },
@@ -205,7 +205,7 @@
   "tempo": 104,
   "notes": "A1:e A2:e er G2:e E2:q C2:e D2:e | D2:e D3:e er C3:e A2:q F2:e A2:e | G1:e G2:e er F2:e D2:q B1:e D2:e | C2:q E2:e G2:e B2:h | F2:e E2:e C2:e A1:e F2:q. A2:e | B1:e D2:e F2:e A2:e G#2:q E2:q | A1:q C2:e E2:e A2:e G2:e E2:e C2:e | A1:w",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
@@ -224,7 +224,7 @@
   "tempo": 66,
   "notes": "D2:q D2:e A2:q A2:e | C2:q C2:e G2:q E2:e | Bb1:q D2:e F2:q Bb2:e | A1:q. C#2:q E2:e | G2:e F2:e E2:e D2:q Bb1:e | F2:e E2:e D2:e C2:q A1:e | E2:e G2:e Bb2:e A2:e E2:e C#2:e | D2:h.",
   "proof": {
-   "composer": "Yula Lab (written by an AI session for Ostinato)",
+   "composer": "Yula Lab (written with AI for Ostinato)",
    "composerDied": "not applicable",
    "date": "2027-01-02",
    "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",

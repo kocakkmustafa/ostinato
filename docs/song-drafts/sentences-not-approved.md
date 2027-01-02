@@ -15,16 +15,16 @@ The only such sentences in these drafts are the piece titles (English). None is 
 | `guitar-3-sor` | Lesson 1, Op. 60 | NOT APPROVED |
 | `guitar-4-own1` | Lantern Road | NOT APPROVED |
 | `guitar-4-own2` | North Harbour | NOT APPROVED |
-| `guitar-4-carulli` | Andantino, Op. 241 No. 20 | NOT APPROVED |
+| `guitar-4-carulli` | Andantino, Op. 241 No. 20 (bars 1 to 10) | NOT APPROVED |
 | `piano-1-own1` | Little Stairs | NOT APPROVED |
 | `piano-1-own2` | Sleepy Cat | NOT APPROVED |
 | `piano-1-vousdirai` | Ah! vous dirai-je, maman | NOT APPROVED |
 | `piano-2-own1` | Garden Gate | NOT APPROVED |
 | `piano-2-own2` | Paper Boat | NOT APPROVED |
+| `piano-2-czerny` | Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8) | NOT APPROVED |
 | `piano-2-turk` | Hans ohne Sorgen | NOT APPROVED |
 | `piano-3-own1` | Bicycle Song | NOT APPROVED |
 | `piano-3-own2` | Evening Bells | NOT APPROVED |
-| `piano-3-czerny` | Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8) | NOT APPROVED |
 | `piano-4-own1` | River Crossing | NOT APPROVED |
 | `piano-4-own2` | Kite Weather | NOT APPROVED |
 | `piano-4-petzold` | Menuet in G major, BWV Anh. 114 (bars 1 to 8) | NOT APPROVED |
@@ -71,9 +71,9 @@ The only such sentences in these drafts are the piece titles (English). None is 
 | `violin-2-own1` | Orchard | NOT APPROVED |
 | `violin-2-own2` | Candle | NOT APPROVED |
 | `violin-2-frere` | Frère Jacques | NOT APPROVED |
+| `violin-2-ode` | Ode to Joy, theme | NOT APPROVED |
 | `violin-3-own1` | Harvest Reel | NOT APPROVED |
 | `violin-3-own2` | Snowfall | NOT APPROVED |
-| `violin-3-ode` | Ode to Joy, theme | NOT APPROVED |
 | `violin-4-own1` | High Meadow | NOT APPROVED |
 | `violin-4-own2` | Storm Glass | NOT APPROVED |
 | `violin-4-petzold` | Menuet in G major, BWV Anh. 114 (bars 1 to 8) | NOT APPROVED |
@@ -91,13 +91,13 @@ The only such sentences in these drafts are the piece titles (English). None is 
 | `flute-4-petzold` | Menuet in G major, BWV Anh. 114 (bars 1 to 8) | NOT APPROVED |
 | `rhythm-1-own1` | Steady Feet | NOT APPROVED |
 | `rhythm-1-own2` | Wait and Clap | NOT APPROVED |
+| `rhythm-1-czerny` | Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8) | NOT APPROVED |
 | `rhythm-1-frere` | Frère Jacques | NOT APPROVED |
 | `rhythm-2-own1` | Running Water | NOT APPROVED |
 | `rhythm-2-own2` | Round the Table | NOT APPROVED |
 | `rhythm-2-ode` | Ode to Joy, theme | NOT APPROVED |
+| `rhythm-2-wiegenlied` | Wiegenlied, Op. 49 No. 4 | NOT APPROVED |
 | `rhythm-3-own1` | Off the Beat | NOT APPROVED |
 | `rhythm-3-own2` | Long Short Long | NOT APPROVED |
-| `rhythm-3-czerny` | Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8) | NOT APPROVED |
 | `rhythm-4-own1` | Seven Lanterns | NOT APPROVED |
 | `rhythm-4-own2` | Gate and Drum | NOT APPROVED |
-| `rhythm-4-wiegenlied` | Wiegenlied, Op. 49 No. 4 | NOT APPROVED |
