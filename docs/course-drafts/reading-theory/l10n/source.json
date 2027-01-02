@@ -1,0 +1,5989 @@
+{
+ "status": "NOT APPROVED",
+ "strings": {
+  "s10e39879e5": {
+   "en": "minor second",
+   "tr": "küçük ikili",
+   "where": [
+    "course.json:labels.m2"
+   ]
+  },
+  "s48453b1f6c": {
+   "en": "major second",
+   "tr": "büyük ikili",
+   "where": [
+    "course.json:labels.M2"
+   ]
+  },
+  "sf5c49232f1": {
+   "en": "minor third",
+   "tr": "küçük üçlü",
+   "where": [
+    "course.json:labels.m3"
+   ]
+  },
+  "s99d54b2133": {
+   "en": "major third",
+   "tr": "büyük üçlü",
+   "where": [
+    "course.json:labels.M3"
+   ]
+  },
+  "sebe7d3292a": {
+   "en": "perfect fourth",
+   "tr": "tam dörtlü",
+   "where": [
+    "course.json:labels.P4"
+   ]
+  },
+  "s2cfabdc972": {
+   "en": "augmented fourth",
+   "tr": "artık dörtlü",
+   "where": [
+    "course.json:labels.A4"
+   ]
+  },
+  "s00ab94e442": {
+   "en": "diminished fifth",
+   "tr": "eksik beşli",
+   "where": [
+    "course.json:labels.d5"
+   ]
+  },
+  "s91f8521ec0": {
+   "en": "perfect fifth",
+   "tr": "tam beşli",
+   "where": [
+    "course.json:labels.P5"
+   ]
+  },
+  "s97a1cbb438": {
+   "en": "minor sixth",
+   "tr": "küçük altılı",
+   "where": [
+    "course.json:labels.m6"
+   ]
+  },
+  "s7ccbe1651b": {
+   "en": "major sixth",
+   "tr": "büyük altılı",
+   "where": [
+    "course.json:labels.M6"
+   ]
+  },
+  "s28461a0b18": {
+   "en": "minor seventh",
+   "tr": "küçük yedili",
+   "where": [
+    "course.json:labels.m7"
+   ]
+  },
+  "s8bae55dbf6": {
+   "en": "major seventh",
+   "tr": "büyük yedili",
+   "where": [
+    "course.json:labels.M7"
+   ]
+  },
+  "s3e7a5b9a92": {
+   "en": "octave",
+   "tr": "sekizli (oktav)",
+   "where": [
+    "course.json:labels.P8"
+   ]
+  },
+  "sdcbd6a1387": {
+   "en": "major",
+   "tr": "majör",
+   "where": [
+    "course.json:labels.maj"
+   ]
+  },
+  "s6f579c9d03": {
+   "en": "minor",
+   "tr": "minör",
+   "where": [
+    "course.json:labels.min"
+   ]
+  },
+  "sa1ed2fbddb": {
+   "en": "diminished",
+   "tr": "eksik",
+   "where": [
+    "course.json:labels.dim"
+   ]
+  },
+  "s991d98b936": {
+   "en": "augmented",
+   "tr": "artık",
+   "where": [
+    "course.json:labels.aug"
+   ]
+  },
+  "s7c8bbe48df": {
+   "en": "major seventh chord",
+   "tr": "majör yedili akor",
+   "where": [
+    "course.json:labels.maj7"
+   ]
+  },
+  "s7232f1c75b": {
+   "en": "dominant seventh chord",
+   "tr": "dominant yedili akor",
+   "where": [
+    "course.json:labels.dom7"
+   ]
+  },
+  "se04ef87784": {
+   "en": "minor seventh chord",
+   "tr": "minör yedili akor",
+   "where": [
+    "course.json:labels.min7"
+   ]
+  },
+  "sb4c234dd2a": {
+   "en": "half-diminished chord",
+   "tr": "yarı eksik yedili akor",
+   "where": [
+    "course.json:labels.hdim7"
+   ]
+  },
+  "sdc141b9bed": {
+   "en": "diminished seventh chord",
+   "tr": "eksik yedili akor",
+   "where": [
+    "course.json:labels.dim7"
+   ]
+  },
+  "s1580734e52": {
+   "en": "First steps",
+   "tr": "İlk adımlar",
+   "where": [
+    "course.json:stages.0.title",
+    "stage-0.json:title"
+   ],
+   "founder": true
+  },
+  "sc32968948e": {
+   "en": "Basics",
+   "tr": "Temeller",
+   "where": [
+    "course.json:stages.1.title",
+    "stage-1.json:title"
+   ],
+   "founder": true
+  },
+  "s648d2e027f": {
+   "en": "Scales and keys",
+   "tr": "Diziler ve tonlar",
+   "where": [
+    "course.json:stages.2.title",
+    "stage-2.json:title"
+   ],
+   "founder": true
+  },
+  "s5ebb94b260": {
+   "en": "Intervals and chords",
+   "tr": "Aralıklar ve akorlar",
+   "where": [
+    "course.json:stages.3.title",
+    "stage-3.json:title"
+   ],
+   "founder": true
+  },
+  "seae92e5174": {
+   "en": "Harmony and form",
+   "tr": "Armoni ve biçim",
+   "where": [
+    "course.json:stages.4.title",
+    "stage-4.json:title"
+   ],
+   "founder": true
+  },
+  "sd4abb71cca": {
+   "en": "High and low",
+   "tr": "İnce ve kalın",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.title"
+   ]
+  },
+  "s93482631cc": {
+   "en": "Tell a higher sound from a lower one on paper.",
+   "tr": "Kâğıt üzerinde ince sesi kalın sesten ayırın.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.goal"
+   ]
+  },
+  "s4e2ca331b0": {
+   "en": "On the staff, the higher a note sits, the higher it sounds. We read from left to right.",
+   "tr": "Dizekte nota ne kadar yukarıdaysa sesi o kadar incedir. Soldan sağa okuruz.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.text"
+   ]
+  },
+  "s2ff1e7ec93": {
+   "en": "Which sounds higher: a note high on the staff or low on it?",
+   "tr": "Hangisi daha ince duyulur: dizekte yukarıdaki nota mı, aşağıdaki mi?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.0.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.0.prompt"
+   ]
+  },
+  "s0d413ce255": {
+   "en": "the higher one",
+   "tr": "yukarıdaki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-01.questions.0.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.0.choices.2"
+   ]
+  },
+  "sa72acaea53": {
+   "en": "the lower one",
+   "tr": "aşağıdaki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.0.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.0.choices.1"
+   ]
+  },
+  "sa826bceeb6": {
+   "en": "both the same",
+   "tr": "ikisi aynı",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.0.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.0.choices.0",
+    "stage-1.json:lessons.rt-s1-01.questions.2.choices.0",
+    "stage-2.json:lessons.rt-s2-16.questions.4.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.9.choices.1"
+   ]
+  },
+  "sc7a167b976": {
+   "en": "The notes climb the staff. What does the melody do?",
+   "tr": "Notalar dizekte yukarı çıkıyor. Ezgi ne yapar?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.1.prompt"
+   ]
+  },
+  "s882d374f94": {
+   "en": "goes up",
+   "tr": "incelir",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-01.questions.1.choices.2"
+   ]
+  },
+  "s7baf9718d9": {
+   "en": "stays",
+   "tr": "aynı kalır",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.1.choices.0"
+   ]
+  },
+  "sdf474d29d6": {
+   "en": "goes down",
+   "tr": "kalınlaşır",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.1.choices.1"
+   ]
+  },
+  "s50101c4319": {
+   "en": "Two notes sit on the same place. How do they sound?",
+   "tr": "İki nota aynı yerde duruyor. Nasıl duyulurlar?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.2.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.1.prompt"
+   ]
+  },
+  "s4d932080b3": {
+   "en": "the same pitch",
+   "tr": "aynı yükseklikte",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-01.questions.2.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.1.choices.1"
+   ]
+  },
+  "s10f1c8a5b0": {
+   "en": "one lower",
+   "tr": "biri daha kalın",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.2.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.1.choices.0"
+   ]
+  },
+  "sacfda6bc82": {
+   "en": "one higher",
+   "tr": "biri daha ince",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.2.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.1.choices.2"
+   ]
+  },
+  "s738f4e1637": {
+   "en": "In which direction do we read music?",
+   "tr": "Müziği hangi yöne doğru okuruz?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.3.prompt"
+   ]
+  },
+  "s6add4b9bc8": {
+   "en": "left to right",
+   "tr": "soldan sağa",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-01.questions.3.choices.2"
+   ]
+  },
+  "s7342150cfd": {
+   "en": "right to left",
+   "tr": "sağdan sola",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.3.choices.0"
+   ]
+  },
+  "sa24a407903": {
+   "en": "bottom to top",
+   "tr": "aşağıdan yukarıya",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.questions.3.choices.1"
+   ]
+  },
+  "sf704751f47": {
+   "en": "4 of 4 answers correct.",
+   "tr": "4 sorudan 4 doğru yanıt.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-01.pass.rule",
+    "stage-0.json:lessons.rt-s0-02.pass.rule",
+    "stage-0.json:lessons.rt-s0-04.pass.rule",
+    "stage-0.json:lessons.rt-s0-05.pass.rule",
+    "stage-0.json:lessons.rt-s0-06.pass.rule",
+    "stage-1.json:lessons.rt-s1-01.pass.rule",
+    "stage-1.json:lessons.rt-s1-02.pass.rule",
+    "stage-1.json:lessons.rt-s1-03.pass.rule",
+    "stage-1.json:lessons.rt-s1-04.pass.rule",
+    "stage-1.json:lessons.rt-s1-06.pass.rule",
+    "stage-1.json:lessons.rt-s1-07.pass.rule",
+    "stage-1.json:lessons.rt-s1-08.pass.rule",
+    "stage-1.json:lessons.rt-s1-09.pass.rule",
+    "stage-1.json:lessons.rt-s1-11.pass.rule",
+    "stage-1.json:lessons.rt-s1-12.pass.rule",
+    "stage-1.json:lessons.rt-s1-14.pass.rule",
+    "stage-1.json:lessons.rt-s1-15.pass.rule",
+    "stage-1.json:lessons.rt-s1-17.pass.rule",
+    "stage-1.json:lessons.rt-s1-18.pass.rule",
+    "stage-2.json:lessons.rt-s2-01.pass.rule",
+    "stage-2.json:lessons.rt-s2-02.pass.rule",
+    "stage-2.json:lessons.rt-s2-03.pass.rule",
+    "stage-2.json:lessons.rt-s2-04.pass.rule",
+    "stage-2.json:lessons.rt-s2-05.pass.rule",
+    "stage-2.json:lessons.rt-s2-06.pass.rule",
+    "stage-2.json:lessons.rt-s2-07.pass.rule",
+    "stage-2.json:lessons.rt-s2-09.pass.rule",
+    "stage-2.json:lessons.rt-s2-10.pass.rule",
+    "stage-2.json:lessons.rt-s2-11.pass.rule",
+    "stage-2.json:lessons.rt-s2-12.pass.rule",
+    "stage-2.json:lessons.rt-s2-13.pass.rule",
+    "stage-2.json:lessons.rt-s2-14.pass.rule",
+    "stage-2.json:lessons.rt-s2-15.pass.rule",
+    "stage-2.json:lessons.rt-s2-17.pass.rule",
+    "stage-2.json:lessons.rt-s2-18.pass.rule",
+    "stage-3.json:lessons.rt-s3-01.pass.rule",
+    "stage-3.json:lessons.rt-s3-02.pass.rule",
+    "stage-3.json:lessons.rt-s3-03.pass.rule",
+    "stage-3.json:lessons.rt-s3-04.pass.rule",
+    "stage-3.json:lessons.rt-s3-05.pass.rule",
+    "stage-3.json:lessons.rt-s3-06.pass.rule",
+    "stage-3.json:lessons.rt-s3-07.pass.rule",
+    "stage-3.json:lessons.rt-s3-09.pass.rule",
+    "stage-3.json:lessons.rt-s3-10.pass.rule",
+    "stage-3.json:lessons.rt-s3-11.pass.rule",
+    "stage-3.json:lessons.rt-s3-12.pass.rule",
+    "stage-3.json:lessons.rt-s3-13.pass.rule",
+    "stage-3.json:lessons.rt-s3-14.pass.rule",
+    "stage-3.json:lessons.rt-s3-15.pass.rule",
+    "stage-3.json:lessons.rt-s3-16.pass.rule",
+    "stage-3.json:lessons.rt-s3-17.pass.rule",
+    "stage-3.json:lessons.rt-s3-18.pass.rule",
+    "stage-4.json:lessons.rt-s4-01.pass.rule",
+    "stage-4.json:lessons.rt-s4-02.pass.rule",
+    "stage-4.json:lessons.rt-s4-03.pass.rule",
+    "stage-4.json:lessons.rt-s4-04.pass.rule",
+    "stage-4.json:lessons.rt-s4-05.pass.rule",
+    "stage-4.json:lessons.rt-s4-06.pass.rule",
+    "stage-4.json:lessons.rt-s4-07.pass.rule",
+    "stage-4.json:lessons.rt-s4-08.pass.rule",
+    "stage-4.json:lessons.rt-s4-09.pass.rule",
+    "stage-4.json:lessons.rt-s4-11.pass.rule",
+    "stage-4.json:lessons.rt-s4-12.pass.rule",
+    "stage-4.json:lessons.rt-s4-14.pass.rule",
+    "stage-4.json:lessons.rt-s4-15.pass.rule",
+    "stage-4.json:lessons.rt-s4-16.pass.rule",
+    "stage-4.json:lessons.rt-s4-17.pass.rule"
+   ],
+   "founder": true
+  },
+  "s4c40bba035": {
+   "en": "A steady beat",
+   "tr": "Düzenli vuruş",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.title"
+   ]
+  },
+  "s0d736fa0a2": {
+   "en": "Count a steady beat aloud.",
+   "tr": "Düzenli bir vuruşu sesli sayın.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.goal"
+   ]
+  },
+  "s87e640600b": {
+   "en": "The beat is the even pulse under the music. Tempo is its speed, in beats a minute. Clap on each count.",
+   "tr": "Vuruş, müziğin altındaki eşit nabızdır. Tempo vuruşun hızıdır, dakikadaki vuruş sayısıyla belirtilir. Her sayıda el çırpın.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.text"
+   ]
+  },
+  "sd2c1444470": {
+   "en": "What is the beat?",
+   "tr": "Vuruş nedir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.0.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.2.prompt"
+   ]
+  },
+  "s0afe45fc5a": {
+   "en": "an even pulse",
+   "tr": "eşit aralıklı nabız",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-02.questions.0.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.2.choices.2"
+   ]
+  },
+  "s11c1fb7bfb": {
+   "en": "the loudest note",
+   "tr": "en güçlü nota",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.0.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.2.choices.1"
+   ]
+  },
+  "sca10f23eea": {
+   "en": "the last note",
+   "tr": "son nota",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.0.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.2.choices.0"
+   ]
+  },
+  "s3081fc01bf": {
+   "en": "You count 1 2 3 4. How should the counts be spaced?",
+   "tr": "1 2 3 4 sayıyorsunuz. Sayılar arası nasıl olmalı?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.1.prompt"
+   ]
+  },
+  "s6f6c920579": {
+   "en": "all equal",
+   "tr": "hepsi eşit",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-02.questions.1.choices.2"
+   ]
+  },
+  "s80b0f7a0ae": {
+   "en": "getting longer",
+   "tr": "gittikçe uzayan",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.1.choices.0"
+   ]
+  },
+  "s7fbb0f447c": {
+   "en": "getting shorter",
+   "tr": "gittikçe kısalan",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.1.choices.1"
+   ]
+  },
+  "s77d2a9aa86": {
+   "en": "What does tempo mean?",
+   "tr": "Tempo ne demektir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.2.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.3.prompt"
+   ]
+  },
+  "sb95b0e2077": {
+   "en": "how fast the beat is",
+   "tr": "vuruşun hızı",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-02.questions.2.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.3.choices.0"
+   ]
+  },
+  "s2bcaf4a897": {
+   "en": "how loud it is",
+   "tr": "sesin gücü",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.2.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.3.choices.2"
+   ]
+  },
+  "scd86523ca8": {
+   "en": "how high it is",
+   "tr": "sesin inceliği",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.2.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.3.choices.1"
+   ]
+  },
+  "s14fc3d9935": {
+   "en": "Which tempo is faster?",
+   "tr": "Hangi tempo daha hızlı?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.3.prompt"
+   ]
+  },
+  "s20978e6d63": {
+   "en": "120 beats a minute",
+   "tr": "dakikada 120 vuruş",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-02.questions.3.choices.0"
+   ]
+  },
+  "s0e41caca8a": {
+   "en": "80 beats a minute",
+   "tr": "dakikada 80 vuruş",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.3.choices.1"
+   ]
+  },
+  "s024231bec2": {
+   "en": "60 beats a minute",
+   "tr": "dakikada 60 vuruş",
+   "where": [
+    "stage-0.json:lessons.rt-s0-02.questions.3.choices.2"
+   ]
+  },
+  "sc1f2c88548": {
+   "en": "Seven note names",
+   "tr": "Yedi nota adı",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.title"
+   ]
+  },
+  "sdfb851af29": {
+   "en": "Say the seven note names forwards and backwards.",
+   "tr": "Yedi nota adını ileri ve geri söyleyin.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.goal"
+   ]
+  },
+  "s4c3a87d8a7": {
+   "en": "The names are C D E F G A B, then they start again. In solfège: do re mi fa sol la si.",
+   "tr": "Adlar do re mi fa sol la si diye gider, sonra baştan başlar. İngilizcede C D E F G A B.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.text"
+   ]
+  },
+  "s20b3a204f1": {
+   "en": "Which note comes after E?",
+   "tr": "Mi'den sonra hangi nota gelir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.0.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.4.prompt"
+   ]
+  },
+  "s79faa41e66": {
+   "en": "F",
+   "tr": "fa",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-03.questions.0.choices.0",
+    "stage-0.json:lessons.rt-s0-03.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-03.questions.2.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.4.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.4.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.5.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.5.choices.1",
+    "stage-1.json:lessons.rt-s1-17.questions.1.answer",
+    "stage-1.json:lessons.rt-s1-17.questions.1.choices.1",
+    "stage-3.json:lessons.rt-s3-16.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-16.questions.3.choices.2",
+    "stage-4.json:lessons.rt-s4-10.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-10.questions.5.answer",
+    "stage-4.json:lessons.rt-s4-10.questions.5.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.6.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.6.choices.0"
+   ]
+  },
+  "sf4d06850ea": {
+   "en": "D",
+   "tr": "re",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.0.choices.1",
+    "stage-0.json:lessons.rt-s0-03.questions.1.choices.2",
+    "stage-0.json:lessons.rt-s0-03.questions.3.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.4.choices.0"
+   ]
+  },
+  "sb426c38ff5": {
+   "en": "G",
+   "tr": "sol",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.0.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.4.choices.1",
+    "stage-1.json:lessons.rt-s1-17.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-10.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-10.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-10.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-10.questions.5.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.6.choices.1"
+   ]
+  },
+  "s27c3591007": {
+   "en": "Which note comes after B?",
+   "tr": "Si'den sonra hangi nota gelir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.1.prompt"
+   ]
+  },
+  "s36b914bce2": {
+   "en": "C",
+   "tr": "do",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-03.questions.1.choices.0",
+    "stage-3.json:lessons.rt-s3-16.questions.3.choices.0"
+   ]
+  },
+  "s5af7015e00": {
+   "en": "A",
+   "tr": "la",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.1.choices.1",
+    "stage-0.json:lessons.rt-s0-03.questions.2.choices.1",
+    "stage-0.json:lessons.rt-s0-03.questions.3.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.5.choices.2",
+    "stage-3.json:lessons.rt-s3-16.questions.3.choices.1",
+    "stage-4.json:lessons.rt-s4-10.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-10.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-10.questions.1.choices.1"
+   ]
+  },
+  "sccc61fa630": {
+   "en": "Which note comes before G?",
+   "tr": "Sol'den önce hangi nota gelir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.2.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.5.prompt"
+   ]
+  },
+  "s7fd6e2c8a9": {
+   "en": "E",
+   "tr": "mi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.2.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.5.choices.0",
+    "stage-4.json:lessons.rt-s4-10.questions.5.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.6.choices.2"
+   ]
+  },
+  "sb8c02da29b": {
+   "en": "Going down from C, which note comes next?",
+   "tr": "Do'dan aşağı inerken hangi nota gelir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.3.prompt"
+   ]
+  },
+  "sf4acab1514": {
+   "en": "B",
+   "tr": "si",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-03.questions.3.choices.1",
+    "stage-4.json:lessons.rt-s4-10.questions.1.choices.0"
+   ]
+  },
+  "s5418c03c0f": {
+   "en": "Which letter names sol?",
+   "tr": "Sol hangi harfle gösterilir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.4.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.6.prompt"
+   ]
+  },
+  "sf692d712c3": {
+   "en": "G",
+   "tr": "G",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.4.answer",
+    "stage-0.json:lessons.rt-s0-03.questions.4.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.6.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.6.choices.1"
+   ]
+  },
+  "sc81752dc75": {
+   "en": "A",
+   "tr": "A",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.4.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.6.choices.0"
+   ]
+  },
+  "sb4c48189cc": {
+   "en": "F",
+   "tr": "F",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.questions.4.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.6.choices.2"
+   ]
+  },
+  "s7d9a609aee": {
+   "en": "4 of 5 answers correct.",
+   "tr": "5 sorudan 4 doğru yanıt.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-03.pass.rule",
+    "stage-1.json:lessons.rt-s1-05.pass.rule",
+    "stage-1.json:lessons.rt-s1-10.pass.rule",
+    "stage-1.json:lessons.rt-s1-13.pass.rule",
+    "stage-1.json:lessons.rt-s1-16.pass.rule",
+    "stage-2.json:lessons.rt-s2-08.pass.rule",
+    "stage-2.json:lessons.rt-s2-16.pass.rule"
+   ],
+   "founder": true
+  },
+  "sd1d6e6df71": {
+   "en": "Lines and spaces",
+   "tr": "Çizgiler ve aralıklar",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.title"
+   ]
+  },
+  "sa157126029": {
+   "en": "Find a line note and a space note.",
+   "tr": "Çizgi notasını ve aralık notasını bulun.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.goal"
+   ]
+  },
+  "sb937c35c29": {
+   "en": "The staff has five lines and four spaces, counted up. Going up, notes alternate line and space.",
+   "tr": "Dizekte aşağıdan yukarı beş çizgi, dört aralık vardır. Notalar çıkarken sırayla çizgiye ve aralığa yazılır.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.text"
+   ]
+  },
+  "s954dcec4a3": {
+   "en": "How many lines does the staff have?",
+   "tr": "Dizekte kaç çizgi vardır?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.0.prompt"
+   ]
+  },
+  "s872221bccb": {
+   "en": "five",
+   "tr": "beş",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-04.questions.0.choices.2",
+    "stage-0.json:lessons.rt-s0-04.questions.3.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.8.choices.0"
+   ]
+  },
+  "s6c0237246f": {
+   "en": "six",
+   "tr": "altı",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.0.choices.0",
+    "stage-3.json:lessons.rt-s3-15.questions.0.answer",
+    "stage-3.json:lessons.rt-s3-15.questions.0.choices.1",
+    "stage-3.json:lessons.rt-s3-15.questions.1.choices.2",
+    "stage-3.json:lessons.rt-s3-test.questions.8.choices.1"
+   ]
+  },
+  "s821145c59f": {
+   "en": "four",
+   "tr": "dört",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.0.choices.1",
+    "stage-0.json:lessons.rt-s0-04.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-04.questions.3.choices.0",
+    "stage-0.json:lessons.rt-s0-06.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-06.questions.3.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.8.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.8.choices.1",
+    "stage-1.json:lessons.rt-s1-01.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-02.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-03.questions.3.choices.1",
+    "stage-1.json:lessons.rt-s1-04.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-13.questions.0.choices.1",
+    "stage-1.json:lessons.rt-s1-13.questions.1.choices.1",
+    "stage-1.json:lessons.rt-s1-13.questions.4.answer",
+    "stage-1.json:lessons.rt-s1-13.questions.4.choices.1",
+    "stage-1.json:lessons.rt-s1-test.questions.8.choices.1",
+    "stage-3.json:lessons.rt-s3-14.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-14.questions.3.choices.0",
+    "stage-3.json:lessons.rt-s3-15.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-12.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.8.choices.2"
+   ]
+  },
+  "sa9c333b53f": {
+   "en": "Which line is the first line?",
+   "tr": "Birinci çizgi hangisidir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.1.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.7.prompt"
+   ]
+  },
+  "s4525487aa1": {
+   "en": "the bottom one",
+   "tr": "en alttaki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-04.questions.1.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.7.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.7.choices.2"
+   ]
+  },
+  "sa90f5bae6b": {
+   "en": "the middle one",
+   "tr": "ortadaki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.1.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.7.choices.0"
+   ]
+  },
+  "s7bc2d6e5da": {
+   "en": "the top one",
+   "tr": "en üstteki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.1.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.7.choices.1"
+   ]
+  },
+  "s85d5ad5f03": {
+   "en": "A note is on a line. Where is the next note up written?",
+   "tr": "Bir nota çizgide. Bir üstteki nota nereye yazılır?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.2.prompt"
+   ]
+  },
+  "s8af5bbb667": {
+   "en": "in the space above",
+   "tr": "üstteki aralıkta",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-04.questions.2.choices.0"
+   ]
+  },
+  "s83a5aa1f32": {
+   "en": "two lines up",
+   "tr": "iki çizgi yukarıda",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.2.choices.1"
+   ]
+  },
+  "s5e46b348d1": {
+   "en": "on the next line",
+   "tr": "sonraki çizgide",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.2.choices.2"
+   ]
+  },
+  "sa4258af882": {
+   "en": "How many spaces are between the five lines?",
+   "tr": "Beş çizginin arasında kaç aralık vardır?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.3.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.8.prompt"
+   ]
+  },
+  "s8656e2c4c6": {
+   "en": "three",
+   "tr": "üç",
+   "where": [
+    "stage-0.json:lessons.rt-s0-04.questions.3.choices.1",
+    "stage-0.json:lessons.rt-s0-06.questions.3.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.8.choices.2",
+    "stage-1.json:lessons.rt-s1-13.questions.0.answer",
+    "stage-1.json:lessons.rt-s1-13.questions.0.choices.0",
+    "stage-1.json:lessons.rt-s1-13.questions.1.choices.2",
+    "stage-1.json:lessons.rt-s1-13.questions.4.choices.0",
+    "stage-1.json:lessons.rt-s1-test.questions.8.answer",
+    "stage-1.json:lessons.rt-s1-test.questions.8.choices.2",
+    "stage-3.json:lessons.rt-s3-14.questions.3.choices.1",
+    "stage-3.json:lessons.rt-s3-15.questions.1.choices.0",
+    "stage-3.json:lessons.rt-s3-test.questions.8.choices.0",
+    "stage-4.json:lessons.rt-s4-12.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-12.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-12.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.8.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.8.choices.0"
+   ]
+  },
+  "s10227c5615": {
+   "en": "The treble clef",
+   "tr": "Sol anahtarı",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.title"
+   ]
+  },
+  "s01a15ddb0f": {
+   "en": "Find G with the treble clef.",
+   "tr": "Sol anahtarıyla sol notasını bulun.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.goal"
+   ]
+  },
+  "s3bcd27337a": {
+   "en": "The treble clef curls around the second line: that is G. The space above is A, the space below is F.",
+   "tr": "Sol anahtarı ikinci çizgiyi sarar: o çizgi soldür. Üstündeki aralık la, altındaki aralık fa notasıdır.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.text"
+   ]
+  },
+  "s04bb95ae4f": {
+   "en": "Which note is on the staff?",
+   "tr": "Dizekteki nota hangisi?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.questions.0.prompt",
+    "stage-0.json:lessons.rt-s0-05.questions.1.prompt",
+    "stage-0.json:lessons.rt-s0-05.questions.2.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.9.prompt",
+    "stage-1.json:lessons.rt-s1-05.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-05.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-05.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-05.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-05.questions.4.prompt",
+    "stage-1.json:lessons.rt-s1-06.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-06.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-06.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-06.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-07.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-07.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-07.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-08.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-08.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-08.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-08.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-09.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-09.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-09.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-10.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-10.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-10.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-10.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-10.questions.4.prompt",
+    "stage-1.json:lessons.rt-s1-11.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-11.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-11.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-11.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-12.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-12.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-12.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-15.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-15.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-15.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-16.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-16.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-16.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-18.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-18.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-18.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-18.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.4.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.5.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.6.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.7.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.9.prompt",
+    "stage-2.json:lessons.rt-s2-14.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-14.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-14.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-14.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-15.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-15.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-15.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-15.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.8.prompt"
+   ]
+  },
+  "sc05143c397": {
+   "en": "Which line does the treble clef mark?",
+   "tr": "Sol anahtarı hangi çizgiyi gösterir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.questions.3.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.10.prompt"
+   ]
+  },
+  "s9cbb1c7437": {
+   "en": "the second line",
+   "tr": "ikinci çizgi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.questions.3.answer",
+    "stage-0.json:lessons.rt-s0-05.questions.3.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.10.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.10.choices.2"
+   ]
+  },
+  "sd8dd81a76d": {
+   "en": "the fourth line",
+   "tr": "dördüncü çizgi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.questions.3.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.10.choices.0"
+   ]
+  },
+  "s91aa5921c1": {
+   "en": "the first line",
+   "tr": "birinci çizgi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-05.questions.3.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.10.choices.1"
+   ]
+  },
+  "s428891f96f": {
+   "en": "Bar lines",
+   "tr": "Ölçü çizgileri",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.title"
+   ]
+  },
+  "sdd2cba99f1": {
+   "en": "See how bar lines group the beats.",
+   "tr": "Ölçü çizgilerinin vuruşları nasıl grupladığını görün.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.goal"
+   ]
+  },
+  "s77811ef65a": {
+   "en": "Bar lines cut music into bars. In 4/4 count 1 to 4 in each. A thin and a thick line together end a piece.",
+   "tr": "Ölçü çizgileri müziği ölçülere böler. 4/4'lükte her ölçüde 1'den 4'e sayın. İnce ve kalın çift çizgi parçayı bitirir.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.text"
+   ]
+  },
+  "sdf73bdf797": {
+   "en": "What does a bar line do?",
+   "tr": "Ölçü çizgisi ne yapar?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.0.prompt"
+   ]
+  },
+  "s5946aeed3c": {
+   "en": "separates bars",
+   "tr": "ölçüleri ayırır",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.0.answer",
+    "stage-0.json:lessons.rt-s0-06.questions.0.choices.2"
+   ]
+  },
+  "sca158c2cd4": {
+   "en": "makes it louder",
+   "tr": "sesi güçlendirir",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.0.choices.0"
+   ]
+  },
+  "sc9a66ab135": {
+   "en": "stops the music",
+   "tr": "müziği bitirir",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.0.choices.1"
+   ]
+  },
+  "sbace7410c9": {
+   "en": "In 4/4, what do you count after 4 at a bar line?",
+   "tr": "4/4'lükte ölçü çizgisinde 4'ten sonra ne sayılır?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.1.prompt",
+    "stage-0.json:lessons.rt-s0-test.questions.11.prompt"
+   ]
+  },
+  "sfaebccd5ab": {
+   "en": "1",
+   "tr": "1",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.1.answer",
+    "stage-0.json:lessons.rt-s0-06.questions.1.choices.0",
+    "stage-0.json:lessons.rt-s0-test.questions.11.answer",
+    "stage-0.json:lessons.rt-s0-test.questions.11.choices.0",
+    "stage-2.json:lessons.rt-s2-13.questions.1.choices.1",
+    "stage-2.json:lessons.rt-s2-13.questions.2.choices.0"
+   ]
+  },
+  "s894edcf9be": {
+   "en": "5",
+   "tr": "5",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.1.choices.1",
+    "stage-0.json:lessons.rt-s0-test.questions.11.choices.2"
+   ]
+  },
+  "sb2c11b8a39": {
+   "en": "2",
+   "tr": "2",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.1.choices.2",
+    "stage-0.json:lessons.rt-s0-test.questions.11.choices.1",
+    "stage-2.json:lessons.rt-s2-13.questions.1.choices.0",
+    "stage-2.json:lessons.rt-s2-13.questions.2.choices.2",
+    "stage-4.json:lessons.rt-s4-12.questions.3.choices.0"
+   ]
+  },
+  "s70753edd7d": {
+   "en": "What marks the very end of a piece?",
+   "tr": "Parçanın en sonunu ne gösterir?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.2.prompt"
+   ]
+  },
+  "s3139150a1c": {
+   "en": "a double bar, thin then thick",
+   "tr": "biri ince biri kalın çift çizgi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.2.answer",
+    "stage-0.json:lessons.rt-s0-06.questions.2.choices.1"
+   ]
+  },
+  "sbdfc8aa64c": {
+   "en": "a clef",
+   "tr": "anahtar",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.2.choices.0"
+   ]
+  },
+  "se7a302bd5c": {
+   "en": "a single bar line",
+   "tr": "tek ölçü çizgisi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.2.choices.2"
+   ]
+  },
+  "s69a91d1149": {
+   "en": "How many beats are in a 4/4 bar?",
+   "tr": "4/4'lük bir ölçüde kaç vuruş vardır?",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.3.prompt"
+   ]
+  },
+  "s27d2b7880b": {
+   "en": "two",
+   "tr": "iki",
+   "where": [
+    "stage-0.json:lessons.rt-s0-06.questions.3.choices.1",
+    "stage-1.json:lessons.rt-s1-01.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-01.questions.3.choices.1",
+    "stage-1.json:lessons.rt-s1-02.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-02.questions.3.choices.1",
+    "stage-1.json:lessons.rt-s1-03.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-03.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-04.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-04.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-13.questions.0.choices.2",
+    "stage-1.json:lessons.rt-s1-13.questions.1.answer",
+    "stage-1.json:lessons.rt-s1-13.questions.1.choices.0",
+    "stage-1.json:lessons.rt-s1-13.questions.4.choices.2",
+    "stage-1.json:lessons.rt-s1-test.questions.8.choices.0",
+    "stage-3.json:lessons.rt-s3-14.questions.3.choices.2",
+    "stage-3.json:lessons.rt-s3-15.questions.1.answer",
+    "stage-3.json:lessons.rt-s3-15.questions.1.choices.1",
+    "stage-3.json:lessons.rt-s3-test.questions.8.answer",
+    "stage-3.json:lessons.rt-s3-test.questions.8.choices.2",
+    "stage-4.json:lessons.rt-s4-12.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-12.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-12.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.8.choices.1"
+   ]
+  },
+  "s0a448f1321": {
+   "en": "Stage 0 level test",
+   "tr": "0. aşama seviye testi",
+   "where": [
+    "stage-0.json:lessons.rt-s0-test.title"
+   ],
+   "founder": true
+  },
+  "s4131a0884f": {
+   "en": "Show that you can read what this stage taught.",
+   "tr": "Bu aşamada öğrendiklerinizi okuyabildiğinizi gösterin.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-test.goal",
+    "stage-1.json:lessons.rt-s1-test.goal",
+    "stage-2.json:lessons.rt-s2-test.goal",
+    "stage-3.json:lessons.rt-s3-test.goal",
+    "stage-4.json:lessons.rt-s4-test.goal"
+   ]
+  },
+  "s7e0fa961f7": {
+   "en": "Twelve questions from this stage. Take your time.",
+   "tr": "Bu aşamadan on iki soru. Acele etmeyin.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-test.text",
+    "stage-1.json:lessons.rt-s1-test.text",
+    "stage-2.json:lessons.rt-s2-test.text",
+    "stage-3.json:lessons.rt-s3-test.text",
+    "stage-4.json:lessons.rt-s4-test.text"
+   ],
+   "founder": true
+  },
+  "s5511a4fce6": {
+   "en": "10 of 12 answers correct.",
+   "tr": "12 sorudan 10 doğru yanıt.",
+   "where": [
+    "stage-0.json:lessons.rt-s0-test.pass.rule",
+    "stage-1.json:lessons.rt-s1-test.pass.rule",
+    "stage-2.json:lessons.rt-s2-test.pass.rule"
+   ],
+   "founder": true
+  },
+  "se4eea2f3e5": {
+   "en": "Quarter and half notes",
+   "tr": "Dörtlük ve ikilik",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.title"
+   ]
+  },
+  "s176b03afaa": {
+   "en": "Hold quarter and half notes for the right time.",
+   "tr": "Dörtlük ve ikilik notaları doğru süre boyunca tutun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.goal"
+   ]
+  },
+  "s02482df657": {
+   "en": "A quarter note is one beat, a half note is two.",
+   "tr": "Dörtlük nota bir vuruş, ikilik nota iki vuruştur.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.text"
+   ]
+  },
+  "s22d19c0fd0": {
+   "en": "When a quarter note is one beat, how many beats is this?",
+   "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-01.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-02.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-02.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-02.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-04.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-04.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-04.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-14.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-14.questions.1.prompt",
+    "stage-1.json:lessons.rt-s1-14.questions.2.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-10.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-10.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-10.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-10.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-11.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-11.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-11.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-11.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.5.prompt",
+    "stage-3.json:lessons.rt-s3-14.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-14.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-14.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.7.prompt",
+    "stage-4.json:lessons.rt-s4-11.questions.2.prompt",
+    "stage-4.json:lessons.rt-s4-11.questions.3.prompt"
+   ]
+  },
+  "s1fb263c6a7": {
+   "en": "Which is longer, a half or a quarter note?",
+   "tr": "Hangisi daha uzundur, ikilik mi dörtlük mü?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.2.prompt"
+   ]
+  },
+  "seb3c87a5bc": {
+   "en": "the half note",
+   "tr": "ikilik",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.2.answer",
+    "stage-1.json:lessons.rt-s1-01.questions.2.choices.2"
+   ]
+  },
+  "sf79f6f2580": {
+   "en": "the quarter note",
+   "tr": "dörtlük",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.2.choices.1"
+   ]
+  },
+  "s9f5e6af807": {
+   "en": "How many quarter notes last as long as a half note?",
+   "tr": "Bir ikilik kaç dörtlük kadar sürer?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.3.prompt"
+   ]
+  },
+  "s79b36ed3d9": {
+   "en": "one",
+   "tr": "bir",
+   "where": [
+    "stage-1.json:lessons.rt-s1-01.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-02.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-03.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-04.questions.3.choices.1",
+    "stage-4.json:lessons.rt-s4-12.questions.1.choices.2"
+   ]
+  },
+  "s59b238db5a": {
+   "en": "Whole notes",
+   "tr": "Birlik nota",
+   "where": [
+    "stage-1.json:lessons.rt-s1-02.title"
+   ]
+  },
+  "s1d45332955": {
+   "en": "Hold a whole note for four beats.",
+   "tr": "Birlik notayı dört vuruş tutun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-02.goal"
+   ]
+  },
+  "s105aa4c197": {
+   "en": "A whole note is an open head with no stem. It lasts four beats.",
+   "tr": "Birlik notanın içi boştur ve sapı yoktur. Dört vuruş sürer.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-02.text"
+   ]
+  },
+  "sbd8488b6f3": {
+   "en": "How many half notes fill the time of a whole note?",
+   "tr": "Bir birlik notanın süresine kaç ikilik sığar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-02.questions.3.prompt"
+   ]
+  },
+  "sa9cfc23957": {
+   "en": "Rests",
+   "tr": "Suslar",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.title"
+   ]
+  },
+  "sadf6f8ee05": {
+   "en": "Count through silent beats.",
+   "tr": "Sessiz vuruşları da sayın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.goal"
+   ]
+  },
+  "sae7532c1de": {
+   "en": "A rest is counted silence. On the staff a whole rest hangs under line 4; a half rest sits on line 3.",
+   "tr": "Sus, sayılan sessizliktir. Dizekte birlik sus 4. çizgiden sarkar, ikilik sus 3. çizginin üstünde oturur.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.text"
+   ]
+  },
+  "s51f32be53d": {
+   "en": "What do you do on a rest?",
+   "tr": "Susta ne yaparsınız?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.1.prompt"
+   ]
+  },
+  "sa4ee1c58ca": {
+   "en": "stay silent and keep counting",
+   "tr": "susup saymayı sürdürürüm",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.0.answer",
+    "stage-1.json:lessons.rt-s1-03.questions.0.choices.2",
+    "stage-1.json:lessons.rt-s1-test.questions.1.answer",
+    "stage-1.json:lessons.rt-s1-test.questions.1.choices.1"
+   ]
+  },
+  "sc55d994107": {
+   "en": "hold the last note",
+   "tr": "son notayı uzatırım",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.0.choices.0",
+    "stage-1.json:lessons.rt-s1-test.questions.1.choices.2"
+   ]
+  },
+  "s5308aaee8e": {
+   "en": "stop counting",
+   "tr": "saymayı bırakırım",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.0.choices.1",
+    "stage-1.json:lessons.rt-s1-test.questions.1.choices.0"
+   ]
+  },
+  "sfdeca50094": {
+   "en": "Which rest hangs under the fourth line?",
+   "tr": "Hangi sus dördüncü çizgiden aşağı sarkar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.1.prompt"
+   ]
+  },
+  "sc8f5e3b23a": {
+   "en": "whole rest",
+   "tr": "birlik sus",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.1.answer",
+    "stage-1.json:lessons.rt-s1-03.questions.1.choices.2",
+    "stage-1.json:lessons.rt-s1-03.questions.2.choices.1"
+   ]
+  },
+  "s31fd1227f7": {
+   "en": "quarter rest",
+   "tr": "dörtlük sus",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.1.choices.0"
+   ]
+  },
+  "sa3c40a959e": {
+   "en": "half rest",
+   "tr": "ikilik sus",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.1.choices.1",
+    "stage-1.json:lessons.rt-s1-03.questions.2.answer",
+    "stage-1.json:lessons.rt-s1-03.questions.2.choices.2"
+   ]
+  },
+  "sa9ccb1daa1": {
+   "en": "Which rest sits on the third line?",
+   "tr": "Hangi sus üçüncü çizginin üstünde oturur?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.2.prompt"
+   ]
+  },
+  "s073d9120c3": {
+   "en": "eighth rest",
+   "tr": "sekizlik sus",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.2.choices.0"
+   ]
+  },
+  "sb533994a8d": {
+   "en": "How many beats is a half rest in 4/4?",
+   "tr": "4/4'lükte ikilik sus kaç vuruştur?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-03.questions.3.prompt"
+   ]
+  },
+  "s1a50c29815": {
+   "en": "Eighth notes",
+   "tr": "Sekizlik notalar",
+   "where": [
+    "stage-1.json:lessons.rt-s1-04.title"
+   ]
+  },
+  "s7e6afcad5f": {
+   "en": "Play two even notes in one beat.",
+   "tr": "Bir vuruşa iki eşit nota sığdırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-04.goal"
+   ]
+  },
+  "s246e69a313": {
+   "en": "Two eighth notes fill one beat. Count 1 and 2 and.",
+   "tr": "İki sekizlik bir vuruş eder. Bir ve iki ve diye sayın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-04.text"
+   ]
+  },
+  "s4aea07b35e": {
+   "en": "How many eighth notes fill one beat?",
+   "tr": "Bir vuruşa kaç sekizlik sığar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-04.questions.3.prompt"
+   ]
+  },
+  "s8037bfdd2c": {
+   "en": "Treble lines",
+   "tr": "Sol anahtarında çizgiler",
+   "where": [
+    "stage-1.json:lessons.rt-s1-05.title"
+   ]
+  },
+  "sa8c41f0e59": {
+   "en": "Name the five line notes.",
+   "tr": "Beş çizgi notasını adlandırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-05.goal"
+   ]
+  },
+  "s9c8d932f3f": {
+   "en": "From the bottom the lines are E G B D F.",
+   "tr": "Çizgiler aşağıdan yukarı mi sol si re fa notalarıdır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-05.text"
+   ]
+  },
+  "s424c5b438f": {
+   "en": "Treble spaces",
+   "tr": "Sol anahtarında aralıklar",
+   "where": [
+    "stage-1.json:lessons.rt-s1-06.title"
+   ]
+  },
+  "sba0aa86c89": {
+   "en": "Name the four space notes.",
+   "tr": "Dört aralık notasını adlandırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-06.goal"
+   ]
+  },
+  "s21b8da6bf8": {
+   "en": "From the bottom the spaces are F A C E.",
+   "tr": "Aralıklar aşağıdan yukarı fa la do mi notalarıdır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-06.text"
+   ]
+  },
+  "s644f5b2ea8": {
+   "en": "Middle C and D",
+   "tr": "Orta do ve re",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.title"
+   ]
+  },
+  "s59ba638406": {
+   "en": "Read the notes just below the treble staff.",
+   "tr": "Sol anahtarında dizeğin hemen altındaki notaları okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.goal"
+   ]
+  },
+  "s82885043c1": {
+   "en": "Middle C sits on a short extra line below the staff. D sits just under the first line.",
+   "tr": "Orta do dizeğin altındaki kısa ek çizgide durur. Re birinci çizginin hemen altındadır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.text"
+   ]
+  },
+  "s922dd1b675": {
+   "en": "Where is middle C in the treble clef?",
+   "tr": "Sol anahtarında orta do nerededir?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.questions.3.prompt"
+   ]
+  },
+  "s89f473225c": {
+   "en": "on a short line below the staff",
+   "tr": "dizeğin altındaki kısa çizgide",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-07.questions.3.choices.0"
+   ]
+  },
+  "s723266a75d": {
+   "en": "on the first line",
+   "tr": "birinci çizgide",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.questions.3.choices.1"
+   ]
+  },
+  "s91c9560612": {
+   "en": "in the first space",
+   "tr": "birinci aralıkta",
+   "where": [
+    "stage-1.json:lessons.rt-s1-07.questions.3.choices.2"
+   ]
+  },
+  "s6db6442ff2": {
+   "en": "Notes above the staff",
+   "tr": "Dizeğin üstündeki notalar",
+   "where": [
+    "stage-1.json:lessons.rt-s1-08.title"
+   ]
+  },
+  "s3c485a8f22": {
+   "en": "Read the G and A above the staff.",
+   "tr": "Dizeğin üstündeki sol ve la notalarını okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-08.goal"
+   ]
+  },
+  "s81486da3d1": {
+   "en": "G sits just above the top line, A on the first extra line above.",
+   "tr": "İnce sol en üst çizginin hemen üstünde, ince la ise üstteki ilk ek çizgidedir.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-08.text"
+   ]
+  },
+  "sc20029713a": {
+   "en": "The bass clef",
+   "tr": "Fa anahtarı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.title"
+   ]
+  },
+  "saec5bd1af8": {
+   "en": "Find F with the bass clef.",
+   "tr": "Fa anahtarıyla fa notasını bulun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.goal"
+   ]
+  },
+  "s2194a54f13": {
+   "en": "The two dots of the bass clef sit around the fourth line. That line is F.",
+   "tr": "Fa anahtarının iki noktası dördüncü çizgiyi arasına alır. O çizgi fa notasıdır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.text"
+   ]
+  },
+  "s0cb4c93c66": {
+   "en": "Which clef is used for low sounds?",
+   "tr": "Kalın sesler için hangi anahtar kullanılır?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.questions.3.prompt"
+   ]
+  },
+  "s28805c7747": {
+   "en": "bass clef",
+   "tr": "fa anahtarı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-09.questions.3.choices.1"
+   ]
+  },
+  "saaa8c630f6": {
+   "en": "none",
+   "tr": "hiçbiri",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.questions.3.choices.0"
+   ]
+  },
+  "s661229e6b0": {
+   "en": "treble clef",
+   "tr": "sol anahtarı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-09.questions.3.choices.2"
+   ]
+  },
+  "sec68d4b42c": {
+   "en": "Bass lines",
+   "tr": "Fa anahtarında çizgiler",
+   "where": [
+    "stage-1.json:lessons.rt-s1-10.title"
+   ]
+  },
+  "s45725a5d75": {
+   "en": "Name the five line notes in the bass clef.",
+   "tr": "Fa anahtarında beş çizgi notasını adlandırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-10.goal"
+   ]
+  },
+  "s92903d59c8": {
+   "en": "From the bottom the lines are G B D F A.",
+   "tr": "Çizgiler aşağıdan yukarı sol si re fa la notalarıdır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-10.text"
+   ]
+  },
+  "s811bd74108": {
+   "en": "Bass spaces",
+   "tr": "Fa anahtarında aralıklar",
+   "where": [
+    "stage-1.json:lessons.rt-s1-11.title"
+   ]
+  },
+  "s90d43567c0": {
+   "en": "Name the four space notes in the bass clef.",
+   "tr": "Fa anahtarında dört aralık notasını adlandırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-11.goal"
+   ]
+  },
+  "s3be59fdd93": {
+   "en": "From the bottom the spaces are A C E G.",
+   "tr": "Aralıklar aşağıdan yukarı la do mi sol notalarıdır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-11.text"
+   ]
+  },
+  "s35d439d8a0": {
+   "en": "Middle C in both clefs",
+   "tr": "İki anahtarda orta do",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.title"
+   ]
+  },
+  "s2c39a1beeb": {
+   "en": "See that one note joins the two staves.",
+   "tr": "İki dizeği birleştiren notayı görün.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.goal"
+   ]
+  },
+  "s28e9179e05": {
+   "en": "Middle C is one line above the bass staff and one line below the treble staff.",
+   "tr": "Orta do fa dizeğinin bir çizgi üstünde, sol dizeğinin bir çizgi altındadır.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.text"
+   ]
+  },
+  "sdee2b3d265": {
+   "en": "Is the middle C of both clefs the same sound?",
+   "tr": "İki anahtardaki orta do aynı ses mi?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.questions.3.prompt"
+   ]
+  },
+  "s54771875d9": {
+   "en": "yes, the same",
+   "tr": "evet, aynı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-12.questions.3.choices.2"
+   ]
+  },
+  "s912aa4a1b2": {
+   "en": "no, one is higher",
+   "tr": "hayır, biri daha ince",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.questions.3.choices.0"
+   ]
+  },
+  "sdd29fa2927": {
+   "en": "no, one is lower",
+   "tr": "hayır, biri daha kalın",
+   "where": [
+    "stage-1.json:lessons.rt-s1-12.questions.3.choices.1"
+   ]
+  },
+  "s7c21a63591": {
+   "en": "Time signatures",
+   "tr": "Ölçü sayısı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.title"
+   ]
+  },
+  "sfa4ef5ed1f": {
+   "en": "Read 4/4, 3/4 and 2/4.",
+   "tr": "4/4, 3/4 ve 2/4 ölçü sayılarını okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.goal"
+   ]
+  },
+  "s3143972f92": {
+   "en": "The top number says how many beats are in a bar. The bottom 4 means a quarter note is one beat.",
+   "tr": "Üstteki sayı ölçüde kaç vuruş olduğunu söyler. Alttaki 4, dörtlük notanın bir vuruş olduğunu gösterir.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.text"
+   ]
+  },
+  "sefea1ac702": {
+   "en": "How many beats in a 3/4 bar?",
+   "tr": "3/4'lük ölçüde kaç vuruş vardır?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.8.prompt"
+   ]
+  },
+  "s7fd2bdfb98": {
+   "en": "How many beats in a 2/4 bar?",
+   "tr": "2/4'lük ölçüde kaç vuruş vardır?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.1.prompt"
+   ]
+  },
+  "s2fb151ab87": {
+   "en": "What does the top number tell?",
+   "tr": "Üstteki sayı neyi söyler?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.2.prompt"
+   ]
+  },
+  "s38f26dcde8": {
+   "en": "beats in a bar",
+   "tr": "ölçüdeki vuruş sayısı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.2.answer",
+    "stage-1.json:lessons.rt-s1-13.questions.2.choices.0"
+   ]
+  },
+  "s84874ace79": {
+   "en": "the number of bars",
+   "tr": "parçadaki ölçü adedi",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.2.choices.1"
+   ]
+  },
+  "sc1f538d385": {
+   "en": "the speed",
+   "tr": "hızı",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.2.choices.2"
+   ]
+  },
+  "s406fa85559": {
+   "en": "Which bar fits 3/4?",
+   "tr": "3/4'lüğe hangi ölçü uyar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.3.prompt"
+   ]
+  },
+  "sc22a8925ee": {
+   "en": "half + quarter",
+   "tr": "ikilik + dörtlük",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-13.questions.3.choices.0"
+   ]
+  },
+  "s76f0403d5a": {
+   "en": "two half notes",
+   "tr": "iki ikilik",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.3.choices.1"
+   ]
+  },
+  "se34d387d84": {
+   "en": "one whole note",
+   "tr": "bir birlik",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.3.choices.2"
+   ]
+  },
+  "s8e08c78018": {
+   "en": "How many beats in a 4/4 bar?",
+   "tr": "4/4 ölçü sayısı bir ölçüde kaç vuruş ister?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-13.questions.4.prompt"
+   ]
+  },
+  "s4075968d05": {
+   "en": "Three beats in a bar",
+   "tr": "Üç vuruşlu ölçü",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.title"
+   ]
+  },
+  "sc435e4cd1c": {
+   "en": "Feel the strong first beat in 3/4.",
+   "tr": "3/4'lükte güçlü ilk vuruşu hissedin.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.goal"
+   ]
+  },
+  "s6093827499": {
+   "en": "Count 1 2 3 and lean a little on 1. A dotted half note lasts three beats.",
+   "tr": "1 2 3 diye sayın, 1'e ağırlık verin. Noktalı ikilik üç vuruş sürer.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.text"
+   ]
+  },
+  "s9cb536d223": {
+   "en": "Which beat is strongest in a bar?",
+   "tr": "Ölçüde en güçlü vuruş hangisidir?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.questions.3.prompt"
+   ]
+  },
+  "s4ca1244b7d": {
+   "en": "the first",
+   "tr": "birinci",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-14.questions.3.choices.0"
+   ]
+  },
+  "s0cbd48adb8": {
+   "en": "the second",
+   "tr": "ikinci",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.questions.3.choices.1"
+   ]
+  },
+  "s5edb27fbb5": {
+   "en": "the third",
+   "tr": "üçüncü",
+   "where": [
+    "stage-1.json:lessons.rt-s1-14.questions.3.choices.2"
+   ]
+  },
+  "sc527c0bec3": {
+   "en": "Sharps",
+   "tr": "Diyez",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.title"
+   ]
+  },
+  "sfe45fddd2e": {
+   "en": "Read a sharp sign.",
+   "tr": "Diyez işaretini okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.goal"
+   ]
+  },
+  "sd0893b2589": {
+   "en": "A sharp raises a note by a half step, until the end of the bar.",
+   "tr": "Diyez notayı yarım ses inceltir; etkisi ölçü sonuna kadar sürer.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.text"
+   ]
+  },
+  "sc9ecf38be4": {
+   "en": "What does a sharp do?",
+   "tr": "Diyez ne yapar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.questions.3.prompt"
+   ]
+  },
+  "se8706d64bb": {
+   "en": "raises by a half step",
+   "tr": "yarım ses inceltir",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-15.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-16.questions.3.choices.2",
+    "stage-1.json:lessons.rt-s1-test.questions.10.choices.0"
+   ]
+  },
+  "s2fa80fea26": {
+   "en": "lowers by a half step",
+   "tr": "yarım ses kalınlaştırır",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-16.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-16.questions.3.choices.0",
+    "stage-1.json:lessons.rt-s1-test.questions.10.answer",
+    "stage-1.json:lessons.rt-s1-test.questions.10.choices.1"
+   ]
+  },
+  "s41ba0e91cd": {
+   "en": "raises by a whole step",
+   "tr": "bir tam ses inceltir",
+   "where": [
+    "stage-1.json:lessons.rt-s1-15.questions.3.choices.1"
+   ]
+  },
+  "s3ba447d3cf": {
+   "en": "Flats",
+   "tr": "Bemol",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.title"
+   ]
+  },
+  "s52d278e9fc": {
+   "en": "Read a flat sign.",
+   "tr": "Bemol işaretini okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.goal"
+   ]
+  },
+  "s783555edd9": {
+   "en": "A flat lowers a note by a half step, until the end of the bar.",
+   "tr": "Bemol notayı yarım ses kalınlaştırır; etkisi ölçü sonuna kadar sürer.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.text"
+   ]
+  },
+  "sbe6892dd17": {
+   "en": "What does a flat do?",
+   "tr": "Bemol ne yapar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.3.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.10.prompt"
+   ]
+  },
+  "sb249a9b50f": {
+   "en": "makes it silent",
+   "tr": "sesi susturur",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.3.choices.1",
+    "stage-1.json:lessons.rt-s1-test.questions.10.choices.2"
+   ]
+  },
+  "s8b3b3b17e6": {
+   "en": "B flat, then another B in the same bar. Is it flat too?",
+   "tr": "Aynı ölçüde önce si bemol, sonra yine si var. O da bemol mü?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.4.prompt"
+   ]
+  },
+  "s61d6cc5fd7": {
+   "en": "yes",
+   "tr": "evet",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.4.answer",
+    "stage-1.json:lessons.rt-s1-16.questions.4.choices.1",
+    "stage-1.json:lessons.rt-s1-17.questions.2.answer",
+    "stage-1.json:lessons.rt-s1-17.questions.2.choices.2",
+    "stage-1.json:lessons.rt-s1-17.questions.3.choices.1",
+    "stage-2.json:lessons.rt-s2-12.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-12.questions.2.choices.2"
+   ]
+  },
+  "s40de4187c4": {
+   "en": "no",
+   "tr": "hayır",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.4.choices.0",
+    "stage-1.json:lessons.rt-s1-17.questions.2.choices.1",
+    "stage-1.json:lessons.rt-s1-17.questions.3.answer",
+    "stage-1.json:lessons.rt-s1-17.questions.3.choices.0",
+    "stage-2.json:lessons.rt-s2-12.questions.2.choices.1"
+   ]
+  },
+  "se845e8f01b": {
+   "en": "only if it is short",
+   "tr": "yalnız kısaysa",
+   "where": [
+    "stage-1.json:lessons.rt-s1-16.questions.4.choices.2"
+   ]
+  },
+  "sacdb41e41c": {
+   "en": "Naturals",
+   "tr": "Natürel",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.title"
+   ]
+  },
+  "sdb86d7747e": {
+   "en": "Cancel a sharp or a flat.",
+   "tr": "Diyez ya da bemolü kaldırın.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.goal"
+   ]
+  },
+  "s6cf5b38522": {
+   "en": "A natural brings the note back to its plain name.",
+   "tr": "Natürel işareti notayı yalın haline döndürür.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.text"
+   ]
+  },
+  "sbc4c3f5573": {
+   "en": "What does a natural do?",
+   "tr": "Natürel ne yapar?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.0.prompt",
+    "stage-1.json:lessons.rt-s1-test.questions.11.prompt"
+   ]
+  },
+  "s09bdd05cdf": {
+   "en": "cancels a sharp or flat",
+   "tr": "diyez ya da bemolü kaldırır",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.0.answer",
+    "stage-1.json:lessons.rt-s1-17.questions.0.choices.2",
+    "stage-1.json:lessons.rt-s1-test.questions.11.answer",
+    "stage-1.json:lessons.rt-s1-test.questions.11.choices.2"
+   ]
+  },
+  "sbef8300c8f": {
+   "en": "raises a note",
+   "tr": "notayı inceltir",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.0.choices.0",
+    "stage-1.json:lessons.rt-s1-test.questions.11.choices.0"
+   ]
+  },
+  "s4dd82f5edb": {
+   "en": "ends the piece",
+   "tr": "parçayı bitirir",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.0.choices.1",
+    "stage-1.json:lessons.rt-s1-test.questions.11.choices.1"
+   ]
+  },
+  "sd9babe3546": {
+   "en": "F sharp, then a natural on F in the same bar. What sounds?",
+   "tr": "Aynı ölçüde önce fa diyez, sonra natürelli fa. Ne duyulur?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.1.prompt"
+   ]
+  },
+  "sd2ee9b19d8": {
+   "en": "F sharp",
+   "tr": "fa diyez",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.1.choices.2"
+   ]
+  },
+  "s6214e587dd": {
+   "en": "A sharp is written on F. Is a later F in the same bar sharp?",
+   "tr": "Fa'nın önünde diyez var. Aynı ölçüdeki sonraki fa da diyez mi?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.2.prompt"
+   ]
+  },
+  "se2913a5f78": {
+   "en": "only if it is long",
+   "tr": "yalnız uzunsa",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.2.choices.0"
+   ]
+  },
+  "s0ee9e72574": {
+   "en": "Does that sharp still count after the bar line?",
+   "tr": "Bu diyez ölçü çizgisinden sonra da geçerli mi?",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.3.prompt"
+   ]
+  },
+  "sb6af7e087c": {
+   "en": "only for one beat",
+   "tr": "yalnız bir vuruş",
+   "where": [
+    "stage-1.json:lessons.rt-s1-17.questions.3.choices.2"
+   ]
+  },
+  "s0a60df4566": {
+   "en": "Reading a short tune",
+   "tr": "Kısa bir ezgi okuma",
+   "where": [
+    "stage-1.json:lessons.rt-s1-18.title"
+   ]
+  },
+  "s208510155b": {
+   "en": "Read names and rhythm together.",
+   "tr": "Nota adlarını ve ritmi birlikte okuyun.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-18.goal"
+   ]
+  },
+  "s8132cd668a": {
+   "en": "First clap the rhythm, then say the names, then do both in time.",
+   "tr": "Önce ritmi çırpın, sonra adları söyleyin, sonra ikisini tempoda birleştirin.",
+   "where": [
+    "stage-1.json:lessons.rt-s1-18.text"
+   ]
+  },
+  "sc84d774359": {
+   "en": "Stage 1 level test",
+   "tr": "1. aşama seviye testi",
+   "where": [
+    "stage-1.json:lessons.rt-s1-test.title"
+   ],
+   "founder": true
+  },
+  "sf96a3dceb9": {
+   "en": "Half and whole steps",
+   "tr": "Yarım ve tam ses",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.title"
+   ]
+  },
+  "s6ddf9011f2": {
+   "en": "Tell a half step from a whole step.",
+   "tr": "Yarım sesi tam sesten ayırın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.goal"
+   ]
+  },
+  "sa130eb9fef": {
+   "en": "A half step is the next key or fret; a whole step is two half steps. E to F and B to C are half steps.",
+   "tr": "Yarım ses en yakın tuş ya da perdedir; tam ses iki yarım sestir. Mi-fa ve si-do arası yarım sestir.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.text"
+   ]
+  },
+  "s2f371fe745": {
+   "en": "Half step or whole step?",
+   "tr": "Yarım ses mi, tam ses mi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-01.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-01.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-01.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.0.prompt"
+   ]
+  },
+  "s20587fe05f": {
+   "en": "half step",
+   "tr": "yarım ses",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-01.questions.0.choices.1",
+    "stage-2.json:lessons.rt-s2-01.questions.1.choices.1",
+    "stage-2.json:lessons.rt-s2-01.questions.2.choices.1",
+    "stage-2.json:lessons.rt-s2-01.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-01.questions.3.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.0.choices.1"
+   ]
+  },
+  "s49a6ace0b2": {
+   "en": "whole step",
+   "tr": "tam ses",
+   "where": [
+    "stage-2.json:lessons.rt-s2-01.questions.0.choices.0",
+    "stage-2.json:lessons.rt-s2-01.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-01.questions.1.choices.0",
+    "stage-2.json:lessons.rt-s2-01.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-01.questions.2.choices.0",
+    "stage-2.json:lessons.rt-s2-01.questions.3.choices.0",
+    "stage-2.json:lessons.rt-s2-test.questions.0.choices.0"
+   ]
+  },
+  "sc05abb37e1": {
+   "en": "The C major scale",
+   "tr": "Do majör dizisi",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.title"
+   ]
+  },
+  "sd6c32bd30a": {
+   "en": "Read and say the C major scale.",
+   "tr": "Do majör dizisini okuyup söyleyin.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.goal"
+   ]
+  },
+  "sfe2c5c72ed": {
+   "en": "A major scale goes: whole, whole, half, whole, whole, whole, half.",
+   "tr": "Majör dizi şöyle ilerler: tam, tam, yarım, tam, tam, tam, yarım.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.text"
+   ]
+  },
+  "s6e94b8ee13": {
+   "en": "C major: which is the 3rd note?",
+   "tr": "Do majör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.0.prompt"
+   ]
+  },
+  "s4e948dac4f": {
+   "en": "C major: which is the 5th note?",
+   "tr": "Do majör dizisinin 5. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.1.prompt"
+   ]
+  },
+  "s6766348fbd": {
+   "en": "C major: which is the 7th note?",
+   "tr": "Do majör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.2.prompt"
+   ]
+  },
+  "s7a60d60116": {
+   "en": "Where are the half steps of a major scale?",
+   "tr": "Majör dizide yarım sesler nerededir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.3.prompt"
+   ]
+  },
+  "s7d6d87773e": {
+   "en": "3-4 and 7-8",
+   "tr": "3-4 ve 7-8 arası",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-02.questions.3.choices.1"
+   ]
+  },
+  "s21e709cb47": {
+   "en": "1-2 and 4-5",
+   "tr": "1-2 ve 4-5 arası",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.3.choices.0"
+   ]
+  },
+  "s64fe24f2ed": {
+   "en": "2-3 and 5-6",
+   "tr": "2-3 ve 5-6 arası",
+   "where": [
+    "stage-2.json:lessons.rt-s2-02.questions.3.choices.2"
+   ]
+  },
+  "s968cf45e72": {
+   "en": "G major",
+   "tr": "Sol majör",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.title"
+   ]
+  },
+  "sed52013670": {
+   "en": "Read the G major scale with its F sharp.",
+   "tr": "Sol majör dizisini fa diyeziyle okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.goal"
+   ]
+  },
+  "s99877d1dd6": {
+   "en": "G major needs one sharp, F sharp, to keep the major pattern.",
+   "tr": "Majör düzeni korumak için sol majörde tek diyez vardır: fa diyez.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.text"
+   ]
+  },
+  "se6af7e805e": {
+   "en": "G major: which is the 3rd note?",
+   "tr": "Sol majör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.questions.0.prompt"
+   ]
+  },
+  "s37f10ff94e": {
+   "en": "G major: which is the 7th note?",
+   "tr": "Sol majör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.1.prompt"
+   ]
+  },
+  "s3564746acd": {
+   "en": "G major: which is the 4th note?",
+   "tr": "Sol majör dizisinin 4. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.questions.2.prompt"
+   ]
+  },
+  "scd267e32e3": {
+   "en": "How many sharps or flats does G major have?",
+   "tr": "Sol majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-03.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-05.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.2.prompt"
+   ]
+  },
+  "s906220077d": {
+   "en": "F major",
+   "tr": "Fa majör",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.title"
+   ]
+  },
+  "s1ecd7ebff7": {
+   "en": "Read the F major scale with its B flat.",
+   "tr": "Fa majör dizisini si bemolüyle okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.goal"
+   ]
+  },
+  "s003c308a99": {
+   "en": "F major needs one flat, B flat.",
+   "tr": "Fa majörde tek bemol vardır: si bemol.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.text"
+   ]
+  },
+  "s63a297c499": {
+   "en": "F major: which is the 4th note?",
+   "tr": "Fa majör dizisinin 4. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.questions.0.prompt"
+   ]
+  },
+  "sf1b7c600df": {
+   "en": "F major: which is the 3rd note?",
+   "tr": "Fa majör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.questions.1.prompt"
+   ]
+  },
+  "s373d799951": {
+   "en": "F major: which is the 5th note?",
+   "tr": "Fa majör dizisinin 5. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.questions.2.prompt"
+   ]
+  },
+  "sa84d564853": {
+   "en": "How many sharps or flats does F major have?",
+   "tr": "Fa majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-04.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-05.questions.2.prompt"
+   ]
+  },
+  "sdfef385681": {
+   "en": "Key signatures",
+   "tr": "Donanım",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.title"
+   ]
+  },
+  "s4d57781051": {
+   "en": "Apply a key signature to the whole line.",
+   "tr": "Donanımı bütün satıra uygulayın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.goal"
+   ]
+  },
+  "s91dcb00bde": {
+   "en": "Sharps or flats written beside the clef hold for every such note in the piece.",
+   "tr": "Anahtarın yanına yazılan diyez ve bemoller parçadaki o adlı bütün notalar için geçerlidir.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.text"
+   ]
+  },
+  "s54e3453306": {
+   "en": "How many sharps or flats does C major have?",
+   "tr": "Do majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.questions.0.prompt"
+   ]
+  },
+  "sb58b1cf7c2": {
+   "en": "One sharp beside the clef: which note is raised?",
+   "tr": "Anahtarın yanında tek diyez: hangi nota incelir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.questions.3.prompt"
+   ]
+  },
+  "sb5e1851c44": {
+   "en": "every F",
+   "tr": "bütün fa notaları",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-05.questions.3.choices.2"
+   ]
+  },
+  "s5ad8775b42": {
+   "en": "every C",
+   "tr": "bütün do notaları",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.questions.3.choices.0"
+   ]
+  },
+  "s48e10a9468": {
+   "en": "only the first F",
+   "tr": "yalnız ilk fa",
+   "where": [
+    "stage-2.json:lessons.rt-s2-05.questions.3.choices.1"
+   ]
+  },
+  "s50f9015fab": {
+   "en": "D major",
+   "tr": "Re majör",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.title"
+   ]
+  },
+  "s7c6dc5f084": {
+   "en": "Read the D major scale.",
+   "tr": "Re majör dizisini okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.goal"
+   ]
+  },
+  "sac7bd27c86": {
+   "en": "D major has two sharps: F sharp and C sharp.",
+   "tr": "Re majörde iki diyez vardır: fa diyez ve do diyez.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.text"
+   ]
+  },
+  "s145d68773b": {
+   "en": "D major: which is the 3rd note?",
+   "tr": "Re majör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.questions.0.prompt"
+   ]
+  },
+  "s1d5833a956": {
+   "en": "D major: which is the 7th note?",
+   "tr": "Re majör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.questions.1.prompt"
+   ]
+  },
+  "s3a2ffee969": {
+   "en": "D major: which is the 4th note?",
+   "tr": "Re majör dizisinin 4. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.questions.2.prompt"
+   ]
+  },
+  "s6e94f1f80b": {
+   "en": "How many sharps or flats does D major have?",
+   "tr": "Re majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-06.questions.3.prompt"
+   ]
+  },
+  "s02ce87b762": {
+   "en": "B flat major",
+   "tr": "Si bemol majör",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.title"
+   ]
+  },
+  "s1f9e74bd1d": {
+   "en": "Read the B flat major scale.",
+   "tr": "Si bemol majör dizisini okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.goal"
+   ]
+  },
+  "s60682e89ac": {
+   "en": "B flat major has two flats: B flat and E flat.",
+   "tr": "Si bemol majörde iki bemol vardır: si bemol ve mi bemol.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.text"
+   ]
+  },
+  "s620c12725b": {
+   "en": "Bb major: which is the 4th note?",
+   "tr": "Si bemol majör dizisinin 4. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.questions.0.prompt"
+   ]
+  },
+  "s5c1ca45be9": {
+   "en": "Bb major: which is the 2nd note?",
+   "tr": "Si bemol majör dizisinin 2. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.questions.1.prompt"
+   ]
+  },
+  "s0c67854c60": {
+   "en": "Bb major: which is the 6th note?",
+   "tr": "Si bemol majör dizisinin 6. sesi hangisi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.questions.2.prompt"
+   ]
+  },
+  "scd14cb788d": {
+   "en": "How many sharps or flats does Bb major have?",
+   "tr": "Si bemol majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-07.questions.3.prompt"
+   ]
+  },
+  "scbaf9dc75e": {
+   "en": "Interval numbers",
+   "tr": "Aralık sayıları",
+   "where": [
+    "stage-2.json:lessons.rt-s2-08.title"
+   ]
+  },
+  "s840b62c650": {
+   "en": "Name an interval by counting letters.",
+   "tr": "Nota adlarını sayarak aralığı adlandırın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-08.goal"
+   ]
+  },
+  "s8eb99cd770": {
+   "en": "Count both notes. C to E is a third: C, D, E.",
+   "tr": "İki notayı da sayın. Do ile mi arası üçlüdür: do, re, mi.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-08.text"
+   ]
+  },
+  "saa70185319": {
+   "en": "Count the letter names: what is the interval number?",
+   "tr": "Nota adlarını sayın: aralığın sayısı kaç?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-08.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-08.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-08.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-08.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-08.questions.4.prompt",
+    "stage-2.json:lessons.rt-s2-09.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-09.questions.1.prompt",
+    "stage-2.json:lessons.rt-s2-09.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-09.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.3.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.4.prompt"
+   ]
+  },
+  "s342816336a": {
+   "en": "Steps and skips",
+   "tr": "Yanaşık ve atlamalı hareket",
+   "where": [
+    "stage-2.json:lessons.rt-s2-09.title"
+   ]
+  },
+  "s1a8d96cef3": {
+   "en": "See whether a melody moves by step or skips.",
+   "tr": "Ezginin yanaşık mı atlamalı mı ilerlediğini görün.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-09.goal"
+   ]
+  },
+  "sbcfc6a7ca7": {
+   "en": "Line to next space is a step. Line to next line is a skip of a third.",
+   "tr": "Çizgiden hemen üstteki aralığa gitmek yanaşık harekettir. Çizgiden sonraki çizgiye gitmek üçlü atlamadır.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-09.text"
+   ]
+  },
+  "sccdf53970b": {
+   "en": "Dotted half notes",
+   "tr": "Noktalı ikilik",
+   "where": [
+    "stage-2.json:lessons.rt-s2-10.title"
+   ]
+  },
+  "s04187e9d0f": {
+   "en": "Hold a dotted note for the right time.",
+   "tr": "Noktalı notayı doğru süre tutun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-10.goal"
+   ]
+  },
+  "s5f40946eb8": {
+   "en": "A dot adds half of the note's own length.",
+   "tr": "Nokta, notaya kendi süresinin yarısını ekler.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-10.text"
+   ]
+  },
+  "sb549a02ee2": {
+   "en": "Dotted quarter notes",
+   "tr": "Noktalı dörtlük",
+   "where": [
+    "stage-2.json:lessons.rt-s2-11.title"
+   ]
+  },
+  "sb3daf1d8c2": {
+   "en": "Count a dotted quarter with its eighth.",
+   "tr": "Noktalı dörtlüğü ardındaki sekizlikle sayın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-11.goal"
+   ]
+  },
+  "s0f1b96ac39": {
+   "en": "A dotted quarter is one and a half beats. An eighth usually completes the second beat.",
+   "tr": "Noktalı dörtlük bir buçuk vuruştur. İkinci vuruşu çoğunlukla bir sekizlik tamamlar.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-11.text"
+   ]
+  },
+  "s4d08d43a10": {
+   "en": "Ties",
+   "tr": "Bağ",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.title"
+   ]
+  },
+  "s4daf68e15e": {
+   "en": "Join two notes into one longer sound.",
+   "tr": "İki notayı tek uzun ses yapın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.goal"
+   ]
+  },
+  "s93e6d3fe12": {
+   "en": "A tie joins two notes of the same pitch. Play once and hold for both.",
+   "tr": "Uzatma bağı aynı sesteki iki notayı birleştirir. Bir kez çalın, ikisinin süresince tutun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.text"
+   ]
+  },
+  "s87f18c4e69": {
+   "en": "How many times do you strike two tied notes?",
+   "tr": "Uzatma bağıyla bağlı iki nota kaç kez çalınır?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.6.prompt"
+   ]
+  },
+  "s8e6bf98193": {
+   "en": "once",
+   "tr": "bir",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-12.questions.0.choices.0",
+    "stage-2.json:lessons.rt-s2-test.questions.6.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.6.choices.2"
+   ]
+  },
+  "s6f6e149380": {
+   "en": "twice",
+   "tr": "iki",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.0.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.6.choices.1"
+   ]
+  },
+  "s9bd7a2182a": {
+   "en": "three times",
+   "tr": "üç",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.0.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.6.choices.0"
+   ]
+  },
+  "s7f2fda04ac": {
+   "en": "A half tied to a quarter lasts how long?",
+   "tr": "Dörtlüğe uzatma bağıyla bağlanan ikilik ne kadar sürer?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.1.prompt"
+   ]
+  },
+  "s43e6581764": {
+   "en": "three beats",
+   "tr": "üç vuruş",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-12.questions.1.choices.1"
+   ]
+  },
+  "seeefb8f5a4": {
+   "en": "two beats",
+   "tr": "iki vuruş",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.1.choices.0"
+   ]
+  },
+  "sc6df1d3cc6": {
+   "en": "one beat",
+   "tr": "bir vuruş",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.1.choices.2"
+   ]
+  },
+  "sebdb196c1d": {
+   "en": "Can a tie cross a bar line?",
+   "tr": "Uzatma bağı ölçü çizgisini aşabilir mi?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.2.prompt"
+   ]
+  },
+  "sc3e44d4faa": {
+   "en": "only in 3/4",
+   "tr": "yalnız 3/4'lükte",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.2.choices.0"
+   ]
+  },
+  "s446145b6e6": {
+   "en": "A tie joins notes of which pitch?",
+   "tr": "Uzatma bağı hangi notaları birleştirir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.3.prompt"
+   ]
+  },
+  "s82c471a6c3": {
+   "en": "the same pitch",
+   "tr": "aynı sesteki",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-12.questions.3.choices.1"
+   ]
+  },
+  "s0e9900b167": {
+   "en": "any two pitches",
+   "tr": "herhangi iki sesi",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.3.choices.0"
+   ]
+  },
+  "sac88edf560": {
+   "en": "an octave apart",
+   "tr": "bir oktav uzaktaki",
+   "where": [
+    "stage-2.json:lessons.rt-s2-12.questions.3.choices.2"
+   ]
+  },
+  "s51c2ff8715": {
+   "en": "The pickup bar",
+   "tr": "Eksik ölçü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.title"
+   ]
+  },
+  "s4a93fe2648": {
+   "en": "Start before the first strong beat.",
+   "tr": "İlk güçlü vuruştan önce başlayın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.goal"
+   ]
+  },
+  "s2fb441f10a": {
+   "en": "A piece may open with a short bar. Count the missing beats first.",
+   "tr": "Parça kısa bir ölçüyle başlayabilir. Eksik vuruşları önceden sayın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.text"
+   ]
+  },
+  "sa7bd98c1f7": {
+   "en": "What is a pickup?",
+   "tr": "Eksik ölçü nedir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.7.prompt"
+   ]
+  },
+  "sfaca60180f": {
+   "en": "a short bar before the first full bar",
+   "tr": "ilk tam ölçüden önceki kısa ölçü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-13.questions.0.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.7.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.7.choices.1"
+   ]
+  },
+  "s83be4b90a9": {
+   "en": "an extra long bar",
+   "tr": "fazladan uzun bir ölçü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.0.choices.0",
+    "stage-2.json:lessons.rt-s2-test.questions.7.choices.2"
+   ]
+  },
+  "s94455210ae": {
+   "en": "the last bar",
+   "tr": "son ölçü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.0.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.7.choices.0"
+   ]
+  },
+  "s2fd98ae760": {
+   "en": "3/4 with a one-beat pickup: which count does it start on?",
+   "tr": "3/4'lükte tek vuruşluk eksik ölçü hangi sayıda başlar?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.1.prompt"
+   ]
+  },
+  "s6b02bf2e5c": {
+   "en": "3",
+   "tr": "3",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-13.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-12.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-12.questions.3.choices.2"
+   ]
+  },
+  "s9767f74263": {
+   "en": "4/4 with a one-beat pickup: which count does it start on?",
+   "tr": "4/4'lükte tek vuruşluk eksik ölçü hangi sayıda başlar?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.2.prompt"
+   ]
+  },
+  "s423fc76c72": {
+   "en": "4",
+   "tr": "4",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-13.questions.2.choices.1"
+   ]
+  },
+  "s98ea365368": {
+   "en": "Where does the strong beat fall after a pickup?",
+   "tr": "Eksik ölçüden sonra güçlü vuruş nereye düşer?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.3.prompt"
+   ]
+  },
+  "s5598c4d573": {
+   "en": "first note of the next bar",
+   "tr": "sonraki ölçünün ilk notasına",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-13.questions.3.choices.2"
+   ]
+  },
+  "sf523a0ba43": {
+   "en": "on the pickup note",
+   "tr": "eksik ölçünün notasına",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.3.choices.0"
+   ]
+  },
+  "s0af51f735a": {
+   "en": "at the end",
+   "tr": "en sona",
+   "where": [
+    "stage-2.json:lessons.rt-s2-13.questions.3.choices.1"
+   ]
+  },
+  "sa7463d06db": {
+   "en": "Ledger lines",
+   "tr": "Ek çizgiler",
+   "where": [
+    "stage-2.json:lessons.rt-s2-14.title"
+   ]
+  },
+  "s29076ea343": {
+   "en": "Read low and high notes outside the staff.",
+   "tr": "Dizeğin dışındaki kalın ve ince notaları okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-14.goal"
+   ]
+  },
+  "sd10f0aae02": {
+   "en": "Short extra lines carry the staff further up or down.",
+   "tr": "Kısa ek çizgiler dizeği yukarı ve aşağı uzatır.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-14.text"
+   ]
+  },
+  "s23f9a0b95d": {
+   "en": "Low bass notes",
+   "tr": "Kalın fa anahtarı notaları",
+   "where": [
+    "stage-2.json:lessons.rt-s2-15.title"
+   ]
+  },
+  "s1e1f462c30": {
+   "en": "Read E2 and F2 below the bass staff.",
+   "tr": "Fa dizeğinin altındaki mi ve fa notalarını okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-15.goal"
+   ]
+  },
+  "sf0fade7247": {
+   "en": "F sits just under the bottom line, E on the first extra line below.",
+   "tr": "Fa en alt çizginin hemen altında, mi alttaki ilk ek çizgidedir.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-15.text"
+   ]
+  },
+  "s36797ff746": {
+   "en": "Dynamics",
+   "tr": "Gürlük işaretleri",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.title"
+   ]
+  },
+  "s2e977922aa": {
+   "en": "Read how loud to play.",
+   "tr": "Ne kadar güçlü çalınacağını okuyun.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.goal"
+   ]
+  },
+  "sbd5f1eb150": {
+   "en": "p means soft, f means loud, m means medium. A widening hairpin < means get louder.",
+   "tr": "p hafif, f güçlü, m orta demektir. Açılan çatal < giderek güçlen demektir.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.text"
+   ]
+  },
+  "sff9660e0bf": {
+   "en": "What does p mean?",
+   "tr": "p ne demektir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.0.prompt"
+   ]
+  },
+  "s091ff15a5b": {
+   "en": "soft",
+   "tr": "hafif",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-16.questions.0.choices.1",
+    "stage-2.json:lessons.rt-s2-16.questions.1.choices.2"
+   ]
+  },
+  "sef606cdc66": {
+   "en": "fast",
+   "tr": "hızlı",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.0.choices.0"
+   ]
+  },
+  "s5b849723b1": {
+   "en": "strong",
+   "tr": "güçlü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.0.choices.2"
+   ]
+  },
+  "s9de40faa0d": {
+   "en": "What does f mean?",
+   "tr": "f ne demektir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.1.prompt"
+   ]
+  },
+  "sf4cb9e4f63": {
+   "en": "loud",
+   "tr": "güçlü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-16.questions.1.choices.1"
+   ]
+  },
+  "sf784020041": {
+   "en": "slow",
+   "tr": "yavaş",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.1.choices.0"
+   ]
+  },
+  "s1d02edc16d": {
+   "en": "Which is louder?",
+   "tr": "Hangisi daha güçlüdür?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.2.prompt"
+   ]
+  },
+  "sf3655f0d3f": {
+   "en": "f",
+   "tr": "f",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-16.questions.2.choices.1"
+   ]
+  },
+  "s9f2b69eb8a": {
+   "en": "mp",
+   "tr": "mp",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.2.choices.0",
+    "stage-2.json:lessons.rt-s2-16.questions.4.choices.0",
+    "stage-2.json:lessons.rt-s2-test.questions.9.choices.2"
+   ]
+  },
+  "s132aac1159": {
+   "en": "mf",
+   "tr": "mf",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.2.choices.2",
+    "stage-2.json:lessons.rt-s2-16.questions.4.answer",
+    "stage-2.json:lessons.rt-s2-16.questions.4.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.9.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.9.choices.0"
+   ]
+  },
+  "s4642c3e57d": {
+   "en": "What does a widening hairpin mean?",
+   "tr": "Açılan çatal işareti ne demektir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.3.prompt"
+   ]
+  },
+  "s53669c3703": {
+   "en": "get louder",
+   "tr": "giderek güçlen",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-16.questions.3.choices.0"
+   ]
+  },
+  "sffb8836570": {
+   "en": "get softer",
+   "tr": "giderek hafifle",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.3.choices.1"
+   ]
+  },
+  "s8e70e98591": {
+   "en": "get faster",
+   "tr": "giderek hızlan",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.3.choices.2"
+   ]
+  },
+  "s31f37dc854": {
+   "en": "Which is louder, mf or mp?",
+   "tr": "mf mi, mp mi daha güçlüdür?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-16.questions.4.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.9.prompt"
+   ]
+  },
+  "s80c33c28ab": {
+   "en": "Repeat signs",
+   "tr": "Tekrar işaretleri",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.title"
+   ]
+  },
+  "s30da6b237c": {
+   "en": "Follow repeat signs and two endings.",
+   "tr": "Tekrar işaretlerini ve iki dolabı izleyin.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.goal"
+   ]
+  },
+  "sf1c6ff66bc": {
+   "en": "Dots by a double bar send you back, to the start if no opening sign. Brackets 1 and 2 are two endings.",
+   "tr": "Noktalı çift çizgi geri gönderir; açılış işareti yoksa en başa dönülür. 1 ve 2 numaralı ayraçlar iki dolaptır.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.text"
+   ]
+  },
+  "s614c7aac8b": {
+   "en": "What does a repeat sign ask?",
+   "tr": "Tekrar işareti ne ister?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.0.prompt"
+   ]
+  },
+  "s807ddfb168": {
+   "en": "play the part again",
+   "tr": "bölümü yeniden çal",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-17.questions.0.choices.0"
+   ]
+  },
+  "s3c13383e35": {
+   "en": "play slower",
+   "tr": "yavaş çal",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.0.choices.1"
+   ]
+  },
+  "sa09ad76ac1": {
+   "en": "stop here",
+   "tr": "burada dur",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.0.choices.2"
+   ]
+  },
+  "s74331d6564": {
+   "en": "With no opening repeat sign, where do you return?",
+   "tr": "Başta açılış tekrar işareti yoksa nereye dönülür?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.1.prompt"
+   ]
+  },
+  "s71f9c6cd5c": {
+   "en": "to the beginning",
+   "tr": "en başa",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-17.questions.1.choices.0"
+   ]
+  },
+  "s1d3a041631": {
+   "en": "to the end",
+   "tr": "en sona",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.1.choices.1"
+   ]
+  },
+  "s0c1385d1f7": {
+   "en": "to the previous bar",
+   "tr": "önceki ölçüye",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.1.choices.2"
+   ]
+  },
+  "s54b39ca76b": {
+   "en": "On the second time, which ending do you play?",
+   "tr": "İkinci seferde hangi dolap çalınır?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.2.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.10.prompt"
+   ]
+  },
+  "sd8d6bc7f79": {
+   "en": "ending 2",
+   "tr": "2. dolap",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-17.questions.2.choices.0",
+    "stage-2.json:lessons.rt-s2-17.questions.3.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.10.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.10.choices.1"
+   ]
+  },
+  "s20dff02dff": {
+   "en": "both",
+   "tr": "ikisi de",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.2.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.10.choices.2"
+   ]
+  },
+  "s8a6b76a2ed": {
+   "en": "ending 1",
+   "tr": "1. dolap",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.2.choices.2",
+    "stage-2.json:lessons.rt-s2-17.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-17.questions.3.choices.1",
+    "stage-2.json:lessons.rt-s2-test.questions.10.choices.0"
+   ]
+  },
+  "s5fe5f4d730": {
+   "en": "What do you skip on the second time?",
+   "tr": "İkinci seferde ne atlanır?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.3.prompt"
+   ]
+  },
+  "s4fab26f07e": {
+   "en": "the first bar",
+   "tr": "ilk ölçü",
+   "where": [
+    "stage-2.json:lessons.rt-s2-17.questions.3.choices.0"
+   ]
+  },
+  "s3a81dadb0b": {
+   "en": "Tempo words",
+   "tr": "Tempo sözcükleri",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.title"
+   ]
+  },
+  "s99e2789286": {
+   "en": "Know the common tempo words.",
+   "tr": "Sık kullanılan tempo sözcüklerini tanıyın.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.goal"
+   ]
+  },
+  "s2697af2378": {
+   "en": "Adagio is slow, Andante walks, Allegro is quick. rit. means slow down gradually.",
+   "tr": "Adagio yavaş, Andante yürür gibi, Allegro hızlıdır. rit. giderek yavaşla demektir.",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.text"
+   ]
+  },
+  "sb26fd86c3a": {
+   "en": "Which word means slow?",
+   "tr": "Hangi sözcük yavaş demektir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.0.prompt",
+    "stage-2.json:lessons.rt-s2-test.questions.11.prompt"
+   ]
+  },
+  "sa25a3645d2": {
+   "en": "Adagio",
+   "tr": "Adagio",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.0.answer",
+    "stage-2.json:lessons.rt-s2-18.questions.0.choices.0",
+    "stage-2.json:lessons.rt-s2-18.questions.1.choices.0",
+    "stage-2.json:lessons.rt-s2-test.questions.11.answer",
+    "stage-2.json:lessons.rt-s2-test.questions.11.choices.1"
+   ]
+  },
+  "sdd40896e3f": {
+   "en": "Allegro",
+   "tr": "Allegro",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.0.choices.1",
+    "stage-2.json:lessons.rt-s2-18.questions.1.answer",
+    "stage-2.json:lessons.rt-s2-18.questions.1.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.11.choices.0"
+   ]
+  },
+  "s1113eceef1": {
+   "en": "Presto",
+   "tr": "Presto",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.0.choices.2",
+    "stage-2.json:lessons.rt-s2-test.questions.11.choices.2"
+   ]
+  },
+  "sa9279f37b5": {
+   "en": "Which word means quick?",
+   "tr": "Hangi sözcük hızlı demektir?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.1.prompt"
+   ]
+  },
+  "s8e28551127": {
+   "en": "Largo",
+   "tr": "Largo",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.1.choices.1"
+   ]
+  },
+  "s49b6f01afa": {
+   "en": "What does Andante suggest?",
+   "tr": "Andante neyi anlatır?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.2.prompt"
+   ]
+  },
+  "s2baa30695e": {
+   "en": "a walking pace",
+   "tr": "yürüme hızını",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.2.answer",
+    "stage-2.json:lessons.rt-s2-18.questions.2.choices.2"
+   ]
+  },
+  "s2b6290017a": {
+   "en": "as fast as possible",
+   "tr": "olabildiğince hızlı",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.2.choices.0"
+   ]
+  },
+  "sb5bb3fd149": {
+   "en": "no pulse",
+   "tr": "vuruşsuzluk",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.2.choices.1"
+   ]
+  },
+  "sfd0277067d": {
+   "en": "What does ritardando (rit.) ask?",
+   "tr": "Ritardando (rit.) ne ister?",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.3.prompt"
+   ]
+  },
+  "sc07f3d2bd2": {
+   "en": "slow down gradually",
+   "tr": "giderek yavaşla",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.3.answer",
+    "stage-2.json:lessons.rt-s2-18.questions.3.choices.2"
+   ]
+  },
+  "sf39d880252": {
+   "en": "get louder",
+   "tr": "güçlen",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.3.choices.0"
+   ]
+  },
+  "se15c415927": {
+   "en": "speed up",
+   "tr": "hızlan",
+   "where": [
+    "stage-2.json:lessons.rt-s2-18.questions.3.choices.1"
+   ]
+  },
+  "sd393817089": {
+   "en": "Stage 2 level test",
+   "tr": "2. aşama seviye testi",
+   "where": [
+    "stage-2.json:lessons.rt-s2-test.title"
+   ],
+   "founder": true
+  },
+  "sab6ffd9579": {
+   "en": "Major and minor seconds",
+   "tr": "Büyük ve küçük ikili",
+   "where": [
+    "stage-3.json:lessons.rt-s3-01.title"
+   ]
+  },
+  "s151d640d20": {
+   "en": "Tell the two seconds apart.",
+   "tr": "İki ikiliyi birbirinden ayırın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-01.goal"
+   ]
+  },
+  "s6d60755278": {
+   "en": "A minor second is one half step, a major second is two.",
+   "tr": "Küçük ikili bir yarım ses, büyük ikili iki yarım sestir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-01.text"
+   ]
+  },
+  "s5e550e2f49": {
+   "en": "Which interval is this?",
+   "tr": "Bu hangi aralık?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-01.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-01.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-01.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-01.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-02.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-02.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-02.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-02.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-03.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-03.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-03.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-03.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-04.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-04.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-04.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-04.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-05.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-05.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-05.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-05.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.2.prompt"
+   ]
+  },
+  "s34d0b03653": {
+   "en": "Major and minor thirds",
+   "tr": "Büyük ve küçük üçlü",
+   "where": [
+    "stage-3.json:lessons.rt-s3-02.title"
+   ]
+  },
+  "s2f7f25df6b": {
+   "en": "Tell the two thirds apart.",
+   "tr": "İki üçlüyü birbirinden ayırın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-02.goal"
+   ]
+  },
+  "s20a58d8d5f": {
+   "en": "A major third is four half steps, a minor third is three.",
+   "tr": "Büyük üçlü dört, küçük üçlü üç yarım sestir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-02.text"
+   ]
+  },
+  "s29b911fe92": {
+   "en": "Fourths and fifths",
+   "tr": "Dörtlü ve beşli",
+   "where": [
+    "stage-3.json:lessons.rt-s3-03.title"
+   ]
+  },
+  "s421c242c1c": {
+   "en": "Name perfect fourths and fifths.",
+   "tr": "Tam dörtlü ve tam beşliyi adlandırın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-03.goal"
+   ]
+  },
+  "sd817fbee11": {
+   "en": "A perfect fourth is five half steps, a perfect fifth is seven.",
+   "tr": "Tam dörtlü beş, tam beşli yedi yarım sestir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-03.text"
+   ]
+  },
+  "s93b7616756": {
+   "en": "The tritone",
+   "tr": "Üç tam ses",
+   "where": [
+    "stage-3.json:lessons.rt-s3-04.title"
+   ]
+  },
+  "s8a6e7cf2f4": {
+   "en": "See the augmented fourth and diminished fifth.",
+   "tr": "Artık dörtlüyü ve eksik beşliyi tanıyın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-04.goal"
+   ]
+  },
+  "sfc772dfcc7": {
+   "en": "F to B is an augmented fourth, B to F a diminished fifth. Both are six half steps.",
+   "tr": "Fa ile si artık dörtlü, si ile fa eksik beşlidir. İkisi de altı yarım sestir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-04.text"
+   ]
+  },
+  "saee9d9135d": {
+   "en": "Sixths and sevenths",
+   "tr": "Altılı ve yedili",
+   "where": [
+    "stage-3.json:lessons.rt-s3-05.title"
+   ]
+  },
+  "scff1453ef8": {
+   "en": "Name sixths and sevenths.",
+   "tr": "Altılı ve yedilileri adlandırın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-05.goal"
+   ]
+  },
+  "sdc386a6200": {
+   "en": "Sixths are 8 (minor) or 9 (major) half steps. Sevenths are 10 (minor) or 11 (major).",
+   "tr": "Altılı 8 (küçük) ya da 9 (büyük), yedili 10 (küçük) ya da 11 (büyük) yarım sestir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-05.text"
+   ]
+  },
+  "sdb747f2b5a": {
+   "en": "A minor",
+   "tr": "La minör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.title"
+   ]
+  },
+  "sdfa3feec13": {
+   "en": "Read the natural A minor scale.",
+   "tr": "Doğal la minör dizisini okuyun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.goal"
+   ]
+  },
+  "s244c1cfa8f": {
+   "en": "A minor uses the same notes as C major but starts on A.",
+   "tr": "La minör, do majörle aynı sesleri kullanır ama la'dan başlar.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.text"
+   ]
+  },
+  "s4e891fd2ad": {
+   "en": "A natural minor: which is the 3rd note?",
+   "tr": "La doğal minör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.0.prompt"
+   ]
+  },
+  "s010ce144eb": {
+   "en": "A natural minor: which is the 6th note?",
+   "tr": "La doğal minör dizisinin 6. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.1.prompt"
+   ]
+  },
+  "sa02cdcaa98": {
+   "en": "A natural minor: which is the 7th note?",
+   "tr": "La doğal minör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.2.prompt"
+   ]
+  },
+  "s4b714fa66b": {
+   "en": "Which major key shares the notes of A minor?",
+   "tr": "La minörle aynı sesleri paylaşan majör ton hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.3.prompt"
+   ]
+  },
+  "s9edbddd58a": {
+   "en": "C major",
+   "tr": "do majör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-06.questions.3.choices.2",
+    "stage-3.json:lessons.rt-s3-test.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-test.questions.3.choices.1",
+    "stage-4.json:lessons.rt-s4-01.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-01.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-01.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-02.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-02.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-02.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.0.choices.1"
+   ]
+  },
+  "sd293381d7f": {
+   "en": "G major",
+   "tr": "sol majör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.3.choices.0",
+    "stage-3.json:lessons.rt-s3-test.questions.3.choices.0",
+    "stage-4.json:lessons.rt-s4-01.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-02.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-17.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.11.choices.1"
+   ]
+  },
+  "sfd63528cc3": {
+   "en": "A major",
+   "tr": "la majör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-06.questions.3.choices.1",
+    "stage-3.json:lessons.rt-s3-test.questions.3.choices.2",
+    "stage-4.json:lessons.rt-s4-17.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.11.choices.0"
+   ]
+  },
+  "s26a3f006da": {
+   "en": "Harmonic and melodic minor",
+   "tr": "Armonik ve melodik minör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.title"
+   ]
+  },
+  "sbf0a49b08e": {
+   "en": "See which notes the two minor forms raise.",
+   "tr": "İki minör biçiminin hangi sesleri yükselttiğini görün.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.goal"
+   ]
+  },
+  "s1464e0d8f4": {
+   "en": "Harmonic minor raises the 7th. Melodic minor raises the 6th and 7th going up.",
+   "tr": "Armonik minör 7. sesi yükseltir. Melodik minör çıkarken 6. ve 7. sesi yükseltir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.text"
+   ]
+  },
+  "sf4aff4b7bc": {
+   "en": "A harmonic minor: which is the 7th note?",
+   "tr": "La armonik minör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.questions.0.prompt"
+   ]
+  },
+  "s9f6b65df5b": {
+   "en": "A harmonic minor: which is the 6th note?",
+   "tr": "La armonik minör dizisinin 6. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.questions.1.prompt"
+   ]
+  },
+  "sc36e497967": {
+   "en": "A melodic minor (going up): which is the 6th note?",
+   "tr": "La melodik minör (çıkıcı) dizisinin 6. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.questions.2.prompt"
+   ]
+  },
+  "sb8c68b58f1": {
+   "en": "A melodic minor (going up): which is the 7th note?",
+   "tr": "La melodik minör (çıkıcı) dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-07.questions.3.prompt"
+   ]
+  },
+  "s1df3404b4f": {
+   "en": "Relative keys",
+   "tr": "İlgili tonlar",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.title"
+   ]
+  },
+  "sa2cf718498": {
+   "en": "Find the minor key of a signature.",
+   "tr": "Bir donanımın minör tonunu bulun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.goal"
+   ]
+  },
+  "s42ff1a3a48": {
+   "en": "The relative minor starts on the 6th note of the major scale.",
+   "tr": "İlgili minör, majör dizinin 6. sesinden başlar.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.text"
+   ]
+  },
+  "s3eb4fc9830": {
+   "en": "How many sharps or flats does E natural minor have?",
+   "tr": "Mi doğal minör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.4.prompt"
+   ]
+  },
+  "s5c395e9b0e": {
+   "en": "How many sharps or flats does D natural minor have?",
+   "tr": "Re doğal minör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.1.prompt"
+   ]
+  },
+  "s566b276f9f": {
+   "en": "How many sharps or flats does B natural minor have?",
+   "tr": "Si doğal minör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.2.prompt"
+   ]
+  },
+  "s6a857012d8": {
+   "en": "How many sharps or flats does G natural minor have?",
+   "tr": "Sol doğal minör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.3.prompt"
+   ]
+  },
+  "sf3414a9179": {
+   "en": "Which minor key has one sharp?",
+   "tr": "Hangi minör tonda tek diyez vardır?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.4.prompt"
+   ]
+  },
+  "sb63e0043b0": {
+   "en": "E minor",
+   "tr": "mi minör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.4.answer",
+    "stage-3.json:lessons.rt-s3-08.questions.4.choices.2",
+    "stage-4.json:lessons.rt-s4-01.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-02.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-06.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-06.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-06.questions.3.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.0.choices.0"
+   ]
+  },
+  "s06f3915908": {
+   "en": "D minor",
+   "tr": "re minör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.4.choices.0",
+    "stage-4.json:lessons.rt-s4-06.questions.1.choices.0"
+   ]
+  },
+  "sb6e2e894d3": {
+   "en": "B minor",
+   "tr": "si minör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.questions.4.choices.1",
+    "stage-4.json:lessons.rt-s4-06.questions.3.choices.1"
+   ]
+  },
+  "s8cd038e17a": {
+   "en": "5 of 5 answers correct.",
+   "tr": "5 sorudan 5 doğru yanıt.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-08.pass.rule",
+    "stage-4.json:lessons.rt-s4-13.pass.rule"
+   ],
+   "founder": true
+  },
+  "sa4e2bead4b": {
+   "en": "A and E major",
+   "tr": "La majör ve mi majör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.title"
+   ]
+  },
+  "s890dd8f26d": {
+   "en": "Read keys with three and four sharps.",
+   "tr": "Üç ve dört diyezli tonları okuyun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.goal"
+   ]
+  },
+  "se138752df2": {
+   "en": "Sharps arrive in this order: F, C, G, D.",
+   "tr": "Diyezler şu sırayla gelir: fa, do, sol, re.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.text"
+   ]
+  },
+  "s48e7bc1ece": {
+   "en": "How many sharps or flats does A major have?",
+   "tr": "La majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-10.questions.2.prompt"
+   ]
+  },
+  "saeacff0c1d": {
+   "en": "How many sharps or flats does E major have?",
+   "tr": "Mi majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-10.questions.4.prompt"
+   ]
+  },
+  "sb8599cf8a2": {
+   "en": "A major: which is the 7th note?",
+   "tr": "La majör dizisinin 7. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.questions.2.prompt"
+   ]
+  },
+  "se651405225": {
+   "en": "E major: which is the 3rd note?",
+   "tr": "Mi majör dizisinin 3. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-09.questions.3.prompt"
+   ]
+  },
+  "s1e3f308e2a": {
+   "en": "E flat and A flat major",
+   "tr": "Mi bemol ve la bemol majör",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.title"
+   ]
+  },
+  "sc65d660736": {
+   "en": "Read keys with three and four flats.",
+   "tr": "Üç ve dört bemollü tonları okuyun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.goal"
+   ]
+  },
+  "s00be00e78f": {
+   "en": "Flats arrive in this order: B, E, A, D.",
+   "tr": "Bemoller şu sırayla gelir: si, mi, la, re.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.text"
+   ]
+  },
+  "s645b5ce487": {
+   "en": "How many sharps or flats does Eb major have?",
+   "tr": "Mi bemol majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-10.questions.3.prompt"
+   ]
+  },
+  "sa3b8f7c8f9": {
+   "en": "How many sharps or flats does Ab major have?",
+   "tr": "La bemol majör donanımında kaç diyez ya da bemol var?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.questions.1.prompt"
+   ]
+  },
+  "s50233d3b1b": {
+   "en": "Eb major: which is the 4th note?",
+   "tr": "Mi bemol majör dizisinin 4. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.questions.2.prompt"
+   ]
+  },
+  "sc4ce622a9d": {
+   "en": "Ab major: which is the 2nd note?",
+   "tr": "La bemol majör dizisinin 2. sesi hangisi?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-10.questions.3.prompt"
+   ]
+  },
+  "sfb4315f029": {
+   "en": "Major chords",
+   "tr": "Majör akor",
+   "where": [
+    "stage-3.json:lessons.rt-s3-11.title"
+   ]
+  },
+  "s588dbcf0ce": {
+   "en": "Build a major chord.",
+   "tr": "Majör akor kurun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-11.goal"
+   ]
+  },
+  "s8c731c2a6d": {
+   "en": "A triad has a root, third and fifth. Major: a major third and perfect fifth. Minor: a minor third.",
+   "tr": "Üç sesli akorda kök, üçlü ve beşli vardır. Majörde büyük üçlü ve tam beşli bulunur; minörde üçlü küçüktür.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-11.text"
+   ]
+  },
+  "sb43e1a67e2": {
+   "en": "What kind of chord is this?",
+   "tr": "Bu ne tür bir akor?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-11.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-11.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-11.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-11.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-12.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-12.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-12.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-12.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-13.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-13.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-13.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-13.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-17.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-17.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-17.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-17.questions.3.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.5.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.6.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.10.prompt",
+    "stage-4.json:lessons.rt-s4-03.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-03.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-03.questions.2.prompt",
+    "stage-4.json:lessons.rt-s4-03.questions.3.prompt",
+    "stage-4.json:lessons.rt-s4-04.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-04.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-04.questions.2.prompt",
+    "stage-4.json:lessons.rt-s4-04.questions.3.prompt",
+    "stage-4.json:lessons.rt-s4-05.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-05.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-05.questions.2.prompt",
+    "stage-4.json:lessons.rt-s4-05.questions.3.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.2.prompt"
+   ]
+  },
+  "sbb15744edb": {
+   "en": "Minor chords",
+   "tr": "Minör akor",
+   "where": [
+    "stage-3.json:lessons.rt-s3-12.title"
+   ]
+  },
+  "s0b85d6c02c": {
+   "en": "Build a minor chord.",
+   "tr": "Minör akor kurun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-12.goal"
+   ]
+  },
+  "see2fd9778f": {
+   "en": "A minor triad has a minor third on the root and a perfect fifth.",
+   "tr": "Minör akorda kökün üstünde küçük üçlü ve tam beşli bulunur.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-12.text"
+   ]
+  },
+  "safbdf4e83c": {
+   "en": "Diminished and augmented",
+   "tr": "Eksik ve artık akor",
+   "where": [
+    "stage-3.json:lessons.rt-s3-13.title"
+   ]
+  },
+  "sbb7d1342cd": {
+   "en": "Learn the other two triads.",
+   "tr": "Üç sesli akorun öteki iki türünü tanıyın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-13.goal"
+   ]
+  },
+  "s6cd2ca4dda": {
+   "en": "Diminished: two minor thirds. Augmented: two major thirds.",
+   "tr": "Eksik akor iki küçük üçlüden, artık akor iki büyük üçlüden oluşur.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-13.text"
+   ]
+  },
+  "sc43ece96d4": {
+   "en": "Sixteenth notes",
+   "tr": "Onaltılık notalar",
+   "where": [
+    "stage-3.json:lessons.rt-s3-14.title"
+   ]
+  },
+  "s9914366bfa": {
+   "en": "Fit four notes into one beat.",
+   "tr": "Bir vuruşa dört nota sığdırın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-14.goal"
+   ]
+  },
+  "s73d99aa2f6": {
+   "en": "Four sixteenths make one beat. Count 1 e and a.",
+   "tr": "Dört onaltılık bir vuruş eder. Her vuruşu dörde bölerek sayın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-14.text"
+   ]
+  },
+  "sa001779c53": {
+   "en": "How many sixteenth notes fill one beat?",
+   "tr": "Bir vuruşa kaç onaltılık sığar?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-14.questions.3.prompt"
+   ]
+  },
+  "sf03220231b": {
+   "en": "Six eight time",
+   "tr": "6/8'lik ölçü",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.title"
+   ]
+  },
+  "s9d09181d9d": {
+   "en": "Count 6/8 in two big beats.",
+   "tr": "6/8'liği iki büyük vuruşla sayın.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.goal"
+   ]
+  },
+  "s08e45436ba": {
+   "en": "There are six eighths in a bar, felt as two groups of three.",
+   "tr": "Ölçüde altı sekizlik vardır; üçerli iki grup olarak hissedilir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.text"
+   ]
+  },
+  "s9f5f3bcbe7": {
+   "en": "How many eighth notes fill a 6/8 bar?",
+   "tr": "6/8'lik ölçüye kaç sekizlik sığar?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.0.prompt"
+   ]
+  },
+  "s63c78bc0bf": {
+   "en": "eight",
+   "tr": "sekiz",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.0.choices.2"
+   ]
+  },
+  "sed28ca4700": {
+   "en": "How many big beats do you feel in 6/8?",
+   "tr": "6/8'likte kaç büyük vuruş hissedilir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.1.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.8.prompt"
+   ]
+  },
+  "s640631d485": {
+   "en": "Which note is one big beat in 6/8?",
+   "tr": "6/8'likte bir büyük vuruş hangi notadır?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.2.prompt"
+   ]
+  },
+  "sd4aaaba3c9": {
+   "en": "dotted quarter",
+   "tr": "noktalı dörtlük",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.2.answer",
+    "stage-3.json:lessons.rt-s3-15.questions.2.choices.0"
+   ]
+  },
+  "sdff79fd6d6": {
+   "en": "quarter",
+   "tr": "dörtlük",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.2.choices.1"
+   ]
+  },
+  "s413ee10025": {
+   "en": "half",
+   "tr": "ikilik",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.2.choices.2"
+   ]
+  },
+  "sd68a3a6786": {
+   "en": "How are the eighths grouped in 6/8?",
+   "tr": "6/8'likte sekizlikler nasıl gruplanır?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.3.prompt"
+   ]
+  },
+  "sf6e6268cfc": {
+   "en": "3 + 3",
+   "tr": "3 + 3",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-15.questions.3.choices.2"
+   ]
+  },
+  "s5aabbec572": {
+   "en": "2 + 2 + 2",
+   "tr": "2 + 2 + 2",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.3.choices.0"
+   ]
+  },
+  "saf1d287baf": {
+   "en": "4 + 2",
+   "tr": "4 + 2",
+   "where": [
+    "stage-3.json:lessons.rt-s3-15.questions.3.choices.1"
+   ]
+  },
+  "s055251b7a6": {
+   "en": "Chord symbols",
+   "tr": "Akor simgeleri",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.title"
+   ]
+  },
+  "sc33513a4e7": {
+   "en": "Read C, Am and other chord symbols.",
+   "tr": "C, Am gibi akor simgelerini okuyun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.goal"
+   ]
+  },
+  "sfda195cf3c": {
+   "en": "A letter alone means a major chord; a small m means minor. The letter is the root.",
+   "tr": "Tek harf majör akordur; küçük m minör demektir. Harf, akorun kökünü gösterir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.text"
+   ]
+  },
+  "sb7321f2d6d": {
+   "en": "What is Am?",
+   "tr": "Am nedir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.0.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.9.prompt"
+   ]
+  },
+  "sf49e44f076": {
+   "en": "A minor chord",
+   "tr": "la minör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.0.answer",
+    "stage-3.json:lessons.rt-s3-16.questions.0.choices.1",
+    "stage-3.json:lessons.rt-s3-test.questions.9.answer",
+    "stage-3.json:lessons.rt-s3-test.questions.9.choices.1"
+   ]
+  },
+  "sf1200ac7e7": {
+   "en": "E minor chord",
+   "tr": "mi minör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.0.choices.0",
+    "stage-3.json:lessons.rt-s3-test.questions.9.choices.2"
+   ]
+  },
+  "s562a03efef": {
+   "en": "A major chord",
+   "tr": "la majör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.0.choices.2",
+    "stage-3.json:lessons.rt-s3-test.questions.9.choices.0"
+   ]
+  },
+  "s9dbdff0f11": {
+   "en": "What is G?",
+   "tr": "G nedir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.1.prompt"
+   ]
+  },
+  "s61fcb09b20": {
+   "en": "G major chord",
+   "tr": "sol majör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.1.answer",
+    "stage-3.json:lessons.rt-s3-16.questions.1.choices.1"
+   ]
+  },
+  "scab7b86c96": {
+   "en": "C major chord",
+   "tr": "do majör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.1.choices.0"
+   ]
+  },
+  "s7336d7e792": {
+   "en": "G minor chord",
+   "tr": "sol minör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.1.choices.2"
+   ]
+  },
+  "s02b6d85d21": {
+   "en": "What is Dm?",
+   "tr": "Dm nedir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.2.prompt"
+   ]
+  },
+  "sec667b6e1c": {
+   "en": "D minor chord",
+   "tr": "re minör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.2.answer",
+    "stage-3.json:lessons.rt-s3-16.questions.2.choices.2"
+   ]
+  },
+  "sdf56f8a647": {
+   "en": "D major chord",
+   "tr": "re majör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.2.choices.0"
+   ]
+  },
+  "sf2c88eb483": {
+   "en": "B minor chord",
+   "tr": "si minör akoru",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.2.choices.1"
+   ]
+  },
+  "sc3a7717049": {
+   "en": "What is the root of F?",
+   "tr": "F akorunun kökü nedir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-16.questions.3.prompt"
+   ]
+  },
+  "sff1440b36f": {
+   "en": "Chords in C major",
+   "tr": "Do majörde akorlar",
+   "where": [
+    "stage-3.json:lessons.rt-s3-17.title"
+   ]
+  },
+  "sab8acd7437": {
+   "en": "Find the chord on each step of C major.",
+   "tr": "Do majörün her basamağındaki akoru bulun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-17.goal"
+   ]
+  },
+  "sb94c9a4b5e": {
+   "en": "Build thirds on each note of the scale. C, F and G come out major.",
+   "tr": "Dizinin her sesine üçlüler ekleyin. Do, fa ve sol akorları majör çıkar.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-17.text"
+   ]
+  },
+  "sddf87845a3": {
+   "en": "Accent and articulation",
+   "tr": "Vurgu ve çalış biçimi",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.title"
+   ]
+  },
+  "sd6cf0cd3a5": {
+   "en": "Read staccato, legato and accents.",
+   "tr": "Staccato, legato ve vurguyu okuyun.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.goal"
+   ]
+  },
+  "sc07e390938": {
+   "en": "A dot means short, a slur means smooth, > means accent, a fermata means hold longer.",
+   "tr": "Nokta kısa, eğri bağ bağlı ve akıcı, > vurgulu çal demektir. Puandorg, yazılandan uzun tut demektir.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.text"
+   ]
+  },
+  "s5fe3256cc4": {
+   "en": "A dot above a note head means?",
+   "tr": "Nota başının üstündeki nokta ne demektir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.0.prompt"
+   ]
+  },
+  "se3c5024bbb": {
+   "en": "short and detached",
+   "tr": "kısa ve ayrık",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.0.answer",
+    "stage-3.json:lessons.rt-s3-18.questions.0.choices.1"
+   ]
+  },
+  "s21fef78079": {
+   "en": "louder",
+   "tr": "daha güçlü",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.0.choices.0"
+   ]
+  },
+  "s20f10e320b": {
+   "en": "longer by half",
+   "tr": "yarısı kadar uzun",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.0.choices.2"
+   ]
+  },
+  "sbac44e5be9": {
+   "en": "What does legato mean?",
+   "tr": "Legato ne demektir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.1.prompt"
+   ]
+  },
+  "s60e0ee7cb8": {
+   "en": "smooth and joined",
+   "tr": "bağlı ve akıcı",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.1.answer",
+    "stage-3.json:lessons.rt-s3-18.questions.1.choices.1"
+   ]
+  },
+  "s6f2d0471d3": {
+   "en": "very loud",
+   "tr": "çok güçlü",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.1.choices.0"
+   ]
+  },
+  "sdc2379ba15": {
+   "en": "short",
+   "tr": "kısa",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.1.choices.2"
+   ]
+  },
+  "s432ca1d39a": {
+   "en": "What does > above a note mean?",
+   "tr": "Notanın üstündeki > ne demektir?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.2.prompt",
+    "stage-3.json:lessons.rt-s3-test.questions.11.prompt"
+   ]
+  },
+  "sde8dd557a6": {
+   "en": "accent it",
+   "tr": "vurgula",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.2.answer",
+    "stage-3.json:lessons.rt-s3-18.questions.2.choices.1",
+    "stage-3.json:lessons.rt-s3-test.questions.11.answer",
+    "stage-3.json:lessons.rt-s3-test.questions.11.choices.2"
+   ]
+  },
+  "sbc419b3634": {
+   "en": "hold it",
+   "tr": "uzat",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.2.choices.0",
+    "stage-3.json:lessons.rt-s3-test.questions.11.choices.0"
+   ]
+  },
+  "s4f17349b7d": {
+   "en": "skip it",
+   "tr": "atla",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.2.choices.2",
+    "stage-3.json:lessons.rt-s3-test.questions.11.choices.1"
+   ]
+  },
+  "sa99b2c1a82": {
+   "en": "What does a fermata ask?",
+   "tr": "Puandorg ne ister?",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.3.prompt"
+   ]
+  },
+  "s9db9c68392": {
+   "en": "hold longer than written",
+   "tr": "yazılandan uzun tut",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.3.answer",
+    "stage-3.json:lessons.rt-s3-18.questions.3.choices.2"
+   ]
+  },
+  "sb7ef3a56d1": {
+   "en": "repeat the note",
+   "tr": "notayı yinele",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.3.choices.0"
+   ]
+  },
+  "s8d999c9bb4": {
+   "en": "play shorter",
+   "tr": "kısa çal",
+   "where": [
+    "stage-3.json:lessons.rt-s3-18.questions.3.choices.1"
+   ]
+  },
+  "s6b586ff64a": {
+   "en": "Stage 3 level test",
+   "tr": "3. aşama seviye testi",
+   "where": [
+    "stage-3.json:lessons.rt-s3-test.title"
+   ],
+   "founder": true
+  },
+  "sb8e991e163": {
+   "en": "11 of 12 answers correct.",
+   "tr": "12 sorudan 11 doğru yanıt.",
+   "where": [
+    "stage-3.json:lessons.rt-s3-test.pass.rule",
+    "stage-4.json:lessons.rt-s4-test.pass.rule"
+   ],
+   "founder": true
+  },
+  "sd1bebf85cf": {
+   "en": "First inversion",
+   "tr": "Birinci çevrim",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.title"
+   ]
+  },
+  "s5830aaf7a0": {
+   "en": "Find the root when the third is lowest.",
+   "tr": "Üçlü en alttayken kökü bulun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.goal"
+   ]
+  },
+  "s083f152832": {
+   "en": "In first inversion the third is lowest; the chord keeps its root and name. C/E: C chord, E lowest.",
+   "tr": "Birinci çevrimde üçlü en alttadır; kök ve ad değişmez. C/E, altında mi olan do akorudur.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.text"
+   ]
+  },
+  "s501d1075b1": {
+   "en": "E G C from the bottom: which chord is it?",
+   "tr": "Alttan mi sol do: bu hangi akor?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.0.prompt"
+   ]
+  },
+  "s2cef1e1917": {
+   "en": "A C F from the bottom: which chord is it?",
+   "tr": "Alttan la do fa: bu hangi akor?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.1.prompt"
+   ]
+  },
+  "s56ddc2329a": {
+   "en": "F major",
+   "tr": "fa majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-01.questions.1.choices.0"
+   ]
+  },
+  "s9e49a3d3a3": {
+   "en": "A minor",
+   "tr": "la minör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-02.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-02.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-06.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-06.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-06.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-06.questions.2.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.3.choices.0"
+   ]
+  },
+  "s60344afb47": {
+   "en": "Which chord tone is lowest in first inversion?",
+   "tr": "Birinci çevrimde en altta akorun hangi sesi vardır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.2.prompt"
+   ]
+  },
+  "seecb7f674b": {
+   "en": "the third",
+   "tr": "üçlü",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-01.questions.2.choices.1",
+    "stage-4.json:lessons.rt-s4-02.questions.2.choices.0"
+   ]
+  },
+  "sef5600994e": {
+   "en": "the fifth",
+   "tr": "beşli",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.2.choices.0",
+    "stage-4.json:lessons.rt-s4-02.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-02.questions.2.choices.2"
+   ]
+  },
+  "s3772023a4f": {
+   "en": "the root",
+   "tr": "kök",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.2.choices.2",
+    "stage-4.json:lessons.rt-s4-02.questions.2.choices.1"
+   ]
+  },
+  "sa7ddfaf5b7": {
+   "en": "What does C/E mean?",
+   "tr": "C/E ne demektir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.3.prompt"
+   ]
+  },
+  "s8afc265d57": {
+   "en": "C chord with E at the bottom",
+   "tr": "altta mi olan do akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-01.questions.3.choices.1"
+   ]
+  },
+  "s9b4e47c851": {
+   "en": "C chord, then E chord",
+   "tr": "önce do, sonra mi akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.3.choices.0"
+   ]
+  },
+  "sa6e358c7e3": {
+   "en": "E chord with C at the bottom",
+   "tr": "altta do olan mi akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-01.questions.3.choices.2"
+   ]
+  },
+  "s89304cfd97": {
+   "en": "Second inversion",
+   "tr": "İkinci çevrim",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.title"
+   ]
+  },
+  "sb8bc27abd2": {
+   "en": "Find the root when the fifth is lowest.",
+   "tr": "Beşli en alttayken kökü bulun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.goal"
+   ]
+  },
+  "s5902088722": {
+   "en": "In second inversion the fifth is lowest. G/D is a G chord with D at the bottom.",
+   "tr": "İkinci çevrimde beşli en alttadır. G/D, altında re olan sol akorudur.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.text"
+   ]
+  },
+  "sdb54fdadc1": {
+   "en": "G C E from the bottom: which chord is it?",
+   "tr": "Alttan sol do mi: bu hangi akor?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.0.prompt"
+   ]
+  },
+  "s1806beb9bf": {
+   "en": "E A C from the bottom: which chord is it?",
+   "tr": "Alttan mi la do: bu hangi akor?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.1.prompt"
+   ]
+  },
+  "sd8da7c2bc1": {
+   "en": "E major",
+   "tr": "mi majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.1.choices.2"
+   ]
+  },
+  "s101850a288": {
+   "en": "Which chord tone is lowest in second inversion?",
+   "tr": "İkinci çevrimde en altta akorun hangi sesi vardır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.2.prompt"
+   ]
+  },
+  "s181302eb74": {
+   "en": "What does G/D mean?",
+   "tr": "G/D ne demektir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.3.prompt"
+   ]
+  },
+  "s614002d7f3": {
+   "en": "G chord with D at the bottom",
+   "tr": "altta re olan sol akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-02.questions.3.choices.2"
+   ]
+  },
+  "s27c77fcb24": {
+   "en": "D chord with G at the bottom",
+   "tr": "altta sol olan re akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.3.choices.0"
+   ]
+  },
+  "s38f45dc796": {
+   "en": "G chord, then D chord",
+   "tr": "önce sol, sonra re akoru",
+   "where": [
+    "stage-4.json:lessons.rt-s4-02.questions.3.choices.1"
+   ]
+  },
+  "s502db48812": {
+   "en": "The dominant seventh",
+   "tr": "Dominant yedili",
+   "where": [
+    "stage-4.json:lessons.rt-s4-03.title"
+   ]
+  },
+  "s5c0ec88af0": {
+   "en": "Read a seventh chord such as G7.",
+   "tr": "G7 gibi yedili akoru okuyun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-03.goal"
+   ]
+  },
+  "s3a867ed0f3": {
+   "en": "G7 is G B D F: a major triad with a minor seventh on top.",
+   "tr": "G7 sol si re fa seslerinden oluşur: majör akorun üstüne küçük yedili eklenir.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-03.text"
+   ]
+  },
+  "s4b169367f9": {
+   "en": "Major and minor sevenths",
+   "tr": "Majör ve minör yedili akorlar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-04.title"
+   ]
+  },
+  "s612a919b97": {
+   "en": "Tell Cmaj7, C7 and Cm7 apart.",
+   "tr": "Cmaj7, C7 ve Cm7 akorlarını ayırın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-04.goal"
+   ]
+  },
+  "s70f6e1d522": {
+   "en": "maj7 and 7 stand on a major triad, m7 on a minor one. Only maj7 has a major seventh.",
+   "tr": "maj7 ve 7 majör akora, m7 minör akora dayanır. Büyük yedili yalnız maj7'de vardır.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-04.text"
+   ]
+  },
+  "sb59d249fdd": {
+   "en": "Diminished sevenths",
+   "tr": "Eksik yedili akorlar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-05.title"
+   ]
+  },
+  "s206772e72a": {
+   "en": "See the two diminished seventh chords.",
+   "tr": "İki eksik yedili akor türünü görün.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-05.goal"
+   ]
+  },
+  "s02623087e9": {
+   "en": "Both stand on a diminished triad. Half-diminished adds a minor seventh, diminished seventh a smaller one.",
+   "tr": "İkisi de eksik akora dayanır: yarı eksiğe küçük, eksik yedili akora yarım ses daha dar bir yedili eklenir.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-05.text"
+   ]
+  },
+  "sab9b2b8a17": {
+   "en": "Roman numerals",
+   "tr": "Romen rakamları",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.title"
+   ]
+  },
+  "s6cb7bc4395": {
+   "en": "Name chords by their step in the key.",
+   "tr": "Akorları tondaki basamağıyla adlandırın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.goal"
+   ]
+  },
+  "s95caf953b7": {
+   "en": "I is the chord on the first note. Capitals are major, small letters minor.",
+   "tr": "I, birinci sesteki akordur. Büyük rakam majör, küçük rakam minör demektir.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.text"
+   ]
+  },
+  "sce9c3b5bc6": {
+   "en": "In C major, which chord is V?",
+   "tr": "Do majörde V hangi akordur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.3.prompt"
+   ]
+  },
+  "sa1852750f6": {
+   "en": "G",
+   "tr": "sol majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-06.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-06.questions.3.choices.0",
+    "stage-4.json:lessons.rt-s4-16.questions.2.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.3.choices.2"
+   ]
+  },
+  "sc7e2688276": {
+   "en": "F",
+   "tr": "fa majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-16.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-16.questions.2.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.3.choices.1"
+   ]
+  },
+  "s43f65c7c86": {
+   "en": "In C major, which chord is vi?",
+   "tr": "Do majörde vi hangi akordur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.1.prompt"
+   ]
+  },
+  "se78cdd1daa": {
+   "en": "In G major, which chord is IV?",
+   "tr": "Sol majörde IV hangi akordur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.2.prompt"
+   ]
+  },
+  "s9b21d4732a": {
+   "en": "C",
+   "tr": "do majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-06.questions.2.choices.0",
+    "stage-4.json:lessons.rt-s4-16.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-16.questions.1.choices.0"
+   ]
+  },
+  "s24baf6fd93": {
+   "en": "D",
+   "tr": "re majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.2.choices.2"
+   ]
+  },
+  "s00a9c7b069": {
+   "en": "In D major, which chord is ii?",
+   "tr": "Re majörde ii hangi akordur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-06.questions.3.prompt"
+   ]
+  },
+  "s68b1c2dd8e": {
+   "en": "I IV V",
+   "tr": "I IV V",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.title"
+   ]
+  },
+  "sd7129be33c": {
+   "en": "Find the three main chords of a key.",
+   "tr": "Bir tonun üç ana akorunu bulun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.goal"
+   ]
+  },
+  "se9e7c53b75": {
+   "en": "I, IV and V carry many songs. Find them by counting the scale.",
+   "tr": "I, IV ve V pek çok şarkıyı taşır. Diziyi sayarak bulun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.text"
+   ]
+  },
+  "sdba79bb99a": {
+   "en": "What are I IV V in G major?",
+   "tr": "Sol majörde I IV V nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.4.prompt"
+   ]
+  },
+  "se94786ae1d": {
+   "en": "G C D",
+   "tr": "sol do re",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-07.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.4.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.4.choices.1"
+   ]
+  },
+  "s1caa1df7f9": {
+   "en": "G B D",
+   "tr": "sol si re",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.0.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.4.choices.2"
+   ]
+  },
+  "sb8217ce71e": {
+   "en": "G A B",
+   "tr": "sol la si",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.0.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.4.choices.0"
+   ]
+  },
+  "s9d34c5c3aa": {
+   "en": "What are I IV V in D major?",
+   "tr": "Re majörde I IV V nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.1.prompt"
+   ]
+  },
+  "s924eeb60cc": {
+   "en": "D G A",
+   "tr": "re sol la",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-07.questions.1.choices.2"
+   ]
+  },
+  "s33b8acc17f": {
+   "en": "D E F#",
+   "tr": "re mi fa diyez",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-15.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-15.questions.0.choices.1",
+    "stage-4.json:lessons.rt-s4-15.questions.1.choices.1"
+   ]
+  },
+  "sa15011240e": {
+   "en": "D A B",
+   "tr": "re la si",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.1.choices.1"
+   ]
+  },
+  "sfb2b7995b3": {
+   "en": "What are I IV V in F major?",
+   "tr": "Fa majörde I IV V nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.2.prompt"
+   ]
+  },
+  "safe8d62639": {
+   "en": "F Bb C",
+   "tr": "fa si bemol do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-07.questions.2.choices.2"
+   ]
+  },
+  "s52610f8d65": {
+   "en": "F A C",
+   "tr": "fa la do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.2.choices.0"
+   ]
+  },
+  "s6739b29f8a": {
+   "en": "F B C",
+   "tr": "fa si do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.2.choices.1"
+   ]
+  },
+  "se3791070a6": {
+   "en": "What are I IV V in A major?",
+   "tr": "La majörde I IV V nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.3.prompt"
+   ]
+  },
+  "s631270de88": {
+   "en": "A D E",
+   "tr": "la re mi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-07.questions.3.choices.1"
+   ]
+  },
+  "s3e2af5865e": {
+   "en": "A C E",
+   "tr": "la do mi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.3.choices.0"
+   ]
+  },
+  "sfd80448c13": {
+   "en": "A B C#",
+   "tr": "la si do diyez",
+   "where": [
+    "stage-4.json:lessons.rt-s4-07.questions.3.choices.2"
+   ]
+  },
+  "sf353f98487": {
+   "en": "Cadences",
+   "tr": "Kadanslar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.title"
+   ]
+  },
+  "s41a23ead9a": {
+   "en": "Recognise how a phrase ends.",
+   "tr": "Bir cümlenin nasıl bittiğini tanıyın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.goal"
+   ]
+  },
+  "s56c3d7b3a1": {
+   "en": "V-I is an authentic cadence, ending on V a half one, IV-I plagal, V-vi deceptive.",
+   "tr": "V-I tam kadans, V'te kalmak yarım kadans, IV-I plagal kadans, V-vi kırık kadanstır.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.text"
+   ]
+  },
+  "s3486be4985": {
+   "en": "Which pair is an authentic cadence?",
+   "tr": "Tam kadans hangisidir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.0.prompt"
+   ]
+  },
+  "s5410c09ebc": {
+   "en": "V - I",
+   "tr": "V - I",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-08.questions.0.choices.0"
+   ]
+  },
+  "s2270176d38": {
+   "en": "I - V",
+   "tr": "I - V",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.0.choices.1"
+   ]
+  },
+  "s4cc4dbbce6": {
+   "en": "IV - I",
+   "tr": "IV - I",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.0.choices.2"
+   ]
+  },
+  "s4a46ca3af1": {
+   "en": "A phrase stops on V. What is it called?",
+   "tr": "Cümle V'te kalıyor. Buna ne denir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.5.prompt"
+   ]
+  },
+  "sae1e34c063": {
+   "en": "half cadence",
+   "tr": "yarım kadans",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-08.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-08.questions.2.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.5.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.5.choices.2"
+   ]
+  },
+  "s1127a66602": {
+   "en": "authentic cadence",
+   "tr": "tam kadans",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-08.questions.3.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.5.choices.1"
+   ]
+  },
+  "s9232c7348b": {
+   "en": "plagal cadence",
+   "tr": "plagal kadans",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-08.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-08.questions.2.choices.2",
+    "stage-4.json:lessons.rt-s4-08.questions.3.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.5.choices.0"
+   ]
+  },
+  "se2640000dd": {
+   "en": "IV to I is called?",
+   "tr": "IV - I'e ne denir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.2.prompt"
+   ]
+  },
+  "s9c269efe10": {
+   "en": "deceptive cadence",
+   "tr": "kırık kadans",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.2.choices.1",
+    "stage-4.json:lessons.rt-s4-08.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-08.questions.3.choices.1"
+   ]
+  },
+  "sbf84c8a6d9": {
+   "en": "V to vi is called?",
+   "tr": "V - vi'ya ne denir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-08.questions.3.prompt"
+   ]
+  },
+  "sa4929b1921": {
+   "en": "Common progressions",
+   "tr": "Yaygın akor dizileri",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.title"
+   ]
+  },
+  "s6fd45c1659": {
+   "en": "Read a four-chord progression.",
+   "tr": "Dört akorluk bir diziyi okuyun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.goal"
+   ]
+  },
+  "s7014da8056": {
+   "en": "I V vi IV is heard in many songs. Read it in several keys.",
+   "tr": "I V vi IV pek çok şarkıda duyulur. Onu birkaç tonda okuyun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.text"
+   ]
+  },
+  "s5e148961b6": {
+   "en": "I V vi IV in C major is?",
+   "tr": "Do majörde I V vi IV nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.0.prompt"
+   ]
+  },
+  "s4382d6a34c": {
+   "en": "C G Am F",
+   "tr": "do - sol - la minör - fa",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-09.questions.0.choices.1"
+   ]
+  },
+  "sbf67db2efc": {
+   "en": "C F Am G",
+   "tr": "do - fa - la minör - sol",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.0.choices.0"
+   ]
+  },
+  "see57d0506e": {
+   "en": "C G Em F",
+   "tr": "do - sol - mi minör - fa",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.0.choices.2"
+   ]
+  },
+  "s405ff6f054": {
+   "en": "I V vi IV in G major is?",
+   "tr": "Sol majörde I V vi IV nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.1.prompt"
+   ]
+  },
+  "s652a08860e": {
+   "en": "G D Em C",
+   "tr": "sol - re - mi minör - do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-09.questions.1.choices.1"
+   ]
+  },
+  "s337365b804": {
+   "en": "G C Em D",
+   "tr": "sol - do - mi minör - re",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.1.choices.0"
+   ]
+  },
+  "s49faac50af": {
+   "en": "G D Bm C",
+   "tr": "sol - re - si minör - do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.1.choices.2"
+   ]
+  },
+  "s408d14ec93": {
+   "en": "I V vi IV in D major is?",
+   "tr": "Re majörde I V vi IV nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.2.prompt"
+   ]
+  },
+  "s8ea09dd6ed": {
+   "en": "D A Bm G",
+   "tr": "re - la - si minör - sol",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-09.questions.2.choices.2"
+   ]
+  },
+  "s636d0323ce": {
+   "en": "D A F#m G",
+   "tr": "re - la - fa diyez minör - sol",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.2.choices.0"
+   ]
+  },
+  "s72c2708c5e": {
+   "en": "D G Bm A",
+   "tr": "re - sol - si minör - la",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.2.choices.1"
+   ]
+  },
+  "s1ef81393a7": {
+   "en": "ii V I in C major is?",
+   "tr": "Do majörde ii V I nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.3.prompt"
+   ]
+  },
+  "s7b5b85544e": {
+   "en": "Dm G C",
+   "tr": "re minör - sol - do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-09.questions.3.choices.2"
+   ]
+  },
+  "s1114c558c9": {
+   "en": "Em G C",
+   "tr": "mi minör - sol - do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.3.choices.0"
+   ]
+  },
+  "sd0efebd4d1": {
+   "en": "Dm F C",
+   "tr": "re minör - fa - do",
+   "where": [
+    "stage-4.json:lessons.rt-s4-09.questions.3.choices.1"
+   ]
+  },
+  "s0fb34a2de9": {
+   "en": "The circle of fifths",
+   "tr": "Beşliler çemberi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.title"
+   ]
+  },
+  "sa5eceb2231": {
+   "en": "Use fifths to find the next key signature.",
+   "tr": "Sıradaki donanımı beşlilerle bulun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.goal"
+   ]
+  },
+  "s5188622ea1": {
+   "en": "Starting from C, each fifth up adds a sharp and each fifth down adds a flat.",
+   "tr": "Do'dan başlayarak her beşli yukarı bir diyez, her beşli aşağı bir bemol ekler.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.text"
+   ]
+  },
+  "sfbb536c6ff": {
+   "en": "A fifth above C is?",
+   "tr": "Do'nun beşli yukarısı nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.questions.0.prompt"
+   ]
+  },
+  "s6d57b9a62e": {
+   "en": "A fifth above D is?",
+   "tr": "Re'nin beşli yukarısı nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.questions.1.prompt"
+   ]
+  },
+  "sda0663f384": {
+   "en": "A fifth below C is?",
+   "tr": "Do'nun beşli aşağısı nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.questions.5.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.6.prompt"
+   ]
+  },
+  "sf677e2ec68": {
+   "en": "6 of 6 answers correct.",
+   "tr": "6 sorudan 6 doğru yanıt.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-10.pass.rule"
+   ],
+   "founder": true
+  },
+  "s22c5cbe7aa": {
+   "en": "Syncopation",
+   "tr": "Senkop",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.title"
+   ]
+  },
+  "se7dfbad68f": {
+   "en": "Stress the notes between the beats.",
+   "tr": "Vuruş aralarındaki notaları vurgulayın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.goal"
+   ]
+  },
+  "s5a5c773dcf": {
+   "en": "Syncopation puts a long or stressed note off the beat. Keep the beat in your foot.",
+   "tr": "Senkop, uzun ya da vurgulu notayı vuruşun dışına koyar. Vuruşu ayağınızla sürdürün.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.text"
+   ]
+  },
+  "s5efb7a78ec": {
+   "en": "What is syncopation?",
+   "tr": "Senkop nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.0.prompt"
+   ]
+  },
+  "s2f039b5b1d": {
+   "en": "stress off the beat",
+   "tr": "vurgunun vuruş dışına gelmesi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-11.questions.0.choices.1"
+   ]
+  },
+  "s6632b317f6": {
+   "en": "a very slow tempo",
+   "tr": "çok yavaş tempo",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.0.choices.0"
+   ]
+  },
+  "s7c154220df": {
+   "en": "a long rest",
+   "tr": "uzun bir sus",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.0.choices.2"
+   ]
+  },
+  "s9760a1d96f": {
+   "en": "In eighth, quarter, eighth: where does the quarter start?",
+   "tr": "Sekizlik, dörtlük, sekizlik: dörtlük nerede başlar?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.7.prompt"
+   ]
+  },
+  "s68ae409768": {
+   "en": "on the and",
+   "tr": "1'den sonraki 've'de",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-11.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.7.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.7.choices.0"
+   ]
+  },
+  "s39e8851005": {
+   "en": "on beat 2",
+   "tr": "2. vuruşta",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.7.choices.1"
+   ]
+  },
+  "sc610e0b4b2": {
+   "en": "on beat 1",
+   "tr": "1. vuruşta",
+   "where": [
+    "stage-4.json:lessons.rt-s4-11.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.7.choices.2"
+   ]
+  },
+  "s08e492afdc": {
+   "en": "Triplets",
+   "tr": "Üçleme",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.title"
+   ]
+  },
+  "s320ce75416": {
+   "en": "Fit three even notes into one beat.",
+   "tr": "Bir vuruşa üç eşit nota sığdırın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.goal"
+   ]
+  },
+  "sc55cb76231": {
+   "en": "A 3 over a group means three notes in the time of two.",
+   "tr": "Grubun üstündeki 3, iki notalık sürede üç nota demektir.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.text"
+   ]
+  },
+  "s0e4ff89a25": {
+   "en": "How many notes does an eighth triplet put in one beat?",
+   "tr": "Sekizlik üçleme bir vuruşa kaç nota koyar?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.0.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.8.prompt"
+   ]
+  },
+  "s3cc340c862": {
+   "en": "Three eighth-triplet notes last as long as how many plain eighths?",
+   "tr": "Üç üçleme sekizliği kaç düz sekizlik kadar sürer?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.1.prompt"
+   ]
+  },
+  "s7a09c90874": {
+   "en": "How are triplet notes spaced?",
+   "tr": "Üçlemedeki notalar nasıl aralanır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.2.prompt"
+   ]
+  },
+  "se73d027e94": {
+   "en": "evenly",
+   "tr": "eşit",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-12.questions.2.choices.0"
+   ]
+  },
+  "s51ec56ab76": {
+   "en": "short then long",
+   "tr": "kısa-uzun",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.2.choices.1"
+   ]
+  },
+  "sd53a63b0b4": {
+   "en": "long then short",
+   "tr": "uzun-kısa",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.2.choices.2"
+   ]
+  },
+  "s04f798cfa2": {
+   "en": "Which number marks a triplet?",
+   "tr": "Üçlemeyi hangi sayı gösterir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.3.prompt"
+   ]
+  },
+  "s66ad433d19": {
+   "en": "6",
+   "tr": "6",
+   "where": [
+    "stage-4.json:lessons.rt-s4-12.questions.3.choices.1"
+   ]
+  },
+  "s2fe0929ba2": {
+   "en": "Jumps in the form",
+   "tr": "Biçimde atlamalar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.title"
+   ]
+  },
+  "se97a875c01": {
+   "en": "Follow D.C., D.S., Coda and Fine.",
+   "tr": "D.C., D.S., Coda ve Fine işaretlerini izleyin.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.goal"
+   ]
+  },
+  "s4ab7381934": {
+   "en": "D.C. goes to the start, D.S. to the sign. Fine ends; To Coda jumps to the coda.",
+   "tr": "D.C. başa, D.S. işarete döner. Fine bitirir; To Coda, coda bölümüne atlamanızı ister.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.text"
+   ]
+  },
+  "scf5eeb793c": {
+   "en": "What does D.C. mean?",
+   "tr": "D.C. ne demektir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.0.prompt"
+   ]
+  },
+  "secc2c54ba3": {
+   "en": "go back to the beginning",
+   "tr": "başa dön",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-13.questions.0.choices.1"
+   ]
+  },
+  "sa2b8f73467": {
+   "en": "go to the sign",
+   "tr": "işarete dön",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.0.choices.0"
+   ]
+  },
+  "s9512f49247": {
+   "en": "stop",
+   "tr": "dur",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.0.choices.2"
+   ]
+  },
+  "s39d7f8e895": {
+   "en": "What does D.S. mean?",
+   "tr": "D.S. ne demektir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.1.prompt"
+   ]
+  },
+  "s62e21ab5de": {
+   "en": "go back to the sign",
+   "tr": "işarete dön",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-13.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-13.questions.4.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.9.choices.0"
+   ]
+  },
+  "s638ccc8388": {
+   "en": "go to the start",
+   "tr": "başa dön",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.1.choices.1"
+   ]
+  },
+  "s97b95596c7": {
+   "en": "slow down",
+   "tr": "yavaşla",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.1.choices.2"
+   ]
+  },
+  "s74db53b078": {
+   "en": "What does Fine mark?",
+   "tr": "Fine neyi gösterir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.2.prompt"
+   ]
+  },
+  "s75464188fa": {
+   "en": "the end",
+   "tr": "bitişi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-13.questions.2.choices.0"
+   ]
+  },
+  "sac409e4f0b": {
+   "en": "the start",
+   "tr": "başlangıcı",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.2.choices.1"
+   ]
+  },
+  "s7b10a622e4": {
+   "en": "the loudest part",
+   "tr": "en güçlü yeri",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.2.choices.2"
+   ]
+  },
+  "s119ffc87a1": {
+   "en": "What is a coda?",
+   "tr": "Coda nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.3.prompt"
+   ]
+  },
+  "s262b7f1703": {
+   "en": "a closing section",
+   "tr": "bitiş bölümü",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-13.questions.3.choices.1"
+   ]
+  },
+  "s266ba400e8": {
+   "en": "a rest",
+   "tr": "bir sus",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.3.choices.0"
+   ]
+  },
+  "s36ba305f25": {
+   "en": "an opening section",
+   "tr": "giriş bölümü",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.3.choices.2"
+   ]
+  },
+  "sccd6e7e244": {
+   "en": "What does To Coda ask?",
+   "tr": "To Coda ne ister?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.4.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.9.prompt"
+   ]
+  },
+  "sbd3d83ed0c": {
+   "en": "jump to the coda",
+   "tr": "coda bölümüne atla",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.4.answer",
+    "stage-4.json:lessons.rt-s4-13.questions.4.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.9.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.9.choices.1"
+   ]
+  },
+  "s997c0b349a": {
+   "en": "end here",
+   "tr": "burada bitir",
+   "where": [
+    "stage-4.json:lessons.rt-s4-13.questions.4.choices.2",
+    "stage-4.json:lessons.rt-s4-test.questions.9.choices.2"
+   ]
+  },
+  "s14579fe010": {
+   "en": "Song form",
+   "tr": "Şarkı biçimi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.title"
+   ]
+  },
+  "s66032aee98": {
+   "en": "Label the parts of a song.",
+   "tr": "Şarkının bölümlerini harfle adlandırın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.goal"
+   ]
+  },
+  "sda7a64af18": {
+   "en": "Same music gets the same letter. AABA: two A parts, a contrast, then A again.",
+   "tr": "Aynı müzik aynı harfi alır. AABA: iki A, bir karşıt bölüm, sonra yine A.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.text"
+   ]
+  },
+  "sd632f246c0": {
+   "en": "What is the B part in AABA?",
+   "tr": "AABA'da B bölümü nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.0.prompt"
+   ]
+  },
+  "s2bcf45bd99": {
+   "en": "the contrasting part",
+   "tr": "karşıt bölüm",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-14.questions.0.choices.0"
+   ]
+  },
+  "s056ea28d43": {
+   "en": "a repeat of A",
+   "tr": "A'nın tekrarı",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.0.choices.1"
+   ]
+  },
+  "se56530fb0e": {
+   "en": "the ending",
+   "tr": "bitiş",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.0.choices.2"
+   ]
+  },
+  "s054215bf3b": {
+   "en": "Verse, verse, new part, verse: which form?",
+   "tr": "Kıta, kıta, yeni bölüm, kıta: hangi biçim?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.10.prompt"
+   ]
+  },
+  "se0263c3433": {
+   "en": "AABA",
+   "tr": "AABA",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-14.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.10.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.10.choices.0"
+   ]
+  },
+  "s563d7fe360": {
+   "en": "ABC",
+   "tr": "ABC",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.1.choices.1",
+    "stage-4.json:lessons.rt-s4-test.questions.10.choices.2"
+   ]
+  },
+  "sf58f0c8b96": {
+   "en": "ABAB",
+   "tr": "ABAB",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.1.choices.2",
+    "stage-4.json:lessons.rt-s4-14.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-14.questions.2.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.10.choices.1"
+   ]
+  },
+  "sd8a69c4405": {
+   "en": "Two parts that take turns are written?",
+   "tr": "Dönüşümlü iki bölüm nasıl yazılır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.2.prompt"
+   ]
+  },
+  "s84f6799f7e": {
+   "en": "AABB",
+   "tr": "AABB",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.2.choices.1"
+   ]
+  },
+  "s71ff86f6f5": {
+   "en": "AAAA",
+   "tr": "AAAA",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.2.choices.2"
+   ]
+  },
+  "sf7670d21a9": {
+   "en": "What do two parts with the same letter share?",
+   "tr": "Aynı harfli iki bölümün ortak yanı nedir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.3.prompt"
+   ]
+  },
+  "sb5abdee3de": {
+   "en": "the music",
+   "tr": "müziği",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-14.questions.3.choices.2"
+   ]
+  },
+  "s0cb68d519c": {
+   "en": "only the length",
+   "tr": "yalnız uzunluğu",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.3.choices.0"
+   ]
+  },
+  "s210f50096c": {
+   "en": "only the words",
+   "tr": "yalnız sözleri",
+   "where": [
+    "stage-4.json:lessons.rt-s4-14.questions.3.choices.1"
+   ]
+  },
+  "s8d7837dd23": {
+   "en": "Transposing",
+   "tr": "Aktarım",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.title"
+   ]
+  },
+  "s6238da0c26": {
+   "en": "Move a tune to another key.",
+   "tr": "Bir ezgiyi başka tona taşıyın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.goal"
+   ]
+  },
+  "s4be92897ee": {
+   "en": "Move every note by the same interval and use the new key signature. Transposing instruments are not covered.",
+   "tr": "Her notayı aynı aralık kadar taşıyın ve yeni donanımı kullanın. Aktarımlı çalgılar bu kursta anlatılmaz.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.text"
+   ],
+   "founder": true
+  },
+  "sa877e3bcf7": {
+   "en": "C D E moved up a whole step is?",
+   "tr": "Do re mi bir tam ses yukarı taşınınca ne olur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.0.prompt"
+   ]
+  },
+  "s2a082f1c31": {
+   "en": "E F G",
+   "tr": "mi fa sol",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.0.choices.0"
+   ]
+  },
+  "sb39b0fa417": {
+   "en": "D E F",
+   "tr": "re mi fa",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.0.choices.2"
+   ]
+  },
+  "sf5e141c6bf": {
+   "en": "G A B moved down a fifth is?",
+   "tr": "Sol la si beşli aşağı taşınınca ne olur?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.1.prompt"
+   ]
+  },
+  "s4f398ef9cf": {
+   "en": "C D E",
+   "tr": "do re mi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-15.questions.1.choices.0"
+   ]
+  },
+  "sf9bfaf4d47": {
+   "en": "B C D",
+   "tr": "si do re",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.1.choices.2"
+   ]
+  },
+  "sdef82e00b3": {
+   "en": "What stays the same after transposing?",
+   "tr": "Aktarımdan sonra ne aynı kalır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.2.prompt"
+   ]
+  },
+  "sc4d61faaa1": {
+   "en": "the intervals",
+   "tr": "aralıklar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-15.questions.2.choices.0"
+   ]
+  },
+  "s60809b4635": {
+   "en": "the note names",
+   "tr": "nota adları",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.2.choices.1"
+   ]
+  },
+  "se2dab6fe06": {
+   "en": "the key",
+   "tr": "ton",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.2.choices.2"
+   ]
+  },
+  "s6dd003349d": {
+   "en": "From C major up to F major, how far does each note move?",
+   "tr": "Do majörden yukarıdaki fa majöre her nota ne kadar taşınır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.3.prompt"
+   ]
+  },
+  "sb4e2789f38": {
+   "en": "a perfect fourth",
+   "tr": "tam dörtlü",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-15.questions.3.choices.2"
+   ]
+  },
+  "s7c22dcb25b": {
+   "en": "a major third",
+   "tr": "büyük üçlü",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.3.choices.0"
+   ]
+  },
+  "s38a6d7b5d8": {
+   "en": "a perfect fifth",
+   "tr": "tam beşli",
+   "where": [
+    "stage-4.json:lessons.rt-s4-15.questions.3.choices.1"
+   ]
+  },
+  "s683167462d": {
+   "en": "Lead sheets",
+   "tr": "Akorlu ezgi sayfası",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.title"
+   ]
+  },
+  "se475dd6396": {
+   "en": "Read melody and chord symbols together.",
+   "tr": "Ezgiyi ve akor simgelerini birlikte okuyun.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.goal"
+   ]
+  },
+  "s5bc881a5e8": {
+   "en": "A lead sheet shows a melody with chord symbols above. Each symbol holds until the next one.",
+   "tr": "Akorlu ezgi sayfasında ezginin üstünde akor simgeleri bulunur. Her simge sonrakine kadar geçerlidir.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.text"
+   ]
+  },
+  "s43b8035c29": {
+   "en": "Where are the chord symbols written?",
+   "tr": "Akor simgeleri nereye yazılır?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.0.prompt"
+   ]
+  },
+  "s069f15487e": {
+   "en": "above the staff",
+   "tr": "dizeğin üstüne",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-16.questions.0.choices.2"
+   ]
+  },
+  "s4a7f52bad4": {
+   "en": "after the last bar",
+   "tr": "son ölçüden sonraya",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.0.choices.0"
+   ]
+  },
+  "s746a1d9424": {
+   "en": "inside the clef",
+   "tr": "anahtarın içine",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.0.choices.1"
+   ]
+  },
+  "s7c55bbbfa2": {
+   "en": "The melody notes are C E G. Which chord fits best?",
+   "tr": "Ezgide do mi sol var. En uygun akor hangisi?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.1.prompt"
+   ]
+  },
+  "sbc743b4650": {
+   "en": "G7",
+   "tr": "sol yedili",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.1.choices.1"
+   ]
+  },
+  "s565ff4a447": {
+   "en": "Dm",
+   "tr": "re minör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.1.choices.2"
+   ]
+  },
+  "s0973da5885": {
+   "en": "The melody notes are F A C. Which chord fits best?",
+   "tr": "Ezgide fa la do var. En uygun akor hangisi?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.2.prompt"
+   ]
+  },
+  "s21fb737242": {
+   "en": "Em",
+   "tr": "mi minör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.2.choices.2"
+   ]
+  },
+  "s608f3648c3": {
+   "en": "How long does a chord symbol hold?",
+   "tr": "Bir akor simgesi ne zamana kadar geçerlidir?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.3.prompt"
+   ]
+  },
+  "sda8e4d5b3f": {
+   "en": "until the next symbol",
+   "tr": "sonraki simgeye kadar",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-16.questions.3.choices.2"
+   ]
+  },
+  "s1fbded479f": {
+   "en": "for one beat only",
+   "tr": "yalnız bir vuruş",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.3.choices.0"
+   ]
+  },
+  "scfc4e9e682": {
+   "en": "for one note only",
+   "tr": "yalnız bir nota",
+   "where": [
+    "stage-4.json:lessons.rt-s4-16.questions.3.choices.1"
+   ]
+  },
+  "s92f4b11fc3": {
+   "en": "Reading ahead",
+   "tr": "İleriyi okuma",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.title"
+   ]
+  },
+  "s61a2c72e54": {
+   "en": "Look one bar ahead while you play.",
+   "tr": "Çalarken bir ölçü ileriye bakın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.goal"
+   ]
+  },
+  "s0764cfeedd": {
+   "en": "Check key and time first, then keep your eyes a bar ahead. Do not stop for a slip.",
+   "tr": "Önce donanımı ve ölçü sayısını görün, sonra gözünüz bir ölçü ileride olsun. Takılınca durmayın.",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.text"
+   ]
+  },
+  "s3f4faf91be": {
+   "en": "What do you check before starting?",
+   "tr": "Başlamadan önce neye bakarsınız?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.0.prompt"
+   ]
+  },
+  "sc51a82400b": {
+   "en": "key and time signature",
+   "tr": "donanım ve ölçü sayısı",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.0.answer",
+    "stage-4.json:lessons.rt-s4-17.questions.0.choices.0"
+   ]
+  },
+  "sf48766c4b0": {
+   "en": "the page number",
+   "tr": "sayfa numarası",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.0.choices.1"
+   ]
+  },
+  "sb70c4f2df4": {
+   "en": "only the last note",
+   "tr": "yalnız son nota",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.0.choices.2"
+   ]
+  },
+  "sb0cadfea39": {
+   "en": "F sharp and C sharp in the signature: which major key?",
+   "tr": "Donanımda fa ve do diyez: hangi majör ton?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.1.prompt",
+    "stage-4.json:lessons.rt-s4-test.questions.11.prompt"
+   ]
+  },
+  "scc4c727614": {
+   "en": "D major",
+   "tr": "re majör",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.1.answer",
+    "stage-4.json:lessons.rt-s4-17.questions.1.choices.0",
+    "stage-4.json:lessons.rt-s4-test.questions.11.answer",
+    "stage-4.json:lessons.rt-s4-test.questions.11.choices.2"
+   ]
+  },
+  "s026f2133bf": {
+   "en": "You miss a note while reading. What now?",
+   "tr": "Okurken bir notayı kaçırdınız. Ne yaparsınız?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.2.prompt"
+   ]
+  },
+  "s3080b8c470": {
+   "en": "keep the beat and go on",
+   "tr": "vuruşu koruyup sürdürürüm",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.2.answer",
+    "stage-4.json:lessons.rt-s4-17.questions.2.choices.0"
+   ]
+  },
+  "s7212a78272": {
+   "en": "speed up",
+   "tr": "hızlanırım",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.2.choices.1"
+   ]
+  },
+  "sb66514a036": {
+   "en": "start over each time",
+   "tr": "her seferinde baştan başlarım",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.2.choices.2"
+   ]
+  },
+  "s564018356e": {
+   "en": "Where do your eyes belong?",
+   "tr": "Gözünüz nerede olmalı?",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.3.prompt"
+   ]
+  },
+  "s4a540cc24b": {
+   "en": "a little ahead",
+   "tr": "biraz ileride",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.3.answer",
+    "stage-4.json:lessons.rt-s4-17.questions.3.choices.2"
+   ]
+  },
+  "sf66ae17058": {
+   "en": "on the title",
+   "tr": "başlıkta",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.3.choices.0"
+   ]
+  },
+  "se8149bd222": {
+   "en": "on the last bar played",
+   "tr": "çalınan son ölçüde",
+   "where": [
+    "stage-4.json:lessons.rt-s4-17.questions.3.choices.1"
+   ]
+  },
+  "sefcbc1cc79": {
+   "en": "Stage 4 level test",
+   "tr": "4. aşama seviye testi",
+   "where": [
+    "stage-4.json:lessons.rt-s4-test.title"
+   ],
+   "founder": true
+  }
+ }
+}
