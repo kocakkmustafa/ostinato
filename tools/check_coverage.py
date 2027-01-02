@@ -334,7 +334,8 @@ def parse_da(text):
 
 def parse_diff(text):
     """{yol: [(satır_no, içerik)]} — `git diff -U0` çıktısındaki EKLENEN satırlar (silinenler yok)."""
-    out, path, lines, i = {}, None, text.splitlines(), 0
+    # Satır yalnız `\n` ile biter: `splitlines` yalın `\r`'de de böler, `+` imi kalmayan arka parça (kod) düşerdi.
+    out, path, lines, i = {}, None, text.split("\n"), 0
     while i < len(lines):
         ln = lines[i]
         i += 1
@@ -452,10 +453,11 @@ def git_diff(ref, path):
         # core.quotePath) çıktıyı değiştirip dosyaları sessizce atlatamasın (yerelde yeşil sızıntısı).
         r = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "-U0", "--no-color", "--no-ext-diff",
                             "--src-prefix=a/", "--dst-prefix=b/", f"{ref}...HEAD", "--", path],
-                           capture_output=True, text=True, check=False)
+                           capture_output=True, check=False)
     except OSError:
         return None
-    return r.stdout if r.returncode == 0 else None
+    # Bayt olarak okunup çözülür: metin kipi yalın `\r`'yi `\n` yapar ve satırın arka parçası kapıdan kaçardı.
+    return r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
 
 
 def load_targets(path=None):

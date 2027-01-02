@@ -384,6 +384,31 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertIn("0/1", msg)
         self.assertIn(": 2 satır kod sayılmadı", msg)
 
+    def test_switch_line_followed_by_code_after_a_bare_carriage_return_still_counts(self):
+        # Gerçek git + gerçek kapı yolu: yalın `\r`'den sonraki kod satırla birlikte sayılır.
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a):
+                subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                "-c", "core.autocrlf=false", *a], check=True, capture_output=True)
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "-m", "base")
+            git("branch", "base")
+            target = Path(d) / self.SWITCH_PATH
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"const bool aOpen = true;\rvoid f() {}\n")
+            git("add", "-A")
+            git("commit", "-q", "-m", "switch")
+            cwd = os.getcwd()
+            os.chdir(d)
+            try:
+                diff = cc.git_diff("base", "lib")
+            finally:
+                os.chdir(cwd)
+        code, msg = cc.diff_coverage(self.OTHER_LCOV, diff, "lib/", ".", 80.0)
+        self.assertEqual(code, 1, msg)
+        self.assertIn("0/1", msg)
+        self.assertNotIn("sabit aç/kapa satırı", msg)
+
     def test_msgid_map_entry_pattern_is_narrow(self):
         lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
         for body in ('  ("Ready", "Hazır"): foo(),', '  "xyz": {"v0": 1},', '  "00077e394f74e8ae": run(),',
@@ -871,7 +896,7 @@ class CheckCoverageTest(unittest.TestCase):
     def test_git_diff_pins_prefixes_and_quoting_against_user_git_config(self):
         import unittest.mock as mock
         with mock.patch.object(cc.subprocess, "run") as run:
-            run.return_value = mock.Mock(returncode=0, stdout="x")
+            run.return_value = mock.Mock(returncode=0, stdout=b"x")
             self.assertEqual(cc.git_diff("origin/main", "."), "x")
         cmd = run.call_args[0][0]
         self.assertIn("--src-prefix=a/", cmd)
