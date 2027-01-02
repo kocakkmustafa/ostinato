@@ -25,18 +25,6 @@ on:
       - "tool/ci_start_device.sh"
   pull_request:
     branches: ["main"]
-    paths:
-      - "lib/app/practice/**"
-      - "lib/app/audio/**"
-      - "lib/src/rust/**"
-      - "packages/ostinato_audio/**"
-      - "rust/**"
-      - "hook/**"
-      - "tool/judge_compare/**"
-      - "pubspec.yaml"
-      - "pubspec.lock"
-      - ".github/workflows/judge-compare.yml"
-      - "tool/ci_start_device.sh"
 
 permissions:
   contents: read
@@ -46,8 +34,38 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A required check has to report on every pull request, so a `paths:` filter cannot decide: this job
+  # does, and the judge jobs are skipped (which a required check counts as passed) when nothing they cover
+  # changed. The runner's checkout is a merge commit, its first parent is the base.
+  judge-scope:
+    name: judge-scope
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.paths.outputs.run }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+
+      - name: Does this pull request change what the jobs cover
+        id: paths
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          if grep -qE '^(lib/app/practice|lib/app/audio|lib/src/rust|packages/ostinato_audio|rust|hook|tool/judge_compare)/|^(pubspec\.(yaml|lock)|\.github/workflows/judge-compare\.yml|tool/ci_start_device\.sh)$' <<< "$changed"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   judge-compare-android:
     name: judge-compare-android
+    needs: [judge-scope]
+    # An unanswered scope (failed job, empty output) runs the job instead of skipping it.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.judge-scope.outputs.run != 'false') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -117,7 +135,11 @@ jobs:
 
   judge-compare-ios:
     name: judge-compare-ios
-    runs-on: macos-26
+    needs: [judge-scope]
+    # An unanswered scope (failed job, empty output) runs the job instead of skipping it.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.judge-scope.outputs.run != 'false') }}
+    # Xcode 27 (iOS 27 SDK), which App Store uploads will need; `checks` still builds on Xcode 26.
+    runs-on: xcode-27
     timeout-minutes: 40
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)

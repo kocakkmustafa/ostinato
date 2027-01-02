@@ -33,25 +33,6 @@ on:
       - "tool/ci_watch_drive.sh"
   pull_request:
     branches: ["main"]
-    paths:
-      - "lib/**"
-      - "packages/**"
-      - "rust/**"
-      - "hook/**"
-      - "assets/**"
-      - "content/**"
-      - "android/**"
-      - "ios/**"
-      - "integration_test/**"
-      - "test_driver/**"
-      - "test/support/**"
-      - "pubspec.yaml"
-      - "pubspec.lock"
-      - ".github/workflows/screen-tests.yml"
-      - "tool/ci_start_device.sh"
-      - "tool/ci_android_evidence.sh"
-      - "tool/ci_crash_summary.py"
-      - "tool/ci_watch_drive.sh"
 
 permissions:
   contents: read
@@ -61,8 +42,38 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A required check has to report on every pull request, so a `paths:` filter cannot decide: this job
+  # does, and the screen jobs are skipped (which a required check counts as passed) when nothing they cover
+  # changed. The runner's checkout is a merge commit, its first parent is the base.
+  screen-scope:
+    name: screen-scope
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.paths.outputs.run }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+
+      - name: Does this pull request change what the jobs cover
+        id: paths
+        run: |
+          set -euo pipefail
+          changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          if grep -qE '^(lib|packages|rust|hook|assets|content|android|ios|integration_test|test_driver|test/support)/|^(pubspec\.(yaml|lock)|\.github/workflows/screen-tests\.yml|tool/(ci_start_device\.sh|ci_android_evidence\.sh|ci_crash_summary\.py|ci_watch_drive\.sh))$' <<< "$changed"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   screen-tests-android:
     name: screen-tests-android
+    needs: [screen-scope]
+    # An unanswered scope (failed job, empty output) runs the job instead of skipping it.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.screen-scope.outputs.run != 'false') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -161,8 +172,12 @@ jobs:
 
   screen-tests-ios:
     name: screen-tests-ios
-    runs-on: macos-26
-    timeout-minutes: 40
+    needs: [screen-scope]
+    # An unanswered scope (failed job, empty output) runs the job instead of skipping it.
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.screen-scope.outputs.run != 'false') }}
+    # Xcode 27 (iOS 27 SDK), which App Store uploads will need; `checks` still builds on Xcode 26.
+    runs-on: xcode-27
+    timeout-minutes: 55
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -204,6 +219,14 @@ jobs:
             --driver=test_driver/screen_journeys_driver.dart \
             --target=integration_test/screen_journeys.dart \
             --dart-define=OSTINATO_FAKE_MIC=clean
+
+      # The release build for a real device with the iOS 27 SDK; `checks` builds it on Xcode 26.
+      - name: Release build with the iOS 27 SDK (unsigned)
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          flutter build ios --release --no-codesign --no-pub
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
