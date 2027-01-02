@@ -21,5 +21,6 @@ title. These 12 titles were added after the per-language reading.
 
 2027-01-02: one fresh reader per language who had not written it read all 326 stage-file sentences against English
 and Turkish for sense, promises and language, and the corrections are in the files. No native speaker,
-musician or teacher read them. Open for a later look: Korean writes time signatures in words while its
-note values use digits (Japanese writes both in kanji, as the app does); the counting word "and" stays "and" in Chinese.
+musician or teacher read them. Open for a later look: the Japanese and Korean drafts write time signatures in words (四分の三拍子,
+사분의 삼박자), while the app mostly writes them with digits (3/4拍子 or 4分の3拍子, 3/4박자); note names
+follow the app in both (kanji in Japanese, digits in Korean); the counting word "and" stays "and" in Chinese.
