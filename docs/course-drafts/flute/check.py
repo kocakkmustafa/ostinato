@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the flute and recorder lesson drafts. Standard library only.
 
-    python3 check.py            check the drafts and that sentences.md is current
-    python3 check.py --write    rewrite sentences.md, then check
+    python3 check.py            check the drafts and that FOUNDER-LIST.md is current
+    python3 check.py --write    rewrite FOUNDER-LIST.md, then check
 """
 import json
 import re
@@ -167,30 +167,32 @@ def check(course, stages):
     return problems
 
 
-def sentences(course, stages):
-    out = ["# Flute and recorder course: every sentence a person would read", "",
-           "**NOT APPROVED.** Drafts only. Written by `check.py --write`; do not edit by hand.", "",
-           "## Shared sentences", ""]
+def founder_list(course, stages):
+    """The short list of important sentences: what the app hears or promises, and safety."""
+    lessons = {item["id"]: item for stage in stages for item in stage["lessons"]}
+    out = ["# Flute and recorder course: important sentences", "",
+           "**NOT APPROVED.** Written by `check.py --write`; do not edit by hand.",
+           "The course adds no screen or store text of its own. The other lesson texts are",
+           "covered by the full reading in `READING.md`.", "",
+           "## What the app hears, measures and promises (shown on every lesson)", ""]
     for key, text in course["passText"].items():
-        out += [f"- pass.{key}: {text['tr']} / {text['en']}"]
-    for number, stage in enumerate(stages):
-        out += ["", f"## Stage {number}"]
-        for item in stage["lessons"]:
-            out += ["", f"### {item['id']}"]
-            for field in ("title", "goal", "text", "check"):
-                if field in item["tr"]:
-                    out.append(f"- {field}: {item['tr'][field]} / {item['en'][field]}")
+        out += [f"- `pass.{key}`", f"  - TR: {text['tr']}", f"  - EN: {text['en']}"]
+    out += ["", "## Safety and instrument statements", ""]
+    for lesson, field, why in course["founderList"]:
+        item = lessons[lesson]
+        out += [f"- `{lesson}` {field} ({why})",
+                f"  - TR: {item['tr'][field]}", f"  - EN: {item['en'][field]}"]
     return "\n".join(out) + "\n"
 
 
 def main():
     course, stages = load()
-    target = HERE / "sentences.md"
+    target = HERE / "FOUNDER-LIST.md"
     problems = check(course, stages)
     if "--write" in sys.argv:
-        target.write_text(sentences(course, stages), encoding="utf-8")
-    elif not target.exists() or target.read_text(encoding="utf-8") != sentences(course, stages):
-        problems.append("sentences.md is not current: run check.py --write")
+        target.write_text(founder_list(course, stages), encoding="utf-8")
+    elif not target.exists() or target.read_text(encoding="utf-8") != founder_list(course, stages):
+        problems.append("FOUNDER-LIST.md is not current: run check.py --write")
     for problem in problems:
         print(problem)
     total = sum(len(s["lessons"]) for s in stages)
