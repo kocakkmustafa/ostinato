@@ -20,7 +20,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// are edited on purpose in review. Numbers only go DOWN: when a cell gets
 /// translated its row entry goes away and the pinned number is lowered.
 const Map<String, int> pinnedCellCounts = {
-  'ad': 151,
+  'ad': 149,
   'ortak': 107,
   'vocal': 44,
   'unrun': 0,

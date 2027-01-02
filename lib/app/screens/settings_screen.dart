@@ -212,7 +212,11 @@ class SettingsScreen extends StatelessWidget {
                 body: joinSentences(
                   context,
                   uiText(context, OpeningCopy.settingsMicrophone()),
-                  uiText(context, DeviceAccuracyCopy.note),
+                  joinSentences(
+                    context,
+                    uiText(context, DeviceAccuracyCopy.note),
+                    uiText(context, DeviceAccuracyCopy.strumLimit),
+                  ),
                 ),
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),

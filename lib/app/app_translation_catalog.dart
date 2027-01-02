@@ -295,7 +295,7 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   /// Written by hand: the DSP layer reaches this file, so it must not read the
   /// release policy. `openings_test` is red while an opened course is missing.
-  static const shippedCourseCatalogs = {'gtr', 'ear', 'voc'};
+  static const shippedCourseCatalogs = {'gtr', 'ear', 'voc', 'pno'};
 
   /// More courses with words in the package. Only the entry file of the desk's
   /// trial build hands them in, before the app starts; no build flag is read
@@ -309,7 +309,7 @@ final class AppTranslationsDelegate
   /// (and for any loaded later). A missing or damaged file never throws: the
   /// course text falls back to the source language like a missing id.
   static Future<void> ensureCourse(String course, {AssetBundle? bundle}) {
-    // The files of a closed course (pno) are not packaged and not requested.
+    // The files of a closed course are not packaged and not requested.
     if (!shippedCourseCatalogs.contains(course)) return Future.value();
     final assets = bundle ?? rootBundle;
     final state = _stateOf(assets);

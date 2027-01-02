@@ -75,11 +75,12 @@ SetupProfileStore _visitedSetup() {
 }
 
 void main() {
-  test('free scope is one constant: S1 of guitar, ear and voice', () {
+  test('free scope is one constant: S1 of guitar, ear, voice and piano', () {
     expect(ostinatoV1FreeStages, {
       'gtr': {'s1'},
       'ear': {'s1'},
       'voc': {'s1'},
+      'pno': {'s1'},
     });
   });
 
@@ -96,7 +97,11 @@ void main() {
     expect(isFreeV1Lesson('voc-s1-test'), isTrue);
     expect(isFreeV1Lesson('voc-s2-m05-01'), isFalse);
     expect(isFreeV1Lesson('voc-s4-test'), isFalse);
-    expect(isFreeV1Lesson('pno-s1-m01-01'), isFalse, reason: 'not listed');
+    expect(isFreeV1Lesson('pno-s1-m01-01'), isTrue);
+    expect(isFreeV1Lesson('pno-s1-test'), isTrue);
+    expect(isFreeV1Lesson('pno-s2-m05-01'), isFalse);
+    expect(isFreeV1Lesson('pno-s3-test'), isFalse);
+    expect(isFreeV1Lesson('uku-s1-m01-01'), isFalse, reason: 'not listed');
     expect(isFreeV1Lesson('guitar.lesson.1'), isFalse, reason: 'not v1');
   });
 

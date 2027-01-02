@@ -318,7 +318,7 @@ void main() {
         // A drill-only lesson whose drill this build cannot run (drillSoon,
         // not drillReady) has no measurement: as a gate its own self-report
         // would open the next unit. Every course, every unit.
-        for (final c in ['gtr', 'ear', 'voc']) {
+        for (final c in ['gtr', 'ear', 'voc', 'pno']) {
           final cat = c == 'gtr'
               ? catalog
               : V1CourseCatalog([

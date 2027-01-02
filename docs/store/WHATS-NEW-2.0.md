@@ -174,7 +174,7 @@ Ostinato 2.0 增加了更多可练习的内容。
 
 ## The three release fields of 2.0 (O2-115, 2026-12-24)
 
-Read at `1b973163`, and again on 2026-12-25 at `f42d1dae` (no text changed), with every switch of `lib/app/ostinato_release_policy.dart` as it stood then (voice, piano, sync and the music keyboard closed). The singing course is open since 2026-12-31; the texts do not name it. Since O2-078 (2026-12-24) the camera has no switch: the optional camera part of seven guitar lessons is in every build. The texts were not changed for it and do not name it.
+Read at `1b973163`, and again on 2026-12-25 at `f42d1dae` (no text changed), with every switch of `lib/app/ostinato_release_policy.dart` as it stood then (voice, piano, sync and the music keyboard closed). The singing course, the piano course and the music keyboard are open since 2026-12-31; the texts do not name them. Since O2-078 (2026-12-24) the camera has no switch: the optional camera part of seven guitar lessons is in every build. The texts were not changed for it and do not name it.
 
 - **App Store "What's New"** and **Google Play "What's new"**: the text of each language above, the same in both stores, without the heading. It stays within the smaller limit, 500 characters of Google Play (App Store: 4,000).
 - **Google Play title**: the App Store name of the listing file, letter for letter (`tools/store_field_limits.v1.md`: no title of its own means `appStore/name`). The listing files therefore hold no `title`; the table shows what to enter. Limit 30.
@@ -227,7 +227,7 @@ Read again 2026-12-25 at `f42d1dae` (O2-115), after the purchase packages (#583)
 - The optional camera part of seven guitar lessons (O2-078): open, not named here. Whether it gets a line of its own, in 14 languages, is not decided.
 - One bar of the last practice on a later day, without the notes (O2-079): open, not named here. Looked at on the Android emulator only (2026-12-25), and it appears only from the second day on.
 - The singing course (O2-158): open since 2026-12-31, not named here. Whether it gets a line of its own, in 14 languages, is not decided.
-- Everything closed by a flag (listen-try-fix-repeat, piano, music keyboard, sync, crash reporting, parental consent). No "coming soon".
+- Everything closed by a flag (listen-try-fix-repeat, sync, crash reporting, parental consent). No "coming soon".
 
 ## Claims in the two descriptions: evidence on main
 
