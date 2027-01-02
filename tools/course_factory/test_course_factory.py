@@ -8,6 +8,7 @@ import contextlib
 import copy
 import io
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -33,22 +34,23 @@ def ukulele(stage, test):
 
 
 def bass(stage, test):
+    name = f'bass-stage-{stage}'
     if test:
         return {'id': f'bass-s{stage}-test', 'title': text('t'), 'goal': text('g'),
-                'pass': text('p'), 'programme': {'name': 'n', 'day': 31},
+                'pass': text('p'), 'programme': {'name': name, 'day': 31},
                 'parts': [{'title': text('a'), 'play': {'bars': []},
                            'tempo': {'start': 70, 'target': 70},
                            'pass': {'by': 'sound', 'text': text('p')}}]}
     return {'id': f'bass-s{stage}-m01-01', 'module': text('m'), 'title': text('t'),
             'goal': text('g'), 'how': text('h'), 'play': {'bars': [['E0w']]},
             'tempo': {'start': 60, 'target': 80}, 'pass': {'by': 'sound', 'text': text('p')},
-            'programme': {'name': 'n', 'day': 1}}
+            'programme': {'name': name, 'day': 1}}
 
 
 def violin(stage, test):
     return {'id': f'vln-s{stage}-test' if test else f'vln-s{stage}-01',
             'kind': 'test' if test else 'lesson', 'stage': stage, 'order': 2 if test else 1,
-            'skill': 's', 'programme': {'week': 1, 'session': 1, 'block': 'b'},
+            'skill': 's', 'programme': {'week': 1, 'session': 1, 'block': 'piece'},
             'title': text('t'), 'goal': text('g'), 'tip': text('x'), 'play': 'D4:w',
             'meter': '4/4', 'bpm': 60, 'beat': 'q', 'position': 1, 'stroke': 'bow',
             'pass': {'by': 'self', 'text': text('p')}, 'status': NA}
@@ -97,12 +99,20 @@ def write_drafts(root: Path, change=None) -> None:
                     'course': course, 'approval': NA,
                     'stage': {'number': stage, 'title': text('s')},
                     'lessons': pair[:1], 'test': pair[1]}
+            elif course == 'violin':
+                files[f'{course}/stage-{stage}.json'] = {
+                    'course': course, 'stage': stage, 'title': text('s'), 'status': NA,
+                    'programme': {'sessionsPerWeek': 4, 'minutesPerSession': '10-20'},
+                    'lessons': pair}
+            elif course == 'flute':
+                files[f'{course}/stage{stage}.json'] = {'stage': stage, 'lessons': pair}
+            elif course == 'rhythm':
+                files[f'{course}/stage-{stage}.json'] = {
+                    'format': 'rhythm-draft-1', 'stage': stage, 'approval': NA,
+                    'name': text('s'), 'sessionsPerWeek': 4, 'lessons': pair}
             else:
-                name = f'stage{stage}' if course == 'flute' else f'stage-{stage}'
-                files[f'{course}/{name}.json'] = {
-                    'stage': stage, 'lessons': pair, 'status': NA, 'approval': NA,
-                    'format': 'rhythm-draft-1', 'sessionsPerWeek': 4, 'title': text('s'),
-                    'programme': {'sessionsPerWeek': 4, 'minutesPerSession': '10-20'}}
+                files[f'{course}/stage-{stage}.json'] = {
+                    'stage': stage, 'title': text('s'), 'lessons': pair}
     sentence = {str(s): text('pass') for s in shape.STAGES}
     files['flute/course.json'] = {
         'approval': NA, 'programme': {'sessionsPerWeek': 4, 'minutes': [10, 20]},
@@ -128,6 +138,7 @@ class Factory(unittest.TestCase):
         self.out = self.root / 'out'
 
     def run_tool(self, change=None) -> tuple[int, str]:
+        shutil.rmtree(self.drafts, ignore_errors=True)
         write_drafts(self.drafts, change)
         with contextlib.redirect_stdout(io.StringIO()) as said:
             code = convert.main(['--drafts', str(self.drafts), '--out', str(self.out)])
@@ -176,6 +187,59 @@ class Factory(unittest.TestCase):
         self.assertIn('uke-s2-01: draft has unknown keys: surprise', said)
         self.assertIn('vln-s3-01: draft lacks tip', said)
         self.assertIn('flt-s1-01: unexpected shape (IndexError', said)
+
+    def test_the_practice_block_is_carried(self):
+        self.run_tool()
+        self.assertEqual(self.lesson('violin', 'vln-s1-01')['programme']['block'], 'piece')
+        self.assertIsNone(self.lesson('flute', 'flt-s1-01')['programme']['block'])
+
+    def test_an_unknown_field_inside_an_entry_is_named(self):
+        places = {
+            'ukulele/stage-1.json': [('programme',), ('tempo',), ('pass',)],
+            'bass/stage-1.json': [('lessons', 0, 'programme'), ('lessons', 0, 'tempo'),
+                                  ('lessons', 0, 'pass'), ('test', 'parts', 0),
+                                  ('test', 'parts', 0, 'tempo'), ('test', 'parts', 0, 'pass')],
+            'violin/stage-1.json': [('lessons', 0, 'programme'), ('lessons', 0, 'pass')],
+            'flute/stage1.json': [('lessons', 0, 'day'), ('lessons', 0, 'en')],
+            'rhythm/stage-1.json': [('lessons', 0, 'programme'), ('lessons', 0, 'tempo'),
+                                    ('lessons', 0, 'pass')],
+            'reading-theory/stage-1.json': [('lessons', 0, 'programme'), ('lessons', 0, 'pass')],
+        }
+        for name, paths in places.items():
+            for path in paths:
+                if name.startswith('ukulele'):
+                    path = (0,) + path
+
+                def change(files, name=name, path=path):
+                    node = files[name]
+                    for step in path:
+                        node = node[step]
+                    node['surprise'] = 1
+
+                with self.subTest(file=name, path=path):
+                    code, said = self.run_tool(change)
+                    self.assertEqual(code, 1)
+                    self.assertIn('surprise', said)
+
+    def test_an_unknown_field_of_a_draft_file_stops_the_course(self):
+        for name in ('bass/stage-1.json', 'violin/stage-1.json', 'flute/stage1.json',
+                     'flute/course.json', 'rhythm/stage-1.json',
+                     'reading-theory/stage-1.json', 'reading-theory/course.json'):
+            def change(files, name=name):
+                files[name]['surprise'] = 1
+
+            with self.subTest(file=name):
+                code, said = self.run_tool(change)
+                self.assertEqual(code, 1)
+                self.assertIn('surprise', said)
+
+    def test_a_draft_file_that_is_not_read_is_named(self):
+        def change(files):
+            files['ukulele/stage-5.json'] = []
+
+        code, said = self.run_tool(change)
+        self.assertEqual(code, 1)
+        self.assertIn('ukulele: stage-5.json is not read', said)
 
     def test_a_missing_stage_file_is_named(self):
         def change(files):

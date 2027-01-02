@@ -32,11 +32,17 @@ def _need(entry: dict, *keys: str) -> None:
         raise DraftError(f'draft lacks {", ".join(missing)}')
 
 
-def _only(entry: dict, allowed: set[str]) -> None:
-    """A key the reader does not know would be lost without a word."""
+def _only(entry: dict, allowed: set[str], where: str = '') -> None:
+    """A field the reader does not know would be lost without a word."""
     unknown = sorted(set(entry) - allowed)
     if unknown:
-        raise DraftError(f'draft has unknown keys: {", ".join(unknown)}')
+        place = f' in {where}' if where else ''
+        raise DraftError(f'draft has unknown keys{place}: {", ".join(unknown)}')
+
+
+def _tempo(tempo: dict, low: str, where: str = 'tempo') -> dict:
+    _only(tempo, {low, 'target'}, where)
+    return {'open': tempo[low], 'target': tempo['target']}
 
 
 def _approval(value) -> str:
@@ -90,6 +96,8 @@ def convert_ukulele(entry, stage, order, _context, source):
     kinds = {'notes': ('app', 'mic'), 'rhythm': ('app', 'mic'), 'tuner': ('app', 'mic'),
              'chord': ('self', 'self'), 'self': ('self', 'self'), 'test': ('parts', 'parts')}
     rule = entry['pass']['type']
+    _only(entry['pass'], {'type', 'text'}, 'pass')
+    _only(entry['programme'], {'week', 'day', 'sessionsPerWeek'}, 'programme')
     if rule not in kinds:
         raise DraftError(f'unknown pass type {rule!r}')
     judge, given = kinds[rule]
@@ -100,7 +108,7 @@ def convert_ukulele(entry, stage, order, _context, source):
         title=entry['title'], goal=entry['goal'], explanation=[entry['text']],
         practice={
             'input': given,
-            'tempo': None if tempo is None else {'open': tempo['start'], 'target': tempo['target']},
+            'tempo': None if tempo is None else _tempo(tempo, 'start'),
             'pass': {'by': judge, 'text': entry['pass']['text'], 'rule': {'type': rule}},
             'notation': 'ukulele-blocks', 'play': entry['play'],
         },
@@ -111,18 +119,16 @@ def convert_ukulele(entry, stage, order, _context, source):
 
 def read_bass(folder: Path):
     for name, stage, body, entries in _entries(folder, 'stage-{}.json', 'lessons'):
+        _only(body, {'course', 'approval', 'stage', 'lessons', 'test'}, name)
+        _only(body.get('stage', {}), {'number', 'title'}, f'{name} stage')
         _approval(body.get('approval'))
-        if body.get('stage', {}).get('number') != stage:
+        if body.get('course') != 'bass' or body.get('stage', {}).get('number') != stage:
             raise DraftError(f'{name}: stage differs from the file')
         for order, entry in enumerate(entries, 1):
             yield name, stage, order, entry, 'lesson'
         if 'test' not in body:
             raise DraftError(f'{name}: no level test')
         yield name, stage, len(entries) + 1, body['test'], 'test'
-
-
-def _start_target(tempo) -> dict:
-    return {'open': tempo['start'], 'target': tempo['target']}
 
 
 def convert_bass(entry, stage, order, kind, source):
@@ -134,25 +140,32 @@ def convert_bass(entry, stage, order, kind, source):
     _only(entry, keys)
     _need(entry, *sorted(keys))
     programme = entry['programme']
-    _only(programme, {'name', 'day'})
+    _only(programme, {'name', 'day'}, 'programme')
+    # The name only repeats course and stage, which the lesson already holds.
+    if programme.get('name') != f'bass-stage-{stage}':
+        raise DraftError(f'programme.name is {programme.get("name")!r}')
     if kind == 'lesson':
+        _only(entry['pass'], {'by', 'text'}, 'pass')
         judge = {'sound': 'app', 'self': 'self'}.get(entry['pass']['by'])
         if judge is None:
             raise DraftError(f'unknown pass.by {entry["pass"]["by"]!r}')
         practice = {
             'input': 'mic' if judge == 'app' else 'self',
-            'tempo': _start_target(entry['tempo']),
+            'tempo': _tempo(entry['tempo'], 'start'),
             'pass': {'by': judge, 'text': entry['pass']['text'], 'rule': {}},
             'notation': 'bass-bars', 'play': entry['play'], 'module': entry['module'],
         }
         explanation = [entry['how']]
     else:
+        for part in entry['parts']:
+            _only(part, {'title', 'play', 'tempo', 'pass'}, 'parts')
+            _only(part['pass'], {'by', 'text'}, 'parts.pass')
         practice = {
             'input': 'parts', 'tempo': None,
             'pass': {'by': 'parts', 'text': entry['pass'], 'rule': {}},
             'notation': 'bass-bars',
             'parts': [{'title': p['title'], 'play': p['play'],
-                       'tempo': _start_target(p['tempo']), 'pass': p['pass']}
+                       'tempo': _tempo(p['tempo'], 'start', 'parts.tempo'), 'pass': p['pass']}
                       for p in entry['parts']],
         }
         explanation = []
@@ -167,7 +180,12 @@ def convert_bass(entry, stage, order, kind, source):
 
 def read_violin(folder: Path):
     for name, stage, body, entries in _entries(folder, 'stage-{}.json', 'lessons'):
+        _only(body, {'course', 'stage', 'title', 'status', 'programme', 'lessons'}, name)
+        _only(body.get('programme', {}), {'sessionsPerWeek', 'minutesPerSession'},
+              f'{name} programme')
         _approval(body.get('status'))
+        if body.get('course') != 'violin' or body.get('stage') != stage:
+            raise DraftError(f'{name}: course or stage differs from the file')
         for order, entry in enumerate(entries, 1):
             yield name, stage, order, entry, body['programme']
 
@@ -182,13 +200,15 @@ def convert_violin(entry, stage, order, programme, source):
         raise DraftError('stage or order differs from the file')
     low, high = str(programme['minutesPerSession']).split('-')
     judged = entry['pass']
+    _only(judged, {'by', 'text', 'tempo', 'share', 'heard', 'centsProposal'}, 'pass')
+    _only(entry['programme'], {'week', 'session', 'block'}, 'programme')
     judge = {'notes': 'app', 'test': 'app', 'self': 'self'}.get(judged['by'])
     if judge is None:
         raise DraftError(f'unknown pass.by {judged["by"]!r}')
     tempo = judged.get('tempo', {'open': None, 'target': entry['bpm']})
     practice = {
         'input': 'mic' if judge == 'app' else 'self',
-        'tempo': {'open': tempo['open'], 'target': tempo['target']},
+        'tempo': _tempo(tempo, 'open'),
         'pass': {'by': judge, 'text': judged['text'],
                  'rule': {k: v for k, v in judged.items() if k not in ('by', 'text', 'tempo')}},
         'notation': 'violin-line', 'play': entry['play'],
@@ -201,6 +221,7 @@ def convert_violin(entry, stage, order, programme, source):
     return _lesson(
         'violin', stage, order, entry['id'], entry['kind'],
         programme=_programme(week=block['week'], session=block['session'],
+                             block=block['block'],
                              sessionsPerWeek=programme['sessionsPerWeek'],
                              sessionMinutes=[int(low), int(high)]),
         minutes=None, title=entry['title'], goal=entry['goal'],
@@ -212,8 +233,17 @@ def convert_violin(entry, stage, order, programme, source):
 
 def read_flute(folder: Path):
     course = _load(folder / 'course.json')
+    _only(course, {'schema', 'course', 'approval', 'instruments', 'avoidedNotes',
+                   'lessonsPerStage', 'programme', 'passRule', 'passText',
+                   'founderList'}, 'course.json')
+    _only(course['programme'], {'sessionsPerWeek', 'lessonsPerSession', 'minutes'},
+          'course.json programme')
+    _only(course['passRule'], {'minHeard', 'minCorrect', 'tempo', 'source'},
+          'course.json passRule')
+    _only(course['passText'], {'app', 'test', 'self'}, 'course.json passText')
     _approval(course.get('approval'))
     for name, stage, body, entries in _entries(folder, 'stage{}.json', 'lessons'):
+        _only(body, {'stage', 'lessons'}, name)
         if body.get('stage') != stage:
             raise DraftError(f'{name}: stage differs from the file')
         for order, entry in enumerate(entries, 1):
@@ -232,6 +262,9 @@ def convert_flute(entry, stage, order, course, source):
     def both(key):
         return {lang: entry[lang][key] for lang in ('en', 'tr')}
 
+    _only(entry['day'], {'week', 'session'}, 'day')
+    if len(entry['tempo']) > 2:
+        raise DraftError('tempo has more than a start and a target')
     judge = entry['by']
     if judge not in ('app', 'self'):
         raise DraftError(f'unknown by {judge!r}')
@@ -272,6 +305,8 @@ def convert_flute(entry, stage, order, course, source):
 
 def read_rhythm(folder: Path):
     for name, stage, body, entries in _entries(folder, 'stage-{}.json', 'lessons'):
+        _only(body, {'format', 'stage', 'free', 'approval', 'name', 'sessionsPerWeek',
+                     'dailyRoutine', 'lessons'}, name)
         _approval(body.get('approval'))
         if body.get('stage') != stage or body.get('format') != 'rhythm-draft-1':
             raise DraftError(f'{name}: stage or format differs')
@@ -291,9 +326,12 @@ def convert_rhythm(entry, stage, order, sessions, source):
     if given is None or judge is None:
         raise DraftError(f'unknown input or pass mode {entry["input"]!r}')
     tempo = entry.get('tempo')
+    _only(entry['pass'], {'mode', 'text', 'level', 'windowMs', 'onTimePercent',
+                          'heardPercent'}, 'pass')
+    _only(entry['programme'], {'week', 'session'}, 'programme')
     practice = {
         'input': given,
-        'tempo': None if tempo is None else {'open': tempo['open'], 'target': tempo['target']},
+        'tempo': None if tempo is None else _tempo(tempo, 'open'),
         'pass': {'by': judge, 'text': entry['pass']['text'],
                  'rule': {k: v for k, v in entry['pass'].items() if k not in ('mode', 'text')}},
         'notation': 'rhythm-line', 'play': entry['play'],
@@ -310,8 +348,12 @@ def convert_rhythm(entry, stage, order, sessions, source):
 
 def read_reading(folder: Path):
     course = _load(folder / 'course.json')
+    _only(course, {'course', 'status', 'programme', 'range', 'pitchSpelling', 'labels',
+                   'noteNamesTr', 'stages'}, 'course.json')
+    _only(course['programme'], {'sessionsPerWeek', 'minutes'}, 'course.json programme')
     _approval(course.get('status'))
     for name, stage, body, entries in _entries(folder, 'stage-{}.json', 'lessons'):
+        _only(body, {'stage', 'title', 'lessons'}, name)
         if body.get('stage') != stage:
             raise DraftError(f'{name}: stage differs from the file')
         for order, entry in enumerate(entries, 1):
@@ -327,8 +369,9 @@ def convert_reading(entry, stage, order, programme, source):
     if entry['stage'] != stage:
         raise DraftError('stage differs from the file')
     block = entry['programme']
-    _only(block, {'week', 'session', 'minutes'})
+    _only(block, {'week', 'session', 'minutes'}, 'programme')
     judged = entry['pass']
+    _only(judged, {'correct', 'of', 'rule'}, 'pass')
     return _lesson(
         'reading-theory', stage, order, entry['id'], entry['kind'],
         programme=_programme(week=block['week'], session=block['session'],
@@ -359,15 +402,24 @@ COURSES = {
 
 
 def course_extras(course: str, folder: Path) -> dict:
-    """Course-wide material the lessons point at (labels, instruments, names)."""
+    """Course-wide material, carried whole: everything outside the lessons."""
     if course in ('flute', 'reading-theory'):
         body = _load(folder / 'course.json')
-        keep = ('instruments', 'avoidedNotes', 'labels', 'noteNamesTr', 'stages')
-        return {k: body[k] for k in keep if k in body}
+        return {k: v for k, v in body.items() if k not in ('schema', 'course', 'approval', 'status')}
     if course in ('violin', 'rhythm', 'bass'):
-        keep = {'violin': ('title',), 'bass': ('stage',),
-                'rhythm': ('name', 'dailyRoutine', 'free')}[course]
-        return {'stages': [
-            {'stage': s, **{k: v for k, v in _load(folder / f'stage-{s}.json').items() if k in keep}}
-            for s in STAGES]}
+        skip = ('lessons', 'test', 'course', 'approval', 'status')
+        stages = []
+        for stage in STAGES:
+            body = _load(folder / f'stage-{stage}.json')
+            stages.append({k: v for k, v in body.items() if k not in skip})
+        return {'stages': stages}
     return {}
+
+
+def unread_files(course: str, folder: Path) -> list[str]:
+    """Draft data files that no reader opens."""
+    pattern = 'stage{}.json' if course == 'flute' else 'stage-{}.json'
+    known = {pattern.format(s) for s in STAGES}
+    if course in ('flute', 'reading-theory'):
+        known.add('course.json')
+    return sorted(p.name for p in folder.glob('*.json') if p.name not in known)

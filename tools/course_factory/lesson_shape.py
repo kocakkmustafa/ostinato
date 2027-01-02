@@ -20,7 +20,7 @@ INPUTS = ('mic', 'screen', 'self', 'parts')
 
 KEYS = ('schema', 'id', 'course', 'stage', 'order', 'kind', 'approval', 'programme',
         'minutes', 'title', 'goal', 'explanation', 'selfCheck', 'practice', 'source')
-PROGRAMME_KEYS = ('week', 'session', 'day', 'sessionsPerWeek', 'sessionMinutes')
+PROGRAMME_KEYS = ('week', 'session', 'day', 'block', 'sessionsPerWeek', 'sessionMinutes')
 ID_RE = re.compile(r'^[a-z]+-s([0-4])-(?:m\d{2}-)?(?:\d{2}|test)$')
 
 
@@ -65,6 +65,9 @@ def lint_lesson(lesson: dict) -> list[str]:
         for key in ('week', 'session', 'day', 'sessionsPerWeek'):
             if programme[key] is not None and not _whole(programme[key], 1):
                 faults.append(f'programme.{key} {programme[key]!r}')
+        block = programme['block']
+        if block is not None and not (isinstance(block, str) and block.strip()):
+            faults.append(f'programme.block {block!r}')
         if programme['day'] is None and programme['week'] is None:
             faults.append('programme has neither week nor day')
         span = programme['sessionMinutes']

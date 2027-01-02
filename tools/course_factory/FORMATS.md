@@ -27,11 +27,13 @@ minutes. `play` is bars of fret tokens.
 **Violin.** Text is `tip` (plus `hand`). `checks` are the self-check lines. Tempo is in
 `pass.tempo.open/target`; self-check lessons only have `bpm`. Programme: week, session;
 sessions per week and minutes per session (a text, `10-20`) on the stage file; no minutes per
-lesson. Also `meter`, `beat`, `position`, `startPosition`, `shifts`, `stroke`, `skill`, and
+lesson. Each lesson also names its practice **block** (warm-up, technique, piece, ear or reading,
+review), kept as `programme.block`; only violin has it. Also `meter`, `beat`, `position`, `startPosition`, `shifts`, `stroke`, `skill`, and
 `parts` of a test as bar ranges. Approval field is `status`. Stage 0 has no level test.
 
 **Flute and recorder.** Sentences are grouped by language (`tr`, `en`), not by field. Pass
 sentences and rule live in `course.json`, not in the lesson; the converter copies them in.
+`course.json` also holds `founderList` (which lesson sentences go on the founder list).
 `tempo` is a pair. No `stage` or approval per lesson. Programme is `day` = {week, session};
 sessions per week and minutes per session in `course.json`. Also `new` (notes met first).
 
@@ -44,6 +46,13 @@ level tests carry a tempo per line and none for the lesson. Extras: `steps`, `si
 rule}. One `tempo` number that only paces what is shown. Programme: week, session, minutes per
 lesson; sessions per week and minutes per session in `course.json`. `labels` and `noteNamesTr`
 there are needed to show answers.
+
+## Nothing is dropped silently
+
+A field a reader does not know, in a lesson, a nested block or a draft file, is named and the exit
+code is 1; so is a `*.json` file that no reader opens. Course-wide fields are kept whole in
+`<course>/course.json`. The one field not copied is the bass `programme.name`, which only repeats
+course and stage and is checked against them.
 
 ## For the loading step
 

@@ -48,6 +48,7 @@ def convert_course(course: str, folder: Path) -> tuple[list[dict], list[str]]:
     except (readers.DraftError, KeyError, IndexError, TypeError, AttributeError) as error:
         # The rest of the course cannot be read: say so instead of going on.
         skipped.append(f'{course}: reading stopped: {error}')
+    skipped += [f'{course}: {name} is not read' for name in readers.unread_files(course, folder)]
     return lessons, skipped
 
 
