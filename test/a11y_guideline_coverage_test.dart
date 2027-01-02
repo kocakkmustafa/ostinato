@@ -59,6 +59,9 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'StageIntroScreen(',
   ),
   'OstinatoHome': ('a11y_guideline_content_screens_test.dart', 'OstinatoHome('),
+  // OS-52: both themes, largest text.
+  'FamilyPlanScreen': ('family_plan_journeys_test.dart', 'FamilyPlanScreen('),
+  'CancelHelpScreen': ('family_plan_journeys_test.dart', 'CancelHelpScreen('),
   // Pratik/çalışma ekranları.
   'DrillScreen': ('a11y_guideline_practice_screens_test.dart', 'DrillScreen('),
   'CameraHoldScreen': (

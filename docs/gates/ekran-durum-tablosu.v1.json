@@ -259,6 +259,26 @@
    "çevrimdışı": "lib/app/ostinato_membership_page.dart «storeConnectionFailed» mağaza bağlantı hatası",
    "not": "derinlik ölçülmedi; giriş account_connection.dart membershipPageBuilder"
   },
+  "FamilyPlanScreen": {
+   "dosya": "lib/app/family/family_plan_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Settings > Membership > Family plan",
+   "boş": "lib/app/family/family_plan_screen.dart «FamilyPlanCopy.noPlan» plan yok",
+   "hata": "lib/app/family/family_plan_screen.dart «FamilyPlanCopy.loadFailed» yanıt alınamadı",
+   "yükleniyor": "lib/app/family/family_plan_screen.dart «_busy = true» sunucu soruluyor",
+   "çevrimdışı": "lib/app/family/family_plan_screen.dart «family-retry» yanıt yoksa yeniden dene",
+   "not": "kapalı anahtarın arkasında (ostinatoFamilyPlanAvailable)"
+  },
+  "CancelHelpScreen": {
+   "dosya": "lib/app/family/cancel_help_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Settings > Membership > Help",
+   "boş": "YOK — sabit yardım metni, veri yok",
+   "hata": "lib/app/family/cancel_help_screen.dart «MotionAccountString.linkOpenFailed» mağaza açılamadı",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel metin: ağ çağrısı yok",
+   "not": "kapalı anahtarın arkasında (ostinatoFamilyPlanAvailable)"
+  },
   "ReviewScreenRoute": {
    "dosya": "lib/app/screens/review_screen.dart",
    "tür": "akış",

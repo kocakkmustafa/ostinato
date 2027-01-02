@@ -8,6 +8,8 @@ content/ui/account-removal.json 25
 
 content/ui/camera-lesson.json 33
 
+content/ui/cancel-help.json 19
+
 content/ui/crash-report.json 3
 
 content/ui/device-accuracy.json 3
@@ -17,6 +19,8 @@ content/ui/drill.json 248
 content/ui/ear-review-due.json 1
 
 content/ui/ear-weak-points.json 7
+
+content/ui/family-plan.json 49
 
 content/ui/hearing-hints.json 13
 

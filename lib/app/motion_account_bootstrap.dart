@@ -25,6 +25,7 @@ import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
 import 'design/ostinato_tokens.dart';
+import 'family/family_plan.dart';
 import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
@@ -313,6 +314,10 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
   @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
+  // OS-52: closed by default, and no build carries a way to ask the server.
+  // Only tests pass other values.
+  @visibleForTesting bool familyPlanAvailable = ostinatoFamilyPlanAvailable,
+  @visibleForTesting FamilyPlanTransport? familyPlanTransport,
   // Where the accounts' files are; null: asked of the platform.
   Directory? supportDirectory,
   // O2-060: without it a sign-out asks nothing and keeps the data.
@@ -583,6 +588,7 @@ AccountConnection bindMotionAccountRuntime(
     resume: resume,
     teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     parentalConsentOpen: parentalConsentEnabled,
+    familyPlan: familyPlanAvailable ? familyPlanTransport : null,
   );
 
   final progressSync = _progressSyncInBuild && progressSyncAvailable

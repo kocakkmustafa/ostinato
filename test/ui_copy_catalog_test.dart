@@ -16,6 +16,7 @@ import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/test_flow/test_flow_copy.dart';
 import 'package:ostinato/app/membership_copy.dart';
+import 'package:ostinato/app/family/family_plan_copy.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/display/practice_display_copy.dart';
@@ -60,6 +61,8 @@ void main() {
     'content/ui/practice-rhythm.json': RhythmCopy.all,
     'content/ui/practice-staff.json': PracticeStaffCopy.all,
     'content/ui/membership.json': MembershipCopy.all,
+    'content/ui/family-plan.json': FamilyPlanCopy.all,
+    'content/ui/cancel-help.json': CancelHelpCopy.all,
     'content/ui/settings.json': SettingsCopy.all,
     'content/ui/device-accuracy.json': DeviceAccuracyCopy.all,
     'content/ui/reference.json': ReferenceCopy.all,

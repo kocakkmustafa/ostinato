@@ -62,6 +62,11 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// (O2-091).
 const bool ostinatoProgressSyncAvailable = false;
 
+/// OS-52: the family plan screens (`lib/app/family/`). While this is false the
+/// membership page has no way in. Opened only with the server part, the store
+/// products and approved sentences.
+const bool ostinatoFamilyPlanAvailable = false;
+
 /// O2-158: the singing course, open. Turned off, its screens are left out of a
 /// release build too; what goes with it: `docs/openings/README.md`.
 const bool ostinatoVoiceAvailable = true;

@@ -1,0 +1,250 @@
+{
+  "$about": "Family plan screen copy (lib/app/family/family_plan_copy.dart). NOT APPROVED. All 14 catalogs carry these pairs.",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Family plan",
+      "tr": "Aile planı"
+    },
+    {
+      "id": "intro",
+      "en": "One membership for up to four people. Everyone has their own account and progress; nobody sees anyone else’s.",
+      "tr": "En fazla dört kişi için tek üyelik. Herkesin kendi hesabı ve ilerlemesi olur; kimse başkasınınkini görmez."
+    },
+    {
+      "id": "loadFailed",
+      "en": "The family plan could not be loaded.",
+      "tr": "Aile planı yüklenemedi."
+    },
+    {
+      "id": "retry",
+      "en": "Try again",
+      "tr": "Yeniden dene"
+    },
+    {
+      "id": "off",
+      "en": "The family plan is not available right now.",
+      "tr": "Aile planı şu anda kullanılamıyor."
+    },
+    {
+      "id": "signInAgain",
+      "en": "Sign in again to use the family plan.",
+      "tr": "Aile planını kullanmak için yeniden giriş yap."
+    },
+    {
+      "id": "rateLimited",
+      "en": "Too many tries. Wait a while, then try again.",
+      "tr": "Çok fazla deneme yapıldı. Biraz bekleyip yeniden dene."
+    },
+    {
+      "id": "accountChanged",
+      "en": "The signed-in account changed. Open this page again.",
+      "tr": "Giriş yapılan hesap değişti. Bu sayfayı yeniden aç."
+    },
+    {
+      "id": "unsure",
+      "en": "It is not certain that this was done. Check this page before you try again.",
+      "tr": "İşlemin yapıldığı kesin değil. Yeniden denemeden önce bu sayfayı kontrol et."
+    },
+    {
+      "id": "ageRequired",
+      "en": "To join or invite, first enter your birth month and year on the account page.",
+      "tr": "Katılmak ya da davet etmek için önce hesap sayfasında doğum ayını ve yılını gir."
+    },
+    {
+      "id": "openAccount",
+      "en": "Open account page",
+      "tr": "Hesap sayfasını aç"
+    },
+    {
+      "id": "restricted",
+      "en": "This account cannot join or invite: it is waiting for a parent’s approval, or the age is under 13.",
+      "tr": "Bu hesap katılamaz ya da davet edemez: ebeveyn onayı bekliyor ya da yaş 13’ün altında."
+    },
+    {
+      "id": "noPlanToInvite",
+      "en": "This account has no active family plan.",
+      "tr": "Bu hesapta etkin bir aile planı yok."
+    },
+    {
+      "id": "placesFull",
+      "en": "All places are taken. Remove one first.",
+      "tr": "Bütün yerler dolu. Önce birini çıkar."
+    },
+    {
+      "id": "alreadyMember",
+      "en": "This account already has a place in a family plan.",
+      "tr": "Bu hesabın zaten bir aile planında yeri var."
+    },
+    {
+      "id": "ownerCannotJoin",
+      "en": "This account has its own family plan, so it cannot join with a code.",
+      "tr": "Bu hesabın kendi aile planı var, bu yüzden kodla katılamaz."
+    },
+    {
+      "id": "inviteNotFound",
+      "en": "This code did not work. Ask the plan owner for a new one.",
+      "tr": "Bu kod işe yaramadı. Plan sahibinden yeni bir kod iste."
+    },
+    {
+      "id": "planInactive",
+      "en": "The family plan behind this code is not active. Tell its owner; the code has not been used up.",
+      "tr": "Bu kodun bağlı olduğu aile planı etkin değil. Plan sahibine haber ver; kod harcanmadı."
+    },
+    {
+      "id": "storeUnavailable",
+      "en": "The store could not be asked about the plan. Try again later.",
+      "tr": "Plan mağazadan doğrulanamadı. Daha sonra yeniden dene."
+    },
+    {
+      "id": "noPlan",
+      "en": "There is no family plan on this account.",
+      "tr": "Bu hesapta aile planı yok."
+    },
+    {
+      "id": "yourPlan",
+      "en": "Your family plan",
+      "tr": "Aile planın"
+    },
+    {
+      "id": "activeUntil",
+      "en": "Your plan is active until {v0}.",
+      "tr": "Planın {v0} tarihine kadar etkin."
+    },
+    {
+      "id": "active",
+      "en": "Your plan is active.",
+      "tr": "Planın etkin."
+    },
+    {
+      "id": "inactive",
+      "en": "Your plan is not active, so members have no access. If you renew it, they get access again without a new code.",
+      "tr": "Planın etkin değil, bu yüzden üyelerin erişimi yok. Yenilersen yeni kod gerekmeden yeniden erişirler."
+    },
+    {
+      "id": "activeUnknown",
+      "en": "The store could not be asked, so it is not known whether your plan is active.",
+      "tr": "Mağazaya ulaşılamadı; planının etkin olup olmadığı bilinmiyor."
+    },
+    {
+      "id": "places",
+      "en": "Places taken: {v0} of {v1}",
+      "tr": "Dolu yer: {v0} / {v1}"
+    },
+    {
+      "id": "place",
+      "en": "Place {v0}",
+      "tr": "{v0}. yer"
+    },
+    {
+      "id": "joinedOn",
+      "en": "Joined on {v0}",
+      "tr": "{v0} tarihinde katıldı"
+    },
+    {
+      "id": "invitedUntil",
+      "en": "Invited. The code works until {v0}.",
+      "tr": "Davet edildi. Kod {v0} tarihine kadar geçerli."
+    },
+    {
+      "id": "labelField",
+      "en": "Who is it for? (your note, optional)",
+      "tr": "Kimin için? (senin notun, isteğe bağlı)"
+    },
+    {
+      "id": "invite",
+      "en": "Create invitation code",
+      "tr": "Davet kodu oluştur"
+    },
+    {
+      "id": "codeNote",
+      "en": "Give this code to the person. It works once, for 7 days, and is shown only now.",
+      "tr": "Bu kodu o kişiye ver. Bir kez kullanılır, 7 gün geçerlidir ve yalnız şimdi gösterilir."
+    },
+    {
+      "id": "copyCode",
+      "en": "Copy code",
+      "tr": "Kodu kopyala"
+    },
+    {
+      "id": "codeCopied",
+      "en": "Code copied.",
+      "tr": "Kod kopyalandı."
+    },
+    {
+      "id": "remove",
+      "en": "Remove",
+      "tr": "Çıkar"
+    },
+    {
+      "id": "cancelInvite",
+      "en": "Cancel invitation",
+      "tr": "Daveti iptal et"
+    },
+    {
+      "id": "removeAsk",
+      "en": "Remove this person? Their access through your plan ends. On a phone without a network this can take up to 7 days.",
+      "tr": "Bu kişi çıkarılsın mı? Planın üzerinden erişimi sona erer. İnternetsiz bir telefonda bu 7 günü bulabilir."
+    },
+    {
+      "id": "cancelInviteAsk",
+      "en": "Cancel this invitation? The code stops working.",
+      "tr": "Bu davet iptal edilsin mi? Kod artık çalışmaz."
+    },
+    {
+      "id": "memberActive",
+      "en": "You have a place in a family plan.",
+      "tr": "Bir aile planında yerin var."
+    },
+    {
+      "id": "memberInactive",
+      "en": "You have a place in a family plan, but it gives no access now: the plan has ended, or this account is limited.",
+      "tr": "Bir aile planında yerin var ama şu anda erişim sağlamıyor: plan sona ermiş ya da bu hesap sınırlı."
+    },
+    {
+      "id": "memberUnknown",
+      "en": "You have a place in a family plan. Whether the plan is active could not be checked.",
+      "tr": "Bir aile planında yerin var. Planın etkin olup olmadığı kontrol edilemedi."
+    },
+    {
+      "id": "ownSubscription",
+      "en": "Your own subscription is still running. You keep being charged until you cancel it in the store.",
+      "tr": "Kendi aboneliğin sürüyor. Mağazadan iptal edene kadar ücret alınmaya devam eder."
+    },
+    {
+      "id": "leave",
+      "en": "Leave family plan",
+      "tr": "Aile planından ayrıl"
+    },
+    {
+      "id": "leaveAsk",
+      "en": "Leave this family plan? To come back you need a new code.",
+      "tr": "Bu aile planından ayrılmak istiyor musun? Dönmek için yeni bir kod gerekir."
+    },
+    {
+      "id": "joinTitle",
+      "en": "Join with a code",
+      "tr": "Kodla katıl"
+    },
+    {
+      "id": "codeField",
+      "en": "Invitation code",
+      "tr": "Davet kodu"
+    },
+    {
+      "id": "join",
+      "en": "Join",
+      "tr": "Katıl"
+    },
+    {
+      "id": "restoreNote",
+      "en": "If you bought a family plan before, restore it here.",
+      "tr": "Daha önce aile planı satın aldıysan buradan geri yükle."
+    },
+    {
+      "id": "helpLink",
+      "en": "How to cancel or get a refund",
+      "tr": "İptal ve iade nasıl yapılır"
+    }
+  ]
+}

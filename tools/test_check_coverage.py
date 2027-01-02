@@ -602,6 +602,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/crash_report/crash_report_copy.dart",
         "lib/app/device_accuracy_copy.dart",
         "lib/app/drill/drill_copy.dart",
+        "lib/app/family/family_plan_copy.dart",
         "lib/app/first_minutes/first_minutes_copy.dart",
         "lib/app/membership_copy.dart",
         "lib/app/midi/midi_keyboard_copy.dart",

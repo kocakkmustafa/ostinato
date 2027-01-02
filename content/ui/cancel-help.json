@@ -1,0 +1,100 @@
+{
+  "$about": "Cancel and refund help copy (lib/app/family/family_plan_copy.dart). NOT APPROVED. All 14 catalogs carry these pairs.",
+  "messages": [
+    {
+      "id": "both",
+      "en": "You bought through the store, so you cancel and ask for a refund there.",
+      "tr": "Satın alma mağaza üzerinden yapıldığı için iptal ve iade de mağazada yapılır."
+    },
+    {
+      "id": "cancelTitle",
+      "en": "Cancel your subscription",
+      "tr": "Aboneliği iptal etme"
+    },
+    {
+      "id": "refundTitle",
+      "en": "Ask for a refund",
+      "tr": "İade isteme"
+    },
+    {
+      "id": "appleOpen",
+      "en": "Open Settings, tap your name, then tap Subscriptions.",
+      "tr": "Ayarlar’ı aç, adına dokun, ardından Abonelikler’e dokun."
+    },
+    {
+      "id": "appleChoose",
+      "en": "Choose the subscription and tap Cancel Subscription; you may need to scroll down to find it.",
+      "tr": "Aboneliği seç ve iptal düğmesine dokun; düğmeyi görmek için aşağı kaydırman gerekebilir."
+    },
+    {
+      "id": "appleCancelled",
+      "en": "If there is no Cancel button, or you see an expiry message in red, the subscription is already cancelled.",
+      "tr": "İptal düğmesi yoksa ya da bitiş tarihi kırmızı yazıyorsa abonelik zaten iptal edilmiştir."
+    },
+    {
+      "id": "appleTrial",
+      "en": "If you are on a free or discounted trial and do not want it to renew, cancel at least 24 hours before it ends.",
+      "tr": "Ücretsiz ya da indirimli deneme kullanıyorsan ve sürmesini istemiyorsan, bitmeden en az 24 saat önce iptal et."
+    },
+    {
+      "id": "appleMissing",
+      "en": "If you cannot see the subscription, sign in with the Apple Account shown on Apple’s receipt and look again.",
+      "tr": "Aboneliği göremiyorsan, Apple’ın gönderdiği makbuzdaki Apple Hesabı ile giriş yapıp yeniden bak."
+    },
+    {
+      "id": "appleSignIn",
+      "en": "Sign in at reportaproblem.apple.com with your Apple Account.",
+      "tr": "reportaproblem.apple.com adresinde Apple Hesabınla giriş yap."
+    },
+    {
+      "id": "appleRequest",
+      "en": "Choose to request a refund and a reason, then pick the subscription and submit.",
+      "tr": "Para iadesi isteme seçeneğini ve nedenini seç, sonra aboneliği seçip gönder."
+    },
+    {
+      "id": "appleAnswer",
+      "en": "An update can take 24 to 48 hours. Apple makes the decision.",
+      "tr": "Yanıt 24 ile 48 saat sürebilir. Kararı Apple verir."
+    },
+    {
+      "id": "applePending",
+      "en": "You cannot ask for a refund while the charge is still pending.",
+      "tr": "Ödeme beklemedeyken iade istenemez."
+    },
+    {
+      "id": "playOpen",
+      "en": "Open your subscriptions in Google Play, choose the subscription, tap Cancel subscription and follow the steps on screen.",
+      "tr": "Google Play’de aboneliklerini aç, aboneliği seç, “Aboneliği iptal et”e dokun ve ekrandaki adımları izle."
+    },
+    {
+      "id": "playMissing",
+      "en": "If you do not see the subscription, make sure you are signed in to the Google Account you bought it with.",
+      "tr": "Aboneliği görmüyorsan, satın alırken kullandığın Google Hesabı ile giriş yaptığından emin ol."
+    },
+    {
+      "id": "playRemove",
+      "en": "Removing the app does not cancel the subscription.",
+      "tr": "Uygulamayı kaldırmak aboneliği iptal etmez."
+    },
+    {
+      "id": "playFirst",
+      "en": "Cancel the subscription first: cancelling alone does not refund what you paid.",
+      "tr": "Önce aboneliği iptal et: iptal tek başına ödediğin parayı geri getirmez."
+    },
+    {
+      "id": "playWindow",
+      "en": "Within 48 hours of the purchase you can ask Google Play for a refund; the outcome depends on the purchase.",
+      "tr": "Satın almadan sonraki 48 saat içinde Google Play’den iade isteyebilirsin; sonuç satın alma ayrıntılarına bağlıdır."
+    },
+    {
+      "id": "playLater",
+      "en": "After 48 hours, contact us.",
+      "tr": "48 saat geçtiyse bize yaz."
+    },
+    {
+      "id": "playAnswer",
+      "en": "Google’s decision usually takes 1 to 4 days.",
+      "tr": "Google’ın karar vermesi genellikle 1 ile 4 gün sürer."
+    }
+  ]
+}

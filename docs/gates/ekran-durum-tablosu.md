@@ -36,6 +36,8 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | NextDayRepeatScreen | menü | 1 | - | StageHome > Bar again |
 | RepeatRunScreen | menü | 2 | - | StageHome > Bar again > Bar run |
 | OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
+| FamilyPlanScreen | menü | 3 | - | StageHome > Settings > Membership > Family plan |
+| CancelHelpScreen | menü | 3 | - | StageHome > Settings > Membership > Help |
 | ReviewScreenRoute | akış | - | 4 | StageHome > list > Reader > Camera hold > Review |
 | PracticeResultScreen | akış | - | 3 | StageHome > list > Practice > Result |
 | CameraHoldScreen | akış | - | 3 | StageHome > list > Reader > Camera hold |

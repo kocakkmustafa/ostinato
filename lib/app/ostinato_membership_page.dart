@@ -9,6 +9,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'app_translation_catalog.dart' show canonicalLanguageTag;
 import 'course_access.dart';
 import 'design/busy.dart';
+import 'family/cancel_help_screen.dart';
+import 'family/family_plan.dart';
+import 'family/family_plan_copy.dart';
+import 'family/family_plan_screen.dart';
 import 'design/large_text.dart';
 import 'design/ostinato_tokens.dart';
 import 'legal_pages.dart';
@@ -127,6 +131,7 @@ class OstinatoMembershipPage extends StatefulWidget {
     this.purchaseCheck,
     this.teenPurchasePolicy = ostinatoTeenPurchasePolicy,
     this.parentalConsentOpen = false,
+    this.familyPlan,
   });
 
   final MotionAccountClient account;
@@ -152,6 +157,9 @@ class OstinatoMembershipPage extends StatefulWidget {
   /// only with parent consent `approved`, and only through the store's family
   /// approval.
   final bool parentalConsentOpen;
+
+  /// How the family plan is asked; null (every build today) shows no way in.
+  final FamilyPlanTransport? familyPlan;
 
   @override
   State<OstinatoMembershipPage> createState() => _OstinatoMembershipPageState();
@@ -884,6 +892,25 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     });
   }
 
+  /// The family plan screen. A place taken or given up there changes the
+  /// membership, so the server is asked again on the way back.
+  Future<void> _openFamily(FamilyPlanTransport transport) async {
+    final userId = _openingUserId;
+    if (_busy || userId == null || !_sameUser) return;
+    final exit = await Navigator.of(context).push<FamilyPlanExit>(
+      MaterialPageRoute<FamilyPlanExit>(
+        builder: (_) => FamilyPlanScreen(
+          client: FamilyPlanClient(transport: transport, userId: userId),
+          currentUserId: () => widget.account.currentUser?.id,
+          accountPageBuilder: widget.accountPageBuilder,
+        ),
+      ),
+    );
+    if (!mounted || !_sameUser) return;
+    if (exit == FamilyPlanExit.restore) return _restore();
+    await _load(fresh: true);
+  }
+
   Future<void> _open(Uri uri, MotionAccountString failure) async {
     try {
       if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
@@ -1051,6 +1078,23 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                 Text(_text(MotionAccountString.storeFamilyControlsNote)),
               if (_offers.any((offer) => offer.freeTrialDays != null))
                 Text(_text(MotionAccountString.trialRenewTerms)),
+            ],
+            // Also for a limited account: looking and leaving stay possible.
+            if (widget.familyPlan case final transport? when _sameUser) ...[
+              OutlinedButton(
+                key: const Key('ostinato-membership-family'),
+                onPressed: _busy ? null : () => _openFamily(transport),
+                child: Text(uiText(context, FamilyPlanCopy.title)),
+              ),
+              TextButton(
+                key: const Key('ostinato-membership-cancel-help'),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const CancelHelpScreen(),
+                  ),
+                ),
+                child: Text(uiText(context, FamilyPlanCopy.helpLink)),
+              ),
             ],
             const SizedBox(height: OstinatoSpace.lg),
             OutlinedButton(
