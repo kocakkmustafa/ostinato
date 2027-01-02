@@ -1,0 +1,23 @@
+{
+  "schema": "ostinato-course-draft/1",
+  "course": "flute",
+  "approval": "NOT APPROVED",
+  "instruments": {
+    "flute": { "writtenRange": ["C4", "D6"], "soundsAbove": 0 },
+    "recorder": { "writtenRange": ["C4", "D6"], "soundsAbove": 12, "type": "soprano (descant)" }
+  },
+  "avoidedNotes": ["C#4", "Db4", "D#4", "Eb4", "C#6", "Db6"],
+  "lessonsPerStage": [14, 34, 34, 34, 34],
+  "programme": { "sessionsPerWeek": 4, "lessonsPerSession": 2, "minutes": [10, 20] },
+  "passRule": { "minHeard": 0.8, "minCorrect": 0.8 },
+  "passText": {
+    "app": {
+      "tr": "Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
+      "en": "You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
+    },
+    "self": {
+      "tr": "Bu ders ölçülmez. Aşağıdakini yaptığında kendin işaretle.",
+      "en": "This lesson is not measured. Tick it yourself when you can do the following."
+    }
+  }
+}
