@@ -177,7 +177,7 @@ jobs:
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.screen-scope.outputs.run != 'false') }}
     # Xcode 27 (iOS 27 SDK), which App Store uploads will need; `checks` still builds on Xcode 26.
     runs-on: xcode-27
-    timeout-minutes: 55
+    timeout-minutes: 65
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
