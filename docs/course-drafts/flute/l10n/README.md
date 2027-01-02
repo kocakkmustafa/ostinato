@@ -20,6 +20,9 @@ The pass sentences may still change in Turkish and English; translate a changed 
 
 - Note names are the letters the app already writes. German and Polish mark B and B flat where a
   reader could take them for another note.
+- Note values follow the app: kanji or Chinese words in `ja` and `zh-Hans`, digits in `ko` (`8분음표`).
+- The draft holds no course title or stage names, so none is translated. The course order writes
+  them in Turkish and English first.
 - The Arabic file holds invisible direction marks (U+2066, U+2069) around notes with a sharp or
   flat, so the sign stays on the right side. Not seen on a screen yet.
 

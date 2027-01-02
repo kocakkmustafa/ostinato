@@ -39,6 +39,11 @@ def numbers(text):
     return Counter(re.findall(r"[0-9]+(?:\.[0-9]+)?", text))
 
 
+def without_note_values(lang, text):
+    # The app writes Korean note and rest values with digits, where English uses words.
+    return re.sub(r"[0-9]+(?=분(?:음표|쉼표))", "", text) if lang == "ko" else text
+
+
 def percents(text):
     return len(re.findall(r"[%٪％]", text))
 
@@ -61,7 +66,7 @@ def problems(lang, english):
         if not text.strip():
             found.append(f"{lang}: empty {key}")
             continue
-        if numbers(text) != numbers(en):
+        if numbers(without_note_values(lang, text)) != numbers(en):
             found.append(f"{lang}: numbers differ {key}: {text}")
         if percents(text) != percents(en):
             found.append(f"{lang}: percent signs differ {key}: {text}")
