@@ -6,7 +6,10 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 import '../app_locale.dart';
 import '../audio/audio_input_controller.dart';
 import '../app_theme.dart';
+import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/text_row.dart';
+import '../design/widgets.dart';
 import '../practice/practice_audio_input.dart';
 import '../practice/setup/audio_environment.dart';
 import '../practice/setup/setup_audio_controller.dart';
@@ -113,17 +116,34 @@ class _SoundCheckScreenState extends State<SoundCheckScreen> {
     };
     return Scaffold(
       backgroundColor: OstinatoPalette.of(context).surface,
-      appBar: AppBar(
-        title: Text(uiText(context, CorrectionCopy.checkTitle)),
-        leading: BackButton(
-          key: const Key('sound-check-back'),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(OstinatoSpace.lg),
           children: [
+            TextRow(
+              children: [
+                GlassIconButton(
+                  key: const Key('sound-check-back'),
+                  icon: '‹',
+                  semanticLabel: localized(context, 'Back', 'Geri'),
+                  onTap: () => Navigator.of(context).pop(),
+                ),
+                const SizedBox(width: OstinatoSpace.md),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      uiText(context, CorrectionCopy.checkTitle),
+                      style: hankenText(
+                        size: OstinatoType.leadPlus,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: OstinatoSpace.mdPlus),
             if (status != null)
               Semantics(
                 liveRegion: true,
