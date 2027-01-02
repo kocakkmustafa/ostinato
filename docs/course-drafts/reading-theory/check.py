@@ -119,11 +119,24 @@ def check_verify(v, answer, where, fail):
             fail(f"{where}: {p} outside {LOW}-{HIGH}")
 
 
+def app_shares():
+    """The share needed on screen questions per level, read from the app itself."""
+    repo = os.path.join(HERE, "..", "..", "..")
+    with open(os.path.join(repo, "lib/app/drill/drill_session.dart"), encoding="utf-8") as f:
+        default = round(100 * float(re.search(r"this\.passShare = ([0-9.]+)", f.read())[1]))
+    with open(os.path.join(repo, "docs/v1-curriculum/00-ders-format-sozlesmesi.md"), encoding="utf-8") as f:
+        row = re.search(r"^\| D soruları \|(.*)\|$", f.read(), re.M)[1]
+    levels = [int(x) for x in re.findall(r"%(\d+)", row)]
+    if len(levels) != 4 or levels[0] != default:
+        raise SystemExit("the app's pass rule changed: look at it again")
+    return {0: levels[0], **dict(enumerate(levels, 1))}
+
+
 def bilingual(x):
     return isinstance(x, dict) and set(x) == {"en", "tr"} and all(isinstance(v, str) and v.strip() for v in x.values())
 
 
-def check_lesson(les, fail):
+def check_lesson(les, fail, shares=app_shares()):
     i = les.get("id", "?")
     need = {"id", "kind", "stage", "status", "programme", "title", "goal", "text", "play", "tempo", "questions", "pass"}
     if need - set(les):
@@ -178,9 +191,12 @@ def check_lesson(les, fail):
 
     asked = les["questions"]
     of, correct = les["pass"]["of"], les["pass"]["correct"]
-    if of != len(asked) or not 0 < correct <= of:
+    need = -(-len(asked) * shares[les["stage"]] // 100)
+    if of != len(asked) or correct != need:
         fail(f"{i}: pass {correct} of {of} with {len(asked)} questions")
-    if not bilingual(les["pass"]["rule"]) or str(correct) not in les["pass"]["rule"]["en"]:
+    rule = les["pass"]["rule"]
+    if not bilingual(rule) or rule["en"] != f"{correct} of {of} answers correct." \
+            or rule["tr"] != f"{of} sorudan {correct} doğru yanıt.":
         fail(f"{i}: pass rule text")
     seen = set()
     for n, q in enumerate(asked):

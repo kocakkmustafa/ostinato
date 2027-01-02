@@ -2,6 +2,8 @@
 
 Final state: all 82 records ok. The reader read every lesson and test in Turkish and English, and read each changed one again in full. Nothing was built or run.
 
+Pass numbers and pass sentences of all 82 were read again after the pass rule changed (80 % at stages 0 to 2, 85 % at stages 3 and 4, rounded up): ok.
+
 | id | result |
 |---|---|
 | rt-s0-01 | ok |

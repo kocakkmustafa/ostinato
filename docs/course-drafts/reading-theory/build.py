@@ -272,6 +272,9 @@ def lesson(title, goal, text, played, bpm, questions):
 exec(open(os.path.join(HERE, "lessons.py"), encoding="utf-8").read())
 
 PER_WEEK = 4
+# Share of screen questions needed, as the app has it (check.py compares):
+# 80 % at levels 1 and 2 (the set-up stage too), 85 % at levels 3 and 4.
+SHARE = {0: 80, 1: 80, 2: 80, 3: 85, 4: 85}
 
 # Level test questions as (lesson, question), so that each stage's topics are asked.
 TESTS = {
@@ -308,7 +311,8 @@ def finish():
         out = []
         for i, les in enumerate(taught):
             test = i == len(taught) - 1
-            need, of = (10, 12) if test else (len(les["questions"]) - 1, len(les["questions"]))
+            of = len(les["questions"])
+            need = -(-of * SHARE[s["stage"]] // 100)  # rounded up, as the app does
             rec = {
                 "id": f"rt-s{s['stage']}-" + ("test" if test else f"{i + 1:02d}"),
                 "kind": "test" if test else "lesson",
@@ -339,7 +343,7 @@ def finish():
     for s in STAGES:
         test = s["lessons"][-1]
         founder += [test["title"], test["text"]]
-    founder += [STAGES[1]["lessons"][-1]["pass"]["rule"], STAGES[1]["lessons"][0]["pass"]["rule"]]
+    founder += [les["pass"]["rule"] for s in STAGES for les in s["lessons"]]
     founder += [les["text"] for s in STAGES for les in s["lessons"] if "not covered" in les["text"]["en"]]
     seen, lines = [], ["# Important sentences of the reading and theory course", "",
                        "Every line is **NOT APPROVED**. Nothing here says that the app hears or measures",

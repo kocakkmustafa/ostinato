@@ -19,5 +19,8 @@ For the joining step:
 - A question draws what its `verify` block names (the pitch, pitches or note length).
 - `play.keys` is the key signature of each bar; pitches stay spelled as they sound. `play.marks`
   lists the written signs by bar (dynamics, endings, chord symbols, section letters).
+- The pass rule is the app's rule for screen questions (80 % at levels 1 and 2, 85 % at 3 and 4,
+  rounded up; stage 0 counts as level 1). `tempo` only sets the pace of what is shown; no start
+  tempo has to be reached, because nothing is played into the microphone.
 - Transposing instruments are left out.
 - The course needs no instrument and no microphone. Nothing in it is measured by ear.

@@ -17,6 +17,10 @@ anything: the course is answered on the screen only.
 | 2. aşama seviye testi | Stage 2 level test |
 | 3. aşama seviye testi | Stage 3 level test |
 | 4. aşama seviye testi | Stage 4 level test |
+| 4 sorudan 4 doğru yanıt. | 4 of 4 answers correct. |
+| 5 sorudan 4 doğru yanıt. | 4 of 5 answers correct. |
 | 12 sorudan 10 doğru yanıt. | 10 of 12 answers correct. |
-| 4 sorudan 3 doğru yanıt. | 3 of 4 answers correct. |
+| 5 sorudan 5 doğru yanıt. | 5 of 5 answers correct. |
+| 12 sorudan 11 doğru yanıt. | 11 of 12 answers correct. |
+| 6 sorudan 6 doğru yanıt. | 6 of 6 answers correct. |
 | Her notayı aynı aralık kadar taşıyın ve yeni donanımı kullanın. Aktarımlı çalgılar bu kursta anlatılmaz. | Move every note by the same interval and use the new key signature. Transposing instruments are not covered. |
