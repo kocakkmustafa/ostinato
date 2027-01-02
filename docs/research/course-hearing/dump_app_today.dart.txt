@@ -1,0 +1,47 @@
+// Writes app_today.json: what the app itself says about every guitar, ear and
+// singing lesson. Copy to test/zz_dump_test.dart, run
+// `flutter test test/zz_dump_test.dart`, copy the output file here, delete the copy.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/voice/voice_task.dart';
+
+void main() {
+  test('dump', () {
+    final out = [];
+    for (final c in ['gtr', 'ear', 'voc']) {
+      final files = Directory('content/v1/$c').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()..sort((a, b) => a.path.compareTo(b.path));
+      final lessons = [for (final f in files) V1Lesson.decode(f.readAsBytesSync())];
+      for (final l in V1CourseCatalog(lessons, course: c).lessons) {
+        final v = c == 'voc' ? VoiceTask.of(l.lesson, random: math.Random(1)) : null;
+        // Written notes by length at the opening tempo: long (0.5 s and more),
+        // short (0.25 to 0.5 s), tiny, and rhythm-only onsets.
+        var long = 0, short = 0, tiny = 0, onset = 0;
+        for (final score in v?.items ?? const <PracticeScore>[]) {
+          for (final e in score.events) {
+            if (e.kind == PracticeEventKind.onset) {
+              onset++;
+              continue;
+            }
+            final s = e.durationBeats * 60 / (v!.firstTempo * v.pulse);
+            s >= .5 ? long++ : (s >= .25 ? short++ : tiny++);
+          }
+        }
+        out.add({
+          'id': l.id,
+          'availability': l.availability.name,
+          'drillReady': l.drillReady,
+          'sections': [for (final s in l.lesson.practice.sections) '${s.kind.name}${s.required ? '' : '?'}'],
+          'voice': v?.kind.name,
+          'notes': [long, short, tiny, onset],
+        });
+      }
+    }
+    File('app_today.json').writeAsStringSync(jsonEncode(out));
+  });
+}
