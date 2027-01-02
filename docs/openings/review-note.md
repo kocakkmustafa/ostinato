@@ -1,6 +1,6 @@
 # The App Review note on the day a switch opens
 
-English only, like the note itself (`docs/store/RELEASE-REVIEW.md`). Each line replaces one sentence of the note. "Bytes" is the change against today; the note had 3,956 bytes with everything closed, with the placeholder line, and Apple allows 4,000. Since 2026-12-31 the voice lines and the cut stand in the note (3,925 bytes). When a set of openings goes over that, the shortest cut is written below the table. Not entered anywhere; read by our own sessions only.
+English only, like the note itself (`docs/store/RELEASE-REVIEW.md`). Each line replaces one sentence of the note. "Bytes" is the change against today; the note had 3,956 bytes with everything closed, with the placeholder line, and Apple allows 4,000. Since 2026-12-31 the voice+piano lines, BLUETOOTH and the cut stand in the note (3,971 bytes). When a set of openings goes over that, the shortest cut is written below the table. Not entered anywhere; read by our own sessions only.
 
 | Switch | Section | Today | Then | Bytes |
 |---|---|---|---|---|

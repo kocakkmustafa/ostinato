@@ -11,8 +11,8 @@
 separately: "N ders + M test". The "My path" journey steps are not lessons.
 
 Only the courses that ship are counted: the ones listed in the `flutter:
-assets:` block of pubspec.yaml as `content/v1/<course>/`. The piano (`pno`)
-lesson files stay in the repository but are not shipped and are not counted. Every file must carry the id of its own name (a copied
+assets:` block of pubspec.yaml as `content/v1/<course>/`. A course that is not
+listed there stays in the repository and is not counted. Every file must carry the id of its own name (a copied
 or renamed file fails here); the runtime loader's acceptance of the same
 files is proved by test/lesson_counts_test.dart.
 

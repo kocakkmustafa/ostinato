@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/midi/midi_keyboard_copy.dart';
+import 'package:ostinato/app/midi/midi_keyboard_host.dart';
 import 'package:ostinato/app/piano/lesson_sounds.dart' show kPianoTuningLesson;
 import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/account_connection.dart';
@@ -35,6 +37,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/ear_singing_rig.dart';
+import 'support/fake_midi_keyboard.dart';
 import 'support/piano_rig.dart';
 import 'support/voice_screen_rig.dart';
 import 'support/slow_disk.dart' as slow;
@@ -385,7 +388,8 @@ void main() {
     // O2-158 and O2-164: 26 → 30 (three voice screens, the piano page).
     // O2-079 and the tuning check of O2-164: 30 → 33 (the bar that comes back,
     // its run, the tuning check), as walked; no slack is left.
-    const int floorAll = 33;
+    // O2-162: 33 → 34 (the keyboard page, from the settings).
+    const int floorAll = 34;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
@@ -393,7 +397,8 @@ void main() {
     // O2-072: 17 → 18 (sahne artık bayraksız kök).
     // O2-074: 18 → 19 (ilk üç dakika artık bayraksız).
     // O2-078: 19 → 18, the setup check does not exist any more.
-    const int floorFromLaunch = 18;
+    // O2-162: 18 → 19 (the keyboard page).
+    const int floorFromLaunch = 19;
     void noteHost(
       WidgetTester t,
       String where,
@@ -409,13 +414,17 @@ void main() {
       ContentRepositoryScope(
         repo: repo,
         cueText: cueText,
-        child: MaterialApp(
-          navigatorObservers: <NavigatorObserver>[witness],
-          home: OstinatoHome(
-            repo: repo,
-            cueText: cueText,
-            store: InMemoryOnboardingStore(),
-            alreadyOnboarded: false,
+        // As in `lib/main.dart`; no keyboard is connected.
+        child: MidiKeyboardHost(
+          port: FakeMidiKeyboard(),
+          child: MaterialApp(
+            navigatorObservers: <NavigatorObserver>[witness],
+            home: OstinatoHome(
+              repo: repo,
+              cueText: cueText,
+              store: InMemoryOnboardingStore(),
+              alreadyOnboarded: false,
+            ),
           ),
         ),
       ),
@@ -461,6 +470,23 @@ void main() {
           'What I can see about your microphone',
         );
         await goBack(t);
+      }
+      // O2-162: Settings → keyboard.
+      if (await reveal(t, find.byKey(const Key('settings-midi-keyboard'))) &&
+          await tapIfPossible(
+            t,
+            find.byKey(const Key('settings-midi-keyboard')),
+          )) {
+        await t.pump(const Duration(milliseconds: 400));
+        note(t, '3c Settings → Keyboard', 'MidiKeyboardScreen');
+        requireSubstance(t, 'Keyboard', MidiKeyboardCopy.intro.$1);
+        await goBack(t);
+        // The way back stands at the top of the settings list.
+        await t.scrollUntilVisible(
+          find.text('‹'),
+          -300,
+          scrollable: find.byType(Scrollable).first,
+        );
       }
       await tapIfPossible(t, find.text('‹'));
       await t.pump(const Duration(milliseconds: 400));
@@ -861,7 +887,7 @@ void main() {
       }
     }
 
-    // (B3e) O2-164: the piano line page. The piano course is closed as well:
+    // (B3e) O2-164: the piano line page:
     // a real lesson in the reader, then a REAL tap on its button. Without the
     // Rust library of the app the page says that it cannot judge.
     await hostApp(
@@ -882,10 +908,7 @@ void main() {
     }
 
     // (B3f) O2-164: the tuning check, by a REAL tap on the button of its own
-    // lesson. A release build does not have this way while the piano course is
-    // closed: `ostinatoPianoAvailable` keeps the button and the page out, and
-    // the lesson file is not in the package. What opens it: that switch
-    // together with the package steps in docs/openings/README.md.
+    // lesson. A release build has this way while `ostinatoPianoAvailable` is on.
     await hostApp(
       t,
       V1LessonReaderScreen(
@@ -1087,12 +1110,7 @@ void main() {
     // (`rootSurfaces`); O2-072'den beri açılıştan yürünüyor (2).
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
-    const Map<String, String> notWalked = <String, String>{
-      'MidiKeyboardScreen':
-          'sürüm bayrağı ostinatoMidiKeyboardAvailable kapalı: Ayarlar satırı '
-          'yok (O2-162). Bayrak açıkken varış: '
-          'test/o2_162_midi_keyboard_screen_test.dart',
-    };
+    const Map<String, String> notWalked = <String, String>{};
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(
@@ -1160,6 +1178,8 @@ void main() {
       'NextDayRepeatScreen', 'RepeatRunScreen',
       // O2-158: the parts of a level test and the questions.
       'VoicePartsScreen', 'VoiceDrillScreen',
+      // O2-162: the keyboard page, from the settings.
+      'MidiKeyboardScreen',
       // O2-164: the piano line page, from the lesson page.
       'PianoTaskScreen',
       // O2-164: the tuning check, from its own lesson page.

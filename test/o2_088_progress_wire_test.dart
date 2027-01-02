@@ -104,7 +104,7 @@ void main() {
   });
 
   test('every lesson of the catalogs can be synced; other ids not', () async {
-    for (final course in ['gtr', 'ear', 'voc']) {
+    for (final course in ['gtr', 'ear', 'voc', 'pno']) {
       final lessons = (await V1CourseCatalog.load(course: course)).lessons;
       expect(lessons, isNotEmpty);
       for (final l in lessons) {

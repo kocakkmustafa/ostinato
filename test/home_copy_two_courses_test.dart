@@ -261,9 +261,9 @@ void main() {
     final known = <String, String>{
       'midi-keyboard.json#intro':
           'O2-162: the piano is the connected instrument, not the course; the '
-          'page is closed behind ostinatoMidiKeyboardAvailable',
+          'page opens with ostinatoMidiKeyboardAvailable',
       'v1-course.json#reasonPiano':
-          'reason text of the closed piano course, unreachable while it is closed',
+          'reason text for a closed piano course, unreachable while it is open',
       for (final id in [
         'v1-course.json#voiceTitle',
         'v1-course.json#voiceIntro',
@@ -274,23 +274,23 @@ void main() {
         'progress-sync.json#resetEverywhereBodyVoice',
       ])
         id:
-            'waits for the opening of its course; test/openings_test.dart holds '
-            'that it is shown only then',
+            'names a course that is open; test/openings_test.dart holds that it '
+            'is shown only then',
       'retention.json#voiceRest':
           'OST-178: shown only while the voice course is open and practised',
       'retention.json#voiceRestNote':
           'OST-178: shown only while the voice course is open and practised',
       'voice.json#closedUntil':
           'O2-155: says that the voice of the person rests, not the course; the '
-          'screen belongs to the closed voice course',
+          'screen belongs to the voice course',
       for (final id in _pianoLineIds)
         'piano-task.json#$id':
             'O2-164: the piano is the instrument in the room, not the course; '
-            'the page opens only from a lesson of the closed piano course',
+            'the page opens only from a lesson of the piano course',
       for (final id in _pianoTuningIds)
         'piano-tuning.json#$id':
             'O2-164: the piano in the room; the check opens only from a lesson '
-            'of the closed piano course',
+            'of the piano course',
       for (final id in ['resetToo', 'copyToo'])
         'piano-tuning.json#$id':
             'O2-164: the value measured there; OpeningCopy shows it only with '

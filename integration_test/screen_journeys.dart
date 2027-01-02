@@ -4,6 +4,7 @@ import 'journeys/account_journey.dart';
 import 'journeys/age_question_journey.dart';
 import 'journeys/first_start_journey.dart';
 import 'journeys/parent_path_journey.dart';
+import 'journeys/piano_entry_journey.dart';
 import 'journeys/readability_journey.dart';
 import 'journeys/singing_entry_journey.dart';
 
@@ -24,4 +25,5 @@ void main() {
   parentPathJourneys();
   readabilityJourneys();
   singingEntryJourneys();
+  pianoEntryJourneys();
 }
