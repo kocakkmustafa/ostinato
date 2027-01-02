@@ -1,0 +1,2250 @@
+{
+ "course.title": {
+  "en": "Violin",
+  "tr": "Keman"
+ },
+ "stage.0.title": {
+  "en": "Set-up and first sound",
+  "tr": "Hazırlık ve ilk ses"
+ },
+ "stage.1.title": {
+  "en": "Basics",
+  "tr": "Temeller"
+ },
+ "stage.2.title": {
+  "en": "First pieces",
+  "tr": "İlk parçalar"
+ },
+ "stage.3.title": {
+  "en": "Technique and reading",
+  "tr": "Teknik ve okuma"
+ },
+ "stage.4.title": {
+  "en": "Intermediate and performing",
+  "tr": "Orta düzey ve seslendirme"
+ },
+ "pass.self": {
+  "en": "Tick every line of your own check. The app does not measure this.",
+  "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+ },
+ "pass.notes": {
+  "en": "To pass, at least {share} of 100 of the notes the app can judge are at the written pitch, and at least {heard} of 100 notes are heard. From {open} beats a minute the next lesson opens; at {target} this one is completed.",
+  "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az {share} tanesi yazılı sesinde olmalı ve her 100 notanın en az {heard} tanesi duyulmalı. Dakikada {open} vuruştan itibaren sonraki ders açılır; {target} vuruşta bu ders tamamlanır."
+ },
+ "pass.test": {
+  "en": "To pass, in every part at least {share} of 100 of all its notes are at the written pitch, at {target} beats a minute or faster. A note the app does not hear counts as missed. A passed part stays passed.",
+  "tr": "Geçmek için her bölümde tüm notaların her 100 tanesinden en az {share} tanesi, dakikada en az {target} vuruş hızında yazılı sesinde olmalı. Uygulamanın duymadığı nota kaçırılmış sayılır. Geçilen bölüm geçilmiş kalır."
+ },
+ "vln-s0-01.title": {
+  "en": "Meet the violin",
+  "tr": "Kemanı tanı"
+ },
+ "vln-s0-01.goal": {
+  "en": "Name the parts you will touch: strings, bridge, pegs, fine tuners, bow.",
+  "tr": "Dokunacağın parçaları say: teller, eşik, burgular, akort vidaları, yay."
+ },
+ "vln-s0-01.tip": {
+  "en": "Hold it by the neck and do not touch the bow hair.",
+  "tr": "Sapından tut; yay kılına dokunma."
+ },
+ "vln-s0-01.check.1": {
+  "en": "I can point to the strings, bridge and pegs.",
+  "tr": "Telleri, eşiği ve burguları gösterebiliyorum."
+ },
+ "vln-s0-01.check.2": {
+  "en": "I can point to the fine tuners and the bow.",
+  "tr": "Akort vidalarını ve yayı gösterebiliyorum."
+ },
+ "vln-s0-01.check.3": {
+  "en": "I did not touch the bow hair.",
+  "tr": "Yay kılına dokunmadım."
+ },
+ "vln-s0-02.title": {
+  "en": "Standing and holding",
+  "tr": "Duruş ve tutuş"
+ },
+ "vln-s0-02.goal": {
+  "en": "Stand freely and rest the violin between shoulder and jaw.",
+  "tr": "Rahat dur ve kemanı omzunla çenen arasına yerleştir."
+ },
+ "vln-s0-02.tip": {
+  "en": "Your left hand should not carry the weight.",
+  "tr": "Ağırlığı sol elin taşımasın."
+ },
+ "vln-s0-02.check.1": {
+  "en": "I stand with my weight on both feet.",
+  "tr": "Ağırlığım iki ayağımda, rahat duruyorum."
+ },
+ "vln-s0-02.check.2": {
+  "en": "The violin rests between shoulder and jaw.",
+  "tr": "Keman omzumla çenem arasında duruyor."
+ },
+ "vln-s0-02.check.3": {
+  "en": "My left hand can let go for a moment.",
+  "tr": "Sol elimi bir an çekebiliyorum."
+ },
+ "vln-s0-03.title": {
+  "en": "Four strings, four names",
+  "tr": "Dört tel, dört ad"
+ },
+ "vln-s0-03.goal": {
+  "en": "Know the open strings from low to high: G, D, A, E.",
+  "tr": "Boş telleri kalından inceye tanı: Sol, Re, La, Mi."
+ },
+ "vln-s0-03.tip": {
+  "en": "Listen to each one and say its name aloud.",
+  "tr": "Her birini dinle ve adını sesli söyle."
+ },
+ "vln-s0-03.check.1": {
+  "en": "I named G, D, A and E from low to high.",
+  "tr": "Sol, Re, La ve Mi'yi kalından inceye saydım."
+ },
+ "vln-s0-03.check.2": {
+  "en": "I listened to each string by itself.",
+  "tr": "Her teli tek tek dinledim."
+ },
+ "vln-s0-04.title": {
+  "en": "First sound: pluck A",
+  "tr": "İlk ses: La telini çek"
+ },
+ "vln-s0-04.goal": {
+  "en": "Pluck the A string eight times with an even sound.",
+  "tr": "La telini sekiz kez eşit sesle çek."
+ },
+ "vln-s0-04.tip": {
+  "en": "Rest your thumb on the side of the fingerboard.",
+  "tr": "Başparmağını tuşenin yanına daya."
+ },
+ "vln-s0-05.title": {
+  "en": "Plucking D and A",
+  "tr": "Re ve La tellerini çek"
+ },
+ "vln-s0-05.goal": {
+  "en": "Move between two neighbouring strings without looking.",
+  "tr": "Bakmadan iki komşu tel arasında geçiş yap."
+ },
+ "vln-s0-05.tip": {
+  "en": "Pull the string sideways, not up.",
+  "tr": "Teli yukarı değil, yana doğru çek."
+ },
+ "vln-s0-06.title": {
+  "en": "All four strings",
+  "tr": "Dört telin tümü"
+ },
+ "vln-s0-06.goal": {
+  "en": "Pluck the four strings up and down with the click.",
+  "tr": "Dört teli klik eşliğinde çıkıp inerek çek."
+ },
+ "vln-s0-06.tip": {
+  "en": "Move the whole forearm a little for each new string.",
+  "tr": "Her yeni telde ön kolunu biraz kaydır."
+ },
+ "vln-s0-07.title": {
+  "en": "Tuning with the tuner",
+  "tr": "Akort aletiyle akort"
+ },
+ "vln-s0-07.goal": {
+  "en": "Bring each string to its pitch with the tuner.",
+  "tr": "Her teli akort aletiyle sesine getir."
+ },
+ "vln-s0-07.tip": {
+  "en": "Use the fine tuners; ask for help before turning a peg hard.",
+  "tr": "İnce akort vidalarını kullan; burguyu zorlamadan önce yardım iste."
+ },
+ "vln-s0-07.check.1": {
+  "en": "The tuner shows G, D, A and E in tune.",
+  "tr": "Akort aleti Sol, Re, La ve Mi'yi akortlu gösteriyor."
+ },
+ "vln-s0-07.check.2": {
+  "en": "I did not force a peg.",
+  "tr": "Burguyu zorlamadım."
+ },
+ "vln-s0-08.title": {
+  "en": "Holding the bow",
+  "tr": "Yayı tutmak"
+ },
+ "vln-s0-08.goal": {
+  "en": "Hold the bow with a bent thumb and relaxed fingers.",
+  "tr": "Yayı bükülü başparmak ve gevşek parmaklarla tut."
+ },
+ "vln-s0-08.tip": {
+  "en": "Try it on a pencil first, then on the bow.",
+  "tr": "Önce bir kalemle dene, sonra yayla."
+ },
+ "vln-s0-08.check.1": {
+  "en": "My thumb is bent.",
+  "tr": "Başparmağım bükülü."
+ },
+ "vln-s0-08.check.2": {
+  "en": "My fingers rest on the stick without squeezing.",
+  "tr": "Parmaklarım yayın çubuğunda sıkmadan duruyor."
+ },
+ "vln-s0-08.check.3": {
+  "en": "My wrist and shoulder stay loose.",
+  "tr": "Bileğim ve omzum gevşek."
+ },
+ "vln-s0-09.title": {
+  "en": "First bow on A",
+  "tr": "La telinde ilk yay"
+ },
+ "vln-s0-09.goal": {
+  "en": "Draw one slow down bow and one slow up bow on A.",
+  "tr": "La telinde yavaş bir çeken ve bir iten yay yap."
+ },
+ "vln-s0-09.tip": {
+  "en": "Let the weight of your arm do the work; do not press.",
+  "tr": "Kolunun ağırlığı yetsin; bastırma."
+ },
+ "vln-s0-10.title": {
+  "en": "Straight bow",
+  "tr": "Düz yay"
+ },
+ "vln-s0-10.goal": {
+  "en": "Keep the bow between the bridge and the fingerboard.",
+  "tr": "Yayı eşikle tuşe arasında tut."
+ },
+ "vln-s0-10.tip": {
+  "en": "Watch in a mirror: the bow stays parallel to the bridge.",
+  "tr": "Aynadan bak: yay eşiğe paralel kalsın."
+ },
+ "vln-s0-11.title": {
+  "en": "Long bows on D",
+  "tr": "Re telinde uzun yaylar"
+ },
+ "vln-s0-11.goal": {
+  "en": "Play even half notes on the D string.",
+  "tr": "Re telinde eşit ikilik notalar çal."
+ },
+ "vln-s0-11.tip": {
+  "en": "Use the same length of bow down and up.",
+  "tr": "Çekerken ve iterken aynı uzunlukta yay kullan."
+ },
+ "vln-s0-12.title": {
+  "en": "Crossing from D to A",
+  "tr": "Re'den La'ya geçiş"
+ },
+ "vln-s0-12.goal": {
+  "en": "Change strings by moving the arm to a new height.",
+  "tr": "Kolunun yüksekliğini değiştirerek tel değiştir."
+ },
+ "vln-s0-12.tip": {
+  "en": "Stop the bow, move the arm, then play.",
+  "tr": "Yayı durdur, kolu taşı, sonra çal."
+ },
+ "vln-s0-13.title": {
+  "en": "Bowing all four",
+  "tr": "Dört telde yay"
+ },
+ "vln-s0-13.goal": {
+  "en": "Draw a clear long note on every open string.",
+  "tr": "Her boş telde temiz ve uzun bir ses çek."
+ },
+ "vln-s0-13.tip": {
+  "en": "The elbow is highest on G and lowest on E.",
+  "tr": "Dirsek Sol telinde en yüksek, Mi telinde en alçaktır."
+ },
+ "vln-s0-14.title": {
+  "en": "Two strings, first tune",
+  "tr": "İki telle ilk ezgi"
+ },
+ "vln-s0-14.goal": {
+  "en": "Play a four bar tune on open D and A.",
+  "tr": "Boş Re ve La tellerinde dört ölçülük bir ezgi çal."
+ },
+ "vln-s0-14.tip": {
+  "en": "Count four beats in your head before you start.",
+  "tr": "Başlamadan önce içinden dörde kadar say."
+ },
+ "vln-s1-01.title": {
+  "en": "The left hand shape",
+  "tr": "Sol elin biçimi"
+ },
+ "vln-s1-01.goal": {
+  "en": "Place the hand so the fingers fall onto the string from above.",
+  "tr": "Elini, parmaklar tele yukarıdan düşecek biçimde yerleştir."
+ },
+ "vln-s1-01.tip": {
+  "en": "Keep the wrist straight and the thumb soft.",
+  "tr": "Bileğin düz, başparmağın yumuşak olsun."
+ },
+ "vln-s1-01.check.1": {
+  "en": "My wrist is straight.",
+  "tr": "Bileğim düz."
+ },
+ "vln-s1-01.check.2": {
+  "en": "My fingers come down from above.",
+  "tr": "Parmaklarım tele yukarıdan iniyor."
+ },
+ "vln-s1-01.check.3": {
+  "en": "My thumb does not squeeze the neck.",
+  "tr": "Başparmağım sapı sıkmıyor."
+ },
+ "vln-s1-02.title": {
+  "en": "First finger: E",
+  "tr": "Birinci parmak: Mi"
+ },
+ "vln-s1-02.goal": {
+  "en": "Put the first finger on the D string to make E.",
+  "tr": "Re telinde birinci parmakla Mi sesini bas."
+ },
+ "vln-s1-02.tip": {
+  "en": "Pluck first and move the finger until E sounds true.",
+  "tr": "Önce parmakla çek ve Mi doğru çıkana dek parmağı kaydır."
+ },
+ "vln-s1-03.title": {
+  "en": "Second finger: F sharp",
+  "tr": "İkinci parmak: Fa diyez"
+ },
+ "vln-s1-03.goal": {
+  "en": "Add the second finger a whole step above the first.",
+  "tr": "İkinci parmağı birinciden bir tam ses yukarı koy."
+ },
+ "vln-s1-03.tip": {
+  "en": "Leave the first finger down while the second plays.",
+  "tr": "İkinci parmak çalarken birinci telde kalsın."
+ },
+ "vln-s1-04.title": {
+  "en": "Third finger: G",
+  "tr": "Üçüncü parmak: Sol"
+ },
+ "vln-s1-04.goal": {
+  "en": "Set the third finger close to the second to make G.",
+  "tr": "Sol sesi için üçüncü parmağı ikinciye yakın koy."
+ },
+ "vln-s1-04.tip": {
+  "en": "Second and third fingers almost touch here.",
+  "tr": "Burada ikinci ve üçüncü parmak neredeyse değer."
+ },
+ "vln-s1-05.title": {
+  "en": "Up and down on D",
+  "tr": "Re telinde çıkış ve iniş"
+ },
+ "vln-s1-05.goal": {
+  "en": "Play the first four notes of D with the bow.",
+  "tr": "Re telinin ilk dört sesini yayla çal."
+ },
+ "vln-s1-05.tip": {
+  "en": "Put the finger down before the bow changes.",
+  "tr": "Yay dönmeden önce parmağı yerine koy."
+ },
+ "vln-s1-06.title": {
+  "en": "Small steps",
+  "tr": "Küçük adımlar"
+ },
+ "vln-s1-06.goal": {
+  "en": "Play a short tune with three fingers on D.",
+  "tr": "Re telinde üç parmakla kısa bir ezgi çal."
+ },
+ "vln-s1-06.tip": {
+  "en": "Sing the line once before you play it.",
+  "tr": "Çalmadan önce ezgiyi bir kez mırıldan."
+ },
+ "vln-s1-07.title": {
+  "en": "The same shape on A",
+  "tr": "La telinde aynı biçim"
+ },
+ "vln-s1-07.goal": {
+  "en": "Carry the finger pattern over to the A string.",
+  "tr": "Aynı parmak düzenini La teline taşı."
+ },
+ "vln-s1-07.tip": {
+  "en": "The notes are now A, B, C sharp and D.",
+  "tr": "Sesler şimdi La, Si, Do diyez ve Re."
+ },
+ "vln-s1-08.title": {
+  "en": "D major, going up",
+  "tr": "Re majör, çıkıcı"
+ },
+ "vln-s1-08.goal": {
+  "en": "Join D and A strings into one scale.",
+  "tr": "Re ve La tellerini tek bir dizide birleştir."
+ },
+ "vln-s1-08.tip": {
+  "en": "Prepare the arm for A while you play G.",
+  "tr": "Sol'ü çalarken kolunu La teline hazırla."
+ },
+ "vln-s1-09.title": {
+  "en": "D major, going down",
+  "tr": "Re majör, inici"
+ },
+ "vln-s1-09.goal": {
+  "en": "Play the scale downwards with clean finger lifts.",
+  "tr": "Diziyi parmakları temiz kaldırarak inerek çal."
+ },
+ "vln-s1-09.tip": {
+  "en": "Set the fingers for the D string before you cross.",
+  "tr": "Tel değiştirmeden önce Re teli parmaklarını hazırla."
+ },
+ "vln-s1-10.title": {
+  "en": "The whole D scale",
+  "tr": "Bütün Re dizisi"
+ },
+ "vln-s1-10.goal": {
+  "en": "Play the scale up and down in quarter notes.",
+  "tr": "Diziyi dörtlük notalarla çıkıp inerek çal."
+ },
+ "vln-s1-10.tip": {
+  "en": "Keep every bow the same length.",
+  "tr": "Her yayı aynı uzunlukta tut."
+ },
+ "vln-s1-11.title": {
+  "en": "Hearing D, F sharp, A",
+  "tr": "Re, Fa diyez, La'yı duymak"
+ },
+ "vln-s1-11.goal": {
+  "en": "Train the ear on the three notes of the D chord.",
+  "tr": "Re akorunun üç sesinde kulağını çalıştır."
+ },
+ "vln-s1-11.tip": {
+  "en": "When a third finger D is right, the open D string rings too.",
+  "tr": "Üçüncü parmak Re doğruysa boş Re teli de tınlar."
+ },
+ "vln-s1-12.title": {
+  "en": "Eighth notes",
+  "tr": "Sekizlik notalar"
+ },
+ "vln-s1-12.goal": {
+  "en": "Fit two eighth notes into one beat.",
+  "tr": "Bir vuruşa iki sekizlik nota sığdır."
+ },
+ "vln-s1-12.tip": {
+  "en": "Use short bows near the middle for the eighths.",
+  "tr": "Sekizliklerde yayın ortasında kısa yaylar kullan."
+ },
+ "vln-s1-13.title": {
+  "en": "Quick steps",
+  "tr": "Hızlı adımlar"
+ },
+ "vln-s1-13.goal": {
+  "en": "Play a tune that mixes quarters and eighths.",
+  "tr": "Dörtlük ve sekizlik karışık bir ezgi çal."
+ },
+ "vln-s1-13.tip": {
+  "en": "Tap the rhythm on your knee first.",
+  "tr": "Önce ritmi dizine vurarak say."
+ },
+ "vln-s1-14.title": {
+  "en": "Rests",
+  "tr": "Sus işaretleri"
+ },
+ "vln-s1-14.goal": {
+  "en": "Stop the bow on the string during a rest.",
+  "tr": "Sus sırasında yayı telin üstünde durdur."
+ },
+ "vln-s1-14.tip": {
+  "en": "Count the silent beat aloud.",
+  "tr": "Sessiz vuruşu sesli say."
+ },
+ "vln-s1-15.title": {
+  "en": "Start each note clearly",
+  "tr": "Her notaya net başla"
+ },
+ "vln-s1-15.goal": {
+  "en": "Give each note a clean start and a clean end.",
+  "tr": "Her notayı net başlat ve net bitir."
+ },
+ "vln-s1-15.tip": {
+  "en": "Feel the string with the hair before you move.",
+  "tr": "Yayı çekmeden önce kılın teli tuttuğunu hisset."
+ },
+ "vln-s1-16.title": {
+  "en": "Two notes in one bow",
+  "tr": "Bir yayda iki nota"
+ },
+ "vln-s1-16.goal": {
+  "en": "Slur two notes without stopping the bow.",
+  "tr": "Yayı durdurmadan iki notayı bağlı çal."
+ },
+ "vln-s1-16.tip": {
+  "en": "Give each note half of the bow.",
+  "tr": "Her notaya yayın yarısını ayır."
+ },
+ "vln-s1-17.title": {
+  "en": "Slurred scale",
+  "tr": "Bağlı dizi"
+ },
+ "vln-s1-17.goal": {
+  "en": "Play the D scale two notes to a bow.",
+  "tr": "Re dizisini her yayda iki nota çal."
+ },
+ "vln-s1-17.tip": {
+  "en": "The finger moves, the bow goes on.",
+  "tr": "Parmak değişir, yay akmaya devam eder."
+ },
+ "vln-s1-18.title": {
+  "en": "Reading: D and A notes",
+  "tr": "Okuma: Re ve La telleri"
+ },
+ "vln-s1-18.goal": {
+  "en": "Find each written note on the staff and play it.",
+  "tr": "Portedeki her notayı bul ve çal."
+ },
+ "vln-s1-18.tip": {
+  "en": "D sits just under the staff, A in the second space.",
+  "tr": "Re portenin hemen altında, La ikinci aralıktadır."
+ },
+ "vln-s1-19.title": {
+  "en": "Morning walk",
+  "tr": "Sabah yürüyüşü"
+ },
+ "vln-s1-19.goal": {
+  "en": "Play an eight bar tune with two matching halves.",
+  "tr": "Birbirine benzeyen iki yarıdan oluşan sekiz ölçülük bir ezgi çal."
+ },
+ "vln-s1-19.tip": {
+  "en": "Notice where the second half changes.",
+  "tr": "İkinci yarının nerede değiştiğine dikkat et."
+ },
+ "vln-s1-20.title": {
+  "en": "Three in a bar",
+  "tr": "Üç vuruşlu ölçü"
+ },
+ "vln-s1-20.goal": {
+  "en": "Count in three and lean on the first beat.",
+  "tr": "Üçe say ve ilk vuruşu belirgin çal."
+ },
+ "vln-s1-20.tip": {
+  "en": "One, two, three; the one is a little heavier.",
+  "tr": "Bir, iki, üç; bir biraz daha ağır."
+ },
+ "vln-s1-21.title": {
+  "en": "The outer strings",
+  "tr": "Dış teller"
+ },
+ "vln-s1-21.goal": {
+  "en": "Find the right arm height for G and E.",
+  "tr": "Sol ve Mi telleri için doğru kol yüksekliğini bul."
+ },
+ "vln-s1-21.tip": {
+  "en": "Play the E string lightly so it does not whistle.",
+  "tr": "Mi teli ıslık çalmasın diye hafif çal."
+ },
+ "vln-s1-22.title": {
+  "en": "Fingers on E",
+  "tr": "Mi telinde parmaklar"
+ },
+ "vln-s1-22.goal": {
+  "en": "Play E, F sharp, G sharp and A on the E string.",
+  "tr": "Mi telinde Mi, Fa diyez, Sol diyez ve La çal."
+ },
+ "vln-s1-22.tip": {
+  "en": "The same finger shape as on D and A.",
+  "tr": "Re ve La tellerindeki parmak biçiminin aynısı."
+ },
+ "vln-s1-23.title": {
+  "en": "A major scale",
+  "tr": "La majör dizisi"
+ },
+ "vln-s1-23.goal": {
+  "en": "Play one octave of A major on two strings.",
+  "tr": "La majörü iki telde bir oktav çal."
+ },
+ "vln-s1-23.tip": {
+  "en": "Check the top A against the open A string.",
+  "tr": "Üstteki La'yı boş La teliyle karşılaştır."
+ },
+ "vln-s1-24.title": {
+  "en": "Fingers on G",
+  "tr": "Sol telinde parmaklar"
+ },
+ "vln-s1-24.goal": {
+  "en": "Play A, B and C sharp on the G string.",
+  "tr": "Sol telinde La, Si ve Do diyez çal."
+ },
+ "vln-s1-24.tip": {
+  "en": "Reach the third finger up for C sharp and bring the left elbow under.",
+  "tr": "Do diyez için üçüncü parmağı yukarı uzat ve sol dirseğini alta al."
+ },
+ "vln-s1-25.title": {
+  "en": "Fingers beside open strings",
+  "tr": "Boş tel yanında parmaklar"
+ },
+ "vln-s1-25.goal": {
+  "en": "Keep fingers curved so the next string rings freely.",
+  "tr": "Komşu tel serbest tınlasın diye parmaklarını kıvrık tut."
+ },
+ "vln-s1-25.tip": {
+  "en": "Touch the string with the finger tip only.",
+  "tr": "Tele yalnız parmak ucuyla değ."
+ },
+ "vln-s1-26.title": {
+  "en": "True third finger",
+  "tr": "Üçüncü parmağı yerine oturt"
+ },
+ "vln-s1-26.goal": {
+  "en": "Match the third finger with the open string below it.",
+  "tr": "Üçüncü parmağı alttaki boş telle aynı sese getir."
+ },
+ "vln-s1-26.tip": {
+  "en": "G matches the open G an octave higher; D matches the open D.",
+  "tr": "Sol boş Sol'ün, Re boş Re'nin bir oktav üstüdür."
+ },
+ "vln-s1-27.title": {
+  "en": "C natural on G",
+  "tr": "Sol telinde Do"
+ },
+ "vln-s1-27.goal": {
+  "en": "Bring the third finger down to C natural.",
+  "tr": "Üçüncü parmakla Sol telinde Do sesini bas."
+ },
+ "vln-s1-27.tip": {
+  "en": "C is lower than C sharp: the fingers open differently.",
+  "tr": "Do, Do diyezden pestir: parmak aralığı değişir."
+ },
+ "vln-s1-28.title": {
+  "en": "G major, first octave",
+  "tr": "Sol majör, birinci oktav"
+ },
+ "vln-s1-28.goal": {
+  "en": "Play G major on the G and D strings.",
+  "tr": "Sol majörü Sol ve Re tellerinde çal."
+ },
+ "vln-s1-28.tip": {
+  "en": "On G the third finger is low, on D the second is high.",
+  "tr": "Sol telinde üçüncü parmak pes, Re telinde ikinci parmak tizdir."
+ },
+ "vln-s1-29.title": {
+  "en": "Notes of the G chord",
+  "tr": "Sol akorunun sesleri"
+ },
+ "vln-s1-29.goal": {
+  "en": "Play G, B and D and listen to how they fit.",
+  "tr": "Sol, Si ve Re çal; uyumlarını dinle."
+ },
+ "vln-s1-29.tip": {
+  "en": "Hear the note in your head before you bow it.",
+  "tr": "Çalmadan önce sesi içinden duy."
+ },
+ "vln-s1-30.title": {
+  "en": "Low river",
+  "tr": "Derin ırmak"
+ },
+ "vln-s1-30.goal": {
+  "en": "Play a calm tune on the low strings.",
+  "tr": "Kalın tellerde sakin bir ezgi çal."
+ },
+ "vln-s1-30.tip": {
+  "en": "Low strings need a slower bow to speak.",
+  "tr": "Kalın teller konuşmak için daha yavaş yay ister."
+ },
+ "vln-s1-31.title": {
+  "en": "Four beat bows",
+  "tr": "Dört vuruşluk yaylar"
+ },
+ "vln-s1-31.goal": {
+  "en": "Hold one even tone for four slow beats.",
+  "tr": "Dört yavaş vuruş boyunca tek ve eşit bir ses tut."
+ },
+ "vln-s1-31.tip": {
+  "en": "Save bow at the start so it lasts.",
+  "tr": "Yay yetsin diye başta idareli kullan."
+ },
+ "vln-s1-32.title": {
+  "en": "Dividing the bow",
+  "tr": "Yayı bölmek"
+ },
+ "vln-s1-32.goal": {
+  "en": "Use the whole bow for long notes and half for short ones.",
+  "tr": "Uzun notalarda bütün yayı, kısalarda yarısını kullan."
+ },
+ "vln-s1-32.tip": {
+  "en": "Come back to the same place on the bow.",
+  "tr": "Yayda aynı noktaya geri dön."
+ },
+ "vln-s1-33.title": {
+  "en": "Soft and strong",
+  "tr": "Hafif ve güçlü"
+ },
+ "vln-s1-33.goal": {
+  "en": "Make two bars soft and two bars strong.",
+  "tr": "İki ölçüyü hafif, iki ölçüyü güçlü çal."
+ },
+ "vln-s1-33.tip": {
+  "en": "Change the bow speed, not the finger pressure.",
+  "tr": "Parmak baskısını değil, yay hızını değiştir."
+ },
+ "vln-s1-33.check.1": {
+  "en": "I could hear the soft and the strong bars apart.",
+  "tr": "Hafif ve güçlü ölçüler kulağa farklı geldi."
+ },
+ "vln-s1-33.check.2": {
+  "en": "The pitch stayed the same in both.",
+  "tr": "Ses yüksekliği ikisinde de aynı kaldı."
+ },
+ "vln-s1-34.title": {
+  "en": "Reading low notes",
+  "tr": "Pes notaları okumak"
+ },
+ "vln-s1-34.goal": {
+  "en": "Read notes below the staff on added lines.",
+  "tr": "Portenin altındaki ek çizgi notalarını oku."
+ },
+ "vln-s1-34.tip": {
+  "en": "Open G sits under two added lines.",
+  "tr": "Boş Sol iki ek çizginin altındadır."
+ },
+ "vln-s1-35.title": {
+  "en": "Kite",
+  "tr": "Uçurtma"
+ },
+ "vln-s1-35.goal": {
+  "en": "Play a light tune on the A and E strings.",
+  "tr": "La ve Mi tellerinde hafif bir ezgi çal."
+ },
+ "vln-s1-35.tip": {
+  "en": "Cross to E with a small arm move.",
+  "tr": "Mi teline küçük bir kol hareketiyle geç."
+ },
+ "vln-s1-36.title": {
+  "en": "Finger check",
+  "tr": "Parmak kontrolü"
+ },
+ "vln-s1-36.goal": {
+  "en": "Find notes on every string without sliding.",
+  "tr": "Her telde notaları kaydırmadan bul."
+ },
+ "vln-s1-36.tip": {
+  "en": "If a note is off, lift and place again.",
+  "tr": "Nota kayarsa parmağı kaldırıp yeniden koy."
+ },
+ "vln-s1-37.title": {
+  "en": "Garden gate",
+  "tr": "Bahçe kapısı"
+ },
+ "vln-s1-37.goal": {
+  "en": "Join your D scale notes into a tune.",
+  "tr": "Re dizisi seslerini bir ezgide birleştir."
+ },
+ "vln-s1-37.tip": {
+  "en": "Play slowly first, then at the written speed.",
+  "tr": "Önce yavaş, sonra yazılı hızda çal."
+ },
+ "vln-s1-38.title": {
+  "en": "Evening song",
+  "tr": "Akşam ezgisi"
+ },
+ "vln-s1-38.goal": {
+  "en": "Mix slurred and separate bows in one tune.",
+  "tr": "Bir ezgide bağlı ve ayrı yayları karıştır."
+ },
+ "vln-s1-38.tip": {
+  "en": "Mark the slurs with your eyes before you start.",
+  "tr": "Başlamadan bağları gözünle bul."
+ },
+ "vln-s1-test.title": {
+  "en": "Level test: basics",
+  "tr": "Seviye testi: temeller"
+ },
+ "vln-s1-test.goal": {
+  "en": "Show the D scale, low notes and eighth notes.",
+  "tr": "Re dizisini, pes sesleri ve sekizlikleri göster."
+ },
+ "vln-s1-test.tip": {
+  "en": "Tune first, then take one quiet breath.",
+  "tr": "Önce akort et, sonra sakin bir nefes al."
+ },
+ "vln-s1-test.part.1": {
+  "en": "D scale",
+  "tr": "Re dizisi"
+ },
+ "vln-s1-test.part.2": {
+  "en": "Low notes",
+  "tr": "Pes sesler"
+ },
+ "vln-s1-test.part.3": {
+  "en": "Eighth notes",
+  "tr": "Sekizlikler"
+ },
+ "vln-s2-01.title": {
+  "en": "Low second finger: C",
+  "tr": "Yakın ikinci parmak: Do"
+ },
+ "vln-s2-01.goal": {
+  "en": "Place the second finger next to the first for C on A.",
+  "tr": "La telinde Do için ikinci parmağı birinciye yaklaştır."
+ },
+ "vln-s2-01.tip": {
+  "en": "Compare C and C sharp until you feel both places.",
+  "tr": "İki yeri de hissedene dek Do ile Do diyezi karşılaştır."
+ },
+ "vln-s2-02.title": {
+  "en": "F natural on D",
+  "tr": "Re telinde Fa"
+ },
+ "vln-s2-02.goal": {
+  "en": "Use the same close shape to play F on D.",
+  "tr": "Aynı yakın biçimle Re telinde Fa çal."
+ },
+ "vln-s2-02.tip": {
+  "en": "First and second fingers touch.",
+  "tr": "Birinci ve ikinci parmak birbirine değer."
+ },
+ "vln-s2-03.title": {
+  "en": "G on the E string",
+  "tr": "Mi telinde Sol"
+ },
+ "vln-s2-03.goal": {
+  "en": "Play G natural with a low second finger.",
+  "tr": "İkinci parmağı yaklaştırarak Sol çal."
+ },
+ "vln-s2-03.tip": {
+  "en": "Keep the hand still and move only the finger.",
+  "tr": "El dursun, yalnız parmak hareket etsin."
+ },
+ "vln-s2-04.title": {
+  "en": "G major, upper octave",
+  "tr": "Sol majör, üst oktav"
+ },
+ "vln-s2-04.goal": {
+  "en": "Play the second octave of G on the high strings.",
+  "tr": "Sol majörün ikinci oktavını ince tellerde çal."
+ },
+ "vln-s2-04.tip": {
+  "en": "Think low second finger on both A and E.",
+  "tr": "La ve Mi tellerinde ikinci parmak yakın."
+ },
+ "vln-s2-05.title": {
+  "en": "G major, two octaves",
+  "tr": "Sol majör, iki oktav"
+ },
+ "vln-s2-05.goal": {
+  "en": "Cross all four strings in one scale.",
+  "tr": "Tek dizide dört teli de dolaş."
+ },
+ "vln-s2-05.tip": {
+  "en": "Move the arm level early, a note before the crossing.",
+  "tr": "Kol yüksekliğini geçişten bir nota önce hazırla."
+ },
+ "vln-s2-06.title": {
+  "en": "Meet the fourth finger",
+  "tr": "Dördüncü parmakla tanış"
+ },
+ "vln-s2-06.goal": {
+  "en": "Play A on the D string with the little finger.",
+  "tr": "Re telindeki La'yı serçe parmakla çal."
+ },
+ "vln-s2-06.tip": {
+  "en": "Keep the little finger round, not locked.",
+  "tr": "Serçe parmağın yuvarlak kalsın, kilitlenmesin."
+ },
+ "vln-s2-07.title": {
+  "en": "Fourth finger on two strings",
+  "tr": "İki telde dördüncü parmak"
+ },
+ "vln-s2-07.goal": {
+  "en": "Match the fourth finger to the next open string.",
+  "tr": "Dördüncü parmağı üstteki boş telle aynı sese getir."
+ },
+ "vln-s2-07.tip": {
+  "en": "Listen for the open string ringing with you.",
+  "tr": "Boş telin seninle birlikte tınlamasını dinle."
+ },
+ "vln-s2-08.title": {
+  "en": "Fourth finger paths",
+  "tr": "Dördüncü parmak yolları"
+ },
+ "vln-s2-08.goal": {
+  "en": "Use the little finger inside a line.",
+  "tr": "Serçe parmağı ezgi içinde kullan."
+ },
+ "vln-s2-08.tip": {
+  "en": "Keep the other fingers down as it reaches.",
+  "tr": "O uzanırken öbür parmaklar yerinde kalsın."
+ },
+ "vln-s2-09.title": {
+  "en": "Dotted quarter",
+  "tr": "Noktalı dörtlük"
+ },
+ "vln-s2-09.goal": {
+  "en": "Hold one and a half beats, then play the eighth.",
+  "tr": "Bir buçuk vuruş tut, sonra sekizliği çal."
+ },
+ "vln-s2-09.tip": {
+  "en": "Count one and two and; the short note is on the last and.",
+  "tr": "Bir ve iki ve diye say; kısa nota son \"ve\"de."
+ },
+ "vln-s2-10.title": {
+  "en": "Slow boat",
+  "tr": "Ağır kayık"
+ },
+ "vln-s2-10.goal": {
+  "en": "Play a smooth tune built on dotted rhythm.",
+  "tr": "Noktalı ritimli akıcı bir ezgi çal."
+ },
+ "vln-s2-10.tip": {
+  "en": "Keep the bow moving through the dot.",
+  "tr": "Nokta süresince yayı durdurma."
+ },
+ "vln-s2-11.title": {
+  "en": "Little waltz",
+  "tr": "Küçük vals"
+ },
+ "vln-s2-11.goal": {
+  "en": "Play a waltz with a light second and third beat.",
+  "tr": "İkinci ve üçüncü vuruşu hafif bir vals çal."
+ },
+ "vln-s2-11.tip": {
+  "en": "Use more bow on the first beat of each bar.",
+  "tr": "Her ölçünün ilk vuruşunda daha çok yay kullan."
+ },
+ "vln-s2-12.title": {
+  "en": "Two beats to a bar",
+  "tr": "İki vuruşlu ölçü"
+ },
+ "vln-s2-12.goal": {
+  "en": "Feel the strong and weak beat in two four time.",
+  "tr": "İki dörtlükte güçlü ve zayıf vuruşu hisset."
+ },
+ "vln-s2-12.tip": {
+  "en": "Step in place while you play it in your head.",
+  "tr": "İçinden çalarken yerinde adım at."
+ },
+ "vln-s2-13.title": {
+  "en": "Three notes in a bow",
+  "tr": "Bir yayda üç nota"
+ },
+ "vln-s2-13.goal": {
+  "en": "Slur three notes with an even bow.",
+  "tr": "Üç notayı eşit yayla bağla."
+ },
+ "vln-s2-13.tip": {
+  "en": "Give the third note as much bow as the first.",
+  "tr": "Üçüncü notaya da ilki kadar yay bırak."
+ },
+ "vln-s2-14.title": {
+  "en": "Four notes in a bow",
+  "tr": "Bir yayda dört nota"
+ },
+ "vln-s2-14.goal": {
+  "en": "Slur a whole beat group into one bow.",
+  "tr": "Dört notayı tek yayda bağla."
+ },
+ "vln-s2-14.tip": {
+  "en": "Start slowly; the fingers set the rhythm, not the bow.",
+  "tr": "Yavaş başla; ritmi yay değil parmaklar belirler."
+ },
+ "vln-s2-15.title": {
+  "en": "Short separate notes",
+  "tr": "Kısa ve ayrık notalar"
+ },
+ "vln-s2-15.goal": {
+  "en": "Stop the bow briefly after each marked note.",
+  "tr": "İşaretli her notadan sonra yayı kısaca durdur."
+ },
+ "vln-s2-15.tip": {
+  "en": "The silence comes from stopping, not from lifting.",
+  "tr": "Sessizlik yayı kaldırmaktan değil, durdurmaktan gelir."
+ },
+ "vln-s2-16.title": {
+  "en": "Bow path check",
+  "tr": "Yay yolu kontrolü"
+ },
+ "vln-s2-16.goal": {
+  "en": "Check elbow, wrist and fingers at both ends of the bow.",
+  "tr": "Yayın iki ucunda dirsek, bilek ve parmakları kontrol et."
+ },
+ "vln-s2-16.tip": {
+  "en": "At the tip the arm opens; the wrist stays soft.",
+  "tr": "Uçta kol açılır; bilek yumuşak kalır."
+ },
+ "vln-s2-16.check.1": {
+  "en": "At the frog my wrist stays soft.",
+  "tr": "Yayın dibinde bileğim yumuşak."
+ },
+ "vln-s2-16.check.2": {
+  "en": "At the tip my arm opens from the elbow.",
+  "tr": "Uçta kolum dirsekten açılıyor."
+ },
+ "vln-s2-16.check.3": {
+  "en": "The bow stays parallel to the bridge.",
+  "tr": "Yay eşiğe paralel kalıyor."
+ },
+ "vln-s2-17.title": {
+  "en": "A major, low octave",
+  "tr": "La majör, pes oktav"
+ },
+ "vln-s2-17.goal": {
+  "en": "Play A major on the G and D strings.",
+  "tr": "La majörü Sol ve Re tellerinde çal."
+ },
+ "vln-s2-17.tip": {
+  "en": "G sharp needs a high third finger on D.",
+  "tr": "Sol diyez için Re telinde üçüncü parmak uzanır."
+ },
+ "vln-s2-18.title": {
+  "en": "A chord, two octaves",
+  "tr": "La akoru, iki oktav"
+ },
+ "vln-s2-18.goal": {
+  "en": "Jump between the chord notes cleanly.",
+  "tr": "Akor sesleri arasında temiz atla."
+ },
+ "vln-s2-18.tip": {
+  "en": "Shape the finger before the bow crosses.",
+  "tr": "Yay geçmeden parmağın biçimini hazırla."
+ },
+ "vln-s2-19.title": {
+  "en": "Growing and fading",
+  "tr": "Büyüyen ve sönen ses"
+ },
+ "vln-s2-19.goal": {
+  "en": "Let each long note grow and then fade.",
+  "tr": "Her uzun sesi büyüt, sonra söndür."
+ },
+ "vln-s2-19.tip": {
+  "en": "Bow faster to grow, slower to fade.",
+  "tr": "Büyütmek için hızlan, söndürmek için yavaşla."
+ },
+ "vln-s2-19.check.1": {
+  "en": "Each note grew and then faded.",
+  "tr": "Her ses önce büyüdü, sonra söndü."
+ },
+ "vln-s2-19.check.2": {
+  "en": "The sound did not crack or stop.",
+  "tr": "Ses çatlamadı ve kesilmedi."
+ },
+ "vln-s2-20.title": {
+  "en": "Tied notes",
+  "tr": "Uzatma bağı"
+ },
+ "vln-s2-20.goal": {
+  "en": "Hold tied notes as one sound.",
+  "tr": "Uzatma bağlı notaları tek ses olarak tut."
+ },
+ "vln-s2-20.tip": {
+  "en": "Same pitch joined: do not play the second again.",
+  "tr": "Aynı sesler bağlıysa ikincisini yeniden çalma."
+ },
+ "vln-s2-21.title": {
+  "en": "Reading high notes",
+  "tr": "Tiz notaları okumak"
+ },
+ "vln-s2-21.goal": {
+  "en": "Read the notes at the top of and above the staff.",
+  "tr": "Portenin üstündeki ve üst çizgisindeki notaları oku."
+ },
+ "vln-s2-21.tip": {
+  "en": "A on the first added line, B just above it.",
+  "tr": "La birinci ek çizgide, Si hemen üstündedir."
+ },
+ "vln-s2-22.title": {
+  "en": "Fourth finger on E",
+  "tr": "Mi telinde dördüncü parmak"
+ },
+ "vln-s2-22.goal": {
+  "en": "Reach B with the little finger.",
+  "tr": "Serçe parmakla Si sesine uzan."
+ },
+ "vln-s2-22.tip": {
+  "en": "Let the elbow help the little finger reach.",
+  "tr": "Serçe parmağa dirseğin yardım etsin."
+ },
+ "vln-s2-23.title": {
+  "en": "Sharps and naturals",
+  "tr": "Diyez ve naturel"
+ },
+ "vln-s2-23.goal": {
+  "en": "See the sign and choose the right finger place.",
+  "tr": "İşarete bak ve doğru parmak yerini seç."
+ },
+ "vln-s2-23.tip": {
+  "en": "A sharp raises the note by a small step.",
+  "tr": "Diyez sesi yarım ses yükseltir."
+ },
+ "vln-s2-24.title": {
+  "en": "Bright and dark",
+  "tr": "Aydınlık ve koyu"
+ },
+ "vln-s2-24.goal": {
+  "en": "Hear how one finger changes the mood.",
+  "tr": "Tek parmağın havayı nasıl değiştirdiğini duy."
+ },
+ "vln-s2-24.tip": {
+  "en": "Play F sharp, then F, and listen closely.",
+  "tr": "Fa diyez, sonra Fa çal ve dikkatle dinle."
+ },
+ "vln-s2-25.title": {
+  "en": "First minor steps",
+  "tr": "İlk minör adımlar"
+ },
+ "vln-s2-25.goal": {
+  "en": "Play the first five notes of D minor.",
+  "tr": "Re minörün ilk beş sesini çal."
+ },
+ "vln-s2-25.tip": {
+  "en": "Only the third note differs from D major.",
+  "tr": "Re majörden yalnız üçüncü ses farklıdır."
+ },
+ "vln-s2-26.title": {
+  "en": "Autumn path",
+  "tr": "Güz yolu"
+ },
+ "vln-s2-26.goal": {
+  "en": "Play a quiet tune in a minor colour.",
+  "tr": "Minör renkli sakin bir ezgi çal."
+ },
+ "vln-s2-26.tip": {
+  "en": "Use a slow, gentle bow.",
+  "tr": "Yavaş ve yumuşak bir yay kullan."
+ },
+ "vln-s2-27.title": {
+  "en": "Market day",
+  "tr": "Pazar günü"
+ },
+ "vln-s2-27.goal": {
+  "en": "Play a lively tune with quick eighths.",
+  "tr": "Hızlı sekizlikli canlı bir ezgi çal."
+ },
+ "vln-s2-27.tip": {
+  "en": "Practise bar one alone until it flows.",
+  "tr": "İlk ölçüyü akana dek tek başına çalış."
+ },
+ "vln-s2-28.title": {
+  "en": "Round dance",
+  "tr": "Halka oyunu"
+ },
+ "vln-s2-28.goal": {
+  "en": "Play an eight bar dance in three.",
+  "tr": "Üç vuruşlu sekiz ölçülük bir dans çal."
+ },
+ "vln-s2-28.tip": {
+  "en": "Breathe between the two halves.",
+  "tr": "İki yarı arasında nefes al."
+ },
+ "vln-s2-29.title": {
+  "en": "Rocking between strings",
+  "tr": "Teller arasında salınım"
+ },
+ "vln-s2-29.goal": {
+  "en": "Alternate two strings smoothly.",
+  "tr": "İki tel arasında akıcı biçimde git gel."
+ },
+ "vln-s2-29.tip": {
+  "en": "Move from the wrist, keep the elbow quiet.",
+  "tr": "Hareket bilekten olsun, dirsek sakin kalsın."
+ },
+ "vln-s2-30.title": {
+  "en": "Slur across strings",
+  "tr": "Teller arası bağ"
+ },
+ "vln-s2-30.goal": {
+  "en": "Keep one bow while changing strings.",
+  "tr": "Tel değiştirirken yayı bölme."
+ },
+ "vln-s2-30.tip": {
+  "en": "Roll the arm; do not jump.",
+  "tr": "Kolu yuvarlayarak geçir, sıçratma."
+ },
+ "vln-s2-31.title": {
+  "en": "Finger places across strings",
+  "tr": "Tellerde parmak yerleri"
+ },
+ "vln-s2-31.goal": {
+  "en": "Recall high and low places across strings.",
+  "tr": "Tellerdeki yakın ve uzak parmak yerlerini hatırla."
+ },
+ "vln-s2-31.tip": {
+  "en": "Think of the place before you put the finger.",
+  "tr": "Parmağı koymadan önce yeri düşün."
+ },
+ "vln-s2-32.title": {
+  "en": "Hill road",
+  "tr": "Yokuş yolu"
+ },
+ "vln-s2-32.goal": {
+  "en": "Read and play a four bar tune at first sight.",
+  "tr": "Dört ölçülük bir ezgiyi ilk görüşte oku ve çal."
+ },
+ "vln-s2-32.tip": {
+  "en": "Look at the key, the meter and the first note.",
+  "tr": "Donanıma, ölçüye ve ilk notaya bak."
+ },
+ "vln-s2-33.title": {
+  "en": "Lantern",
+  "tr": "Fener"
+ },
+ "vln-s2-33.goal": {
+  "en": "Shape a tune with slurs and dots.",
+  "tr": "Bağlar ve noktalarla bir ezgiyi biçimlendir."
+ },
+ "vln-s2-33.tip": {
+  "en": "Let the top note be the goal of the line.",
+  "tr": "En tiz nota cümlenin hedefi olsun."
+ },
+ "vln-s2-34.title": {
+  "en": "Your practice plan",
+  "tr": "Çalışma düzenin"
+ },
+ "vln-s2-34.goal": {
+  "en": "Plan a week: warm-up, technique, a piece and review.",
+  "tr": "Bir hafta planla: ısınma, teknik, parça ve tekrar."
+ },
+ "vln-s2-34.tip": {
+  "en": "Short and often works better than long and rare.",
+  "tr": "Kısa ve sık çalışma, uzun ve seyrek çalışmadan iyidir."
+ },
+ "vln-s2-34.check.1": {
+  "en": "I wrote down the days I will practise.",
+  "tr": "Çalışacağım günleri yazdım."
+ },
+ "vln-s2-34.check.2": {
+  "en": "Each session has a warm-up, technique, a piece and review.",
+  "tr": "Her çalışmada ısınma, teknik, parça ve tekrar var."
+ },
+ "vln-s2-test.title": {
+  "en": "Level test: first pieces",
+  "tr": "Seviye testi: ilk parçalar"
+ },
+ "vln-s2-test.goal": {
+  "en": "Show the two octave G scale, dots and slurs.",
+  "tr": "İki oktav Sol dizisini, noktayı ve bağı göster."
+ },
+ "vln-s2-test.tip": {
+  "en": "Play at a speed you can keep to the end.",
+  "tr": "Sona dek koruyabileceğin bir hızda çal."
+ },
+ "vln-s2-test.part.1": {
+  "en": "G scale, two octaves",
+  "tr": "İki oktav Sol dizisi"
+ },
+ "vln-s2-test.part.2": {
+  "en": "Dot and slur",
+  "tr": "Nokta ve bağ"
+ },
+ "vln-s3-01.title": {
+  "en": "Low first finger: B flat",
+  "tr": "Geri birinci parmak: Si bemol"
+ },
+ "vln-s3-01.goal": {
+  "en": "Slide the first finger back towards the scroll.",
+  "tr": "Birinci parmağı salyangoza doğru geri al."
+ },
+ "vln-s3-01.tip": {
+  "en": "Move only the first finger; the hand stays.",
+  "tr": "Yalnız birinci parmak hareket etsin; el yerinde kalsın."
+ },
+ "vln-s3-02.title": {
+  "en": "F natural on E",
+  "tr": "Mi telinde Fa"
+ },
+ "vln-s3-02.goal": {
+  "en": "Place a low first finger for F on the E string.",
+  "tr": "Mi telinde Fa için birinci parmağı geride tut."
+ },
+ "vln-s3-02.tip": {
+  "en": "Check it against the open E: a very small step.",
+  "tr": "Boş Mi ile karşılaştır: çok küçük bir aralık."
+ },
+ "vln-s3-03.title": {
+  "en": "F major scale",
+  "tr": "Fa majör dizisi"
+ },
+ "vln-s3-03.goal": {
+  "en": "Play one octave of F major.",
+  "tr": "Fa majörü bir oktav çal."
+ },
+ "vln-s3-03.tip": {
+  "en": "One flat: every B is B flat.",
+  "tr": "Tek bemol var: her Si, Si bemoldür."
+ },
+ "vln-s3-04.title": {
+  "en": "C major scale",
+  "tr": "Do majör dizisi"
+ },
+ "vln-s3-04.goal": {
+  "en": "Play C major from the G string upwards.",
+  "tr": "Do majörü Sol telinden başlayıp çal."
+ },
+ "vln-s3-04.tip": {
+  "en": "No sharps or flats: watch the low fingers.",
+  "tr": "Diyez ve bemol yok: yakın parmaklara dikkat."
+ },
+ "vln-s3-05.title": {
+  "en": "D minor, natural",
+  "tr": "Re minör, doğal"
+ },
+ "vln-s3-05.goal": {
+  "en": "Play the natural minor scale on D.",
+  "tr": "Re üzerinde doğal minör diziyi çal."
+ },
+ "vln-s3-05.tip": {
+  "en": "It shares its notes with F major.",
+  "tr": "Sesleri Fa majörle ortaktır."
+ },
+ "vln-s3-06.title": {
+  "en": "A minor, harmonic",
+  "tr": "La minör, armonik"
+ },
+ "vln-s3-06.goal": {
+  "en": "Play the scale with a raised seventh.",
+  "tr": "Yedinci sesi yükseltilmiş diziyi çal."
+ },
+ "vln-s3-06.tip": {
+  "en": "Hear the wide step between F and G sharp.",
+  "tr": "Fa ile Sol diyez arasındaki geniş aralığı duy."
+ },
+ "vln-s3-07.title": {
+  "en": "High third finger on D",
+  "tr": "Re telinde uzanan üçüncü parmak"
+ },
+ "vln-s3-07.goal": {
+  "en": "Reach up with the third finger for G sharp.",
+  "tr": "Sol diyez için üçüncü parmağı yukarı uzat."
+ },
+ "vln-s3-07.tip": {
+  "en": "As for C sharp on G, the third finger reaches up.",
+  "tr": "Sol telindeki Do diyez gibi, üçüncü parmak yukarı uzanır."
+ },
+ "vln-s3-08.title": {
+  "en": "D sharp on A",
+  "tr": "La telinde Re diyez"
+ },
+ "vln-s3-08.goal": {
+  "en": "Use a high third finger on the A string.",
+  "tr": "La telinde üçüncü parmağı uzatarak çal."
+ },
+ "vln-s3-08.tip": {
+  "en": "Let the open E show you the note above.",
+  "tr": "Üstteki boş Mi sana yol göstersin."
+ },
+ "vln-s3-09.title": {
+  "en": "E major scale",
+  "tr": "Mi majör dizisi"
+ },
+ "vln-s3-09.goal": {
+  "en": "Play a scale with four sharps.",
+  "tr": "Dört diyezli bir dizi çal."
+ },
+ "vln-s3-09.tip": {
+  "en": "Say the sharps before you begin.",
+  "tr": "Başlamadan diyezleri say."
+ },
+ "vln-s3-10.title": {
+  "en": "C and F chords",
+  "tr": "Do ve Fa akorları"
+ },
+ "vln-s3-10.goal": {
+  "en": "Play broken chords in tune.",
+  "tr": "Kırık akorları temiz seslerle çal."
+ },
+ "vln-s3-10.tip": {
+  "en": "Find the top note in your ear first.",
+  "tr": "Önce en tiz sesi kulağında bul."
+ },
+ "vln-s3-11.title": {
+  "en": "Minor chords",
+  "tr": "Minör akorlar"
+ },
+ "vln-s3-11.goal": {
+  "en": "Play the D and A minor chords.",
+  "tr": "Re ve La minör akorlarını çal."
+ },
+ "vln-s3-11.tip": {
+  "en": "The middle note gives the minor colour.",
+  "tr": "Minör rengi ortadaki ses verir."
+ },
+ "vln-s3-12.title": {
+  "en": "Firm short strokes",
+  "tr": "Keskin kısa yaylar"
+ },
+ "vln-s3-12.goal": {
+  "en": "Press gently, move fast, then stop the bow.",
+  "tr": "Hafifçe bastır, hızlı çek, sonra yayı durdur."
+ },
+ "vln-s3-12.tip": {
+  "en": "Release the weight as soon as the note sounds.",
+  "tr": "Ses çıkar çıkmaz ağırlığı bırak."
+ },
+ "vln-s3-13.title": {
+  "en": "Small fast bows",
+  "tr": "Küçük hızlı yaylar"
+ },
+ "vln-s3-13.goal": {
+  "en": "Play even eighths in the upper half of the bow.",
+  "tr": "Yayın üst yarısında eşit sekizlikler çal."
+ },
+ "vln-s3-13.tip": {
+  "en": "Only the forearm moves.",
+  "tr": "Yalnız ön kol hareket eder."
+ },
+ "vln-s3-13.check.1": {
+  "en": "I played in the upper half of the bow.",
+  "tr": "Yayın üst yarısında çaldım."
+ },
+ "vln-s3-13.check.2": {
+  "en": "The eighths sounded even.",
+  "tr": "Sekizlikler eşit duyuldu."
+ },
+ "vln-s3-13.check.3": {
+  "en": "My upper arm stayed quiet.",
+  "tr": "Üst kolum sakin kaldı."
+ },
+ "vln-s3-14.title": {
+  "en": "Running notes",
+  "tr": "Akan notalar"
+ },
+ "vln-s3-14.goal": {
+  "en": "Keep fingers and bow together at speed.",
+  "tr": "Hız artarken parmak ve yayı birlikte tut."
+ },
+ "vln-s3-14.tip": {
+  "en": "Practise in long and short pairs, then evenly.",
+  "tr": "Önce uzun kısa çiftlerle, sonra eşit çalış."
+ },
+ "vln-s3-15.title": {
+  "en": "Off the beat",
+  "tr": "Senkop"
+ },
+ "vln-s3-15.goal": {
+  "en": "Put the longer note between two beats.",
+  "tr": "Uzun notayı iki vuruşun arasına yerleştir."
+ },
+ "vln-s3-15.tip": {
+  "en": "Keep counting the beat under the long note.",
+  "tr": "Uzun notanın altında vuruşu saymayı sürdür."
+ },
+ "vln-s3-16.title": {
+  "en": "Six eighths",
+  "tr": "Altı sekizlik"
+ },
+ "vln-s3-16.goal": {
+  "en": "Feel two big beats with three small ones each.",
+  "tr": "Her biri üç küçük vuruşlu iki büyük vuruş hisset."
+ },
+ "vln-s3-16.tip": {
+  "en": "Count one two three, four five six, softly leaning on one and four.",
+  "tr": "Bir iki üç, dört beş altı diye say; bir ve dörde hafif yaslan."
+ },
+ "vln-s3-17.title": {
+  "en": "Rowing song",
+  "tr": "Kürek ezgisi"
+ },
+ "vln-s3-17.goal": {
+  "en": "Play a swinging tune in six eight.",
+  "tr": "Altı sekizlik salınımlı bir ezgi çal."
+ },
+ "vln-s3-17.tip": {
+  "en": "Long notes get more bow than short ones.",
+  "tr": "Uzun notaya kısadan çok yay ver."
+ },
+ "vln-s3-18.title": {
+  "en": "Reading flats",
+  "tr": "Bemolleri okumak"
+ },
+ "vln-s3-18.goal": {
+  "en": "Read and place B flat and E flat.",
+  "tr": "Si bemol ve Mi bemolü oku ve bas."
+ },
+ "vln-s3-18.tip": {
+  "en": "A flat lowers the note by a small step.",
+  "tr": "Bemol sesi yarım ses pesleştirir."
+ },
+ "vln-s3-19.title": {
+  "en": "B flat major",
+  "tr": "Si bemol majör"
+ },
+ "vln-s3-19.goal": {
+  "en": "Play a scale with two flats.",
+  "tr": "İki bemollü bir dizi çal."
+ },
+ "vln-s3-19.tip": {
+  "en": "The first finger is low on two strings.",
+  "tr": "İki telde birinci parmak geridedir."
+ },
+ "vln-s3-20.title": {
+  "en": "Hearing distances",
+  "tr": "Aralıkları duymak"
+ },
+ "vln-s3-20.goal": {
+  "en": "Compare fifth, fourth, third and octave.",
+  "tr": "Beşli, dörtlü, üçlü ve sekizliyi karşılaştır."
+ },
+ "vln-s3-20.tip": {
+  "en": "Sing the second note before you play it.",
+  "tr": "İkinci sesi çalmadan önce söyle."
+ },
+ "vln-s3-21.title": {
+  "en": "Where third position is",
+  "tr": "Üçüncü konum nerede"
+ },
+ "vln-s3-21.goal": {
+  "en": "Move the whole hand so the first finger takes the third finger's place.",
+  "tr": "Elin tamamını, birinci parmak üçüncünün yerine gelecek biçimde taşı."
+ },
+ "vln-s3-21.tip": {
+  "en": "Thumb and fingers travel together.",
+  "tr": "Başparmak ve parmaklar birlikte gider."
+ },
+ "vln-s3-21.check.1": {
+  "en": "My whole hand moved, thumb included.",
+  "tr": "Başparmakla birlikte bütün elim taşındı."
+ },
+ "vln-s3-21.check.2": {
+  "en": "My first finger is where the third finger was.",
+  "tr": "Birinci parmağım üçüncü parmağın yerinde."
+ },
+ "vln-s3-21.check.3": {
+  "en": "My wrist stayed straight.",
+  "tr": "Bileğim düz kaldı."
+ },
+ "vln-s3-22.title": {
+  "en": "Third position on A",
+  "tr": "La telinde üçüncü konum"
+ },
+ "vln-s3-22.goal": {
+  "en": "Play D, E, F sharp and G on the A string.",
+  "tr": "La telinde Re, Mi, Fa diyez ve Sol çal."
+ },
+ "vln-s3-22.tip": {
+  "en": "The first finger now gives D.",
+  "tr": "Birinci parmak artık Re verir."
+ },
+ "vln-s3-23.title": {
+  "en": "Third position on D",
+  "tr": "Re telinde üçüncü konum"
+ },
+ "vln-s3-23.goal": {
+  "en": "Use the same hand shape on the D string.",
+  "tr": "Aynı el biçimini Re telinde kullan."
+ },
+ "vln-s3-23.tip": {
+  "en": "Check G against the open G string.",
+  "tr": "Sol'ü boş Sol teliyle karşılaştır."
+ },
+ "vln-s3-24.title": {
+  "en": "Third position on E",
+  "tr": "Mi telinde üçüncü konum"
+ },
+ "vln-s3-24.goal": {
+  "en": "Play the highest notes of the course so far.",
+  "tr": "Kursun şimdiye dek en tiz seslerini çal."
+ },
+ "vln-s3-24.tip": {
+  "en": "Use a light, quick bow near the bridge side.",
+  "tr": "Eşiğe yakın, hafif ve canlı bir yay kullan."
+ },
+ "vln-s3-25.title": {
+  "en": "Third position on G",
+  "tr": "Sol telinde üçüncü konum"
+ },
+ "vln-s3-25.goal": {
+  "en": "Play C, D, E and F on the G string.",
+  "tr": "Sol telinde Do, Re, Mi ve Fa çal."
+ },
+ "vln-s3-25.tip": {
+  "en": "Bring the elbow further under for the low string.",
+  "tr": "Kalın tel için dirseğini daha içeri al."
+ },
+ "vln-s3-26.title": {
+  "en": "First shift",
+  "tr": "İlk konum değişimi"
+ },
+ "vln-s3-26.goal": {
+  "en": "Travel from first to third position on one finger.",
+  "tr": "Tek parmakla birinci konumdan üçüncüye git."
+ },
+ "vln-s3-26.tip": {
+  "en": "Lighten the finger while it travels.",
+  "tr": "Parmak yol alırken baskıyı hafiflet."
+ },
+ "vln-s3-26.hand": {
+  "en": "Finger 1 plays B in first position, then slides to D in third position and back.",
+  "tr": "1. parmak birinci konumda Si basar, sonra üçüncü konumdaki Re'ye kayar ve geri döner."
+ },
+ "vln-s3-27.title": {
+  "en": "Shifting on two strings",
+  "tr": "İki telde konum değişimi"
+ },
+ "vln-s3-27.goal": {
+  "en": "Arrive on the note without searching.",
+  "tr": "Aramadan doğru sese var."
+ },
+ "vln-s3-27.tip": {
+  "en": "Move the arm from the elbow, in one motion.",
+  "tr": "Kolu dirsekten, tek hareketle taşı."
+ },
+ "vln-s3-27.hand": {
+  "en": "Finger 1 slides from E to G on the D string, then from F sharp to A on the E string.",
+  "tr": "1. parmak Re telinde Mi'den Sol'e, sonra Mi telinde Fa diyezden La'ya kayar."
+ },
+ "vln-s3-28.title": {
+  "en": "Out and back",
+  "tr": "Gidiş ve dönüş"
+ },
+ "vln-s3-28.goal": {
+  "en": "Shift up and come down again.",
+  "tr": "Yukarı konuma çık ve geri dön."
+ },
+ "vln-s3-28.tip": {
+  "en": "Prepare the way down as carefully as the way up.",
+  "tr": "Dönüşü de gidiş kadar dikkatle hazırla."
+ },
+ "vln-s3-28.hand": {
+  "en": "In bar 1 slide finger 1 from B up to D; in bar 3 slide it back to B.",
+  "tr": "1. ölçüde 1. parmağı Si'den Re'ye çıkar; 3. ölçüde Si'ye geri indir."
+ },
+ "vln-s3-29.title": {
+  "en": "Third position warm-up",
+  "tr": "Üçüncü konum ısınması"
+ },
+ "vln-s3-29.goal": {
+  "en": "Settle the hand with a short pattern.",
+  "tr": "Kısa bir kalıpla elini yerine oturt."
+ },
+ "vln-s3-29.tip": {
+  "en": "The third finger sits a whole step above the second.",
+  "tr": "Üçüncü parmak ikinciden bir tam ses yukarıdadır."
+ },
+ "vln-s3-30.title": {
+  "en": "High window",
+  "tr": "Yüksek pencere"
+ },
+ "vln-s3-30.goal": {
+  "en": "Play a tune that stays in third position.",
+  "tr": "Üçüncü konumda kalan bir ezgi çal."
+ },
+ "vln-s3-30.tip": {
+  "en": "Keep the hand frame the same from start to end.",
+  "tr": "El çatısını baştan sona koru."
+ },
+ "vln-s3-31.title": {
+  "en": "Winter waltz",
+  "tr": "Kış valsi"
+ },
+ "vln-s3-31.goal": {
+  "en": "Play a waltz in F major with smooth bows.",
+  "tr": "Fa majör bir valsi akıcı yaylarla çal."
+ },
+ "vln-s3-31.tip": {
+  "en": "Phrase in four bar sentences.",
+  "tr": "Dörder ölçülük cümlelerle çal."
+ },
+ "vln-s3-32.title": {
+  "en": "Night march",
+  "tr": "Gece yürüyüşü"
+ },
+ "vln-s3-32.goal": {
+  "en": "Play a firm tune in A minor on low strings.",
+  "tr": "Kalın tellerde La minör kararlı bir ezgi çal."
+ },
+ "vln-s3-32.tip": {
+  "en": "Use short strong strokes on the march beat.",
+  "tr": "Yürüyüş vuruşunda kısa ve güçlü yay kullan."
+ },
+ "vln-s3-33.title": {
+  "en": "Shaping a phrase",
+  "tr": "Cümleyi biçimlendirmek"
+ },
+ "vln-s3-33.goal": {
+  "en": "Plan where the line grows and where it rests.",
+  "tr": "Ezginin nerede büyüyüp nerede dinleneceğini planla."
+ },
+ "vln-s3-33.tip": {
+  "en": "Record yourself and listen once.",
+  "tr": "Kendini kaydet ve bir kez dinle."
+ },
+ "vln-s3-33.check.1": {
+  "en": "I chose where the line grows and where it rests.",
+  "tr": "Ezginin nerede büyüyüp dinleneceğini seçtim."
+ },
+ "vln-s3-33.check.2": {
+  "en": "I listened to my recording once.",
+  "tr": "Kaydımı bir kez dinledim."
+ },
+ "vln-s3-34.title": {
+  "en": "Near and far places",
+  "tr": "Yakın ve uzak yerler"
+ },
+ "vln-s3-34.goal": {
+  "en": "Recall near and far finger places in first position.",
+  "tr": "Birinci konumda yakın ve uzak parmak yerlerini hatırla."
+ },
+ "vln-s3-34.tip": {
+  "en": "Slow is fine; true pitch comes first.",
+  "tr": "Yavaş olabilir; önce doğru ses."
+ },
+ "vln-s3-35.title": {
+  "en": "Sight reading: two flats",
+  "tr": "İlk görüş: iki bemol"
+ },
+ "vln-s3-35.goal": {
+  "en": "Read a short line with two flats at first sight.",
+  "tr": "İki bemollü kısa bir ezgiyi ilk görüşte oku."
+ },
+ "vln-s3-35.tip": {
+  "en": "Do not stop for a slip; keep the beat.",
+  "tr": "Takılırsan durma; vuruşu sürdür."
+ },
+ "vln-s3-test.title": {
+  "en": "Level test: technique",
+  "tr": "Seviye testi: teknik"
+ },
+ "vln-s3-test.goal": {
+  "en": "Show a flat key, third position and syncopation.",
+  "tr": "Bemollü bir diziyi, üçüncü konumu ve senkopu göster."
+ },
+ "vln-s3-test.tip": {
+  "en": "Find third position calmly before bar three.",
+  "tr": "Üçüncü ölçüden önce konumu sakince bul."
+ },
+ "vln-s3-test.hand": {
+  "en": "At bar 3 go to third position with finger 1 on D; come back during the open D in bar 5.",
+  "tr": "3. ölçüde Re'de 1. parmakla üçüncü konuma geç; 5. ölçüdeki boş Re çalarken geri dön."
+ },
+ "vln-s3-test.part.1": {
+  "en": "Flat key",
+  "tr": "Bemollü dizi"
+ },
+ "vln-s3-test.part.2": {
+  "en": "Third position",
+  "tr": "Üçüncü konum"
+ },
+ "vln-s3-test.part.3": {
+  "en": "Syncopation",
+  "tr": "Senkop"
+ },
+ "vln-s4-01.title": {
+  "en": "Warm-up from low to high",
+  "tr": "Pesten tize ısınma"
+ },
+ "vln-s4-01.goal": {
+  "en": "Open the whole range with long, calm bows.",
+  "tr": "Uzun ve sakin yaylarla bütün ses alanını aç."
+ },
+ "vln-s4-01.tip": {
+  "en": "Check tuning on the open strings first.",
+  "tr": "Önce boş tellerde akordu kontrol et."
+ },
+ "vln-s4-01.hand": {
+  "en": "At the high A in bar 3 move to third position with finger 1; finger 4 plays D.",
+  "tr": "3. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç; Re'yi 4. parmak basar."
+ },
+ "vln-s4-02.title": {
+  "en": "Guide finger",
+  "tr": "Kılavuz parmak"
+ },
+ "vln-s4-02.goal": {
+  "en": "Lead the shift with the finger you already use.",
+  "tr": "Konum değişimini basılı parmağın öncülüğünde yap."
+ },
+ "vln-s4-02.tip": {
+  "en": "The guide finger stays lightly on the string.",
+  "tr": "Kılavuz parmak telde hafifçe kalsın."
+ },
+ "vln-s4-02.hand": {
+  "en": "Finger 1 is the guide: it slides from B to D and back on the A string.",
+  "tr": "Kılavuz 1. parmaktır: La telinde Si'den Re'ye kayar ve geri döner."
+ },
+ "vln-s4-03.title": {
+  "en": "Changing fingers while shifting",
+  "tr": "Parmak değiştirerek geçiş"
+ },
+ "vln-s4-03.goal": {
+  "en": "Shift from one finger and land on another.",
+  "tr": "Bir parmaktan kalkıp başka parmakla var."
+ },
+ "vln-s4-03.tip": {
+  "en": "Imagine where the first finger will arrive.",
+  "tr": "Birinci parmağın varacağı yeri düşün."
+ },
+ "vln-s4-03.hand": {
+  "en": "All on the D string: leave finger 1, 2 or 3 and arrive with finger 2, 3 or 4.",
+  "tr": "Hepsi Re telinde: 1, 2 ya da 3. parmaktan kalk, 2, 3 ya da 4. parmakla var."
+ },
+ "vln-s4-04.title": {
+  "en": "Leaps on the E string",
+  "tr": "Mi telinde sıçramalar"
+ },
+ "vln-s4-04.goal": {
+  "en": "Reach high notes from the open string.",
+  "tr": "Boş telden tiz seslere ulaş."
+ },
+ "vln-s4-04.tip": {
+  "en": "Set the next finger while the open string sounds.",
+  "tr": "Boş tel çalarken sıradaki parmağı hazırla."
+ },
+ "vln-s4-04.hand": {
+  "en": "The hand stays in third position: A is finger 1, B 2, C sharp 3, D 4.",
+  "tr": "El üçüncü konumda kalır: La 1. parmak, Si 2, Do diyez 3, Re 4."
+ },
+ "vln-s4-05.title": {
+  "en": "A major, two octaves",
+  "tr": "La majör, iki oktav"
+ },
+ "vln-s4-05.goal": {
+  "en": "Climb two octaves on four strings.",
+  "tr": "Dört telde iki oktav çık."
+ },
+ "vln-s4-05.tip": {
+  "en": "Keep the same bow speed all the way up.",
+  "tr": "Çıkarken yay hızını hiç değiştirme."
+ },
+ "vln-s4-06.title": {
+  "en": "D major, two octaves",
+  "tr": "Re majör, iki oktav"
+ },
+ "vln-s4-06.goal": {
+  "en": "Use third position to reach the top D.",
+  "tr": "En üstteki Re için üçüncü konumu kullan."
+ },
+ "vln-s4-06.tip": {
+  "en": "Change position on the E string when you reach A.",
+  "tr": "Mi telinde La sesine gelince konum değiştir."
+ },
+ "vln-s4-06.hand": {
+  "en": "At the high A in bar 3 move to third position with finger 1.",
+  "tr": "3. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç."
+ },
+ "vln-s4-07.title": {
+  "en": "Two octaves down",
+  "tr": "İki oktav iniş"
+ },
+ "vln-s4-07.goal": {
+  "en": "Come down from third position without a bump.",
+  "tr": "Üçüncü konumdan sarsmadan in."
+ },
+ "vln-s4-07.tip": {
+  "en": "Shift back on a strong beat and stay relaxed.",
+  "tr": "Güçlü vuruşta geri dön ve gevşek kal."
+ },
+ "vln-s4-07.hand": {
+  "en": "Start in third position; at G in bar 2 come back to first position with finger 2.",
+  "tr": "Üçüncü konumda başla; 2. ölçüdeki Sol'de 2. parmakla birinci konuma dön."
+ },
+ "vln-s4-08.title": {
+  "en": "G chord through the range",
+  "tr": "Bütün alanda Sol akoru"
+ },
+ "vln-s4-08.goal": {
+  "en": "Play the G chord from bottom to top and back.",
+  "tr": "Sol akorunu en pesten en tize ve geri çal."
+ },
+ "vln-s4-08.tip": {
+  "en": "Each leap needs its arm height ready.",
+  "tr": "Her sıçramada kol yüksekliği hazır olsun."
+ },
+ "vln-s4-08.hand": {
+  "en": "At the high B in bar 2 go to third position with finger 2 and stay there.",
+  "tr": "2. ölçüdeki tiz Si'de 2. parmakla üçüncü konuma geç ve orada kal."
+ },
+ "vln-s4-09.title": {
+  "en": "E minor, two forms",
+  "tr": "Mi minör, iki biçim"
+ },
+ "vln-s4-09.goal": {
+  "en": "Go up with the raised seventh and down without it.",
+  "tr": "Yedinci sesi çıkarken yükselt, inerken yükseltme."
+ },
+ "vln-s4-09.tip": {
+  "en": "Listen for the change at the top.",
+  "tr": "Tepedeki değişimi dinle."
+ },
+ "vln-s4-10.title": {
+  "en": "G minor, melodic",
+  "tr": "Sol minör, melodik"
+ },
+ "vln-s4-10.goal": {
+  "en": "Raise two notes going up, lower them coming down.",
+  "tr": "Çıkarken iki sesi yükselt, inerken geri al."
+ },
+ "vln-s4-10.tip": {
+  "en": "Name the changing notes before playing.",
+  "tr": "Çalmadan önce değişen sesleri say."
+ },
+ "vln-s4-11.title": {
+  "en": "Crossing with fast bows",
+  "tr": "Hızlı yayla tel geçişi"
+ },
+ "vln-s4-11.goal": {
+  "en": "Cross strings cleanly in quick notes.",
+  "tr": "Hızlı notalarda teller arasında temiz geç."
+ },
+ "vln-s4-11.tip": {
+  "en": "Stay close to both strings.",
+  "tr": "İki tele de yakın dur."
+ },
+ "vln-s4-12.title": {
+  "en": "Slurred chords over strings",
+  "tr": "Teller boyunca bağlı akor"
+ },
+ "vln-s4-12.goal": {
+  "en": "Carry one bow across neighbouring strings.",
+  "tr": "Tek yayı komşu teller boyunca taşı."
+ },
+ "vln-s4-12.tip": {
+  "en": "The arm falls smoothly, string by string.",
+  "tr": "Kol telden tele yumuşakça insin."
+ },
+ "vln-s4-13.title": {
+  "en": "Long and short pairs",
+  "tr": "Uzun kısa çiftler"
+ },
+ "vln-s4-13.goal": {
+  "en": "Play a sharp dotted eighth rhythm.",
+  "tr": "Noktalı sekizlik ritmini keskin çal."
+ },
+ "vln-s4-13.tip": {
+  "en": "The short note is late and quick.",
+  "tr": "Kısa nota geç gelir ve çabuktur."
+ },
+ "vln-s4-14.title": {
+  "en": "A springing bow",
+  "tr": "Seken yay"
+ },
+ "vln-s4-14.goal": {
+  "en": "Let the bow bounce a little in the middle.",
+  "tr": "Yayın ortada hafifçe sekmesine izin ver."
+ },
+ "vln-s4-14.tip": {
+  "en": "Drop gently and do not force the bounce.",
+  "tr": "Yumuşakça bırak, sekmeyi zorlama."
+ },
+ "vln-s4-14.check.1": {
+  "en": "The bow bounced in its middle part.",
+  "tr": "Yay orta bölümünde sekti."
+ },
+ "vln-s4-14.check.2": {
+  "en": "I did not push the bounce.",
+  "tr": "Sekmeyi zorlamadım."
+ },
+ "vln-s4-15.title": {
+  "en": "Vibrato: the motion",
+  "tr": "Vibrato: hareket"
+ },
+ "vln-s4-15.goal": {
+  "en": "Rock the hand slowly without losing the note.",
+  "tr": "Sesi kaybetmeden elini yavaşça sallandır."
+ },
+ "vln-s4-15.tip": {
+  "en": "Start without the bow, sliding on the string.",
+  "tr": "Yaysız, telde kaydırarak başla."
+ },
+ "vln-s4-15.check.1": {
+  "en": "My hand rocked slowly and evenly.",
+  "tr": "Elim yavaş ve düzenli sallandı."
+ },
+ "vln-s4-15.check.2": {
+  "en": "The note came back to its place.",
+  "tr": "Ses yerine geri döndü."
+ },
+ "vln-s4-16.title": {
+  "en": "Vibrato on long notes",
+  "tr": "Uzun seslerde vibrato"
+ },
+ "vln-s4-16.goal": {
+  "en": "Add a gentle vibrato to held notes.",
+  "tr": "Uzun tutulan seslere yumuşak vibrato ekle."
+ },
+ "vln-s4-16.tip": {
+  "en": "Let it start and end with the note in tune.",
+  "tr": "Ses doğru başlasın ve doğru bitsin."
+ },
+ "vln-s4-16.check.1": {
+  "en": "The note started and ended in tune.",
+  "tr": "Ses doğru başladı ve doğru bitti."
+ },
+ "vln-s4-16.check.2": {
+  "en": "The vibrato stayed gentle and even.",
+  "tr": "Vibrato yumuşak ve düzenli kaldı."
+ },
+ "vln-s4-17.title": {
+  "en": "Octaves",
+  "tr": "Oktavlar"
+ },
+ "vln-s4-17.goal": {
+  "en": "Tune high notes to their low partners.",
+  "tr": "Tiz sesleri pes eşlerine göre ayarla."
+ },
+ "vln-s4-17.tip": {
+  "en": "Adjust the high note, then keep the place.",
+  "tr": "Tiz sesi düzelt, sonra yerini koru."
+ },
+ "vln-s4-18.title": {
+  "en": "Fifths across strings",
+  "tr": "Teller arasında beşliler"
+ },
+ "vln-s4-18.goal": {
+  "en": "Place one finger across two strings in turn.",
+  "tr": "Aynı parmağı sırayla iki tele yerleştir."
+ },
+ "vln-s4-18.tip": {
+  "en": "Flatten the finger tip a little to cover both.",
+  "tr": "İkisine de yetişmek için parmak ucunu biraz yatır."
+ },
+ "vln-s4-19.title": {
+  "en": "Major or minor by ear",
+  "tr": "Kulakla majör mü minör mü"
+ },
+ "vln-s4-19.goal": {
+  "en": "Hear one changing note inside a short figure.",
+  "tr": "Kısa bir kalıpta değişen tek sesi duy."
+ },
+ "vln-s4-19.tip": {
+  "en": "Decide the colour before you look at the signs.",
+  "tr": "İşaretlere bakmadan önce rengini söyle."
+ },
+ "vln-s4-20.title": {
+  "en": "Notes far above the staff",
+  "tr": "Portenin çok üstü"
+ },
+ "vln-s4-20.goal": {
+  "en": "Read notes on one and two added lines.",
+  "tr": "Bir ve iki ek çizgili notaları oku."
+ },
+ "vln-s4-20.tip": {
+  "en": "Count lines from the A you know.",
+  "tr": "Bildiğin La'dan çizgi say."
+ },
+ "vln-s4-20.hand": {
+  "en": "Start in third position; at G in bar 3 come back to first position with finger 2.",
+  "tr": "Üçüncü konumda başla; 3. ölçüdeki Sol'de 2. parmakla birinci konuma dön."
+ },
+ "vln-s4-21.title": {
+  "en": "Sixteenth notes",
+  "tr": "On altılık notalar"
+ },
+ "vln-s4-21.goal": {
+  "en": "Fit four even notes into a beat.",
+  "tr": "Bir vuruşa dört eşit nota sığdır."
+ },
+ "vln-s4-21.tip": {
+  "en": "Say a four syllable word on each beat.",
+  "tr": "Her vuruşta dört heceli bir sözcük söyle."
+ },
+ "vln-s4-22.title": {
+  "en": "Sparrow",
+  "tr": "Serçe"
+ },
+ "vln-s4-22.goal": {
+  "en": "Play a quick tune in two beats.",
+  "tr": "İki vuruşlu çevik bir ezgi çal."
+ },
+ "vln-s4-22.tip": {
+  "en": "Learn the sixteenth groups separately first.",
+  "tr": "On altılık grupları önce ayrı öğren."
+ },
+ "vln-s4-23.title": {
+  "en": "Harbour dance",
+  "tr": "Liman dansı"
+ },
+ "vln-s4-23.goal": {
+  "en": "Play a dance in six eight that moves forward.",
+  "tr": "İleri akan altı sekizlik bir dans çal."
+ },
+ "vln-s4-23.tip": {
+  "en": "Keep the two big beats even.",
+  "tr": "İki büyük vuruşu eşit tut."
+ },
+ "vln-s4-24.title": {
+  "en": "Quiet lake",
+  "tr": "Durgun göl"
+ },
+ "vln-s4-24.goal": {
+  "en": "Play a slow piece with long singing lines.",
+  "tr": "Uzun ve şarkı söyleyen cümleli ağır bir parça çal."
+ },
+ "vln-s4-24.tip": {
+  "en": "Plan your bow so the long notes do not fade.",
+  "tr": "Uzun sesler sönmesin diye yayını planla."
+ },
+ "vln-s4-25.title": {
+  "en": "Court waltz",
+  "tr": "Saray valsi"
+ },
+ "vln-s4-25.goal": {
+  "en": "Play an elegant waltz with shifts.",
+  "tr": "Konum değişimli zarif bir vals çal."
+ },
+ "vln-s4-25.tip": {
+  "en": "Practise each shift alone at half speed.",
+  "tr": "Her geçişi yarı hızda tek başına çalış."
+ },
+ "vln-s4-25.hand": {
+  "en": "At bar 5 go to third position with finger 2; come back during the open E in bar 7.",
+  "tr": "5. ölçüde 2. parmakla üçüncü konuma geç; 7. ölçüdeki boş Mi çalarken geri dön."
+ },
+ "vln-s4-26.title": {
+  "en": "Old clock tower",
+  "tr": "Eski saat kulesi"
+ },
+ "vln-s4-26.goal": {
+  "en": "Play a piece in A minor, leaning on the first beat.",
+  "tr": "İlk vuruşa yaslanan La minör bir parça çal."
+ },
+ "vln-s4-26.tip": {
+  "en": "Make the last line calmer than the first.",
+  "tr": "Son cümleyi ilkinden sakin çal."
+ },
+ "vln-s4-27.title": {
+  "en": "Meadow",
+  "tr": "Çayır"
+ },
+ "vln-s4-27.goal": {
+  "en": "Play a gentle piece in F major.",
+  "tr": "Fa majör yumuşak bir parça çal."
+ },
+ "vln-s4-27.tip": {
+  "en": "Let the bow breathe between phrases.",
+  "tr": "Cümleler arasında yay nefes alsın."
+ },
+ "vln-s4-28.title": {
+  "en": "First light",
+  "tr": "İlk ışık"
+ },
+ "vln-s4-28.goal": {
+  "en": "Play a bright phrase high on the violin.",
+  "tr": "Kemanın tiz alanında parlak bir cümle çal."
+ },
+ "vln-s4-28.tip": {
+  "en": "Keep the left hand light on the way up.",
+  "tr": "Yukarı çıkarken sol el hafif kalsın."
+ },
+ "vln-s4-28.hand": {
+  "en": "Slide finger 1 up to the high A in bar 1; return with finger 2 on G in bar 3.",
+  "tr": "1. ölçüde 1. parmağı tiz La'ya çıkar; 3. ölçüde Sol'de 2. parmakla geri dön."
+ },
+ "vln-s4-29.title": {
+  "en": "Telling a story with sound",
+  "tr": "Sesle anlatmak"
+ },
+ "vln-s4-29.goal": {
+  "en": "Choose loud, soft and growth for a short line.",
+  "tr": "Kısa bir ezgide güçlü, hafif ve büyüme yerlerini seç."
+ },
+ "vln-s4-29.tip": {
+  "en": "Write your marks, then play them the same way twice.",
+  "tr": "İşaretlerini yaz, sonra iki kez aynı biçimde çal."
+ },
+ "vln-s4-29.check.1": {
+  "en": "I marked loud, soft and growth.",
+  "tr": "Güçlü, hafif ve büyüme yerlerini işaretledim."
+ },
+ "vln-s4-29.check.2": {
+  "en": "I played it the same way twice.",
+  "tr": "İki kez aynı biçimde çaldım."
+ },
+ "vln-s4-30.title": {
+  "en": "Before you play for others",
+  "tr": "Başkalarına çalmadan önce"
+ },
+ "vln-s4-30.goal": {
+  "en": "Prepare a start, a calm breath and an ending.",
+  "tr": "Başlangıcı, sakin bir nefesi ve bitişi hazırla."
+ },
+ "vln-s4-30.tip": {
+  "en": "Play through without stopping, whatever happens.",
+  "tr": "Ne olursa olsun durmadan sona kadar çal."
+ },
+ "vln-s4-30.check.1": {
+  "en": "I know how I will start.",
+  "tr": "Nasıl başlayacağımı biliyorum."
+ },
+ "vln-s4-30.check.2": {
+  "en": "I take one calm breath before playing.",
+  "tr": "Çalmadan önce sakin bir nefes alıyorum."
+ },
+ "vln-s4-30.check.3": {
+  "en": "I know how I will end.",
+  "tr": "Nasıl bitireceğimi biliyorum."
+ },
+ "vln-s4-31.title": {
+  "en": "Play it through",
+  "tr": "Baştan sona"
+ },
+ "vln-s4-31.goal": {
+  "en": "Play a short piece once, without going back.",
+  "tr": "Kısa bir parçayı geri dönmeden bir kez çal."
+ },
+ "vln-s4-31.tip": {
+  "en": "Choose your speed before the first note.",
+  "tr": "Hızını ilk notadan önce seç."
+ },
+ "vln-s4-32.title": {
+  "en": "Finding any note",
+  "tr": "Her sesi bulmak"
+ },
+ "vln-s4-32.goal": {
+  "en": "Jump between low and high places and land true.",
+  "tr": "Pes ve tiz yerler arasında atla ve doğru sese var."
+ },
+ "vln-s4-32.tip": {
+  "en": "Hear it, then move.",
+  "tr": "Önce duy, sonra git."
+ },
+ "vln-s4-32.hand": {
+  "en": "Only the notes D, C and C sharp above the staff are in third position.",
+  "tr": "Yalnız porte üstündeki Re, Do ve Do diyez üçüncü konumdadır."
+ },
+ "vln-s4-33.title": {
+  "en": "Study of steady eighths",
+  "tr": "Düzenli sekizlik etüdü"
+ },
+ "vln-s4-33.goal": {
+  "en": "Keep a running line even from start to end.",
+  "tr": "Akan bir çizgiyi baştan sona eşit tut."
+ },
+ "vln-s4-33.tip": {
+  "en": "Use the click; raise the speed only when clean.",
+  "tr": "Klikle çalış; temizleşince hızlan."
+ },
+ "vln-s4-34.title": {
+  "en": "Song in G minor",
+  "tr": "Sol minör ezgi"
+ },
+ "vln-s4-34.goal": {
+  "en": "Play a slow song with expression.",
+  "tr": "Ağır bir ezgiyi anlatımla çal."
+ },
+ "vln-s4-34.tip": {
+  "en": "Lean into the notes that ask to resolve.",
+  "tr": "Çözülmek isteyen seslere yaslan."
+ },
+ "vln-s4-35.title": {
+  "en": "Your own programme",
+  "tr": "Kendi programın"
+ },
+ "vln-s4-35.goal": {
+  "en": "Pick two pieces and plan how to keep them.",
+  "tr": "İki parça seç ve onları nasıl koruyacağını planla."
+ },
+ "vln-s4-35.tip": {
+  "en": "Return to old pieces once a week.",
+  "tr": "Eski parçalara haftada bir dön."
+ },
+ "vln-s4-35.check.1": {
+  "en": "I picked two pieces.",
+  "tr": "İki parça seçtim."
+ },
+ "vln-s4-35.check.2": {
+  "en": "I wrote down the day I will return to them each week.",
+  "tr": "Her hafta onlara döneceğim günü yazdım."
+ },
+ "vln-s4-test.title": {
+  "en": "Level test: performing",
+  "tr": "Seviye testi: seslendirme"
+ },
+ "vln-s4-test.goal": {
+  "en": "Show wide range, shifting and a shaped ending.",
+  "tr": "Geniş ses alanını, konum değişimini ve biçimli bir bitişi göster."
+ },
+ "vln-s4-test.tip": {
+  "en": "Play it as a small performance.",
+  "tr": "Küçük bir dinleti gibi çal."
+ },
+ "vln-s4-test.hand": {
+  "en": "At the high A in bar 2 use finger 1 in third position; return with finger 2 on G.",
+  "tr": "2. ölçüdeki tiz La'da 1. parmakla üçüncü konuma geç; Sol'de 2. parmakla geri dön."
+ },
+ "vln-s4-test.part.1": {
+  "en": "Wide range",
+  "tr": "Geniş ses alanı"
+ },
+ "vln-s4-test.part.2": {
+  "en": "Shift",
+  "tr": "Konum değişimi"
+ },
+ "vln-s4-test.part.3": {
+  "en": "Ending",
+  "tr": "Bitiş"
+ }
+}
