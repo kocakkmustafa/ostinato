@@ -1,0 +1,2888 @@
+{
+ "stage": 3,
+ "title": {
+  "en": "Intervals and chords",
+  "tr": "Aralıklar ve akorlar"
+ },
+ "lessons": [
+  {
+   "id": "rt-s3-01",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Major and minor seconds",
+    "tr": "Büyük ve küçük ikili"
+   },
+   "goal": {
+    "en": "Tell the two seconds apart.",
+    "tr": "İki ikiliyi birbirinden ayırın."
+   },
+   "text": {
+    "en": "A minor second is one half step, a major second is two.",
+    "tr": "Küçük ikili bir yarım ses, büyük ikili iki yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "E4:h",
+      "F4:h"
+     ],
+     [
+      "E4:h",
+      "F#4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m2",
+     "choices": [
+      "m2",
+      "M2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "E4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M2",
+     "choices": [
+      "M2",
+      "m2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "E4",
+       "F#4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M2",
+     "choices": [
+      "m2",
+      "M2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "A4",
+       "B4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m2",
+     "choices": [
+      "M2",
+      "m2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "A4",
+       "Bb4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-02",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Major and minor thirds",
+    "tr": "Büyük ve küçük üçlü"
+   },
+   "goal": {
+    "en": "Tell the two thirds apart.",
+    "tr": "İki üçlüyü birbirinden ayırın."
+   },
+   "text": {
+    "en": "A major third is four half steps, a minor third is three.",
+    "tr": "Büyük üçlü dört, küçük üçlü üç yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:h",
+      "E4:h"
+     ],
+     [
+      "C4:h",
+      "Eb4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M3",
+     "choices": [
+      "M2",
+      "m3",
+      "P4",
+      "M3"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m3",
+     "choices": [
+      "M2",
+      "M3",
+      "P4",
+      "m3"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "D4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m3",
+     "choices": [
+      "P4",
+      "M3",
+      "m3",
+      "M2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M3",
+     "choices": [
+      "m3",
+      "P4",
+      "M3",
+      "M2"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "G4",
+       "B4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-03",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Fourths and fifths",
+    "tr": "Dörtlü ve beşli"
+   },
+   "goal": {
+    "en": "Name perfect fourths and fifths.",
+    "tr": "Tam dörtlü ve tam beşliyi adlandırın."
+   },
+   "text": {
+    "en": "A perfect fourth is five half steps, a perfect fifth is seven.",
+    "tr": "Tam dörtlü beş, tam beşli yedi yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:h",
+      "F4:h"
+     ],
+     [
+      "C4:h",
+      "G4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "P4",
+     "choices": [
+      "P5",
+      "P4",
+      "M3",
+      "M6"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "P5",
+     "choices": [
+      "M3",
+      "P5",
+      "M6",
+      "P4"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "P5",
+     "choices": [
+      "M3",
+      "P5",
+      "M6",
+      "P4"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "A3",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "P4",
+     "choices": [
+      "P5",
+      "M6",
+      "P4",
+      "M3"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "G4",
+       "C5"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-04",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "minutes": 16
+   },
+   "title": {
+    "en": "The tritone",
+    "tr": "Üç tam ses"
+   },
+   "goal": {
+    "en": "See the augmented fourth and diminished fifth.",
+    "tr": "Artık dörtlüyü ve eksik beşliyi tanıyın."
+   },
+   "text": {
+    "en": "F to B is an augmented fourth, B to F a diminished fifth. Both are six half steps.",
+    "tr": "Fa ile si artık dörtlü, si ile fa eksik beşlidir. İkisi de altı yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "F4:h",
+      "B4:h"
+     ],
+     [
+      "B4:h",
+      "F5:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "A4",
+     "choices": [
+      "A4",
+      "d5",
+      "P4",
+      "P5"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "F4",
+       "B4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "d5",
+     "choices": [
+      "P5",
+      "d5",
+      "A4",
+      "P4"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "B4",
+       "F5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "d5",
+     "choices": [
+      "d5",
+      "P4",
+      "A4",
+      "P5"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "E4",
+       "Bb4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "A4",
+     "choices": [
+      "d5",
+      "P4",
+      "P5",
+      "A4"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "F#4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-05",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Sixths and sevenths",
+    "tr": "Altılı ve yedili"
+   },
+   "goal": {
+    "en": "Name sixths and sevenths.",
+    "tr": "Altılı ve yedilileri adlandırın."
+   },
+   "text": {
+    "en": "Sixths are 8 (minor) or 9 (major) half steps. Sevenths are 10 (minor) or 11 (major).",
+    "tr": "Altılı 8 (küçük) ya da 9 (büyük), yedili 10 (küçük) ya da 11 (büyük) yarım sestir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:h",
+      "A4:h"
+     ],
+     [
+      "C4:h",
+      "Bb4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M6",
+     "choices": [
+      "m6",
+      "m7",
+      "M6",
+      "M7"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m6",
+     "choices": [
+      "m6",
+      "M6",
+      "m7",
+      "M7"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "E4",
+       "C5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "m7",
+     "choices": [
+      "m7",
+      "m6",
+      "M6",
+      "M7"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "D4",
+       "C5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M7",
+     "choices": [
+      "m7",
+      "m6",
+      "M7",
+      "M6"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "B4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-06",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "minutes": 16
+   },
+   "title": {
+    "en": "A minor",
+    "tr": "La minör"
+   },
+   "goal": {
+    "en": "Read the natural A minor scale.",
+    "tr": "Doğal la minör dizisini okuyun."
+   },
+   "text": {
+    "en": "A minor uses the same notes as C major but starts on A.",
+    "tr": "La minör, do majörle aynı sesleri kullanır ama la'dan başlar."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "A3:q",
+      "B3:q",
+      "C4:q",
+      "D4:q"
+     ],
+     [
+      "E4:q",
+      "F4:q",
+      "G4:q",
+      "A4:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "A natural minor: which is the 3rd note?",
+      "tr": "La doğal minör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "C",
+     "choices": [
+      "F",
+      "E",
+      "C",
+      "D"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "natural",
+      "degree": 3
+     }
+    },
+    {
+     "prompt": {
+      "en": "A natural minor: which is the 6th note?",
+      "tr": "La doğal minör dizisinin 6. sesi hangisi?"
+     },
+     "answer": "F",
+     "choices": [
+      "B",
+      "A",
+      "F",
+      "G"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "natural",
+      "degree": 6
+     }
+    },
+    {
+     "prompt": {
+      "en": "A natural minor: which is the 7th note?",
+      "tr": "La doğal minör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "A",
+      "B",
+      "C",
+      "G"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "natural",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which major key shares the notes of A minor?",
+      "tr": "La minörle aynı sesleri paylaşan majör ton hangisi?"
+     },
+     "answer": {
+      "en": "C major",
+      "tr": "do majör"
+     },
+     "choices": [
+      {
+       "en": "G major",
+       "tr": "sol majör"
+      },
+      {
+       "en": "A major",
+       "tr": "la majör"
+      },
+      {
+       "en": "C major",
+       "tr": "do majör"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-07",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Harmonic and melodic minor",
+    "tr": "Armonik ve melodik minör"
+   },
+   "goal": {
+    "en": "See which notes the two minor forms raise.",
+    "tr": "İki minör biçiminin hangi sesleri yükselttiğini görün."
+   },
+   "text": {
+    "en": "Harmonic minor raises the 7th. Melodic minor raises the 6th and 7th going up.",
+    "tr": "Armonik minör 7. sesi yükseltir. Melodik minör çıkarken 6. ve 7. sesi yükseltir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "A3:q",
+      "B3:q",
+      "C4:q",
+      "D4:q"
+     ],
+     [
+      "E4:q",
+      "F4:q",
+      "G#4:q",
+      "A4:q"
+     ],
+     [
+      "A3:q",
+      "B3:q",
+      "C4:q",
+      "D4:q"
+     ],
+     [
+      "E4:q",
+      "F#4:q",
+      "G#4:q",
+      "A4:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "A harmonic minor: which is the 7th note?",
+      "tr": "La armonik minör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "G#",
+     "choices": [
+      "A",
+      "C",
+      "G#",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "harmonic",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "A harmonic minor: which is the 6th note?",
+      "tr": "La armonik minör dizisinin 6. sesi hangisi?"
+     },
+     "answer": "F",
+     "choices": [
+      "A",
+      "G#",
+      "F",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "harmonic",
+      "degree": 6
+     }
+    },
+    {
+     "prompt": {
+      "en": "A melodic minor (going up): which is the 6th note?",
+      "tr": "La melodik minör (çıkıcı) dizisinin 6. sesi hangisi?"
+     },
+     "answer": "F#",
+     "choices": [
+      "F#",
+      "A",
+      "G#",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "melodic",
+      "degree": 6
+     }
+    },
+    {
+     "prompt": {
+      "en": "A melodic minor (going up): which is the 7th note?",
+      "tr": "La melodik minör (çıkıcı) dizisinin 7. sesi hangisi?"
+     },
+     "answer": "G#",
+     "choices": [
+      "C",
+      "G#",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "melodic",
+      "degree": 7
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-08",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Relative keys",
+    "tr": "İlgili tonlar"
+   },
+   "goal": {
+    "en": "Find the minor key of a signature.",
+    "tr": "Bir donanımın minör tonunu bulun."
+   },
+   "text": {
+    "en": "The relative minor starts on the 6th note of the major scale.",
+    "tr": "İlgili minör, majör dizinin 6. sesinden başlar."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "E4:q",
+      "F#4:q",
+      "G4:q",
+      "A4:q"
+     ],
+     [
+      "B4:q",
+      "C5:q",
+      "D5:q",
+      "E5:q"
+     ]
+    ],
+    "keys": [
+     "1#",
+     "1#"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many sharps or flats does E natural minor have?",
+      "tr": "Mi doğal minör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1#",
+     "choices": [
+      "4#",
+      "3#",
+      "2#",
+      "1#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "E",
+      "mode": "natural"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does D natural minor have?",
+      "tr": "Re doğal minör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1b",
+     "choices": [
+      "2b",
+      "4b",
+      "3b",
+      "1b"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "D",
+      "mode": "natural"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does B natural minor have?",
+      "tr": "Si doğal minör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "2#",
+     "choices": [
+      "2#",
+      "4#",
+      "1b",
+      "3#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "B",
+      "mode": "natural"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does G natural minor have?",
+      "tr": "Sol doğal minör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "2b",
+     "choices": [
+      "2b",
+      "0",
+      "4b",
+      "3b"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "G",
+      "mode": "natural"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which minor key has one sharp?",
+      "tr": "Hangi minör tonda tek diyez vardır?"
+     },
+     "answer": {
+      "en": "E minor",
+      "tr": "mi minör"
+     },
+     "choices": [
+      {
+       "en": "D minor",
+       "tr": "re minör"
+      },
+      {
+       "en": "B minor",
+       "tr": "si minör"
+      },
+      {
+       "en": "E minor",
+       "tr": "mi minör"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 5,
+    "of": 5,
+    "rule": {
+     "en": "5 of 5 answers correct.",
+     "tr": "5 sorudan 5 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-09",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "minutes": 16
+   },
+   "title": {
+    "en": "A and E major",
+    "tr": "La majör ve mi majör"
+   },
+   "goal": {
+    "en": "Read keys with three and four sharps.",
+    "tr": "Üç ve dört diyezli tonları okuyun."
+   },
+   "text": {
+    "en": "Sharps arrive in this order: F, C, G, D.",
+    "tr": "Diyezler şu sırayla gelir: fa, do, sol, re."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "A3:q",
+      "B3:q",
+      "C#4:q",
+      "D4:q"
+     ],
+     [
+      "E4:q",
+      "F#4:q",
+      "G#4:q",
+      "A4:q"
+     ],
+     [
+      "E4:q",
+      "F#4:q",
+      "G#4:q",
+      "A4:q"
+     ],
+     [
+      "B4:q",
+      "C#5:q",
+      "D#5:q",
+      "E5:q"
+     ]
+    ],
+    "keys": [
+     "3#",
+     "3#",
+     "4#",
+     "4#"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many sharps or flats does A major have?",
+      "tr": "La majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "3#",
+     "choices": [
+      "1b",
+      "3#",
+      "2b",
+      "4#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "A",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does E major have?",
+      "tr": "Mi majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "4#",
+     "choices": [
+      "1b",
+      "4#",
+      "2b",
+      "3b"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "E",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "A major: which is the 7th note?",
+      "tr": "La majör dizisinin 7. sesi hangisi?"
+     },
+     "answer": "G#",
+     "choices": [
+      "C#",
+      "A",
+      "G#",
+      "B"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "A3",
+      "scale": "major",
+      "degree": 7
+     }
+    },
+    {
+     "prompt": {
+      "en": "E major: which is the 3rd note?",
+      "tr": "Mi majör dizisinin 3. sesi hangisi?"
+     },
+     "answer": "G#",
+     "choices": [
+      "B",
+      "A",
+      "G#",
+      "C#"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "E4",
+      "scale": "major",
+      "degree": 3
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-10",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "minutes": 16
+   },
+   "title": {
+    "en": "E flat and A flat major",
+    "tr": "Mi bemol ve la bemol majör"
+   },
+   "goal": {
+    "en": "Read keys with three and four flats.",
+    "tr": "Üç ve dört bemollü tonları okuyun."
+   },
+   "text": {
+    "en": "Flats arrive in this order: B, E, A, D.",
+    "tr": "Bemoller şu sırayla gelir: si, mi, la, re."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "Eb4:q",
+      "F4:q",
+      "G4:q",
+      "Ab4:q"
+     ],
+     [
+      "Bb4:q",
+      "C5:q",
+      "D5:q",
+      "Eb5:q"
+     ],
+     [
+      "Ab3:q",
+      "Bb3:q",
+      "C4:q",
+      "Db4:q"
+     ],
+     [
+      "Eb4:q",
+      "F4:q",
+      "G4:q",
+      "Ab4:q"
+     ]
+    ],
+    "keys": [
+     "3b",
+     "3b",
+     "4b",
+     "4b"
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many sharps or flats does Eb major have?",
+      "tr": "Mi bemol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "3b",
+     "choices": [
+      "1#",
+      "4b",
+      "3b",
+      "0"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "Eb",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does Ab major have?",
+      "tr": "La bemol majör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "4b",
+     "choices": [
+      "2#",
+      "1#",
+      "4b",
+      "0"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "Ab",
+      "mode": "major"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Eb major: which is the 4th note?",
+      "tr": "Mi bemol majör dizisinin 4. sesi hangisi?"
+     },
+     "answer": "Ab",
+     "choices": [
+      "C",
+      "D",
+      "Bb",
+      "Ab"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "Eb4",
+      "scale": "major",
+      "degree": 4
+     }
+    },
+    {
+     "prompt": {
+      "en": "Ab major: which is the 2nd note?",
+      "tr": "La bemol majör dizisinin 2. sesi hangisi?"
+     },
+     "answer": "Bb",
+     "choices": [
+      "Bb",
+      "Db",
+      "Eb",
+      "C"
+     ],
+     "verify": {
+      "type": "degree",
+      "root": "Ab3",
+      "scale": "major",
+      "degree": 2
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-11",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Major chords",
+    "tr": "Majör akor"
+   },
+   "goal": {
+    "en": "Build a major chord.",
+    "tr": "Majör akor kurun."
+   },
+   "text": {
+    "en": "A triad has a root, third and fifth. Major: a major third and perfect fifth. Minor: a minor third.",
+    "tr": "Üç sesli akorda kök, üçlü ve beşli vardır. Majörde büyük üçlü ve tam beşli bulunur; minörde üçlü küçüktür."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      [
+       "C4:w",
+       "E4:w",
+       "G4:w"
+      ]
+     ],
+     [
+      [
+       "F4:w",
+       "A4:w",
+       "C5:w"
+      ]
+     ],
+     [
+      [
+       "G4:w",
+       "B4:w",
+       "D5:w"
+      ]
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "maj",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "C4",
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "G4",
+       "B4",
+       "D5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "D4",
+       "F4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "maj",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "F4",
+       "A4",
+       "C5"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-12",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Minor chords",
+    "tr": "Minör akor"
+   },
+   "goal": {
+    "en": "Build a minor chord.",
+    "tr": "Minör akor kurun."
+   },
+   "text": {
+    "en": "A minor triad has a minor third on the root and a perfect fifth.",
+    "tr": "Minör akorda kökün üstünde küçük üçlü ve tam beşli bulunur."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      [
+       "A3:w",
+       "C4:w",
+       "E4:w"
+      ]
+     ],
+     [
+      [
+       "D4:w",
+       "F4:w",
+       "A4:w"
+      ]
+     ],
+     [
+      [
+       "E4:w",
+       "G4:w",
+       "B4:w"
+      ]
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "A3",
+       "C4",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "E4",
+       "G4",
+       "B4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "C4",
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "G4",
+       "Bb4",
+       "D5"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-13",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Diminished and augmented",
+    "tr": "Eksik ve artık akor"
+   },
+   "goal": {
+    "en": "Learn the other two triads.",
+    "tr": "Üç sesli akorun öteki iki türünü tanıyın."
+   },
+   "text": {
+    "en": "Diminished: two minor thirds. Augmented: two major thirds.",
+    "tr": "Eksik akor iki küçük üçlüden, artık akor iki büyük üçlüden oluşur."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      [
+       "B3:w",
+       "D4:w",
+       "F4:w"
+      ]
+     ],
+     [
+      [
+       "C4:w",
+       "E4:w",
+       "G#4:w"
+      ]
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "dim",
+     "choices": [
+      "aug",
+      "min",
+      "maj",
+      "dim"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "B3",
+       "D4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "aug",
+     "choices": [
+      "maj",
+      "min",
+      "dim",
+      "aug"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "C4",
+       "E4",
+       "G#4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "aug",
+     "choices": [
+      "min",
+      "maj",
+      "aug",
+      "dim"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "F4",
+       "A4",
+       "C#5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "dim",
+     "choices": [
+      "maj",
+      "aug",
+      "dim",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "D4",
+       "F4",
+       "Ab4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-14",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Sixteenth notes",
+    "tr": "Onaltılık notalar"
+   },
+   "goal": {
+    "en": "Fit four notes into one beat.",
+    "tr": "Bir vuruşa dört nota sığdırın."
+   },
+   "text": {
+    "en": "Four sixteenths make one beat. Count 1 e and a.",
+    "tr": "Dört onaltılık bir vuruş eder. Her vuruşu dörde bölerek sayın."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "2/4",
+    "bars": [
+     [
+      "x:s",
+      "x:s",
+      "x:s",
+      "x:s",
+      "x:q"
+     ],
+     [
+      "x:e",
+      "x:s",
+      "x:s",
+      "x:q"
+     ],
+     [
+      "x:s",
+      "x:s",
+      "x:e",
+      "x:q"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "0.25",
+     "choices": [
+      "0.75",
+      "0.5",
+      "0.25",
+      "1"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "s"
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "0.5",
+     "choices": [
+      "0.5",
+      "1.5",
+      "1",
+      "0.75"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "e"
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "1",
+     "choices": [
+      "1",
+      "1.5",
+      "2",
+      "3"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "q"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many sixteenth notes fill one beat?",
+      "tr": "Bir vuruşa kaç onaltılık sığar?"
+     },
+     "answer": {
+      "en": "four",
+      "tr": "dört"
+     },
+     "choices": [
+      {
+       "en": "four",
+       "tr": "dört"
+      },
+      {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
+       "en": "two",
+       "tr": "iki"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-15",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Six eight time",
+    "tr": "6/8'lik ölçü"
+   },
+   "goal": {
+    "en": "Count 6/8 in two big beats.",
+    "tr": "6/8'liği iki büyük vuruşla sayın."
+   },
+   "text": {
+    "en": "There are six eighths in a bar, felt as two groups of three.",
+    "tr": "Ölçüde altı sekizlik vardır; üçerli iki grup olarak hissedilir."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "6/8",
+    "bars": [
+     [
+      "x:e",
+      "x:e",
+      "x:e",
+      "x:e",
+      "x:e",
+      "x:e"
+     ],
+     [
+      "x:q.",
+      "x:q."
+     ],
+     [
+      "x:q",
+      "x:e",
+      "x:q",
+      "x:e"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many eighth notes fill a 6/8 bar?",
+      "tr": "6/8'lik ölçüye kaç sekizlik sığar?"
+     },
+     "answer": {
+      "en": "six",
+      "tr": "altı"
+     },
+     "choices": [
+      {
+       "en": "four",
+       "tr": "dört"
+      },
+      {
+       "en": "six",
+       "tr": "altı"
+      },
+      {
+       "en": "eight",
+       "tr": "sekiz"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many big beats do you feel in 6/8?",
+      "tr": "6/8'likte kaç büyük vuruş hissedilir?"
+     },
+     "answer": {
+      "en": "two",
+      "tr": "iki"
+     },
+     "choices": [
+      {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
+       "en": "two",
+       "tr": "iki"
+      },
+      {
+       "en": "six",
+       "tr": "altı"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note is one big beat in 6/8?",
+      "tr": "6/8'likte bir büyük vuruş hangi notadır?"
+     },
+     "answer": {
+      "en": "dotted quarter",
+      "tr": "noktalı dörtlük"
+     },
+     "choices": [
+      {
+       "en": "dotted quarter",
+       "tr": "noktalı dörtlük"
+      },
+      {
+       "en": "quarter",
+       "tr": "dörtlük"
+      },
+      {
+       "en": "half",
+       "tr": "ikilik"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How are the eighths grouped in 6/8?",
+      "tr": "6/8'likte sekizlikler nasıl gruplanır?"
+     },
+     "answer": {
+      "en": "3 + 3",
+      "tr": "3 + 3"
+     },
+     "choices": [
+      {
+       "en": "2 + 2 + 2",
+       "tr": "2 + 2 + 2"
+      },
+      {
+       "en": "4 + 2",
+       "tr": "4 + 2"
+      },
+      {
+       "en": "3 + 3",
+       "tr": "3 + 3"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-16",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Chord symbols",
+    "tr": "Akor simgeleri"
+   },
+   "goal": {
+    "en": "Read C, Am and other chord symbols.",
+    "tr": "C, Am gibi akor simgelerini okuyun."
+   },
+   "text": {
+    "en": "A letter alone means a major chord; a small m means minor. The letter is the root.",
+    "tr": "Tek harf majör akordur; küçük m minör demektir. Harf, akorun kökünü gösterir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      [
+       "C4:w",
+       "E4:w",
+       "G4:w"
+      ]
+     ],
+     [
+      [
+       "A3:w",
+       "C4:w",
+       "E4:w"
+      ]
+     ],
+     [
+      [
+       "F4:w",
+       "A4:w",
+       "C5:w"
+      ]
+     ],
+     [
+      [
+       "G4:w",
+       "B4:w",
+       "D5:w"
+      ]
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "C"
+     ],
+     [
+      2,
+      "Am"
+     ],
+     [
+      3,
+      "F"
+     ],
+     [
+      4,
+      "G"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is Am?",
+      "tr": "Am nedir?"
+     },
+     "answer": {
+      "en": "A minor chord",
+      "tr": "la minör akoru"
+     },
+     "choices": [
+      {
+       "en": "E minor chord",
+       "tr": "mi minör akoru"
+      },
+      {
+       "en": "A minor chord",
+       "tr": "la minör akoru"
+      },
+      {
+       "en": "A major chord",
+       "tr": "la majör akoru"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is G?",
+      "tr": "G nedir?"
+     },
+     "answer": {
+      "en": "G major chord",
+      "tr": "sol majör akoru"
+     },
+     "choices": [
+      {
+       "en": "C major chord",
+       "tr": "do majör akoru"
+      },
+      {
+       "en": "G major chord",
+       "tr": "sol majör akoru"
+      },
+      {
+       "en": "G minor chord",
+       "tr": "sol minör akoru"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is Dm?",
+      "tr": "Dm nedir?"
+     },
+     "answer": {
+      "en": "D minor chord",
+      "tr": "re minör akoru"
+     },
+     "choices": [
+      {
+       "en": "D major chord",
+       "tr": "re majör akoru"
+      },
+      {
+       "en": "B minor chord",
+       "tr": "si minör akoru"
+      },
+      {
+       "en": "D minor chord",
+       "tr": "re minör akoru"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is the root of F?",
+      "tr": "F akorunun kökü nedir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "C",
+       "tr": "do"
+      },
+      {
+       "en": "A",
+       "tr": "la"
+      },
+      {
+       "en": "F",
+       "tr": "fa"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-17",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Chords in C major",
+    "tr": "Do majörde akorlar"
+   },
+   "goal": {
+    "en": "Find the chord on each step of C major.",
+    "tr": "Do majörün her basamağındaki akoru bulun."
+   },
+   "text": {
+    "en": "Build thirds on each note of the scale. C, F and G come out major.",
+    "tr": "Dizinin her sesine üçlüler ekleyin. Do, fa ve sol akorları majör çıkar."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      [
+       "C4:w",
+       "E4:w",
+       "G4:w"
+      ]
+     ],
+     [
+      [
+       "D4:w",
+       "F4:w",
+       "A4:w"
+      ]
+     ],
+     [
+      [
+       "E4:w",
+       "G4:w",
+       "B4:w"
+      ]
+     ],
+     [
+      [
+       "F4:w",
+       "A4:w",
+       "C5:w"
+      ]
+     ],
+     [
+      [
+       "G4:w",
+       "B4:w",
+       "D5:w"
+      ]
+     ],
+     [
+      [
+       "A4:w",
+       "C5:w",
+       "E5:w"
+      ]
+     ],
+     [
+      [
+       "B4:w",
+       "D5:w",
+       "F5:w"
+      ]
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "maj",
+      "dim",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "D4",
+       "F4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "dim",
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "F4",
+       "A4",
+       "C5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "dim",
+     "choices": [
+      "dim",
+      "maj",
+      "min"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "B3",
+       "D4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "dim",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "E4",
+       "G4",
+       "B4"
+      ]
+     }
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-18",
+   "kind": "lesson",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 2,
+    "minutes": 16
+   },
+   "title": {
+    "en": "Accent and articulation",
+    "tr": "Vurgu ve çalış biçimi"
+   },
+   "goal": {
+    "en": "Read staccato, legato and accents.",
+    "tr": "Staccato, legato ve vurguyu okuyun."
+   },
+   "text": {
+    "en": "A dot means short, a slur means smooth, > means accent, a fermata means hold longer.",
+    "tr": "Nokta kısa, eğri bağ bağlı ve akıcı, > vurgulu çal demektir. Puandorg, yazılandan uzun tut demektir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "C4:q",
+      "E4:q",
+      "E4:q"
+     ],
+     [
+      "G4:h",
+      "C5:h"
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "staccato"
+     ],
+     [
+      1,
+      "accent on the first note"
+     ],
+     [
+      2,
+      "slur"
+     ],
+     [
+      2,
+      "fermata on the last note"
+     ]
+    ]
+   },
+   "tempo": 80,
+   "questions": [
+    {
+     "prompt": {
+      "en": "A dot above a note head means?",
+      "tr": "Nota başının üstündeki nokta ne demektir?"
+     },
+     "answer": {
+      "en": "short and detached",
+      "tr": "kısa ve ayrık"
+     },
+     "choices": [
+      {
+       "en": "louder",
+       "tr": "daha güçlü"
+      },
+      {
+       "en": "short and detached",
+       "tr": "kısa ve ayrık"
+      },
+      {
+       "en": "longer by half",
+       "tr": "yarısı kadar uzun"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does legato mean?",
+      "tr": "Legato ne demektir?"
+     },
+     "answer": {
+      "en": "smooth and joined",
+      "tr": "bağlı ve akıcı"
+     },
+     "choices": [
+      {
+       "en": "very loud",
+       "tr": "çok güçlü"
+      },
+      {
+       "en": "smooth and joined",
+       "tr": "bağlı ve akıcı"
+      },
+      {
+       "en": "short",
+       "tr": "kısa"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does > above a note mean?",
+      "tr": "Notanın üstündeki > ne demektir?"
+     },
+     "answer": {
+      "en": "accent it",
+      "tr": "vurgula"
+     },
+     "choices": [
+      {
+       "en": "hold it",
+       "tr": "uzat"
+      },
+      {
+       "en": "accent it",
+       "tr": "vurgula"
+      },
+      {
+       "en": "skip it",
+       "tr": "atla"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does a fermata ask?",
+      "tr": "Puandorg ne ister?"
+     },
+     "answer": {
+      "en": "hold longer than written",
+      "tr": "yazılandan uzun tut"
+     },
+     "choices": [
+      {
+       "en": "repeat the note",
+       "tr": "notayı yinele"
+      },
+      {
+       "en": "play shorter",
+       "tr": "kısa çal"
+      },
+      {
+       "en": "hold longer than written",
+       "tr": "yazılandan uzun tut"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 4,
+    "of": 4,
+    "rule": {
+     "en": "4 of 4 answers correct.",
+     "tr": "4 sorudan 4 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s3-test",
+   "kind": "test",
+   "stage": 3,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 5,
+    "session": 3,
+    "minutes": 15
+   },
+   "title": {
+    "en": "Stage 3 level test",
+    "tr": "3. aşama seviye testi"
+   },
+   "goal": {
+    "en": "Show that you can read what this stage taught.",
+    "tr": "Bu aşamada öğrendiklerinizi okuyabildiğinizi gösterin."
+   },
+   "text": {
+    "en": "Twelve questions from this stage. Take your time.",
+    "tr": "Bu aşamadan on iki soru. Acele etmeyin."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "C4:q",
+      "E4:q",
+      "E4:q"
+     ],
+     [
+      "G4:h",
+      "C5:h"
+     ]
+    ],
+    "marks": [
+     [
+      1,
+      "staccato"
+     ],
+     [
+      1,
+      "accent on the first note"
+     ],
+     [
+      2,
+      "slur"
+     ],
+     [
+      2,
+      "fermata on the last note"
+     ]
+    ]
+   },
+   "tempo": 80,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M3",
+     "choices": [
+      "M3",
+      "P4",
+      "M2",
+      "m3"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "E4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "d5",
+     "choices": [
+      "P4",
+      "A4",
+      "d5",
+      "P5"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "B4",
+       "F5"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which interval is this?",
+      "tr": "Bu hangi aralık?"
+     },
+     "answer": "M6",
+     "choices": [
+      "m7",
+      "m6",
+      "M7",
+      "M6"
+     ],
+     "verify": {
+      "type": "interval",
+      "notes": [
+       "C4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which major key shares the notes of A minor?",
+      "tr": "La minörle aynı sesleri paylaşan majör ton hangisi?"
+     },
+     "answer": {
+      "en": "C major",
+      "tr": "do majör"
+     },
+     "choices": [
+      {
+       "en": "G major",
+       "tr": "sol majör"
+      },
+      {
+       "en": "C major",
+       "tr": "do majör"
+      },
+      {
+       "en": "A major",
+       "tr": "la majör"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many sharps or flats does E natural minor have?",
+      "tr": "Mi doğal minör donanımında kaç diyez ya da bemol var?"
+     },
+     "answer": "1#",
+     "choices": [
+      "4#",
+      "2#",
+      "3#",
+      "1#"
+     ],
+     "verify": {
+      "type": "keysig",
+      "tonic": "E",
+      "mode": "natural"
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "maj",
+     "choices": [
+      "min",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "C4",
+       "E4",
+       "G4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "dim",
+     "choices": [
+      "dim",
+      "min",
+      "aug",
+      "maj"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "B3",
+       "D4",
+       "F4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "When a quarter note is one beat, how many beats is this?",
+      "tr": "Dörtlük nota bir vuruşsa bu kaç vuruştur?"
+     },
+     "answer": "0.25",
+     "choices": [
+      "0.5",
+      "0.25",
+      "0.75",
+      "1"
+     ],
+     "verify": {
+      "type": "value",
+      "token": "s"
+     }
+    },
+    {
+     "prompt": {
+      "en": "How many big beats do you feel in 6/8?",
+      "tr": "6/8'likte kaç büyük vuruş hissedilir?"
+     },
+     "answer": {
+      "en": "two",
+      "tr": "iki"
+     },
+     "choices": [
+      {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
+       "en": "six",
+       "tr": "altı"
+      },
+      {
+       "en": "two",
+       "tr": "iki"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is Am?",
+      "tr": "Am nedir?"
+     },
+     "answer": {
+      "en": "A minor chord",
+      "tr": "la minör akoru"
+     },
+     "choices": [
+      {
+       "en": "A major chord",
+       "tr": "la majör akoru"
+      },
+      {
+       "en": "A minor chord",
+       "tr": "la minör akoru"
+      },
+      {
+       "en": "E minor chord",
+       "tr": "mi minör akoru"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What kind of chord is this?",
+      "tr": "Bu ne tür bir akor?"
+     },
+     "answer": "min",
+     "choices": [
+      "min",
+      "maj",
+      "dim"
+     ],
+     "verify": {
+      "type": "chord",
+      "notes": [
+       "D4",
+       "F4",
+       "A4"
+      ]
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does > above a note mean?",
+      "tr": "Notanın üstündeki > ne demektir?"
+     },
+     "answer": {
+      "en": "accent it",
+      "tr": "vurgula"
+     },
+     "choices": [
+      {
+       "en": "hold it",
+       "tr": "uzat"
+      },
+      {
+       "en": "skip it",
+       "tr": "atla"
+      },
+      {
+       "en": "accent it",
+       "tr": "vurgula"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 11,
+    "of": 12,
+    "rule": {
+     "en": "11 of 12 answers correct.",
+     "tr": "12 sorudan 11 doğru yanıt."
+    }
+   }
+  }
+ ]
+}
