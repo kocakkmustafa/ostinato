@@ -1,6 +1,6 @@
 # Rhythm and hand percussion course: drafts
 
-**NOT APPROVED.** Musical content for row OS-46, written 2027-01-02. It is not the app's lesson
+**NOT APPROVED.** Every sentence in these files that a person would read is a draft. Musical content for row OS-46, written 2027-01-02. It is not the app's lesson
 format; the order that builds the course turns it into that format, adds the other languages and
 measures it. No drum kit. All patterns and texts were written for these drafts; no outside source
 and no licensed material is used.
@@ -10,8 +10,9 @@ and no licensed material is used.
 | File | Content |
 |---|---|
 | `stage-0.json` to `stage-4.json` | 96 lessons and 5 level tests; each stage has its programme and daily routine |
-| `SENTENCES.md` | every sentence a person would read |
-| `check.py` | counts, fields, bar lengths, tempo, strokes, programme days (`python3 check.py`; `--write` refreshes the list) |
+| `FOUNDER-LIST.md` | the important sentences (what is heard, measured, promised; screen texts) |
+| `READING.md` | the reading of every lesson by a reader that did not write it |
+| `check.py` | counts, fields, bar lengths, tempo, strokes, programme days (`python3 check.py`) |
 
 Stages 0 and 1 are meant to be free. Lessons are in teaching order.
 

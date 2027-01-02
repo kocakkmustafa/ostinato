@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the rhythm course drafts. `--write` refreshes SENTENCES.md first."""
+"""Checks the rhythm course drafts."""
 import json
 import re
 import sys
@@ -127,16 +127,16 @@ def main():
 
     if not 95 <= lessons + tests <= 110 or tests != 5:
         errors.append(f"count: {lessons} lessons, {tests} tests")
-    out = ["# Rhythm course: sentences, NOT APPROVED", "",
-           "Every sentence a person would read. A repeated sentence is listed once. "
-           "Written by `check.py --write`.", "", "| First use | English | Turkish |", "|---|---|---|"]
-    out += [f"| {w} | {en} | {tr} |" for w, en, tr in sentences]
-    wanted = "\n".join(out) + "\n"
-    listing = HERE / "SENTENCES.md"
-    if "--write" in sys.argv:
-        listing.write_text(wanted, encoding="utf-8")
-    elif not listing.exists() or listing.read_text(encoding="utf-8") != wanted:
-        errors.append("SENTENCES.md is not up to date: run check.py --write")
+    # Every row of the founder's list must be a sentence of the course, word for word.
+    known = {(en, tr) for _, en, tr in sentences}
+    listing = (HERE / "FOUNDER-LIST.md").read_text(encoding="utf-8")
+    rows = [line for line in listing.splitlines() if line.startswith("| ")][1:]
+    for row in rows:
+        _, _, en, tr, _ = [cell.strip() for cell in row.split("|")]
+        if (en, tr) not in known:
+            errors.append(f"FOUNDER-LIST.md: not in the course: {en}")
+    if "NOT APPROVED" not in listing or not rows:
+        errors.append("FOUNDER-LIST.md: empty or not marked")
     for e in errors:
         print("FAIL", e)
     print(f"{lessons} lessons, {tests} tests, {len(sentences)} sentences, "
