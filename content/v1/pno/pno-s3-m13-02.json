@@ -2,8 +2,8 @@
   "id": "pno-s3-m13-02",
   "title": { "en": "Chords from symbols", "tr": "Sembolden akor" },
   "goal": {
-    "en": "Reads six chord symbols and plays each chord broken, root-third-fifth-third, at ♩=60.",
-    "tr": "Altı akor sembolünü okur ve her akoru kök-üçlü-beşli-üçlü sırasıyla kırık olarak ♩=60'ta çalar."
+    "en": "Reads six chord symbols and plays each chord broken, root-third-fifth-third (the last one ends on the fifth), at ♩=60.",
+    "tr": "Altı akor sembolünü okur ve her akoru kök-üçlü-beşli-üçlü sırasıyla kırık olarak (sonuncusu beşlide biter) ♩=60'ta çalar."
   },
   "explanation": [
     {
@@ -30,8 +30,8 @@
   "referenceAudio": {
     "kinds": ["S"],
     "brief": {
-      "en": "Am, Dm, Em, F, G and C broken root-third-fifth-third in the right hand, at ♩=60 and ♩=40, piano synthesis; the chord symbol is shown above each bar.",
-      "tr": "Am, Dm, Em, F, G ve C sağ elde kök-üçlü-beşli-üçlü kırık, ♩=60 ve ♩=40, piyano sentezi; akor sembolü her ölçünün üstünde gösterilir."
+      "en": "Am, Dm, Em, F, G and C broken root-third-fifth-third (the last one ends on the fifth) in the right hand, at ♩=60 and ♩=40, piano synthesis; the chord symbol is shown above each bar.",
+      "tr": "Am, Dm, Em, F, G ve C sağ elde kök-üçlü-beşli-üçlü kırık (sonuncusu beşlide biter), ♩=60 ve ♩=40, piyano sentezi; akor sembolü her ölçünün üstünde gösterilir."
     }
   },
   "practice": {

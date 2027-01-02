@@ -38,8 +38,8 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Answer 10 on-screen questions. Each shows a chord symbol (C, Am, F or G); choose its three notes, or the symbol that matches three notes.",
-      "tr": "Ekrandaki 10 soruyu yanıtla. Her soru bir akor sembolü gösterir (C, Am, F ya da G); onun üç notasını ya da üç notaya uyan sembolü seç."
+      "en": "Answer 10 on-screen questions. Each shows either a chord symbol (C, Am, F or G) or three notes; choose the matching notes or symbol.",
+      "tr": "Ekrandaki 10 soruyu yanıtla. Her soru ya bir akor sembolü (C, Am, F ya da G) ya da üç nota gösterir; eşleşen notaları ya da sembolü seç."
     },
     "pass": { "levelDefault": true, "minCorrect": 9 },
     "drill": {

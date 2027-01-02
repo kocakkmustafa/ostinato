@@ -53,7 +53,7 @@
     ],
     "task": {
       "en": "Play the right hand from start to finish at ♩=80, then the left hand, without the repeats; the line on screen is the right hand (bars 1–28) followed by the left hand (bars 1–28). Then try both hands together; only the separate hands count.",
-      "tr": "Sağ eli tekrarlar olmadan baştan sona ♩=80'de çal, sonra sol eli; ekrandaki dizi önce sağ el (1–28. ölçüler), ardından sol eldir (1–28. ölçüler). Sonra iki eli birlikte dene; yalnız ayrı eller sayılır."
+      "tr": "Sağ eli tekrarlar olmadan baştan sona ♩=80'de çal, sonra sol eli; ekrandaki dizi önce sağ el (1–28. ölçüler), ardından sol eldir (1–28. ölçüler). Sonra iki eli birlikte dene; yalnız ellerin ayrı ayrı çalınışı sayılır."
     },
     "tempo": {
       "open": 80,
