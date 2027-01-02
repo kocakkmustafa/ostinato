@@ -174,7 +174,8 @@ final class OwnRecorder extends ChangeNotifier {
       // The temporary directory is the OS's; sweep() retries next lesson.
     } on Object catch (e) {
       // Not a file-system failure: never an unhandled async error.
-      debugPrint('OwnRecorder: take delete failed: $e');
+      // The type only: a message can carry a path.
+      debugPrint('OwnRecorder: take delete failed: ${e.runtimeType}');
     }
   }
 
