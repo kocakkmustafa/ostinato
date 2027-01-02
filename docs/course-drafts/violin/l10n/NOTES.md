@@ -18,3 +18,5 @@ The drafts hold no authored course title. `course.title` here follows the README
 - vln-s2-27.title, Turkish: "Pazar günü" means Sunday, not "Market day".
 - vln-s4-03.tip: says "first finger", while the shifts of the lesson arrive on fingers 2 to 4; to
   be confirmed by the course order.
+- vln-s2-14.goal: English says "a whole beat group"; the lesson slurs four notes over four beats
+  (Turkish: "Dört notayı tek yayda bağla"). The translations say four notes.
