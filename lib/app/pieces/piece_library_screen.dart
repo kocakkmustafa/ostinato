@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../design/choice_row.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
@@ -82,9 +83,9 @@ class _PieceLibraryScreenState extends State<PieceLibraryScreen> {
         runSpacing: OstinatoSpace.sm,
         children: [
           for (final course in shippedPieceCourses)
-            ChoiceChip(
+            ChoiceWord(
               key: Key('piece-course-${course.name}'),
-              label: Text(pieceCourseName(context, course)),
+              label: pieceCourseName(context, course),
               selected: course == _course,
               onSelected: (_) => setState(() => _course = course),
             ),
