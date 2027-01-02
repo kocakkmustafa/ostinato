@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
@@ -228,7 +230,35 @@ TextTheme _flatTextTheme(TextTheme t) => t.copyWith(
   labelSmall: _flat(t.labelSmall),
 );
 
-/// `MaterialApp.builder` for every app shell: records the resolved locale
+/// iOS can report a keyboard inset far below zero for one frame when the
+/// keyboard closes while it is still moving (flutter/flutter#193343), and a
+/// dialog asserts on it. Insets stay within the screen here, and the safe
+/// area, which the engine derived from the bad value, is derived again.
+MediaQueryData _saneInsets(MediaQueryData media) {
+  double sane(double value, double limit) =>
+      value.isFinite ? value.clamp(0, limit).toDouble() : 0;
+  final raw = media.viewInsets;
+  final insets = EdgeInsets.fromLTRB(
+    sane(raw.left, media.size.width),
+    sane(raw.top, media.size.height),
+    sane(raw.right, media.size.width),
+    sane(raw.bottom, media.size.height),
+  );
+  if (insets == raw) return media;
+  final view = media.viewPadding;
+  return media.copyWith(
+    viewInsets: insets,
+    padding: EdgeInsets.fromLTRB(
+      math.max(0, view.left - insets.left),
+      math.max(0, view.top - insets.top),
+      math.max(0, view.right - insets.right),
+      math.max(0, view.bottom - insets.bottom),
+    ),
+  );
+}
+
+/// `MaterialApp.builder` for every app shell: keeps the screen insets sane,
+/// records the resolved locale
 /// for [hankenText]/[monoText] and, where tracking breaks shaping, removes
 /// the Material text theme's letter spacing (buttons, list tiles, app bars).
 Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
@@ -243,8 +273,12 @@ Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
       primaryTextTheme: _flatTextTheme(theme.primaryTextTheme),
     );
   }
-  if (identical(theme, base)) return content;
-  return Theme(data: theme, child: content);
+  return MediaQuery(
+    data: _saneInsets(MediaQuery.of(context)),
+    child: identical(theme, base)
+        ? content
+        : Theme(data: theme, child: content),
+  );
 }
 
 TextStyle hankenText({
