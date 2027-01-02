@@ -4,7 +4,7 @@ NOT APPROVED. Musical content only: 150 lessons and 5 level tests, stages 0 to 4
 Not in the app package; no lesson format is decided here (ORD-OSTINATO-078 converts these drafts).
 
 - `stage-0.json` ... `stage-4.json`: what a script reads. Written by `build.py` from `source/`.
-- `SENTENCES.md`: every sentence a person would read.
+- `FOUNDER-LIST.md`: the sentences the founder reads. `READING.md`: the record of the full reading by a reader that did not write the drafts.
 - `python3 build.py` rewrites the files, `python3 check.py` checks counts, fields, bar lengths, frets, chord roots and drift.
 
 ## Reading a lesson

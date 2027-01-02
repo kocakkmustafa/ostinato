@@ -1,4 +1,4 @@
-"""Writes stage-N.json and SENTENCES.md from source/. Run: python3 build.py"""
+"""Writes stage-N.json and FOUNDER-LIST.md from source/. Run: python3 build.py"""
 import importlib
 import json
 import re
@@ -77,33 +77,39 @@ def stage(number):
     }
 
 
-def sentences(stages):
-    seen = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            if set(node) == {"tr", "en"}:
-                if (node["tr"], node["en"]) not in seen:
-                    seen.append((node["tr"], node["en"]))
-            else:
-                for value in node.values():
-                    walk(value)
-        elif isinstance(node, list):
-            for value in node:
-                walk(value)
-
-    walk(stages)
-    rows = "".join(f"| {i} | {tr} | {en} |\n" for i, (tr, en) in enumerate(seen, 1))
-    return ("# Bass course drafts: sentences a person would read\n\n"
-            "NOT APPROVED. Every row below waits for the founder. Written by build.py; do not edit by hand.\n\n"
-            "| # | Türkçe | English |\n|---|---|---|\n" + rows)
+def founder_list(stages):
+    """Only the sentences that say what the app hears, measures or promises, and the names on screen."""
+    rows = [("Hedef hızda çalma (her derste hız yazar)", SOUND[0], SOUND[1]),
+            ("Suslu dersler (öğrenci kendi karar verir)", MUTE[0], MUTE[1])]
+    for s in stages:
+        n = s["stage"]["number"]
+        rows.append((f"Seviye {n} adı", s["stage"]["title"]["tr"], s["stage"]["title"]["en"]))
+    test = stages[0]["test"]
+    rows.append(("Seviye testi adı", "Seviye {n} testi", "Level {n} test"))
+    rows.append(("Seviye testi amacı", test["goal"]["tr"], test["goal"]["en"]))
+    rows.append(("Seviye testini geçme", test["pass"]["tr"], test["pass"]["en"]))
+    templates = {check_of(k, x["tempo"]["target"])["text"]["tr"]
+                 for s in stages for x in s["lessons"] for k in ("s", "m")}
+    for s in stages:
+        for x in s["lessons"]:
+            if x["pass"]["text"]["tr"] not in templates:
+                rows.append((x["id"], x["pass"]["text"]["tr"], x["pass"]["text"]["en"]))
+    for s in stages:
+        for x in s["lessons"]:
+            if "cihaz" in x["how"]["tr"] or "akort" in x["goal"]["tr"].lower():
+                rows.append((x["id"] + " (akort)", x["goal"]["tr"] + " " + x["how"]["tr"],
+                             x["goal"]["en"] + " " + x["how"]["en"]))
+    body = "".join(f"| {i} | {w} | {tr} | {en} |\n" for i, (w, tr, en) in enumerate(rows, 1))
+    return ("# Bass course drafts: the important sentences\n\n"
+            "NOT APPROVED. Written by build.py; do not edit by hand. {bpm} stands for the lesson's tempo.\n\n"
+            "| # | Where | Türkçe | English |\n|---|---|---|---|\n" + body)
 
 
 def outputs():
     stages = [stage(n) for n in range(5)]
     files = {f"stage-{n}.json": json.dumps(s, ensure_ascii=False, indent=1) + "\n"
              for n, s in enumerate(stages)}
-    files["SENTENCES.md"] = sentences(stages)
+    files["FOUNDER-LIST.md"] = founder_list(stages)
     return files
 
 
