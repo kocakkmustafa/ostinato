@@ -1,0 +1,1237 @@
+{
+ "course": "violin",
+ "stage": 2,
+ "title": {
+  "en": "First pieces",
+  "tr": "İlk parçalar"
+ },
+ "status": "NOT APPROVED",
+ "programme": {
+  "sessionsPerWeek": 4,
+  "minutesPerSession": "10-20"
+ },
+ "lessons": [
+  {
+   "id": "vln-s2-01",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 1,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Low second finger: C",
+    "tr": "Yakın ikinci parmak: Do"
+   },
+   "goal": {
+    "en": "Place the second finger next to the first for C on A.",
+    "tr": "La telinde Do için ikinci parmağı birinciye yaklaştır."
+   },
+   "tip": {
+    "en": "Compare C and C sharp until you feel both places.",
+    "tr": "İki yeri de hissedene dek Do ile Do diyezi karşılaştır."
+   },
+   "play": "B4 C5 B4 C5 | A4 B4 C5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-02",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 2,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "F natural on D",
+    "tr": "Re telinde Fa"
+   },
+   "goal": {
+    "en": "Use the same close shape to play F on D.",
+    "tr": "Aynı yakın biçimle Re telinde Fa çal."
+   },
+   "tip": {
+    "en": "First and second fingers touch.",
+    "tr": "Birinci ve ikinci parmak birbirine değer."
+   },
+   "play": "E4 F4 E4 F4 | D4 E4 F4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-03",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 3,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "G on the E string",
+    "tr": "Mi telinde Sol"
+   },
+   "goal": {
+    "en": "Play G natural with a low second finger.",
+    "tr": "İkinci parmağı yaklaştırarak Sol çal."
+   },
+   "tip": {
+    "en": "Keep the hand still and move only the finger.",
+    "tr": "El dursun, yalnız parmak hareket etsin."
+   },
+   "play": "F#5 G5 F#5 G5 | E5 F#5 G5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-04",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 4,
+   "skill": "scale",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "G major, upper octave",
+    "tr": "Sol majör, üst oktav"
+   },
+   "goal": {
+    "en": "Play the second octave of G on the high strings.",
+    "tr": "Sol majörün ikinci oktavını ince tellerde çal."
+   },
+   "tip": {
+    "en": "Think low second finger on both A and E.",
+    "tr": "La ve Mi tellerinde ikinci parmak yakın."
+   },
+   "play": "G4 A4 B4 C5 | D5 E5 F#5 G5 | G5 F#5 E5 D5 | C5 B4 A4 G4",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-05",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 5,
+   "skill": "scale",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "G major, two octaves",
+    "tr": "Sol majör, iki oktav"
+   },
+   "goal": {
+    "en": "Cross all four strings in one scale.",
+    "tr": "Tek dizide dört teli de dolaş."
+   },
+   "tip": {
+    "en": "Move the arm level early, a note before the crossing.",
+    "tr": "Kol yüksekliğini geçişten bir nota önce hazırla."
+   },
+   "play": "G3 A3 B3 C4 | D4 E4 F#4 G4 | A4 B4 C5 D5 | E5 F#5 G5:h",
+   "meter": "4/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-06",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 6,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Meet the fourth finger",
+    "tr": "Dördüncü parmakla tanış"
+   },
+   "goal": {
+    "en": "Play A on the D string with the little finger.",
+    "tr": "Re telindeki La'yı serçe parmakla çal."
+   },
+   "tip": {
+    "en": "Keep the little finger round, not locked.",
+    "tr": "Serçe parmağın yuvarlak kalsın, kilitlenmesin."
+   },
+   "play": "D4 E4 F#4 G4 | A4:h G4:h | A4:h A4:h | D4:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-07",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 7,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Fourth finger on two strings",
+    "tr": "İki telde dördüncü parmak"
+   },
+   "goal": {
+    "en": "Match the fourth finger to the next open string.",
+    "tr": "Dördüncü parmağı üstteki boş telle aynı sese getir."
+   },
+   "tip": {
+    "en": "Listen for the open string ringing with you.",
+    "tr": "Boş telin seninle birlikte tınlamasını dinle."
+   },
+   "play": "G4 A4 G4 A4 | D5 E5 D5 E5",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-08",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 8,
+   "skill": "fingers",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "Fourth finger paths",
+    "tr": "Dördüncü parmak yolları"
+   },
+   "goal": {
+    "en": "Use the little finger inside a line.",
+    "tr": "Serçe parmağı ezgi içinde kullan."
+   },
+   "tip": {
+    "en": "Keep the other fingers down as it reaches.",
+    "tr": "O uzanırken öbür parmaklar yerinde kalsın."
+   },
+   "play": "D4 E4 F#4 G4 | A4 G4 F#4 E4 | G3 A3 B3 C4 | D4:h G3:h",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-09",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 9,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Dotted quarter",
+    "tr": "Noktalı dörtlük"
+   },
+   "goal": {
+    "en": "Hold one and a half beats, then play the eighth.",
+    "tr": "Bir buçuk vuruş tut, sonra sekizliği çal."
+   },
+   "tip": {
+    "en": "Count one and two and; the short note is on the last and.",
+    "tr": "Bir ve iki ve diye say; kısa nota son vede."
+   },
+   "play": "D4:q. E4:e F#4:h | G4:q. A4:e B4:h | A4:q. G4:e F#4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-10",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 10,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Slow boat",
+    "tr": "Ağır kayık"
+   },
+   "goal": {
+    "en": "Play a smooth tune built on dotted rhythm.",
+    "tr": "Noktalı ritimli akıcı bir ezgi çal."
+   },
+   "tip": {
+    "en": "Keep the bow moving through the dot.",
+    "tr": "Nokta süresince yayı durdurma."
+   },
+   "play": "B4:q. A4:e G4 B4 | D5:h B4:h | C5:q. B4:e A4 C5 | B4:w",
+   "meter": "4/4",
+   "bpm": 76,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-11",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 11,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Little waltz",
+    "tr": "Küçük vals"
+   },
+   "goal": {
+    "en": "Play a waltz with a light second and third beat.",
+    "tr": "İkinci ve üçüncü vuruşu hafif bir vals çal."
+   },
+   "tip": {
+    "en": "Use more bow on the first beat of each bar.",
+    "tr": "Her ölçünün ilk vuruşunda daha çok yay kullan."
+   },
+   "play": "D4 G4 B4 | D5:h B4 | C5 A4 F#4 | G4:h. ",
+   "meter": "3/4",
+   "bpm": 96,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-12",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 12,
+   "skill": "rhythm",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Two beats to a bar",
+    "tr": "İki vuruşlu ölçü"
+   },
+   "goal": {
+    "en": "Feel the strong and weak beat in two four time.",
+    "tr": "İki dörtlükte güçlü ve zayıf vuruşu hisset."
+   },
+   "tip": {
+    "en": "Step in place while you play it in your head.",
+    "tr": "İçinden çalarken yerinde adım at."
+   },
+   "play": "A4:e B4:e C#5 | D5:e C#5:e B4 | A4:e C#5:e E5 | A4:h",
+   "meter": "2/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-13",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 13,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Three notes in a bow",
+    "tr": "Bir yayda üç nota"
+   },
+   "goal": {
+    "en": "Slur three notes with an even bow.",
+    "tr": "Üç notayı eşit yayla bağla."
+   },
+   "tip": {
+    "en": "Give the third note as much bow as the first.",
+    "tr": "Üçüncü notaya da ilki kadar yay bırak."
+   },
+   "play": "G4~ A4~ B4 | C5~ B4~ A4 | B4~ C5~ D5 | E5~ D5~ C5",
+   "meter": "3/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-14",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 14,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Four notes in a bow",
+    "tr": "Bir yayda dört nota"
+   },
+   "goal": {
+    "en": "Slur a whole beat group into one bow.",
+    "tr": "Dört notayı tek yayda bağla."
+   },
+   "tip": {
+    "en": "Start slowly; the fingers set the rhythm, not the bow.",
+    "tr": "Yavaş başla; ritmi yay değil parmaklar belirler."
+   },
+   "play": "D4~ E4~ F#4~ G4 | A4~ B4~ C#5~ D5 | D5~ C#5~ B4~ A4 | G4~ F#4~ E4~ D4",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-15",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 15,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Short separate notes",
+    "tr": "Kısa ve ayrık notalar"
+   },
+   "goal": {
+    "en": "Stop the bow briefly after each marked note.",
+    "tr": "İşaretli her notadan sonra yayı kısaca durdur."
+   },
+   "tip": {
+    "en": "The silence comes from stopping, not from lifting.",
+    "tr": "Sessizlik yayı kaldırmaktan değil, durdurmaktan gelir."
+   },
+   "play": "D4^ F#4^ A4^ F#4^ | G4^ B4^ A4:h | D5^ B4^ A4^ F#4^ | E4^ E4^ D4:h",
+   "meter": "4/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-16",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 16,
+   "skill": "bow",
+   "programme": {
+    "week": 2,
+    "session": 4,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "Bow path check",
+    "tr": "Yay yolu kontrolü"
+   },
+   "goal": {
+    "en": "Check elbow, wrist and fingers at both ends of the bow.",
+    "tr": "Yayın iki ucunda dirsek, bilek ve parmakları kontrol et."
+   },
+   "tip": {
+    "en": "At the tip the arm opens; the wrist stays soft.",
+    "tr": "Uçta kol açılır; bilek yumuşak kalır."
+   },
+   "play": "A4:h A4:h | A4:h A4:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "self",
+    "share": null
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-17",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 17,
+   "skill": "scale",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "A major, low octave",
+    "tr": "La majör, pes oktav"
+   },
+   "goal": {
+    "en": "Play A major on the G and D strings.",
+    "tr": "La majörü Sol ve Re tellerinde çal."
+   },
+   "tip": {
+    "en": "G sharp needs a high third finger on D.",
+    "tr": "Sol diyez için Re telinde üçüncü parmak uzanır."
+   },
+   "play": "A3 B3 C#4 D4 | E4 F#4 G#4 A4 | A4 G#4 F#4 E4 | D4 C#4 B3 A3",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-18",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 18,
+   "skill": "scale",
+   "programme": {
+    "week": 3,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "A chord, two octaves",
+    "tr": "La akoru, iki oktav"
+   },
+   "goal": {
+    "en": "Jump between the chord notes cleanly.",
+    "tr": "Akor sesleri arasında temiz atla."
+   },
+   "tip": {
+    "en": "Shape the finger before the bow crosses.",
+    "tr": "Yay geçmeden parmağın biçimini hazırla."
+   },
+   "play": "A3 C#4 E4 A4 | C#5 E5 A5:h | A5 E5 C#5 A4 | E4 C#4 A3:h",
+   "meter": "4/4",
+   "bpm": 76,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-19",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 19,
+   "skill": "dynamics",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Growing and fading",
+    "tr": "Büyüyen ve sönen ses"
+   },
+   "goal": {
+    "en": "Let each long note grow and then fade.",
+    "tr": "Her uzun sesi büyüt, sonra söndür."
+   },
+   "tip": {
+    "en": "Bow faster to grow, slower to fade.",
+    "tr": "Büyütmek için hızlan, söndürmek için yavaşla."
+   },
+   "play": "G4:w | B4:w | D5:w | G5:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "self",
+    "share": null
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-20",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 20,
+   "skill": "rhythm",
+   "programme": {
+    "week": 3,
+    "session": 2,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Tied notes",
+    "tr": "Uzatma bağı"
+   },
+   "goal": {
+    "en": "Hold tied notes as one sound.",
+    "tr": "Uzatma bağlı notaları tek ses olarak tut."
+   },
+   "tip": {
+    "en": "Same pitch joined: do not play the second again.",
+    "tr": "Aynı sesler bağlıysa ikincisini yeniden çalma."
+   },
+   "play": "D4~ D4:h E4 | F#4 F#4~ F#4 G4 | A4:h~ A4 B4 | A4:w",
+   "meter": "4/4",
+   "bpm": 66,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-21",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 21,
+   "skill": "reading",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Reading high notes",
+    "tr": "Tiz notaları okumak"
+   },
+   "goal": {
+    "en": "Read the notes at the top of and above the staff.",
+    "tr": "Portenin üstündeki ve üst çizgisindeki notaları oku."
+   },
+   "tip": {
+    "en": "A on the first added line, B just above it.",
+    "tr": "La birinci ek çizgide, Si hemen üstündedir."
+   },
+   "play": "E5:h G5:h | F#5:h A5:h | B5:h A5:h | G5:h E5:h",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-22",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 22,
+   "skill": "fingers",
+   "programme": {
+    "week": 3,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Fourth finger on E",
+    "tr": "Mi telinde dördüncü parmak"
+   },
+   "goal": {
+    "en": "Reach B with the little finger.",
+    "tr": "Serçe parmakla Si sesine uzan."
+   },
+   "tip": {
+    "en": "Let the elbow help the little finger reach.",
+    "tr": "Serçe parmağa dirseğin yardım etsin."
+   },
+   "play": "A5 B5 A5 B5 | E5 G5 A5 B5 | A5:w | E5:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-23",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 23,
+   "skill": "reading",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Sharps and naturals",
+    "tr": "Diyez ve naturel"
+   },
+   "goal": {
+    "en": "See the sign and choose the right finger place.",
+    "tr": "İşarete bak ve doğru parmak yerini seç."
+   },
+   "tip": {
+    "en": "A sharp raises the note by a small step.",
+    "tr": "Diyez sesi yarım ses yükseltir."
+   },
+   "play": "D4:h F4:h | F#4:h A4:h | C5:h C#5:h | D5:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-24",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 24,
+   "skill": "ear",
+   "programme": {
+    "week": 3,
+    "session": 4,
+    "block": "ear-or-reading"
+   },
+   "title": {
+    "en": "Bright and dark",
+    "tr": "Aydınlık ve koyu"
+   },
+   "goal": {
+    "en": "Hear how one finger changes the mood.",
+    "tr": "Tek parmağın havayı nasıl değiştirdiğini duy."
+   },
+   "tip": {
+    "en": "Play F sharp, then F, and listen closely.",
+    "tr": "Fa diyez, sonra Fa çal ve dikkatle dinle."
+   },
+   "play": "D4:w | F#4:w | D4:w | F4:w",
+   "meter": "4/4",
+   "bpm": 56,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-25",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 25,
+   "skill": "scale",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "block": "warm-up"
+   },
+   "title": {
+    "en": "First minor steps",
+    "tr": "İlk minör adımlar"
+   },
+   "goal": {
+    "en": "Play the first five notes of D minor.",
+    "tr": "Re minörün ilk beş sesini çal."
+   },
+   "tip": {
+    "en": "Only the third note differs from D major.",
+    "tr": "Re majörden yalnız üçüncü ses farklıdır."
+   },
+   "play": "D4 E4 F4 G4 | A4:h A4:h | G4 F4 E4 D4 | D4:w",
+   "meter": "4/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-26",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 26,
+   "skill": "rhythm",
+   "programme": {
+    "week": 4,
+    "session": 1,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Autumn path",
+    "tr": "Güz yolu"
+   },
+   "goal": {
+    "en": "Play a quiet tune in a minor colour.",
+    "tr": "Minör renkli sakin bir ezgi çal."
+   },
+   "tip": {
+    "en": "Use a slow, gentle bow.",
+    "tr": "Yavaş ve yumuşak bir yay kullan."
+   },
+   "play": "D4 F4 A4 A4 | G4 A4 F4:h | E4 G4 F4 E4 | D4:w",
+   "meter": "4/4",
+   "bpm": 80,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-27",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 27,
+   "skill": "rhythm",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Market day",
+    "tr": "Pazar günü"
+   },
+   "goal": {
+    "en": "Play a lively tune with quick eighths.",
+    "tr": "Hızlı sekizlikli canlı bir ezgi çal."
+   },
+   "tip": {
+    "en": "Practise bar one alone until it flows.",
+    "tr": "İlk ölçüyü akana dek tek başına çalış."
+   },
+   "play": "G4:e A4:e B4 D5 B4 | C5:e B4:e A4 G4:h | D5:e E5:e D5 B4 G4 | A4 A4 G4:h",
+   "meter": "4/4",
+   "bpm": 104,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-28",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 28,
+   "skill": "rhythm",
+   "programme": {
+    "week": 4,
+    "session": 2,
+    "block": "piece"
+   },
+   "title": {
+    "en": "Round dance",
+    "tr": "Halka oyunu"
+   },
+   "goal": {
+    "en": "Play an eight bar dance in three.",
+    "tr": "Üç vuruşlu sekiz ölçülük bir dans çal."
+   },
+   "tip": {
+    "en": "Breathe between the two halves.",
+    "tr": "İki yarı arasında nefes al."
+   },
+   "play": "A4 D5 F#5 | E5:h D5 | B4 D5 G5 | F#5:h. | E5 C#5 A4 | D5:h F#5 | E5 D5 C#5 | D5:h.",
+   "meter": "3/4",
+   "bpm": 92,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-29",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 29,
+   "skill": "strings",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Rocking between strings",
+    "tr": "Teller arasında salınım"
+   },
+   "goal": {
+    "en": "Alternate two strings smoothly.",
+    "tr": "İki tel arasında akıcı biçimde git gel."
+   },
+   "tip": {
+    "en": "Move from the wrist, keep the elbow quiet.",
+    "tr": "Hareket bilekten olsun, dirsek sakin kalsın."
+   },
+   "play": "D4:e A4:e D4:e A4:e D4:e A4:e D4:e A4:e | G3:e D4:e G3:e D4:e G3:h",
+   "meter": "4/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-30",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 30,
+   "skill": "strings",
+   "programme": {
+    "week": 4,
+    "session": 3,
+    "block": "technique"
+   },
+   "title": {
+    "en": "Slur across strings",
+    "tr": "Teller arası bağ"
+   },
+   "goal": {
+    "en": "Keep one bow while changing strings.",
+    "tr": "Tel değiştirirken yayı bölme."
+   },
+   "tip": {
+    "en": "Roll the arm; do not jump.",
+    "tr": "Kolu yuvarlayarak geçir, sıçratma."
+   },
+   "play": "D4~ A4 E4~ A4 | F#4~ A4 G4~ A4",
+   "meter": "4/4",
+   "bpm": 72,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-31",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 31,
+   "skill": "review",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "block": "review"
+   },
+   "title": {
+    "en": "Every finger place",
+    "tr": "Bütün parmak yerleri"
+   },
+   "goal": {
+    "en": "Recall high and low places across strings.",
+    "tr": "Tellerdeki yakın ve uzak parmak yerlerini hatırla."
+   },
+   "tip": {
+    "en": "Think of the place before you put the finger.",
+    "tr": "Parmağı koymadan önce yeri düşün."
+   },
+   "play": "G3 D4 E4 C4 | A4 E5 C5 F#5 | B3 A4 G5 D5 | G4:w",
+   "meter": "4/4",
+   "bpm": 76,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-32",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 32,
+   "skill": "review",
+   "programme": {
+    "week": 4,
+    "session": 4,
+    "block": "review"
+   },
+   "title": {
+    "en": "Hill road",
+    "tr": "Yokuş yolu"
+   },
+   "goal": {
+    "en": "Read and play a four bar tune at first sight.",
+    "tr": "Dört ölçülük bir ezgiyi ilk görüşte oku ve çal."
+   },
+   "tip": {
+    "en": "Look at the key, the meter and the first note.",
+    "tr": "Donanıma, ölçüye ve ilk notaya bak."
+   },
+   "play": "B4 D5 G5 D5 | E5:q. D5:e C5 B4 | A4 C5 B4 G4 | A4:h D4:h",
+   "meter": "4/4",
+   "bpm": 80,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-33",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 33,
+   "skill": "review",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "block": "review"
+   },
+   "title": {
+    "en": "Lantern",
+    "tr": "Fener"
+   },
+   "goal": {
+    "en": "Shape a tune with slurs and dots.",
+    "tr": "Bağlar ve noktalarla bir ezgiyi biçimlendir."
+   },
+   "tip": {
+    "en": "Let the top note be the goal of the line.",
+    "tr": "En tiz nota cümlenin hedefi olsun."
+   },
+   "play": "D5~ C#5 B4 A4 | B4:q. C#5:e D5:h | A4~ G4 F#4 A4 | G4 E4 D4:h",
+   "meter": "4/4",
+   "bpm": 84,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "notes+rhythm",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-34",
+   "kind": "lesson",
+   "stage": 2,
+   "order": 34,
+   "skill": "review",
+   "programme": {
+    "week": 5,
+    "session": 1,
+    "block": "review"
+   },
+   "title": {
+    "en": "Your practice hour",
+    "tr": "Çalışma düzenin"
+   },
+   "goal": {
+    "en": "Plan a week: warm-up, technique, a piece and review.",
+    "tr": "Bir hafta planla: ısınma, teknik, parça ve tekrar."
+   },
+   "tip": {
+    "en": "Short and often works better than long and rare.",
+    "tr": "Kısa ve sık çalışma, uzun ve seyrek çalışmadan iyidir."
+   },
+   "play": "r:w",
+   "meter": "4/4",
+   "bpm": 60,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "self",
+    "share": null
+   },
+   "status": "NOT APPROVED"
+  },
+  {
+   "id": "vln-s2-test",
+   "kind": "test",
+   "stage": 2,
+   "order": 35,
+   "skill": "test",
+   "programme": {
+    "week": 5,
+    "session": 2,
+    "block": "review"
+   },
+   "title": {
+    "en": "Level test: first pieces",
+    "tr": "Seviye testi: ilk parçalar"
+   },
+   "goal": {
+    "en": "Show the two octave G scale, dots and slurs.",
+    "tr": "İki oktav Sol dizisini, noktayı ve bağı göster."
+   },
+   "tip": {
+    "en": "Play at a speed you can keep to the end.",
+    "tr": "Sona dek koruyabileceğin bir hızda çal."
+   },
+   "play": "G3 A3 B3 C4 | D4 E4 F#4 G4 | A4 B4 C5 D5 | E5 F#5 G5:h | B4:q. A4:e G4~ A4 | G4:w",
+   "meter": "4/4",
+   "bpm": 76,
+   "position": 1,
+   "stroke": "bow",
+   "pass": {
+    "by": "test",
+    "share": 0.8,
+    "cents": 30
+   },
+   "status": "NOT APPROVED"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "NOT APPROVED",
+ "texts": {
+  "self": {
+   "en": "Tick every line of your own check. The app does not measure this.",
+   "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+  },
+  "notes": {
+   "en": "At least 80 of 100 notes are heard at the written pitch.",
+   "tr": "Her 100 notanın en az 80'i yazılı sesinde duyulur."
+  },
+  "notes+rhythm": {
+   "en": "At least 80 of 100 notes are heard at the written pitch and on time.",
+   "tr": "Her 100 notanın en az 80'i yazılı sesinde ve zamanında duyulur."
+  },
+  "rhythm": {
+   "en": "At least 80 of 100 notes start on time.",
+   "tr": "Her 100 notanın en az 80'i zamanında başlar."
+  },
+  "test": {
+   "en": "Every part of the test is passed. A passed part stays passed.",
+   "tr": "Testin her bölümü geçilir. Geçilen bölüm geçilmiş kalır."
+  }
+ }
+}
