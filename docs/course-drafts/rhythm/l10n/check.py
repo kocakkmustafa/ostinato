@@ -12,11 +12,16 @@ APP_L10N = HERE.parents[3] / "assets/l10n"
 NOTE_WORDS = re.compile(r"\d+(?=分(?:音符|休符))|\d+(?=분 ?(?:음표|쉼표))")
 NUMBER = re.compile(r"\d+")
 PLACEHOLDER = re.compile(r"\{[^}]*\}")
+# The stage files hold no course title; it is the one in the heading of ../README.md.
+TITLE = "Rhythm and hand percussion"
 
 
 def source():
     """Key -> English sentence, for every {en, tr} pair of the stage files."""
-    found = {}
+    heading = (COURSE / "README.md").read_text(encoding="utf-8").splitlines()[0]
+    if not heading.startswith(f"# {TITLE} course"):
+        raise SystemExit(f"FAIL course title: README heading is '{heading}'")
+    found = {"course.title": TITLE}
 
     def walk(value, path):
         if isinstance(value, dict):

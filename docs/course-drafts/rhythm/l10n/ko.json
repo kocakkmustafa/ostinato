@@ -3,6 +3,7 @@
  "language": "ko",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "리듬과 핸드 퍼커션",
   "s0.name": "첫 박",
   "s0.dailyRoutine": "매일 3분: 클릭에 맞춰 16박을 손뼉으로 치고, 이어서 클릭 없이 16박을 치세요.",
   "s0.lessons.rhy-s0-01.title": "클릭에 맞춰 손뼉 치기",

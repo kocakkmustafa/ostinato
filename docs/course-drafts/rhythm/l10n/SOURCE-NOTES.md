@@ -13,9 +13,13 @@ For the course order. Keys are places in `../stage-*.json`.
 5. Goals: most English goals are imperative, level-test goals are third person, Turkish is third person.
 6. rhy-s4-05 goal: "Clap two, two, two, three" can read as numbers of claps instead of the grouping.
 
+The drafts hold no course title in English and Turkish. The translations carry one (`course.title`, from
+the heading of `../README.md`: "Rhythm and hand percussion"); the course order adds the English and Turkish
+title. These 12 titles were added after the per-language reading.
+
 ## Reading of the translations
 
-2027-01-02: one fresh reader per language who had not written it read all 326 sentences against English
+2027-01-02: one fresh reader per language who had not written it read all 326 stage-file sentences against English
 and Turkish for sense, promises and language, and the corrections are in the files. No native speaker,
 musician or teacher read them. Open for a later look: Korean and Japanese write time signatures in words
 while their note values use digits; the counting word "and" stays "and" in Chinese.

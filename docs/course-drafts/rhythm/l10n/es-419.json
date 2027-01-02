@@ -3,6 +3,7 @@
  "language": "es-419",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "Ritmo y percusión de mano",
   "s0.name": "Primeros pulsos",
   "s0.dailyRoutine": "Cada día, 3 minutos: marca 16 tiempos con palmas con el clic y luego 16 con el clic en silencio.",
   "s0.lessons.rhy-s0-01.title": "Palmas con el clic",

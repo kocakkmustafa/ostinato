@@ -3,6 +3,7 @@
  "language": "hi",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "रिदम और हैंड पर्कशन",
   "s0.name": "पहली बीट",
   "s0.dailyRoutine": "रोज़, 3 मिनट: क्लिक के साथ 16 बीट ताली बजाएँ, फिर क्लिक बंद करके 16 बीट।",
   "s0.lessons.rhy-s0-01.title": "क्लिक के साथ ताली",

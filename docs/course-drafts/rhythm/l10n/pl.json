@@ -3,6 +3,7 @@
  "language": "pl",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "Rytm i perkusja ręczna",
   "s0.name": "Pierwsze uderzenia",
   "s0.dailyRoutine": "Codziennie, 3 minuty: wyklaszcz 16 miar z klikiem, potem 16 przy wyciszonym kliku.",
   "s0.lessons.rhy-s0-01.title": "Klaszcz z klikiem",

@@ -3,6 +3,7 @@
  "language": "it",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "Ritmo e percussioni a mano",
   "s0.name": "Primi battiti",
   "s0.dailyRoutine": "Ogni giorno, 3 minuti: batti le mani per 16 battiti con il clic, poi per 16 con il clic muto.",
   "s0.lessons.rhy-s0-01.title": "Batti le mani con il clic",

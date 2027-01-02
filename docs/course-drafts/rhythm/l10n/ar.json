@@ -3,6 +3,7 @@
  "language": "ar",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "الإيقاع وآلات الإيقاع اليدوية",
   "s0.name": "النبضات الأولى",
   "s0.dailyRoutine": "يومياً، 3 دقائق: صفّق 16 نبضة مع النقرة، ثم 16 والنقرة صامتة.",
   "s0.lessons.rhy-s0-01.title": "صفّق مع النقرة",

@@ -3,6 +3,7 @@
  "language": "fr",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "Rythme et percussions à main",
   "s0.name": "Premiers temps",
   "s0.dailyRoutine": "Chaque jour, 3 minutes : frappe 16 temps avec le clic, puis 16 avec le clic coupé.",
   "s0.lessons.rhy-s0-01.title": "Frapper avec le clic",

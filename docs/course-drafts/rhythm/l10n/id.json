@@ -3,6 +3,7 @@
  "language": "id",
  "approval": "NOT APPROVED",
  "texts": {
+  "course.title": "Ritme dan perkusi tangan",
   "s0.name": "Ketukan pertama",
   "s0.dailyRoutine": "Setiap hari, 3 menit: tepuk 16 ketukan bersama klik, lalu 16 ketukan dengan klik dimatikan.",
   "s0.lessons.rhy-s0-01.title": "Tepuk bersama klik",
