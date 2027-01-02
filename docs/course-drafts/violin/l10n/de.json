@@ -2,6 +2,7 @@
  "language": "de",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Geige",
   "stage.0.title": "Vorbereitung und erster Ton",
   "stage.1.title": "Grundlagen",
   "stage.2.title": "Erste Stücke",

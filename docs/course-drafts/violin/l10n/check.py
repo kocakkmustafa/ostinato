@@ -21,7 +21,8 @@ STATUS = "NOT APPROVED"
 
 def source():
     """Every sentence of the drafts once per place: key -> English and Turkish."""
-    out = {}
+    # The drafts have no authored course title; it follows the heading of the README.
+    out = {"course.title": {"en": "Violin", "tr": "Keman"}}
     for stage, (en, tr) in build.STAGES.items():
         out[f"stage.{stage}.title"] = {"en": en, "tr": tr}
     for kind, (en, tr) in build.PASS_TEXT.items():
@@ -46,7 +47,7 @@ def important(keys):
         field = key.rsplit(".", 1)[-1]
         tool_line = field in ("title", "goal", "tip") and build.TOOLS.search(text["en"])
         check_line = ".check." in key and build.TOOLS.search(text["en"])
-        if key.startswith(("stage.", "pass.")) or tool_line or check_line:
+        if key.startswith(("course.", "stage.", "pass.")) or tool_line or check_line:
             listed.append(key)
     return listed
 
@@ -71,8 +72,13 @@ def dump(data):
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
 
 
+# The app's Korean catalog writes note and rest lengths with a digit (4분음표).
+KOREAN_LENGTHS = re.compile(r"(?:2|4|8|16)분(?=음표|쉼표)")
+
+
 def marks(text):
-    return sorted(re.findall(r"\{\w+\}", text)), sorted(re.findall(r"\d+", re.sub(r"\{\w+\}", "", text)))
+    plain = KOREAN_LENGTHS.sub("", re.sub(r"\{\w+\}", "", text))
+    return sorted(re.findall(r"\{\w+\}", text)), sorted(re.findall(r"\d+", plain))
 
 
 def check(language, keys):

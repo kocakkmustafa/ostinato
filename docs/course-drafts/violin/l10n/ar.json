@@ -2,6 +2,7 @@
  "language": "ar",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "الكمان",
   "stage.0.title": "التحضير وأول صوت",
   "stage.1.title": "الأساسيات",
   "stage.2.title": "القطع الأولى",

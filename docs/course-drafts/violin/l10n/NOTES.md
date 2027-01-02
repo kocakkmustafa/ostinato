@@ -4,6 +4,11 @@ Status: every translated sentence is NOT APPROVED (`SENTENCES.md`). `check.py` p
 placeholders and numbers. Note names follow the app's `localNoteName`. The course order puts the
 sentences into the catalogs; nothing here is loaded by the app.
 
+## Course title
+
+The drafts hold no authored course title. `course.title` here follows the README heading
+("Violin", Turkish "Keman"); the course order adds the English and Turkish title.
+
 ## Faults seen in the English or Turkish drafts (not changed here)
 
 - vln-s1-03.tip, Turkish: "birinci telde kalsın" reads as "stay on the first string"; the English

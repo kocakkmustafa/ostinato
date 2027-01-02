@@ -2,6 +2,7 @@
  "language": "zh-Hans",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "小提琴",
   "stage.0.title": "准备姿势与第一个声音",
   "stage.1.title": "基础",
   "stage.2.title": "第一批乐曲",

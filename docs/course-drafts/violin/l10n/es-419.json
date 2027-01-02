@@ -2,6 +2,7 @@
  "language": "es-419",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Violín",
   "stage.0.title": "Preparación y primer sonido",
   "stage.1.title": "Fundamentos",
   "stage.2.title": "Primeras piezas",

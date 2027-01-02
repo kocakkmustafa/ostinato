@@ -2,6 +2,7 @@
  "language": "hi",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "वायलिन",
   "stage.0.title": "तैयारी और पहली आवाज़",
   "stage.1.title": "बुनियाद",
   "stage.2.title": "पहली रचनाएँ",

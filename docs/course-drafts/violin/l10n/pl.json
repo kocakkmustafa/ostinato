@@ -2,6 +2,7 @@
  "language": "pl",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Skrzypce",
   "stage.0.title": "Przygotowanie i pierwszy dźwięk",
   "stage.1.title": "Podstawy",
   "stage.2.title": "Pierwsze utwory",

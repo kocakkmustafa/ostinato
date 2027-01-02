@@ -2,6 +2,7 @@
  "language": "ja",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "バイオリン",
   "stage.0.title": "準備と最初の音",
   "stage.1.title": "基礎",
   "stage.2.title": "はじめての曲",

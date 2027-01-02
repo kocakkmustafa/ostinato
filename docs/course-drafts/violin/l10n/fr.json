@@ -2,6 +2,7 @@
  "language": "fr",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Violon",
   "stage.0.title": "Installation et premier son",
   "stage.1.title": "Les bases",
   "stage.2.title": "Premiers morceaux",

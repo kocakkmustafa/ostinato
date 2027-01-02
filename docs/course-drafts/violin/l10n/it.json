@@ -2,6 +2,7 @@
  "language": "it",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Violino",
   "stage.0.title": "Preparazione e primo suono",
   "stage.1.title": "Le basi",
   "stage.2.title": "I primi brani",

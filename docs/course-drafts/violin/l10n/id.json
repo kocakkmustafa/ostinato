@@ -2,6 +2,7 @@
  "language": "id",
  "status": "NOT APPROVED",
  "strings": {
+  "course.title": "Biola",
   "stage.0.title": "Persiapan dan bunyi pertama",
   "stage.1.title": "Dasar-dasar",
   "stage.2.title": "Karya pertama",
