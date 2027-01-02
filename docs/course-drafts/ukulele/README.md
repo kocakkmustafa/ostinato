@@ -32,6 +32,11 @@ After a change: `python3 build.py && python3 check.py`.
 
 `pass.type`: `tuner`, `notes`, `rhythm`, `chord` (self-check), `self`, `test`.
 
+The numbers in the pass sentences are the app's own (note accuracy and on-time share by level, at least
+80% heard, tuner within 5 cents); `check.py` reads them from `lib/app/`. Taken for the next step to confirm:
+stage 0 and 1 are level 1, stages 2, 3 and 4 are levels 2, 3 and 4. A `rhythm` entry is meant to be measured
+as a rhythm-only line (on-time window 90, 75, 60, 50 ms by level), a `test` at the target tempo.
+
 ## Instrument
 
 Right-handed, four strings, high-G tuning G4 C4 E4 A4, frets 0-12 (C4 to A5). Low-G and baritone are not covered.
@@ -47,7 +52,7 @@ no song, recording or other outside material is used.
 Nothing below was tried: no sound was played.
 
 - Tuner: the high G string is shown as G4, not an octave lower.
-- Note checks: are the 80% limits reachable on a ukulele with a phone microphone.
+- Note checks: are the 80-90% limits reachable on a ukulele with a phone microphone.
 - Strummed chords are left to self-check; muted strums (`X`) may not be heard as strokes.
 - Hands: barre chords, slides, campanella, fan stroke, frets 10-12 on a soprano body.
 - Lesson minutes and start and target tempos are estimates.

@@ -4,12 +4,16 @@ All **NOT APPROVED**. Turkish | English. Nothing else in these drafts says what 
 
 ## How a lesson is passed (what the app hears, measures or leaves to the learner)
 
-- Dört telin her biri akort aletinde hedef notayı gösterir; fark en çok 10 cent olur. | Each of the four strings shows its target note on a tuner, no more than 10 cents away.
-- Hedef tempoda notaların en az %80'i doğru nota olarak duyulur, art arda iki denemede. | At the target tempo at least 80% of the notes are heard as the right note, in two tries in a row.
-- Hedef tempoda vuruşların en az %80'i zamanında duyulur, art arda iki denemede. | At the target tempo at least 80% of the strokes are heard on time, in two tries in a row.
-- Her akorun tellerini tek tek çalınca hepsi net duyulur ve kalıbı durmadan iki kez çalarsın. Bunu sen kontrol edersin. | Every string of each chord rings clearly when played one by one, and you play the pattern twice without stopping. You check this yourself.
-- Dersteki adımları yaparsın ve sonucu kendin işaretlersin. | You do the steps of the lesson and mark the result yourself.
-- Her bölüm kendi ölçütüyle geçilir; uygulamanın ölçemediği bölümü sen işaretlersin. | Each part is passed by its own rule; you mark the part the app cannot measure.
+- Stage 0, 1, 2, 3, 4: Dört telin her biri akort aletinde akortlu görünür; fark en çok 5 cent olur. | Each of the four strings shows as in tune on the tuner, no more than 5 cents away.
+- Stage 0, 1: Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %80'i doğru nota olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 80% of those are the right note. Passing at the target tempo completes the lesson.
+- Stage 2, 3: Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %85'i doğru nota olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 85% of those are the right note. Passing at the target tempo completes the lesson.
+- Stage 4: Başlangıç temposunda ya da daha hızlı çalarken notaların en az %80'i duyulabilir ve duyulanların en az %90'ı doğru nota olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the notes can be heard and at least 90% of those are the right note. Passing at the target tempo completes the lesson.
+- Stage 0, 1: Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %75'i zamanında olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 75% of those are on time. Passing at the target tempo completes the lesson.
+- Stage 2, 3: Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %80'i zamanında olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 80% of those are on time. Passing at the target tempo completes the lesson.
+- Stage 4: Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %80'i duyulabilir ve duyulanların en az %85'i zamanında olur. Hedef tempoda geçince ders tamamlanır. | Playing at the start tempo or faster, at least 80% of the strokes can be heard and at least 85% of those are on time. Passing at the target tempo completes the lesson.
+- Stage 0, 1, 2, 3, 4: Her akorun tellerini tek tek çalınca hepsi net duyulur ve kalıbı durmadan iki kez çalarsın. Bunu sen kontrol edersin. | Every string of each chord rings clearly when played one by one, and you play the pattern twice without stopping. You check this yourself.
+- Stage 0, 1, 2, 3, 4: Dersteki adımları yaparsın ve sonucu kendin işaretlersin. | You do the steps of the lesson and mark the result yourself.
+- Stage 0, 1, 2, 3, 4: Ölçülen her bölüm hedef tempoda, kendi ölçütüyle geçilir; uygulamanın ölçemediği bölümü sen işaretlersin. | Every measured part is passed at the target tempo by its own rule; you mark the part the app cannot measure.
 
 ## Tuner, self-check and safety sentences in lessons (first lesson that uses it)
 

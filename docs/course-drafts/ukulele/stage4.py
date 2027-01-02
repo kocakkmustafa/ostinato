@@ -84,8 +84,8 @@ LESSONS = [
       [strum("C C", "X-XUXUXU"), strum("Am7 Dm7 G7 Cmaj7", "D-XU-UXU")], (70, 100), "rhythm", 15),
     L(("Hız merdiveni", "Speed ladder"),
       ("Aynı diziyi adım adım hızlandırıp temizliği korur.", "Raises the speed of one scale step by step and keeps it clean."),
-      ("Temiz iki tekrardan sonra dört vuruş artır. Bozulunca bir basamak geri in.",
-       "After two clean runs add four beats per minute. Step back once it breaks."),
+      ("Temiz iki tekrardan sonra dakikada beş vuruş artır. Bozulunca bir basamak geri in.",
+       "After two clean runs add five beats per minute. Step back once it breaks."),
       [melody("4/4 C5:e D5:e E5:e F5:e G5:e A5:e G5:e F5:e | E5:e D5:e C5:e B4:e C5:h")], (60, 110), "notes", 15),
     # week 4: the whole neck
     L(("On ikinci perde", "The twelfth fret"),

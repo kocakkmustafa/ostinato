@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Proves counts, fields, note range, bar lengths and chord spelling of the drafts. Exit 0 = ok."""
-import json, os, sys
+"""Proves counts, fields, note range, bar lengths, chord spelling and pass rules of the drafts. Exit 0 = ok."""
+import json, os, re, sys
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,8 +56,32 @@ def block_errors(b):
     return errors
 
 
+def app_rules():
+    """The numbers the drafts promise must be the ones the app's code holds."""
+    app = os.path.join(HERE, "..", "..", "..", "lib", "app")
+
+    def read(*parts):
+        with open(os.path.join(app, *parts), encoding="utf-8") as f:
+            return f.read()
+
+    def table(text, name):
+        body = re.search(name + r"\s*=\s*\{(.*?)\};", text, re.S).group(1)
+        return {int(k): round(float(v) * 100) for k, v in re.findall(r"(\d):\s*([\d.]+)", body)}
+
+    outcome = read("practice", "loop", "practice_outcome.dart")
+    rhythm = read("practice", "loop", "practice_rhythm.dart")
+    tuner = read("tuner", "tuner_guidance.dart")
+    found = {
+        "note accuracy": (table(outcome, "levelAccuracy"), build.ACCURACY),
+        "on time": (table(rhythm, "onTimeRatio"), build.ON_TIME),
+        "heard": (round(float(re.search(r"defaultMinHeard\s*=\s*([\d.]+)", outcome).group(1)) * 100), build.HEARD),
+        "tuner cents": (int(re.search(r"kDefaultTunerToleranceCents\s*=\s*(\d+)", tuner).group(1)), build.CENTS),
+    }
+    return ["app rule differs, %s: app %s, drafts %s" % (k, a, d) for k, (a, d) in found.items() if a != d]
+
+
 def main():
-    errors, ids, titles = [], [], []
+    errors, ids, titles = app_rules(), [], []
     errors += ["chord spelling: " + c for c in build.SHAPES if not chord_ok(c)]
     for name, body in build.outputs().items():
         path = os.path.join(HERE, name)
@@ -83,6 +107,9 @@ def main():
                         errors.append("%s %s.%s empty or long" % (i, key, lang))
                     if "yanlış" in s.lower() or "wrong" in s.lower():
                         errors.append("%s: forbidden word" % i)
+            want = build.pass_sentence(r["pass"]["type"], stage)
+            if (r["pass"]["text"]["tr"], r["pass"]["text"]["en"]) != want:
+                errors.append(i + ": pass sentence differs from the rule of its stage")
             if r["approval"] != build.STATUS or not r["play"] or not 5 <= r["minutes"] <= 30:
                 errors.append(i + ": approval, play or minutes")
             if r["tempo"] is None:

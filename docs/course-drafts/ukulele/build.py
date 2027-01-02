@@ -18,19 +18,43 @@ SHAPES = {
     "Am7": "0000", "Dm7": "2213", "Em7": "0202", "Csus4": "0013", "Dsus4": "0230",
     "Asus4": "2200", "Gsus4": "0233", "F#m": "2120",
 }
+# The app's measured rules (lib/app/practice), by level; check.py compares them with the code.
+# Stage 0 has no level of its own there and uses level 1.
+ACCURACY = {1: 80, 2: 85, 3: 85, 4: 90}
+ON_TIME = {1: 75, 2: 80, 3: 80, 4: 85}
+HEARD = 80
+CENTS = 5
+SUFFIX = {75: "i", 80: "i", 85: "i", 90: "ı"}
+
+
+def percent(n):
+    return "%%%d'%s" % (n, SUFFIX[n])
+
+
+def pass_sentence(kind, stage):
+    level = max(stage, 1)
+    if kind == "notes":
+        return ("Başlangıç temposunda ya da daha hızlı çalarken notaların en az %s duyulabilir ve duyulanların en az %s doğru nota olur. Hedef tempoda geçince ders tamamlanır."
+                % (percent(HEARD), percent(ACCURACY[level])),
+                "Playing at the start tempo or faster, at least %d%% of the notes can be heard and at least %d%% of those are the right note. Passing at the target tempo completes the lesson."
+                % (HEARD, ACCURACY[level]))
+    if kind == "rhythm":
+        return ("Başlangıç temposunda ya da daha hızlı çalarken vuruşların en az %s duyulabilir ve duyulanların en az %s zamanında olur. Hedef tempoda geçince ders tamamlanır."
+                % (percent(HEARD), percent(ON_TIME[level])),
+                "Playing at the start tempo or faster, at least %d%% of the strokes can be heard and at least %d%% of those are on time. Passing at the target tempo completes the lesson."
+                % (HEARD, ON_TIME[level]))
+    return PASS[kind]
+
+
 PASS = {
-    "tuner": ("Dört telin her biri akort aletinde hedef notayı gösterir; fark en çok 10 cent olur.",
-              "Each of the four strings shows its target note on a tuner, no more than 10 cents away."),
-    "notes": ("Hedef tempoda notaların en az %80'i doğru nota olarak duyulur, art arda iki denemede.",
-              "At the target tempo at least 80% of the notes are heard as the right note, in two tries in a row."),
-    "rhythm": ("Hedef tempoda vuruşların en az %80'i zamanında duyulur, art arda iki denemede.",
-               "At the target tempo at least 80% of the strokes are heard on time, in two tries in a row."),
+    "tuner": ("Dört telin her biri akort aletinde akortlu görünür; fark en çok %d cent olur." % CENTS,
+              "Each of the four strings shows as in tune on the tuner, no more than %d cents away." % CENTS),
     "chord": ("Her akorun tellerini tek tek çalınca hepsi net duyulur ve kalıbı durmadan iki kez çalarsın. Bunu sen kontrol edersin.",
               "Every string of each chord rings clearly when played one by one, and you play the pattern twice without stopping. You check this yourself."),
     "self": ("Dersteki adımları yaparsın ve sonucu kendin işaretlersin.",
              "You do the steps of the lesson and mark the result yourself."),
-    "test": ("Her bölüm kendi ölçütüyle geçilir; uygulamanın ölçemediği bölümü sen işaretlersin.",
-             "Each part is passed by its own rule; you mark the part the app cannot measure."),
+    "test": ("Ölçülen her bölüm hedef tempoda, kendi ölçütüyle geçilir; uygulamanın ölçemediği bölümü sen işaretlersin.",
+             "Every measured part is passed at the target tempo by its own rule; you mark the part the app cannot measure."),
 }
 
 
@@ -127,7 +151,7 @@ def lessons(stage):
             "title": pair(row["title"]), "goal": pair(row["goal"]), "text": pair(row["text"]),
             "play": row["play"],
             "tempo": None if row["tempo"] is None else {"start": row["tempo"][0], "target": row["tempo"][1]},
-            "pass": {"type": row["pass"], "text": pair(PASS[row["pass"]])},
+            "pass": {"type": row["pass"], "text": pair(pass_sentence(row["pass"], stage))},
             "minutes": row["minutes"], "approval": STATUS,
         })
     return out
@@ -150,7 +174,12 @@ def outputs():
     lines = ["# Ukulele course: the important sentences", "",
              "All **NOT APPROVED**. Turkish | English. Nothing else in these drafts says what the app hears.", "",
              "## How a lesson is passed (what the app hears, measures or leaves to the learner)", ""]
-    lines += ["- %s | %s" % v for v in PASS.values()]
+    kinds = ("tuner", "notes", "rhythm", "chord", "self", "test")
+    sentences = dict.fromkeys((stage, pass_sentence(k, stage)) for k in kinds for stage in stages())
+    first = {}
+    for stage, sentence in sentences:
+        first.setdefault(sentence, []).append(stage)
+    lines += ["- Stage %s: %s | %s" % (", ".join(map(str, n)), tr, en) for (tr, en), n in first.items()]
     lines += ["", "## Tuner, self-check and safety sentences in lessons (first lesson that uses it)", ""]
     lines += ["- %s: %s | %s" % (first, tr, en) for (tr, en), first in important.items()]
     files["FOUNDER-LIST.md"] = "\n".join(lines) + "\n"
