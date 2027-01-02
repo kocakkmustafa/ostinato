@@ -1,6 +1,6 @@
 # Correction sentences: NOT APPROVED
 
-Source: `correction_copy.dart`. Spoken after a take; no screen uses them yet.
+Source: `CorrectionCopy` in `correction_advice.dart`. Spoken after a take; no screen uses them yet.
 `{v0}` bar number, `{v1}` expected note, `{v2}` heard note.
 Timing sentences are the ones of the listen-try-fix card and are not listed here.
 

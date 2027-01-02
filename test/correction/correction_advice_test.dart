@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/correction/correction_advice.dart';
-import 'package:ostinato/app/correction/correction_copy.dart';
 import 'package:ostinato/app/correction/note_comparison.dart';
 import 'package:ostinato/app/correction/take_confidence.dart';
 import 'package:ostinato/app/practice/loop/listen_try_fix_copy.dart';
