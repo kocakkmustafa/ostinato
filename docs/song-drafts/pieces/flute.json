@@ -1,0 +1,262 @@
+[
+ {
+  "id": "flute-1-own1",
+  "course": "flute",
+  "level": 1,
+  "kind": "own",
+  "title": "Soft Breath",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 66,
+  "notes": "B4:w | A4:w | B4:h A4:h | G4:w | A4:q A4:q B4:h | B4:q A4:q G4:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-1-own2",
+  "course": "flute",
+  "level": 1,
+  "kind": "own",
+  "title": "Three Pebbles",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "G4:h B4:h | A4:q B4:q G4:h | B4:q B4:q A4:q A4:q | B4:w | A4:h G4:q A4:q | G4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-1-clair",
+  "course": "flute",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Au clair de la lune",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "G4:q G4:q G4:q A4:q | B4:h A4:h | G4:q B4:q A4:q A4:q | G4:w | G4:q G4:q G4:q A4:q | B4:h A4:h | G4:q B4:q A4:q A4:q | G4:w",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-07",
+   "from": "degrees",
+   "tonic": "G4"
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1820; the print followed is from 1886",
+   "whyFree": "unknown composer; tune in print by 1820, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-07, written from scale degrees with the first degree on G4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "rondes-1886"
+   ],
+   "firstPrint": 1820
+  }
+ },
+ {
+  "id": "flute-2-own1",
+  "course": "flute",
+  "level": 2,
+  "kind": "own",
+  "title": "Meadow Call",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 80,
+  "notes": "G4:q B4:q D5:q | C5:h A4:q | B4:q G4:q E4:q | D4:h. | E4:q G4:q B4:q | A4:h C5:q | B4:q A4:q F#4:q | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-2-own2",
+  "course": "flute",
+  "level": 2,
+  "kind": "own",
+  "title": "Little Brook",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 84,
+  "notes": "D4:q F#4:q A4:h | B4:e A4:e G4:q E4:h | F#4:q A4:q D5:h | C#5:q B4:q A4:h | B4:q D5:q G4:q B4:q | A4:q F#4:q D4:h | E4:q G4:q E4:q E4:q | D4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-2-ode",
+  "course": "flute",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "B4:q B4:q C5:q D5:q | D5:q C5:q B4:q A4:q | G4:q G4:q A4:q B4:q | B4:q. A4:e A4:h | B4:q B4:q C5:q D5:q | D5:q C5:q B4:q A4:q | G4:q G4:q A4:q B4:q | A4:q. G4:e G4:h | A4:q A4:q B4:q G4:q | A4:q B4:e C5:e B4:q G4:q | A4:q B4:e C5:e B4:q A4:q | G4:q A4:q D4:h | B4:q B4:q C5:q D5:q | D5:q C5:q B4:q A4:q | G4:q G4:q A4:q B4:q | A4:q. G4:e G4:h",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-08",
+   "from": "degrees",
+   "tonic": "G4"
+  },
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on G4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "flute-3-own1",
+  "course": "flute",
+  "level": 3,
+  "kind": "own",
+  "title": "Swallow",
+  "titleStatus": "NOT APPROVED",
+  "meter": "6/8",
+  "tempo": 60,
+  "notes": "D5:e B4:e G4:e D5:q. | E5:e C5:e A4:e E5:q. | F#5:e D5:e A4:e F#5:q E5:e | D5:q. B4:q. | G5:e E5:e C5:e E5:q G5:e | F#5:e D5:e B4:e D5:q. | C5:e A4:e F#4:e D4:e F#4:e A4:e | G4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-3-own2",
+  "course": "flute",
+  "level": 3,
+  "kind": "own",
+  "title": "Mist",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "A4:h C5:e B4:e A4:q | E5:h. D5:q | F5:q E5:e D5:e C5:q A4:q | B4:w | C5:h E5:e D5:e C5:q | A5:h. G5:q | F5:q D5:q B4:q G#4:q | A4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-3-turk",
+  "course": "flute",
+  "level": 3,
+  "kind": "public-domain",
+  "title": "Hans ohne Sorgen",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 76,
+  "notes": "B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q B4:e A4:e | G4:q A4:q B4:q C#5:q | D5:h D4:q qr | B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q D5:e C5:e | B4:q A4:e G4:e A4:q A4:e B4:e | G4:h G4:q qr",
+  "derivedFrom": {
+   "lesson": "pno-s3-m14-08",
+   "from": "pitches",
+   "semitones": 0
+  },
+  "proof": {
+   "composer": "Daniel Gottlob Türk",
+   "composerDied": 1813,
+   "date": "1792; the edition followed is from 1797",
+   "whyFree": "Türk died in 1813, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-08, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "turk-1797",
+    "y-turk"
+   ]
+  }
+ },
+ {
+  "id": "flute-4-own1",
+  "course": "flute",
+  "level": 4,
+  "kind": "own",
+  "title": "Hill Dance",
+  "titleStatus": "NOT APPROVED",
+  "meter": "2/4",
+  "tempo": 92,
+  "notes": "D5:s E5:s F#5:s D5:s A5:q | G5:s F#5:s E5:s D5:s C#5:q | B4:s C#5:s D5:s E5:s F#5:e G5:e | A5:q E5:q | F#5:s D5:s A4:s D5:s F#5:e A5:e | G5:s E5:s B4:s E5:s G5:e B4:e | A4:s C#5:s E5:s G5:s F#5:e E5:e | D5:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-4-own2",
+  "course": "flute",
+  "level": 4,
+  "kind": "own",
+  "title": "Silver Thread",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 76,
+  "notes": "E5:q. G5:e B4:q | C5:e E5:e A5:h | F#5:e D#5:e B4:e D#5:e F#5:q | G5:h. | A5:q G5:e E5:e C5:q | B4:e E5:e G5:h | F#5:q A4:q D#5:q | E5:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "flute-4-petzold",
+  "course": "flute",
+  "level": 4,
+  "kind": "public-domain",
+  "title": "Menuet in G major, BWV Anh. 114 (bars 1 to 8)",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 72,
+  "notes": "D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F#5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F#4:q G4:e A4:e B4:e G4:e | A4:h.",
+  "derivedFrom": {
+   "lesson": "pno-s3-m14-15",
+   "from": "pitches",
+   "semitones": 0
+  },
+  "proof": {
+   "composer": "Christian Petzold",
+   "composerDied": 1733,
+   "date": "in a manuscript book of 1725; the edition followed is from 1906",
+   "whyFree": "Petzold died in 1733, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-15, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "anna-1906",
+    "y-petzold"
+   ]
+  }
+ }
+]
