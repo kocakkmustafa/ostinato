@@ -272,6 +272,185 @@
 
 ## Stage 2
 
+### flt-s2-01
+- title: Yeni nota: Fa / New note: F
+- goal: Kalın Fa'yı temiz çıkarmak. / Play a clear low F.
+- text: Blok flütte Fa parmakları modele göre değişir (barok ya da Alman sistemi). Aletinin kendi çizelgesine bak. / On a recorder the F fingering depends on the model (baroque or German system). Use the chart that came with your instrument.
+
+### flt-s2-02
+- title: Fa'da ev / Home on F
+- goal: Fa'da biten bir ezgi çalmak. / Play a tune that comes to rest on F.
+- text: Fa, La ve Do birlikte tanıdık bir uyum verir. Son Fa'yı sakince tut. / F, A and C sound settled together. Hold the last F calmly.
+
+### flt-s2-03
+- title: Yeni nota: Si bemol / New note: B flat
+- goal: Si bemolü temiz çıkarmak. / Play a clear B flat.
+- text: Si'den farklı bir parmak düzeni ister. Çizelgeden bak ve La ile art arda yavaşça çalış. / It needs a different fingering from B. Check the chart and alternate it slowly with A.
+
+### flt-s2-04
+- title: Fa majör yolu / The F major path
+- goal: Fa'dan Re'ye uzanan bir ezgiyi Si bemolle çalmak. / Play a tune from F to D using B flat.
+- text: Her Si bemolde parmaklarını kontrol et; yanlışlıkla Si basma. / Watch every B flat so that a plain B does not slip in.
+
+### flt-s2-05
+- title: Yeni nota: kalın Do / New note: low C
+- goal: En kalın Do'yu çıkarmak. / Play the lowest C.
+- text: Bütün delikleri kapatmak gerekir; yan flütte sağ serçe Do tuşlarına basar. Çok yumuşak üfle. / Every hole must be closed; on a flute the right little finger presses the C keys. Blow very gently.
+
+### flt-s2-06
+- title: Kalın bölge / The low register
+- goal: Kalın notalar arasında rahat dolaşmak. / Move comfortably among low notes.
+- text: Boğazını açık tut, sanki esnemeye başlıyormuş gibi. Sesi zorlama. / Keep your throat open, as if starting to yawn. Do not force the sound.
+
+### flt-s2-07
+- title: Noktalı dörtlük / Dotted quarter notes
+- goal: Bir buçuk vuruşluk notayı doğru saymak. / Count a note of one and a half beats.
+- text: "Bir, iki-ve" diye say: uzun nota "ve"ye kadar sürer. / Count "one, two-and": the long note lasts until the "and".
+
+### flt-s2-08
+- title: Üç adımlı parça / A piece in three
+- goal: Kalın Do'dan ince Do'ya uzanan bir vals çalmak. / Play a waltz from low C to the C above.
+- text: İlk satır yukarı açılır, ikinci satır eve döner. / The first line opens upward and the second comes home.
+
+### flt-s2-09
+- title: Yeni nota: ince Mi / New note: high E
+- goal: İkinci oktavın ilk notalarından ince Mi'yi çıkarmak. / Play high E, one of the first notes of the upper octave.
+- text: Blok flütte baş parmak deliği yarım açılır. Yan flütte havayı biraz daha hızlı ve dar ver. / On a recorder the thumb hole is half open. On a flute send a slightly faster, narrower stream of air.
+
+### flt-s2-10
+- title: Do'da dinlenme / Resting on C
+- goal: İnce bölgede bir ezgiyi Do'da bitirmek. / Finish a high tune on C.
+- text: İnce notalarda sıkma; havayı hızlandır ama bağırtma. / Do not squeeze for the high notes; speed the air without shouting.
+
+### flt-s2-11
+- title: Yeni nota: ince Fa / New note: high F
+- goal: İnce Fa'yı temiz çıkarmak. / Play a clear high F.
+- text: Ses kalın oktava düşerse hava yavaş demektir. Aletinin çizelgesinden parmakları kontrol et. / If the note drops to the low octave, the air is too slow. Check the fingering on your chart.
+
+### flt-s2-12
+- title: İki Fa arası / From F to F
+- goal: Kalın Fa'dan ince Fa'ya çıkmak. / Climb from low F to high F.
+- text: Yukarı çıktıkça hava hızlansın, inerken yumuşasın. / Let the air speed up on the way up and soften on the way down.
+
+### flt-s2-13
+- title: Yeni nota: ince Fa diyez / New note: high F sharp
+- goal: İnce Fa diyezi temiz çıkarmak. / Play a clear high F sharp.
+- text: Kalın Fa diyezin parmaklarına benzer ama aynısı olmayabilir. Çizelgeye bak. / The fingering is like low F sharp but may not be identical. Check the chart.
+
+### flt-s2-14
+- title: Yeni nota: ince Sol / New note: high G
+- goal: İnce Sol'ü temiz çıkarmak. / Play a clear high G.
+- text: Dilin hafif, havan hızlı olsun. Ses çatlarsa bir an dur ve yeniden başla. / Use a light tongue and quick air. If the note cracks, stop for a moment and start again.
+
+### flt-s2-15
+- title: Sol majör dizisi / G major scale
+- goal: Bir oktavlık Sol majör dizisini çıkıp inmek. / Play one octave of G major up and down.
+- text: Dizide Fa diyez vardır. Oktavın ortasında nefes ve parmaklar sakin kalsın. / The scale has F sharp. Keep breath and fingers calm through the middle.
+
+### flt-s2-16
+- title: Re'den Re'ye / From D to D
+- goal: Bir oktavlık diziyi ve üçlü atlamaları çalmak. / Play an octave scale and skips.
+- text: Bu dizide Do doğaldır. Her notanın sesini eşit duymaya çalış. / Here C is natural. Try to hear every note equally strong.
+
+### flt-s2-17
+- title: Minör renk / A minor colour
+- goal: Mi'de biten, biraz hüzünlü bir ezgi çalmak. / Play a wistful tune that ends on E.
+- text: Noktalı ritmi aceleye getirme. / Do not rush the dotted rhythm.
+
+### flt-s2-18
+- title: Açık hava valsi / Open-air waltz
+- goal: Geniş atlamalı bir valsi rahat çalmak. / Play a waltz with wide steps.
+- text: Atlamalardan önce parmaklarını hazırla, havayı değiştirmeyi unutma. / Prepare your fingers before each leap and remember to change the air.
+
+### flt-s2-19
+- title: Neşeli Fa / Cheerful F
+- goal: Sekizliklerle Fa majör bir ezgi çalmak. / Play an F major tune in eighths.
+- text: Si bemol kolayca unutulur; çalmadan önce iki kez parmaklarından geçir. / B flat is easy to forget, so finger it twice before you start.
+
+### flt-s2-20
+- title: Şenlik / Festival
+- goal: İnce bölgede canlı bir parça çalmak. / Play a lively piece up high.
+- text: İki vuruşun ilkini belli et. İnce notalarda dil hafif kalsın. / Mark the first of each two beats. Keep the tongue light on high notes.
+
+### flt-s2-21
+- title: Bağlı süre / Tied notes
+- goal: İki ölçüye yayılan bir notayı tek ses olarak tutmak. / Hold a note across the bar line as one sound.
+- text: Aynı notayı bağ birleştiriyorsa yeniden dil vurma; altı vuruş boyunca tek nefesle sürdür. / When a tie joins two equal notes, do not tongue again; carry one breath for six beats.
+
+### flt-s2-22
+- title: Yol şarkısı / Road song
+- goal: Sekiz ölçülük bir parçayı cümle cümle çalmak. / Play an eight-bar piece phrase by phrase.
+- text: Her iki ölçü bir cümledir. Üçüncü cümle en yüksek yerdir. / Every two bars make a phrase. The third phrase is the high point.
+
+### flt-s2-23
+- title: Gece ezgisi / Night tune
+- goal: Yumuşak ve ağır bir parça çalmak. / Play a soft, unhurried piece.
+- text: Noktalı dörtlükleri yayarak çal. Cümle sonlarını hafiflet. / Give the dotted quarters room and let phrase ends fade.
+
+### flt-s2-24
+- title: Tören yürüyüşü / Parade march
+- goal: Vuruşu sağlam bir yürüyüş çalmak. / Play a march with a firm beat.
+- text: Notaları net ayır ve tempoyu baştan sona aynı tut. / Separate the notes clearly and keep the same tempo throughout.
+
+### flt-s2-25
+- title: İnce bölgede çeviklik / Agility up high
+- goal: Üst notalarda sekizlikleri temiz çalmak. / Play clean eighths in the upper notes.
+- text: Yarım tempo ile başla. Baş parmak hareketi küçük olsun. / Start at half tempo. Keep thumb movement small.
+
+### flt-s2-26
+- title: Ton rengi / Tone colour
+- goal: Kalın ve ince notaları aynı güzellikte söyletmek. / Give low and high notes the same clear tone.
+- text: Her notayı dinle: hışırtı ve cızırtı azalana kadar dudak açını ya da hava gücünü yavaşça değiştir. / Listen to each note and adjust your lip angle or air strength slowly until the hiss fades.
+- check: Kalın ve ince notalar kulağına aynı temizlikte geliyorsa. / Low and high notes sound equally clean to you.
+
+### flt-s2-27
+- title: Ezberden atlamalar / Leaps from memory
+- goal: Akor notalarını ezberden çalmak. / Play chord notes from memory.
+- text: Önce yazılı çal, sonra gözlerin kapalı. Her atlamayı kulağında önceden duy. / Play them from the page, then with your eyes closed. Hear each leap in your head first.
+- check: Dört ölçüyü bakmadan hatasız çalabiliyorsan. / You can play all four bars without looking and without a slip.
+
+### flt-s2-28
+- title: Nehir / The river
+- goal: Kırık akorlarla akan bir parça çalmak. / Play a flowing piece built on broken chords.
+- text: Üç nota atlayıp dönen kalıbı tanı; her ölçüde yeni bir yerde yinelenir. / Notice the pattern that skips up and turns back; each bar repeats it somewhere new.
+
+### flt-s2-29
+- title: Selamlama / Greeting call
+- goal: Noktalı ritimle gösterişli bir giriş çalmak. / Play a bold opening with a dotted rhythm.
+- text: Kısa sekizlik uzun notaya yaslanmasın; tam yerinde gelsin. / Place the short eighth precisely; do not let it crowd the long note.
+
+### flt-s2-30
+- title: Dönme dolap / The big wheel
+- goal: Yukarıdan aşağı dönen bir valsi çalmak. / Play a waltz that circles downward.
+- text: İlk satırdaki kalıbı tanı ve ikinci satırda aşağı taşınışını duy. / Spot the pattern in the first line and hear it move down in the second.
+
+### flt-s2-31
+- title: Bahar parçası / Spring piece
+- goal: Öğrendiğin ritimleri uzun bir parçada birleştirmek. / Combine your rhythms in a longer piece.
+- text: Önce ikişer ölçü çalış. Temiz olan cümleleri sırayla ekle. / Practise two bars at a time and add each clean phrase to the last.
+
+### flt-s2-32
+- title: Kendi sonunu seç / Make your own ending
+- goal: Dört ölçülük bir cevap uydurmak. / Invent a four-bar answer.
+- text: Önce yazılı cümleyi çal, sonra Fa'da biten kendi dört ölçünü bul ve iki kez aynı şekilde çal. / Play the written phrase, then find your own four bars ending on F and play them twice the same way.
+- check: Kendi cevabını iki kez aynı biçimde çalabiliyorsan. / You can play your answer twice exactly alike.
+
+### flt-s2-33
+- title: Dinleyiciye çal / Play for someone
+- goal: Bir parçayı baştan sona durmadan sunmak. / Perform a piece from start to end without stopping.
+- text: Birine ya da kendine "konser" ver. Hata olursa durma, vuruşa yetiş. / Give a small "concert" to a friend or yourself. If you slip, keep going and catch the beat.
+- check: Parçayı durmadan baştan sona çaldıysan. / You played the piece through without stopping.
+
+### flt-s2-34
+- title: Kapanış parçası / Closing piece
+- goal: Bu bölümün notalarıyla sekiz ölçülük bir parça çalmak. / Play eight bars using the notes of this stage.
+- text: Yavaş tempoda hatasız olunca hedef tempoya çık. / Move to the target tempo once it is clean at a slow one.
+
+### flt-s2-test
+- title: İlk parçalar sınavı / First pieces test
+- goal: Kalın ve ince bölgeden notalar ile yeni ritimleri bir parçada çalmak. / Play a piece with notes from low to high and the new rhythms.
+- text: Fa diyez ve Si bemole dikkat et. Bir kez oku, sonra durmadan çal. / Watch F sharp and B flat. Read it through once, then play without stopping.
+
 ## Stage 3
 
 ## Stage 4
