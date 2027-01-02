@@ -15,7 +15,8 @@ nothing in the app is changed.
   CC BY 3.0 only): 30 files named as claps, 11 knocks on wood or a table,
   71 hand drum hits. Picked by name and licence; nobody listened to them, so a
   set may hold a sound of another kind. The set gives them at 16 kHz with the
-  peak normalised.
+  peak normalised. The tables about what is heard use every file; the verdict
+  and rest tables take the first 48 of the 71 drum files.
 - Made-up claps, knocks and drum strokes with an exact start.
 - Pink room noise and the app's metronome click, mixed at stated levels. All
   levels are at the microphone; how loud a phone records a real clap is not
@@ -32,8 +33,10 @@ nothing in the app is changed.
   was counted on time and every hit off by the window plus 60 ms was counted
   off, at all four levels. (Runs with 6 of 8 on time pass only level 1, whose
   bar is 75 %; that is the rule, not a hearing fault.)
-- **The click.** It changed no result at any level tried, also with nobody
-  clapping. The made-up click is clean; a phone speaker may not be.
+- **The click.** With hits at room noise -50 and -30 dBFS, a click that was
+  absent or at -20, -6 or 0 dBFS gave the same results. With nobody clapping it
+  changed nothing either, at noise -70 to -20. The made-up click is clean; a
+  phone speaker may not be.
 - **Tempo.** Quarter notes up to 100 BPM and eighth notes up to 100 BPM for
   knocks and drum strokes: all heard.
 
@@ -45,17 +48,20 @@ nothing in the app is changed.
 - **Noise with nobody clapping** is taken as a hit on 13 % of beats at
   -30 dBFS and 38 % at -20 dBFS.
 - **Soft hits.** At -24 dBFS most are heard (81 to 100 %). At -36 dBFS in a
-  very quiet room (-70) 0 to 71 % are heard, with noise at -50 no more than
+  very quiet room (-70) 0 to 67 % are heard, with noise at -50 no more than
   15 %. At -42 dBFS nothing is heard. At -30 dBFS and noise -50 dBFS some
   kinds fall to 10 %.
 - **Recorded claps in fast eighths:** 96 % heard at 60 BPM, 94 % at 80,
   88 % at 100. A level asks for 80 % heard.
 - **Extra hits are not noticed.** A run is judged only by the hit nearest each
-  written one. Hits at an even pace, made without following the line, passed
-  level 1 in most runs at one hit every 170 ms (except recorded knocks) and
-  every level in 5 of 6 runs at one every 330 ms. 330 ms is close to a third
-  of the beat, so the app's own reference absorbs the shift. One hit every
-  730 ms never passed. A hit in a rest is not noticed either.
+  written one. Hits were made at an even pace without following the line, at all
+  four levels. At one every 330 ms, 5 of 6 runs passed at every level with
+  every kind: 330 ms is close to a third of the beat, so the app's own
+  reference absorbs the shift. At one every 170 ms most runs passed level 1
+  (recorded knocks none), some passed level 2, none passed level 3 or 4. One
+  hit every 730 ms never passed.
+- **Rests are not checked.** On a line with a rest after every note, a hit on
+  every beat, the rests too, passed every run at all four levels.
 
 ## Limits a rhythm lesson must keep
 

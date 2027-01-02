@@ -26,11 +26,11 @@ Written by `tools/clap_measure/clap_measure_test.dart`; do not edit by hand. Del
 | knock on wood or table, made up | -40 | 100 % (48/48) | -10 | 3 |
 | knock on wood or table, made up | -30 | 83 % (40/48) | -8 | 4 |
 | knock on wood or table, made up | -20 | 54 % (26/48) | -3 | 127 |
-| hand drum, recorded | -70 | 100 % (48/48) | -10 | 3 |
-| hand drum, recorded | -50 | 100 % (48/48) | -9 | 3 |
-| hand drum, recorded | -40 | 100 % (48/48) | -8 | 3 |
-| hand drum, recorded | -30 | 98 % (47/48) | -6 | 4 |
-| hand drum, recorded | -20 | 63 % (30/48) | -5 | 122 |
+| hand drum, recorded | -70 | 100 % (72/72) | -10 | 4 |
+| hand drum, recorded | -50 | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | -40 | 100 % (72/72) | -8 | 3 |
+| hand drum, recorded | -30 | 99 % (71/72) | -6 | 4 |
+| hand drum, recorded | -20 | 64 % (46/72) | -4 | 125 |
 | hand drum, made up | -70 | 100 % (48/48) | -11 | 3 |
 | hand drum, made up | -50 | 100 % (48/48) | -11 | 3 |
 | hand drum, made up | -40 | 100 % (48/48) | -10 | 3 |
@@ -73,14 +73,14 @@ Written by `tools/clap_measure/clap_measure_test.dart`; do not edit by hand. Del
 | knock on wood or table, made up | -36 | -50 | 0 % (0/48) | - | - |
 | knock on wood or table, made up | -42 | -70 | 0 % (0/48) | - | - |
 | knock on wood or table, made up | -42 | -50 | 0 % (0/48) | - | - |
-| hand drum, recorded | -24 | -70 | 100 % (48/48) | -8 | 3 |
-| hand drum, recorded | -24 | -50 | 100 % (48/48) | -6 | 3 |
-| hand drum, recorded | -30 | -70 | 100 % (48/48) | -6 | 4 |
-| hand drum, recorded | -30 | -50 | 94 % (45/48) | -4 | 4 |
-| hand drum, recorded | -36 | -70 | 71 % (34/48) | -6 | 4 |
-| hand drum, recorded | -36 | -50 | 13 % (6/48) | -1 | 5 |
-| hand drum, recorded | -42 | -70 | 0 % (0/48) | - | - |
-| hand drum, recorded | -42 | -50 | 0 % (0/48) | - | - |
+| hand drum, recorded | -24 | -70 | 100 % (72/72) | -8 | 3 |
+| hand drum, recorded | -24 | -50 | 100 % (72/72) | -6 | 3 |
+| hand drum, recorded | -30 | -70 | 100 % (72/72) | -6 | 4 |
+| hand drum, recorded | -30 | -50 | 90 % (65/72) | -4 | 4 |
+| hand drum, recorded | -36 | -70 | 67 % (48/72) | -6 | 4 |
+| hand drum, recorded | -36 | -50 | 8 % (6/72) | -1 | 5 |
+| hand drum, recorded | -42 | -70 | 0 % (0/72) | - | - |
+| hand drum, recorded | -42 | -50 | 0 % (0/72) | - | - |
 | hand drum, made up | -24 | -70 | 100 % (48/48) | -9 | 3 |
 | hand drum, made up | -24 | -50 | 100 % (48/48) | -8 | 3 |
 | hand drum, made up | -30 | -70 | 100 % (48/48) | -8 | 2 |
@@ -110,14 +110,67 @@ Written by `tools/clap_measure/clap_measure_test.dart`; do not edit by hand. Del
 | knock on wood or table, made up | eighths 60 | 100 % (48/48) | -10 | 3 |
 | knock on wood or table, made up | eighths 80 | 100 % (48/48) | -10 | 3 |
 | knock on wood or table, made up | eighths 100 | 100 % (48/48) | -10 | 3 |
-| hand drum, recorded | quarters 100 | 100 % (48/48) | -9 | 3 |
-| hand drum, recorded | eighths 60 | 100 % (48/48) | -9 | 3 |
-| hand drum, recorded | eighths 80 | 100 % (48/48) | -9 | 3 |
-| hand drum, recorded | eighths 100 | 100 % (48/48) | -9 | 3 |
+| hand drum, recorded | quarters 100 | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | eighths 60 | 100 % (80/80) | -9 | 3 |
+| hand drum, recorded | eighths 80 | 100 % (80/80) | -9 | 3 |
+| hand drum, recorded | eighths 100 | 100 % (80/80) | -9 | 4 |
 | hand drum, made up | quarters 100 | 100 % (48/48) | -11 | 3 |
 | hand drum, made up | eighths 60 | 100 % (48/48) | -11 | 3 |
 | hand drum, made up | eighths 80 | 100 % (48/48) | -11 | 3 |
 | hand drum, made up | eighths 100 | 100 % (48/48) | -10 | 3 |
+
+## Click level with hits
+
+| Sound | Noise dBFS | Click at microphone | Heard | Delay | Scatter |
+|---|---|---|---|---|---|
+| hand clap, recorded | -50 | none | 100 % (48/48) | -10 | 3 |
+| hand clap, recorded | -50 | -20 dBFS | 100 % (48/48) | -10 | 3 |
+| hand clap, recorded | -50 | -6 dBFS | 100 % (48/48) | -10 | 3 |
+| hand clap, recorded | -50 | 0 dBFS | 100 % (48/48) | -10 | 3 |
+| hand clap, recorded | -30 | none | 85 % (41/48) | -6 | 4 |
+| hand clap, recorded | -30 | -20 dBFS | 85 % (41/48) | -6 | 4 |
+| hand clap, recorded | -30 | -6 dBFS | 85 % (41/48) | -6 | 4 |
+| hand clap, recorded | -30 | 0 dBFS | 85 % (41/48) | -6 | 4 |
+| hand clap, made up | -50 | none | 100 % (48/48) | -7 | 3 |
+| hand clap, made up | -50 | -20 dBFS | 100 % (48/48) | -7 | 3 |
+| hand clap, made up | -50 | -6 dBFS | 100 % (48/48) | -7 | 3 |
+| hand clap, made up | -50 | 0 dBFS | 100 % (48/48) | -7 | 3 |
+| hand clap, made up | -30 | none | 77 % (37/48) | -3 | 4 |
+| hand clap, made up | -30 | -20 dBFS | 77 % (37/48) | -3 | 4 |
+| hand clap, made up | -30 | -6 dBFS | 77 % (37/48) | -3 | 4 |
+| hand clap, made up | -30 | 0 dBFS | 77 % (37/48) | -3 | 4 |
+| knock on wood or table, recorded | -50 | none | 100 % (48/48) | -9 | 4 |
+| knock on wood or table, recorded | -50 | -20 dBFS | 100 % (48/48) | -9 | 4 |
+| knock on wood or table, recorded | -50 | -6 dBFS | 100 % (48/48) | -9 | 4 |
+| knock on wood or table, recorded | -50 | 0 dBFS | 100 % (48/48) | -9 | 4 |
+| knock on wood or table, recorded | -30 | none | 100 % (48/48) | -5 | 11 |
+| knock on wood or table, recorded | -30 | -20 dBFS | 100 % (48/48) | -5 | 11 |
+| knock on wood or table, recorded | -30 | -6 dBFS | 100 % (48/48) | -5 | 11 |
+| knock on wood or table, recorded | -30 | 0 dBFS | 100 % (48/48) | -5 | 11 |
+| knock on wood or table, made up | -50 | none | 100 % (48/48) | -10 | 3 |
+| knock on wood or table, made up | -50 | -20 dBFS | 100 % (48/48) | -10 | 3 |
+| knock on wood or table, made up | -50 | -6 dBFS | 100 % (48/48) | -10 | 3 |
+| knock on wood or table, made up | -50 | 0 dBFS | 100 % (48/48) | -10 | 3 |
+| knock on wood or table, made up | -30 | none | 83 % (40/48) | -8 | 4 |
+| knock on wood or table, made up | -30 | -20 dBFS | 83 % (40/48) | -8 | 4 |
+| knock on wood or table, made up | -30 | -6 dBFS | 83 % (40/48) | -8 | 4 |
+| knock on wood or table, made up | -30 | 0 dBFS | 83 % (40/48) | -8 | 4 |
+| hand drum, recorded | -50 | none | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | -50 | -20 dBFS | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | -50 | -6 dBFS | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | -50 | 0 dBFS | 100 % (72/72) | -9 | 3 |
+| hand drum, recorded | -30 | none | 99 % (71/72) | -6 | 4 |
+| hand drum, recorded | -30 | -20 dBFS | 99 % (71/72) | -6 | 4 |
+| hand drum, recorded | -30 | -6 dBFS | 99 % (71/72) | -6 | 4 |
+| hand drum, recorded | -30 | 0 dBFS | 99 % (71/72) | -6 | 4 |
+| hand drum, made up | -50 | none | 100 % (48/48) | -11 | 3 |
+| hand drum, made up | -50 | -20 dBFS | 100 % (48/48) | -11 | 3 |
+| hand drum, made up | -50 | -6 dBFS | 100 % (48/48) | -11 | 3 |
+| hand drum, made up | -50 | 0 dBFS | 100 % (48/48) | -11 | 3 |
+| hand drum, made up | -30 | none | 100 % (48/48) | -9 | 3 |
+| hand drum, made up | -30 | -20 dBFS | 100 % (48/48) | -9 | 3 |
+| hand drum, made up | -30 | -6 dBFS | 100 % (48/48) | -9 | 3 |
+| hand drum, made up | -30 | 0 dBFS | 100 % (48/48) | -9 | 3 |
 
 ## Nobody claps
 
@@ -198,38 +251,103 @@ Written by `tools/clap_measure/clap_measure_test.dart`; do not edit by hand. Del
 | Sound | One hit every | Level | Runs passed | On time, share of beats |
 |---|---|---|---|---|
 | hand clap, recorded | 170 ms | 1 | 4/6 | 77 % (37/48) |
+| hand clap, recorded | 170 ms | 2 | 2/6 | 71 % (34/48) |
+| hand clap, recorded | 170 ms | 3 | 0/6 | 60 % (29/48) |
 | hand clap, recorded | 170 ms | 4 | 0/6 | 50 % (24/48) |
 | hand clap, recorded | 330 ms | 1 | 5/6 | 90 % (43/48) |
+| hand clap, recorded | 330 ms | 2 | 5/6 | 90 % (43/48) |
+| hand clap, recorded | 330 ms | 3 | 5/6 | 90 % (43/48) |
 | hand clap, recorded | 330 ms | 4 | 5/6 | 90 % (43/48) |
 | hand clap, recorded | 730 ms | 1 | 0/6 | 27 % (13/48) |
+| hand clap, recorded | 730 ms | 2 | 0/6 | 19 % (9/48) |
+| hand clap, recorded | 730 ms | 3 | 0/6 | 19 % (9/48) |
 | hand clap, recorded | 730 ms | 4 | 0/6 | 15 % (7/48) |
 | hand clap, made up | 170 ms | 1 | 6/6 | 100 % (48/48) |
+| hand clap, made up | 170 ms | 2 | 6/6 | 94 % (45/48) |
+| hand clap, made up | 170 ms | 3 | 0/6 | 75 % (36/48) |
 | hand clap, made up | 170 ms | 4 | 0/6 | 54 % (26/48) |
 | hand clap, made up | 330 ms | 1 | 5/6 | 83 % (40/48) |
+| hand clap, made up | 330 ms | 2 | 5/6 | 83 % (40/48) |
+| hand clap, made up | 330 ms | 3 | 5/6 | 83 % (40/48) |
 | hand clap, made up | 330 ms | 4 | 5/6 | 83 % (40/48) |
 | hand clap, made up | 730 ms | 1 | 0/6 | 27 % (13/48) |
+| hand clap, made up | 730 ms | 2 | 0/6 | 15 % (7/48) |
+| hand clap, made up | 730 ms | 3 | 0/6 | 15 % (7/48) |
 | hand clap, made up | 730 ms | 4 | 0/6 | 15 % (7/48) |
 | knock on wood or table, recorded | 170 ms | 1 | 0/6 | 56 % (27/48) |
+| knock on wood or table, recorded | 170 ms | 2 | 0/6 | 48 % (23/48) |
+| knock on wood or table, recorded | 170 ms | 3 | 0/6 | 46 % (22/48) |
 | knock on wood or table, recorded | 170 ms | 4 | 0/6 | 33 % (16/48) |
 | knock on wood or table, recorded | 330 ms | 1 | 5/6 | 77 % (37/48) |
+| knock on wood or table, recorded | 330 ms | 2 | 5/6 | 77 % (37/48) |
+| knock on wood or table, recorded | 330 ms | 3 | 5/6 | 77 % (37/48) |
 | knock on wood or table, recorded | 330 ms | 4 | 5/6 | 77 % (37/48) |
 | knock on wood or table, recorded | 730 ms | 1 | 0/6 | 25 % (12/48) |
+| knock on wood or table, recorded | 730 ms | 2 | 0/6 | 23 % (11/48) |
+| knock on wood or table, recorded | 730 ms | 3 | 0/6 | 17 % (8/48) |
 | knock on wood or table, recorded | 730 ms | 4 | 0/6 | 15 % (7/48) |
 | knock on wood or table, made up | 170 ms | 1 | 6/6 | 100 % (48/48) |
+| knock on wood or table, made up | 170 ms | 2 | 6/6 | 90 % (43/48) |
+| knock on wood or table, made up | 170 ms | 3 | 0/6 | 73 % (35/48) |
 | knock on wood or table, made up | 170 ms | 4 | 0/6 | 54 % (26/48) |
 | knock on wood or table, made up | 330 ms | 1 | 5/6 | 94 % (45/48) |
+| knock on wood or table, made up | 330 ms | 2 | 5/6 | 94 % (45/48) |
+| knock on wood or table, made up | 330 ms | 3 | 5/6 | 94 % (45/48) |
 | knock on wood or table, made up | 330 ms | 4 | 5/6 | 94 % (45/48) |
 | knock on wood or table, made up | 730 ms | 1 | 0/6 | 27 % (13/48) |
+| knock on wood or table, made up | 730 ms | 2 | 0/6 | 19 % (9/48) |
+| knock on wood or table, made up | 730 ms | 3 | 0/6 | 19 % (9/48) |
 | knock on wood or table, made up | 730 ms | 4 | 0/6 | 15 % (7/48) |
 | hand drum, recorded | 170 ms | 1 | 6/6 | 94 % (45/48) |
+| hand drum, recorded | 170 ms | 2 | 4/6 | 83 % (40/48) |
+| hand drum, recorded | 170 ms | 3 | 0/6 | 71 % (34/48) |
 | hand drum, recorded | 170 ms | 4 | 0/6 | 56 % (27/48) |
 | hand drum, recorded | 330 ms | 1 | 5/6 | 94 % (45/48) |
+| hand drum, recorded | 330 ms | 2 | 5/6 | 94 % (45/48) |
+| hand drum, recorded | 330 ms | 3 | 5/6 | 94 % (45/48) |
 | hand drum, recorded | 330 ms | 4 | 5/6 | 94 % (45/48) |
 | hand drum, recorded | 730 ms | 1 | 0/6 | 27 % (13/48) |
+| hand drum, recorded | 730 ms | 2 | 0/6 | 19 % (9/48) |
+| hand drum, recorded | 730 ms | 3 | 0/6 | 19 % (9/48) |
 | hand drum, recorded | 730 ms | 4 | 0/6 | 15 % (7/48) |
 | hand drum, made up | 170 ms | 1 | 6/6 | 100 % (48/48) |
+| hand drum, made up | 170 ms | 2 | 6/6 | 94 % (45/48) |
+| hand drum, made up | 170 ms | 3 | 0/6 | 71 % (34/48) |
 | hand drum, made up | 170 ms | 4 | 0/6 | 50 % (24/48) |
 | hand drum, made up | 330 ms | 1 | 5/6 | 94 % (45/48) |
+| hand drum, made up | 330 ms | 2 | 5/6 | 94 % (45/48) |
+| hand drum, made up | 330 ms | 3 | 5/6 | 94 % (45/48) |
 | hand drum, made up | 330 ms | 4 | 5/6 | 94 % (45/48) |
 | hand drum, made up | 730 ms | 1 | 0/6 | 27 % (13/48) |
+| hand drum, made up | 730 ms | 2 | 0/6 | 19 % (9/48) |
+| hand drum, made up | 730 ms | 3 | 0/6 | 19 % (9/48) |
 | hand drum, made up | 730 ms | 4 | 0/6 | 15 % (7/48) |
+
+## A line with rests (a hit on every beat, the rests too; 6 runs)
+
+| Sound | Level | Runs passed | Written notes on time |
+|---|---|---|---|
+| hand clap, recorded | 1 | 6/6 | 100 % (24/24) |
+| hand clap, recorded | 2 | 6/6 | 100 % (24/24) |
+| hand clap, recorded | 3 | 6/6 | 100 % (24/24) |
+| hand clap, recorded | 4 | 6/6 | 100 % (24/24) |
+| hand clap, made up | 1 | 6/6 | 100 % (24/24) |
+| hand clap, made up | 2 | 6/6 | 100 % (24/24) |
+| hand clap, made up | 3 | 6/6 | 100 % (24/24) |
+| hand clap, made up | 4 | 6/6 | 100 % (24/24) |
+| knock on wood or table, recorded | 1 | 6/6 | 100 % (24/24) |
+| knock on wood or table, recorded | 2 | 6/6 | 100 % (24/24) |
+| knock on wood or table, recorded | 3 | 6/6 | 100 % (24/24) |
+| knock on wood or table, recorded | 4 | 6/6 | 100 % (24/24) |
+| knock on wood or table, made up | 1 | 6/6 | 100 % (24/24) |
+| knock on wood or table, made up | 2 | 6/6 | 100 % (24/24) |
+| knock on wood or table, made up | 3 | 6/6 | 100 % (24/24) |
+| knock on wood or table, made up | 4 | 6/6 | 100 % (24/24) |
+| hand drum, recorded | 1 | 6/6 | 100 % (24/24) |
+| hand drum, recorded | 2 | 6/6 | 100 % (24/24) |
+| hand drum, recorded | 3 | 6/6 | 100 % (24/24) |
+| hand drum, recorded | 4 | 6/6 | 100 % (24/24) |
+| hand drum, made up | 1 | 6/6 | 100 % (24/24) |
+| hand drum, made up | 2 | 6/6 | 100 % (24/24) |
+| hand drum, made up | 3 | 6/6 | 100 % (24/24) |
+| hand drum, made up | 4 | 6/6 | 100 % (24/24) |

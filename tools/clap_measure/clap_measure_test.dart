@@ -13,6 +13,7 @@ import 'sounds.dart';
 
 const quarters = '4/4: q q q q | q q q q';
 const eighths = '4/4: ee ee ee ee | ee ee ee ee';
+const withRests = '4/4: q qr q qr | q qr q qr';
 
 /// A steady lag, as an unmeasured phone would add, and the hand's own scatter.
 const lagMs = 80.0, scatterMs = 20.0;
@@ -38,18 +39,21 @@ double percentile(List<double> values, double p) {
   return s[((s.length - 1) * p).round()];
 }
 
-/// [lines] runs of [sequence]; every event gets one hit, the next of [hits].
+/// Runs of [sequence]; every event gets one hit, the next of [hits]. Without
+/// [lines] there are enough runs for 48 events and for every hit.
 Future<Score> hearing(
   List<Hit> hits, {
   String sequence = quarters,
   int bpm = 60,
-  int lines = 6,
+  int? lines,
   Room room = const Room(),
 }) async {
   final score = Score();
   final rng = math.Random(11);
   var next = 0;
-  for (var line = 0; line < lines; line++) {
+  final events = beatsOf(sequence).length;
+  final runs = lines ?? (math.max(48, hits.length) / events).ceil();
+  for (var line = 0; line < runs; line++) {
     final beats = beatsOf(sequence);
     final offsets = [
       for (final _ in beats) lagMs + (rng.nextDouble() * 2 - 1) * scatterMs,
@@ -173,13 +177,27 @@ Future<String> measure(Map<String, List<Hit>> sets) async {
       ('eighths 80', eighths, 80),
       ('eighths 100', eighths, 100),
     ]) {
-      final s = await hearing(
-        e.value,
-        sequence: line,
-        bpm: bpm,
-        lines: line == eighths ? 3 : 6,
-      );
+      final s = await hearing(e.value, sequence: line, bpm: bpm);
       out.writeln('| ${e.key} | $label | ${s.heardShare} | ${s.timing} |');
+    }
+  }
+
+  table(
+    'Click level with hits',
+    '| Sound | Noise dBFS | Click at microphone | Heard | Delay | Scatter |',
+  );
+  for (final e in sets.entries) {
+    for (final db in const [-50, -30]) {
+      for (final click in const <num?>[null, -20, -6, 0]) {
+        final s = await hearing(
+          e.value,
+          room: Room(noiseDb: db, clickDb: click),
+        );
+        out.writeln(
+          '| ${e.key} | $db | ${click == null ? 'none' : '$click dBFS'} '
+          '| ${s.heardShare} | ${s.timing} |',
+        );
+      }
     }
   }
 
@@ -228,7 +246,7 @@ Future<String> measure(Map<String, List<Hit>> sets) async {
   );
   for (final e in sets.entries) {
     for (final everyMs in const [170, 330, 730]) {
-      for (final level in const [1, 4]) {
+      for (final level in const [1, 2, 3, 4]) {
         var passed = 0, asked = 0, right = 0, next = 0;
         for (var line = 0; line < 6; line++) {
           final r = await run(quarters, [
@@ -250,6 +268,29 @@ Future<String> measure(Map<String, List<Hit>> sets) async {
           '| ${share(right, asked)} |',
         );
       }
+    }
+  }
+  table(
+    'A line with rests (a hit on every beat, the rests too; 6 runs)',
+    '| Sound | Level | Runs passed | Written notes on time |',
+  );
+  for (final e in sets.entries) {
+    for (final level in const [1, 2, 3, 4]) {
+      var passed = 0, asked = 0, right = 0, next = 0;
+      for (var line = 0; line < 6; line++) {
+        final r = await run(withRests, [
+          for (var beat = 0; beat < 8; beat++)
+            (
+              beat: beat * 1.0,
+              offsetMs: lagMs,
+              hit: e.value[next++ % e.value.length],
+            ),
+        ], level: level);
+        asked += r.outcomes.length;
+        right += r.outcomes.where((o) => o.mark == PracticeMark.correct).length;
+        if (r.summary.gate.passed) passed++;
+      }
+      out.writeln('| ${e.key} | $level | $passed/6 | ${share(right, asked)} |');
     }
   }
   return out.toString();

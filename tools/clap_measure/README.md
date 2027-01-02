@@ -16,7 +16,7 @@ From a clean clone, in the repository root:
     CLAP_DATA=/some/dir CLAP_OUT=$PWD/docs/research/clap-measure/numbers.md \
       flutter test tools/clap_measure/clap_measure_test.dart
 
-The full run takes about a quarter of an hour. No audio is committed. The tests
+The full run takes about twenty minutes. No audio is committed. The tests
 are not part of the repository checks; run them by hand after a change here or
 in the app's onset search.
 
