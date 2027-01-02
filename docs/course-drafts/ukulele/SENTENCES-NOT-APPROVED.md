@@ -155,7 +155,7 @@ Every sentence below is **NOT APPROVED**. First lesson that uses it, Turkish, En
 - uke-s1-19 | Fa tonunda üç akor | Three chords in F
 - uke-s1-19 | Fa, Do yedili ve La minör ile sekiz ölçü çalar. | Plays eight bars with F, C7 and A minor.
 - uke-s1-19 | Fa'da kalan parmakları Do yediliye geçerken birlikte kaldır. | Lift the F fingers together as you move to C7.
-- uke-s1-20 | Sol tonunda üç akor | Three chords in G
+- uke-s1-20 | Sol ailesiyle tur | A round on G
 - uke-s1-20 | Sol, Do ve Sol yedili ile kalıbı sürdürür. | Keeps the pattern going with G, C and G7.
 - uke-s1-20 | Sol yedili ile Sol aynı parmakları farklı yerde kullanır. İkisini önce ardı ardına dene. | G7 and G use the same fingers in different places. Try the two back to back first.
 - uke-s1-21 | Sağ el: p, i, m, a | Right hand: p, i, m, a
@@ -188,3 +188,273 @@ Every sentence below is **NOT APPROVED**. First lesson that uses it, Turkish, En
 - uke-s1-30 | Basamak 1 seviye testi | Stage 1 level test
 - uke-s1-30 | Akor geçişleri, ada kalıbı, Do dizisi ve arpeji gösterir. | Shows chord changes, the island pattern, the C scale and an arpeggio.
 - uke-s1-30 | Her bölümü bir kez dinlenmiş elle yap. Gerekirse iki ayrı günde tamamla. | Do each part with a rested hand. Finish on two separate days if you need to.
+- uke-s2-01 | Yeni akor: Re minör | New chord: D minor
+- uke-s2-01 | Re minör akorunu temiz basar. | Frets D minor cleanly.
+- uke-s2-01 | Fa akorunu bas, sonra yüzük parmağını 3. telin 2. perdesine ekle. | Hold F, then add your ring finger at fret 2 of string 3.
+- uke-s2-02 | Yeni akor: Mi minör | New chord: E minor
+- uke-s2-02 | Mi minör akorunu üç parmakla basar. | Frets E minor with three fingers.
+- uke-s2-02 | 3. telde 4. perde, 2. telde 3., 1. telde 2. perde. Parmaklar merdiven gibi dizilir. | Fret 4 on string 3, fret 3 on string 2, fret 2 on string 1. The fingers line up like a stair.
+- uke-s2-03 | Do tonunun ailesi | The C key family
+- uke-s2-03 | Do, Re minör, Mi minör, Fa, Sol ve La minörü sırayla çalar. | Plays C, D minor, E minor, F, G and A minor in turn.
+- uke-s2-03 | Bu altı akor Do tonunda birlikte kullanılır. Majör ve minör renkleri karşılaştır. | These six chords belong together in the key of C. Compare the major and minor colours.
+- uke-s2-04 | Yumuşak dönüş | A gentle turnaround
+- uke-s2-04 | Do, La minör, Re minör, Sol yedili dizisini kalıpla çalar. | Plays C, A minor, D minor, G7 with a pattern.
+- uke-s2-04 | Son ölçüdeki Sol yedili seni başa döndürür. | The G7 in the last bar leads you back to the start.
+- uke-s2-05 | La minör tonu | The key of A minor
+- uke-s2-05 | La minör, Re minör ve Mi yedili ile minör bir dizi çalar. | Plays a minor progression with A minor, D minor and E7.
+- uke-s2-05 | Mi yedili: işaret 4. telde 1. perde, orta 3. telde 2., yüzük 1. telde 2. perde. | E7: index at fret 1 of string 4, middle at fret 2 of string 3, ring at fret 2 of string 1.
+- uke-s2-06 | Yeni akor: La ve La yedili | New chords: A and A7
+- uke-s2-06 | La ve La yedili akorlarını ayırt ederek çalar. | Plays A and A7 and tells them apart.
+- uke-s2-06 | La için 4. telde 2. perde ve 3. telde 1. perde. La yedilide yalnız 3. telin 1. perdesi kalır. | A uses fret 2 on string 4 and fret 1 on string 3. A7 keeps only fret 1 on string 3.
+- uke-s2-07 | Yeni akor: Re | New chord: D
+- uke-s2-07 | Re majör akorunda 4, 3 ve 2. telleri 2. perdede basar. | Frets strings 4, 3 and 2 at fret 2 for D major.
+- uke-s2-07 | Üç parmağı yan yana diz; sığmıyorsa bileğini biraz öne al. 1. tel açık çınlasın. | Line up three fingers; if they do not fit, bring your wrist a little forward. Let string 1 ring open.
+- uke-s2-08 | Yeni akor: Re yedili | New chord: D7
+- uke-s2-08 | Re yedili akorunu basar ve Sol'e bağlar. | Frets D7 and leads it to G.
+- uke-s2-08 | Re akorundaki gibi 2. perde, ek olarak 1. telde 3. perde. Sol'e geçince çözülüşü dinle. | Fret 2 as in D, plus fret 3 on string 1. Listen to it settle when you move to G.
+- uke-s2-09 | Sol tonu | The key of G
+- uke-s2-09 | Sol, Mi minör, Do ve Re ile sekiz ölçü çalar. | Plays eight bars with G, E minor, C and D.
+- uke-s2-09 | Mi minörden Do'ya geçerken parmakları birlikte kaldır; Do için yalnız 1. telin 3. perdesine bas. | From E minor to C lift the fingers together; C needs only fret 3 of string 1.
+- uke-s2-10 | Re tonu | The key of D
+- uke-s2-10 | Re, Sol ve La akorlarını ada kalıbıyla bağlar. | Links D, G and A with the island pattern.
+- uke-s2-10 | La ile Re, 4. telin 2. perdesini paylaşır; geçerken o sesi basılı tutmayı dene. | A and D share fret 2 on string 4; try to keep that note held as you change.
+- uke-s2-11 | Susturma vuruşu | The chunk
+- uke-s2-11 | İkinci ve dördüncü vuruşta kısa bir susturma vuruşu yapar. | Adds a short muting strike on beats two and four.
+- uke-s2-11 | Aşağı vururken avucunun kenarını da tellere indir; kısa ve kuru bir ses çıkar. | As you strum down, bring the edge of your palm onto the strings for a short dry sound.
+- uke-s2-12 | Sondaki vurgu | Accent off the beat
+- uke-s2-12 | Yukarı vuruşu vurgulayarak senkoplu bir kalıp çalar. | Plays a syncopated pattern by stressing the up stroke.
+- uke-s2-12 | "DU-U" parçasında ikinci vuruşun "ve"si öne çıksın. Saymayı sesli yap. | In "DU-U" let the "and" after beat two stand out. Count out loud.
+- uke-s2-13 | Karışık parmak kalıbı | Alternating picking
+- uke-s2-13 | 4-2-3-1 kalıbını dört akor boyunca sürdürür. | Keeps a 4-2-3-1 pattern through four chords.
+- uke-s2-13 | Başparmak 4 ve 3. teller arasında, işaret ve orta üst seslerde dolaşır. | The thumb alternates between strings 4 and 3 while the other fingers take the upper strings.
+- uke-s2-14 | Çimdik ve arpej | Pinch and arpeggio
+- uke-s2-14 | Her ölçüye çimdikle başlayıp arpejle sürdürür. | Opens each bar with a pinch and carries on in arpeggio.
+- uke-s2-14 | Birinci vuruşta 4 ve 1. telleri birlikte çek, sonra tek tek devam et. | Pluck strings 4 and 1 together on beat one, then go on one at a time.
+- uke-s2-15 | 6/8 sallanışı | The 6/8 sway
+- uke-s2-15 | 6/8 ölçüde birinci ve dördüncü sekizliği belirterek çalar. | Plays 6/8 leaning on the first and fourth eighths.
+- uke-s2-15 | "Bir iki üç, dört beş altı" diye say. İki büyük sallanış hisset. | Count "one two three, four five six". Feel two big swings.
+- uke-s2-16 | Fa diyez ile tanış | Meet F sharp
+- uke-s2-16 | Sol majör dizisini Fa diyez sesiyle çalar. | Plays the G major scale with F sharp.
+- uke-s2-16 | Dizi açık 4. teldeki Sol ile başlar ve 1. telin 10. perdesindeki ince Sol'e çıkar. Fa diyez 1. telin 9. perdesindedir. | The scale starts on G, the open string 4, and climbs to high G at fret 10 of string 1. F sharp is at fret 9 of string 1.
+- uke-s2-17 | Alt Sol dizisi | The low end of G
+- uke-s2-17 | Do telinden başlayan Sol dizisi seslerini temiz çalar. | Plays the notes of G major from the C string up.
+- uke-s2-17 | Re, Mi, Fa diyez, Sol diye çık. Fa diyez 2. telin 2. perdesinde, Mi ile Sol arasındadır. | Climb D, E, F sharp, G. F sharp is at fret 2 of string 2, between E and G.
+- uke-s2-18 | Fa dizisi ve Si bemol | F scale and B flat
+- uke-s2-18 | Fa majör dizisini Si bemol ile çalar. | Plays the F major scale with B flat.
+- uke-s2-18 | Si bemol 1. telin 1. perdesindedir. Dizi Fa'dan başlar ve ince Fa'da biter. | B flat is at fret 1 of string 1. The scale runs from F up to high F.
+- uke-s2-19 | Do'da iki ölçülük cümleler | Two bar phrases in C
+- uke-s2-19 | Sekizlik ve dörtlük karışık cümleleri durmadan çalar. | Plays phrases that mix eighths and quarters without a break.
+- uke-s2-19 | Her iki ölçüde bir nefes al; ses kesilmesin. | Breathe every two bars without letting the sound stop.
+- uke-s2-20 | Üçleme | Triplets
+- uke-s2-20 | Bir vuruşu üç eşit sese böler. | Splits one beat into three even notes.
+- uke-s2-20 | "Ta-ki-ta" de; üç ses eşit olsun. Sonra düz dörtlüğe dön ve farkı duy. | Say "tri-po-let" with three even parts. Return to plain quarters and hear the difference.
+- uke-s2-21 | Akoru kulaktan tanı | Know the chord by ear
+- uke-s2-21 | Aynı kökte majör ve minör akoru duyarak ayırır. | Tells major from minor by ear on the same root.
+- uke-s2-21 | La ile La minörü sırayla çal. Sonra gözlerini kapatıp hangisini bastığını dinleyerek söyle. | Play A and A minor in turn. Then close your eyes and name what you hear.
+- uke-s2-22 | Ezberden dört ölçü | Four bars from memory
+- uke-s2-22 | Kısa bir ezgiyi bakmadan çalar. | Plays a short tune without looking.
+- uke-s2-22 | Ölçüleri tek tek ezberle, sonra birleştir. Takıldığın yerde yazıya bir kez bak. | Memorise one bar at a time, then join them. Glance at the page once where you get stuck.
+- uke-s2-23 | Hafif ve güçlü | Soft and loud
+- uke-s2-23 | Aynı cümleyi bir kez hafif, bir kez güçlü çalar. | Plays the same phrase once softly and once strongly.
+- uke-s2-23 | Güçlü çalarken hızlanma, hafif çalarken yavaşlama. | Do not speed up when loud or slow down when soft.
+- uke-s2-24 | Söyleyerek vur | Strum while you count
+- uke-s2-24 | Akor değiştirirken vuruşları yüksek sesle saymayı sürdürür. | Keeps counting aloud while changing chords.
+- uke-s2-24 | Sayman bozulursa kalıbı sadeleştir, sonra yeniden aç. | If your count slips, make the pattern simpler, then open it up again.
+- uke-s2-25 | Boş tel çınlaması | Let the open strings ring
+- uke-s2-25 | Ezgi çalarken açık telleri çınlatır. | Lets open strings ring under a melody.
+- uke-s2-25 | Bastığın parmağı sonraki notaya kadar tut. Açık teli parmağınla kazayla susturma. | Hold a fretted note until the next one. Take care not to touch an open string by accident.
+- uke-s2-26 | Rıhtım şarkısı | Harbour song
+- uke-s2-26 | Sekiz ölçülük özgün bir minör ezgiyi çalar. | Plays an original eight bar tune in a minor key.
+- uke-s2-26 | Uzun sesleri sonuna kadar tut; ezginin sakinliği buradan gelir. | Hold the long notes to the end; that is where the calm comes from.
+- uke-s2-27 | Köprü geçişi | Crossing the bridge
+- uke-s2-27 | İki bölümlü bir akor parçasında kalıp değiştirir. | Changes pattern between the two sections of a chord piece.
+- uke-s2-27 | İlk bölümde ada kalıbı, ikinci bölümde susturma vuruşu. Bölüm başını önceden düşün. | Island pattern in the first section, chunk in the second. Think ahead to the new section.
+- uke-s2-28 | Parmakla ninni | A picked lullaby
+- uke-s2-28 | 3/4 arpejle sekiz ölçüyü yumuşakça çalar. | Plays eight bars of soft 3/4 arpeggio.
+- uke-s2-28 | Parmak ucunu az kaldır; ses yuvarlak çıksın. | Lift your fingertips only a little for a round tone.
+- uke-s2-29 | Üç ton turu | Round of three keys
+- uke-s2-29 | Do, Sol ve Fa tonlarında kısa kadanslar çalar. | Plays short cadences in the keys of C, G and F.
+- uke-s2-29 | Her tonda son akora geldiğinde durup evde olma hissini dinle. | Stop on the last chord of each key and listen for the sense of home.
+- uke-s2-30 | Basamak 2 seviye testi | Stage 2 level test
+- uke-s2-30 | Yeni akorları, susturma vuruşunu, Sol dizisini ve parmak kalıbını gösterir. | Shows the new chords, the chunk, the G scale and picking.
+- uke-s2-30 | Bölümleri sırayla yap; ölçüm kaçırdığın bölümü ertesi gün yeniden dene. | Do the parts in order; retry any missed part the next day.
+- uke-s3-01 | Baskı parmağı | The barre finger
+- uke-s3-01 | İşaret parmağıyla 1. perdede iki teli birden temiz basar. | Holds two strings at fret 1 with a flat index finger.
+- uke-s3-01 | İşaret parmağını 1. ve 2. tellere yatır. Baş parmağın sapın arkasında, işaretin karşısında dursun. | Lay your index finger flat across strings 1 and 2. Keep your thumb behind the neck, opposite the index.
+- uke-s3-02 | Yeni akor: Si bemol | New chord: B flat
+- uke-s3-02 | Si bemol akorunu yarım baskıyla basar. | Frets B flat with a half barre.
+- uke-s3-02 | İşaret 1. ve 2. telde 1. perdeyi tutar, orta 3. telde 2., yüzük 4. telde 3. perdeye basar. | The index holds fret 1 on strings 1 and 2, the middle finger takes fret 2 on string 3 and the ring finger fret 3 on string 4.
+- uke-s3-03 | Fa tonu tamam | The key of F complete
+- uke-s3-03 | Fa, Si bemol, Do yedili ve Re minörle dizi çalar. | Plays a progression with F, B flat, C7 and D minor.
+- uke-s3-03 | Si bemole geçişi önceden hazırla: işaret parmağı önce yerleşsin. | Prepare the move to B flat early: set the index finger down first.
+- uke-s3-04 | Yeni akor: Sol minör | New chord: G minor
+- uke-s3-04 | Sol minör akorunu basar ve Re minöre bağlar. | Frets G minor and links it to D minor.
+- uke-s3-04 | 3. telde 2. perde, 2. telde 3., 1. telde 1. perde. 4. tel açık kalır. | Fret 2 on string 3, fret 3 on string 2, fret 1 on string 1. String 4 stays open.
+- uke-s3-05 | Yeni akor: Si minör | New chord: B minor
+- uke-s3-05 | Si minör akorunu tam baskıyla basar. | Frets B minor with a full barre.
+- uke-s3-05 | İşaret dört tele 2. perdede yatar, yüzük 4. telde 4. perdeye uzanır. Acı duyarsan bırak ve dinlen. | The index lies across all four strings at fret 2 and the ring finger reaches fret 4 on string 4. If it hurts, let go and rest.
+- uke-s3-06 | Askıda dörtlü | Suspended fourth
+- uke-s3-06 | Sus4 akorunu majöre çözerek çalar. | Plays a sus4 chord and resolves it to major.
+- uke-s3-06 | Askıdaki ses bir yere gitmek ister. Çözülen sesi dinle. | The suspended note wants to move. Listen for the note that resolves.
+- uke-s3-07 | Majör yedili renkler | Major seventh colours
+- uke-s3-07 | Do majör yedili ve Fa majör yediliyi basar. | Frets C major seventh and F major seventh.
+- uke-s3-07 | Do majör yedilide yalnız 1. telin 2. perdesi basılır. Fa majör yedili: 4. telde 2., 3. telde 4., 2. telde 1., 1. telde 3. perde. | C major seventh frets only fret 2 of string 1. F major seventh: fret 2 on string 4, fret 4 on string 3, fret 1 on string 2, fret 3 on string 1.
+- uke-s3-08 | Minör yedili döngüsü | Minor seventh loop
+- uke-s3-08 | La, Re ve Mi minör yedilileri sürer. | Keeps a loop of A, D and E minor sevenths.
+- uke-s3-08 | La minör yedili dört açık teldir. Değişimde elin gevşek kalsın. | A minor seventh is four open strings. Stay relaxed through each change.
+- uke-s3-09 | İki beş bir | Two five one
+- uke-s3-09 | Do tonunda Re minör yedili, Sol yedili, Do majör yedili bağlar. | Links D minor seventh, G7 and C major seventh in C.
+- uke-s3-09 | Her akorda en az hareket eden parmağı bul ve onu yerinde tut. | In each change find the finger that moves least and keep it close.
+- uke-s3-10 | Fa diyez minör ile La tonu | F sharp minor and the key of A
+- uke-s3-10 | La, Fa diyez minör, Re ve Mi yediliyle çalar. | Plays A, F sharp minor, D and E7.
+- uke-s3-10 | Fa diyez minör: 4. telde 2., 3. telde 1., 2. telde 2. perde, 1. tel açık. | F sharp minor: fret 2 on string 4, fret 1 on string 3, fret 2 on string 2, string 1 open.
+- uke-s3-11 | On iki ölçülük blues | Twelve bar blues
+- uke-s3-11 | Do tonunda on iki ölçülük blues dizisini sayarak çalar. | Counts and plays a twelve bar blues in C.
+- uke-s3-11 | Dört ölçü Do, iki Fa, iki Do, bir Sol, bir Fa, iki Do. Ölçüleri parmağınla sayma, içinden say. | Four bars of C, two of F, two of C, one of G, one of F, two of C. Count the bars in your head.
+- uke-s3-12 | Salınımlı vuruş | Swung strum
+- uke-s3-12 | Sekizlikleri uzun-kısa salınımla çalar. | Plays eighth notes long-short, with swing.
+- uke-s3-12 | İlk sekizlik biraz uzun, "ve" biraz kısa. Yazı aynı kalır, his değişir. | Make the first eighth a little long and the "and" a little short. The page stays the same, the feel changes.
+- uke-s3-13 | Beş sesli dizi: La minör | Pentatonic in A minor
+- uke-s3-13 | La minör pentatonik dizisini iki yönde çalar. | Plays the A minor pentatonic scale both ways.
+- uke-s3-13 | La, Do, Re, Mi, Sol. Yarım ses olmadığı için her sıralama yumuşak duyulur. | A, C, D, E, G. With no half steps, any order sounds smooth.
+- uke-s3-14 | Beş sesli dizi: Do majör | Pentatonic in C major
+- uke-s3-14 | Do majör pentatonikle dört ölçülük cümle çalar. | Plays a four bar phrase in C major pentatonic.
+- uke-s3-14 | Do, Re, Mi, Sol, La. Önce diziyi, sonra cümleyi çal. | C, D, E, G, A. Play the scale first, then the phrase.
+- uke-s3-15 | Kendi blues cevabın | Your own blues answer
+- uke-s3-15 | İki ölçülük bir soruya pentatonikle cevap kurar. | Builds a pentatonic answer to a two bar question.
+- uke-s3-15 | Örnek cevabı çal, sonra son iki ölçüyü kendin değiştir. La ile bitir. | Play the sample answer, then change the last two bars yourself. End on A.
+- uke-s3-16 | Dönüşümlü başparmak | Alternating thumb
+- uke-s3-16 | Başparmağı her vuruşta 4 ve 3. tel arasında gezdirir. | Moves the thumb between strings 4 and 3 on every beat.
+- uke-s3-16 | Önce yalnız başparmağı çalış. Saat gibi sabit olunca diğer parmakları ekle. | Practise the thumb alone first. Add the other fingers once it runs like a clock.
+- uke-s3-17 | Arada kalan ses | The note in between
+- uke-s3-17 | Başparmak sabitken üst sesleri vuruş aralarına yerleştirir. | Places upper notes between the beats over a steady thumb.
+- uke-s3-17 | Üst ses "ve"ye düşer. Yavaşta her sesin yerini say. | The upper note falls on "and". Count the place of every note slowly.
+- uke-s3-18 | Dört parmak yuvarlaması | Four finger roll
+- uke-s3-18 | p-i-m-a sırasını onaltılık hissiyle akıtır. | Flows through p-i-m-a with a quick, even feel.
+- uke-s3-18 | Yuvarlamada her ses ayrı duyulmalı. Hızı ancak böyle olunca artır. | Every note of the roll should be heard on its own. Only then raise the speed.
+- uke-s3-19 | Yelpaze vuruşu | The fan stroke
+- uke-s3-19 | Akoru parmakları sırayla açarak yayar. | Spreads a chord by opening the fingers one after another.
+- uke-s3-19 | Serçeden işarete doğru parmaklar sırayla tele değsin; ölçü başında tek bir yelpaze yap. | Let the fingers touch the strings in turn from little finger to index; make one fan at the start of each bar.
+- uke-s3-20 | Ezgi ve bas birlikte | Tune over a bass
+- uke-s3-20 | Ölçü başında bas teliyle ezgi sesini birlikte çeker. | Plucks a bass string with the tune note at the start of a bar.
+- uke-s3-20 | İlk vuruşta çimdik, sonra yalnız ezgi. Ezgi basın üstünde kalsın. | Pinch on the first beat, then the tune alone. Keep the tune above the bass.
+- uke-s3-21 | Beşinci perde konumu | Fifth fret position
+- uke-s3-21 | 1. telde 5-8. perdelerdeki sesleri çalar. | Plays the notes at frets 5 to 8 of string 1.
+- uke-s3-21 | Elini sap boyunca kaydır; başparmak da birlikte gelsin. Re 5., Mi 7., Fa 8. perdededir. | Slide your whole hand up the neck, thumb included. D is at fret 5, E at fret 7, F at fret 8.
+- uke-s3-22 | Konum değiştir | Shift positions
+- uke-s3-22 | İlk konumdan beşinci konuma boşluksuz geçer. | Shifts from first to fifth position without a gap.
+- uke-s3-22 | Kaymadan önceki nota açık telse zaman kazanırsın. Gözün gideceğin perdede olsun. | An open string just before the shift buys you time. Look at the fret you are going to.
+- uke-s3-23 | Kayarak bağla | Slide between notes
+- uke-s3-23 | İki notayı parmağı kaldırmadan kayarak bağlar. | Joins two notes by sliding without lifting the finger.
+- uke-s3-23 | İlk sesi çal, basıncı koruyarak hedef perdeye kay. Bunu kulağınla kontrol et. | Play the first note and slide to the target fret while keeping pressure. Check it by ear.
+- uke-s3-24 | Çekiç ve koparma | Hammer-on and pull-off
+- uke-s3-24 | Sağ el vurmadan sol elle ikinci sesi çıkarır. | Sounds a second note with the left hand alone.
+- uke-s3-24 | Çekiçte parmağı hızla indir, koparmada teli hafifçe aşağı çekerek bırak. | Hammer down firmly; for a pull-off, drag the string slightly down as you let go.
+- uke-s3-25 | Akor sesleri sap boyunca | Chord notes along the neck
+- uke-s3-25 | La minörün seslerini alt konumdan en üst La'ya kadar çalar. | Plays the notes of A minor from first position up to the top A.
+- uke-s3-25 | La, Do, Mi seslerini sırayla gez ve en sonda 12. perdedeki La'ya çık. Alt ve üst seslerin rengini dinle. | Walk through A, C and E and finish on the A at fret 12. Listen to the colour low and high.
+- uke-s3-26 | Yağmur valsi | Rain waltz
+- uke-s3-26 | Minör bir valsi ezgi ve arpejle çalar. | Plays a minor waltz as tune and arpeggio.
+- uke-s3-26 | Arpejde ezgiyi aklında söyle; iki bölümün hızı aynı olsun. | Hum the tune in your head during the arpeggio and keep both parts at one speed.
+- uke-s3-27 | Dar sokak blues'u | Narrow street blues
+- uke-s3-27 | On iki ölçülük özgün bir blues ezgisi çalar. | Plays an original twelve bar blues tune.
+- uke-s3-27 | Her dört ölçü bir cümledir. İkinci cümleyi birinciye benzet, üçüncüde kapat. | Each four bars are one phrase. Echo the first in the second and close in the third.
+- uke-s3-28 | Senkoplu şarkı kalıbı | Syncopated song pattern
+- uke-s3-28 | Senkoplu kalıbı sus ile birlikte sekiz ölçü sürdürür. | Keeps a syncopated pattern with a gap for eight bars.
+- uke-s3-28 | Üçüncü vuruşun başında el tele değmeden geçer. Vurguyu "ve"lere koy. | Miss the strings at the start of beat three. Put the weight on the "and"s.
+- uke-s3-29 | Baskı dayanıklılığı | Barre stamina
+- uke-s3-29 | Baskılı akorları dinlenme aralarıyla temiz tutar. | Keeps barre chords clean with rests between sets.
+- uke-s3-29 | Dört ölçü çal, dört ölçü elini bırak. Yorgunlukta ses boğulursa bugünlük yeter. | Play four bars, rest your hand for four. If notes choke from tiredness, stop for today.
+- uke-s3-30 | Basamak 3 seviye testi | Stage 3 level test
+- uke-s3-30 | Baskılı ve renkli akorları, blues dizisini, dönüşümlü başparmağı ve üst konumu gösterir. | Shows barre and colour chords, the blues, alternating thumb and higher positions.
+- uke-s3-30 | Bölümleri sırayla yap. Elin yorulursa ara ver ve sonra sürdür. | Do the parts in order. Take a break if your hand tires, then go on.
+- uke-s4-01 | Diziyi her yerden kur | Build a scale anywhere
+- uke-s4-01 | Tam ve yarım ses sırasıyla Re majör dizisini kurar. | Builds D major from the order of whole and half steps.
+- uke-s4-01 | Sıra: tam, tam, yarım, tam, tam, tam, yarım. Re'de iki diyez çıkar: Fa ve Do. | The order is whole, whole, half, whole, whole, whole, half. D major has two sharps, F and C.
+- uke-s4-02 | Şarkıyı taşı: Do'dan Re'ye | Transpose from C to D
+- uke-s4-02 | Aynı akor dizisini bir tam ses yukarıdan çalar. | Plays the same progression a whole step higher.
+- uke-s4-02 | Do, Fa, Sol yedili yerine Re, Sol, La yedili gelir. Önce eşleştirmeyi yaz, sonra çal. | C, F, G7 become D, G, A7. Write the pairs down first, then play.
+- uke-s4-03 | Dörtlü ve beşli halkası | Circle of fifths
+- uke-s4-03 | Yedili akorlarla beşli halkasında ilerler. | Moves round the circle of fifths with seventh chords.
+- uke-s4-03 | Her akor bir sonrakine çekilir. Mi, La, Re, Sol yediliden Do'ya var. | Each chord pulls to the next. Go E, A, D, G sevenths and arrive on C.
+- uke-s4-04 | İlgili minör | Relative minor
+- uke-s4-04 | Aynı seslerle majör ve ilgili minör arasında geçer. | Moves between a major key and its relative minor.
+- uke-s4-04 | Do majör ve La minör aynı sesleri kullanır; ağırlık merkezi değişir. Her ikisinde cümleyi bitir. | C major and A minor share their notes; the centre changes. End a phrase in each.
+- uke-s4-05 | Akor kulağı: derece duy | Hear the degrees
+- uke-s4-05 | Bir, dört ve beş derecelerini duyarak ayırır. | Tells the first, fourth and fifth degrees by ear.
+- uke-s4-05 | Do, Fa, Sol yediliyi karışık sırayla çal ve her birinin sende bıraktığı hissi söyle. | Play C, F and G7 in mixed order and say how each one feels to you.
+- uke-s4-06 | Ezgi üst telde | Tune on top
+- uke-s4-06 | Do akorunu tutarken ezgiyi 1. telde duyurur. | Keeps a C chord held while the tune sounds on string 1.
+- uke-s4-06 | Akor seslerini hafif, 1. teldeki ezgiyi belirgin çek. | Pluck the chord notes lightly and the tune on string 1 clearly.
+- uke-s4-07 | Akorlu ezgi: ilk cümle | Chord melody: first phrase
+- uke-s4-07 | Ölçü başlarında akor, aralarda ezgi çalar. | Plays a chord at the start of each bar and the tune in between.
+- uke-s4-07 | İlk vuruşta akoru başparmakla tara, sonra ezgiyi tek tek çal. | Brush the chord with your thumb on beat one, then play the tune note by note.
+- uke-s4-08 | İki ses birlikte | Two notes together
+- uke-s4-08 | İki teli birlikte çekerek eşlikli bir hat kurar. | Builds a line in pairs by plucking two strings together.
+- uke-s4-08 | İki ses aynı anda ve aynı güçte çıksın. Biri geç kalıyorsa yavaşla. | Sound both notes at once and equally. Slow down if one is late.
+- uke-s4-09 | Campanella dizisi | Campanella scale
+- uke-s4-09 | Do dizisinin seslerini farklı tellerde çınlatarak bağlar. | Lets scale notes ring across different strings.
+- uke-s4-09 | Art arda sesler farklı tellerde olsun ve birbirine karışsın. Bastığın parmağı erken kaldırma. | Keep neighbouring notes on different strings so they blend. Do not lift a finger early.
+- uke-s4-10 | Nefes alan ezgi | A tune that breathes
+- uke-s4-10 | Akorlu ezgide cümle sonlarında yavaşlayıp geri döner. | Slows at phrase ends in a chord melody and returns.
+- uke-s4-10 | Yalnız cümle sonunda hafifçe genişlet; sonraki cümlede ilk hıza dön. | Stretch only at the end of a phrase, then go back to the first speed.
+- uke-s4-11 | Tek parmak tremolo | One finger tremolo
+- uke-s4-11 | İşaret parmağıyla tek telde hızlı ve eşit tekrar yapar. | Makes fast, even repeats on one string with the index finger.
+- uke-s4-11 | Hareket küçük olsun; bilek gevşek. Eşitlik bozulursa hızı düşür. | Keep the move small and the wrist loose. Lower the speed if it turns uneven.
+- uke-s4-12 | Üçlü yuvarlama | Triplet roll
+- uke-s4-12 | Aşağı, aşağı, yukarı üçlü vuruşunu akıtır. | Flows a down, down, up triplet stroke.
+- uke-s4-12 | Önce başparmak ve işaretle yavaşça dene. Üç ses eşit aralıklı duyulmalı. | Try it slowly with thumb and index first. The three sounds should be evenly spaced.
+- uke-s4-13 | Vuruşta ezgi vurgusu | Accents inside the strum
+- uke-s4-13 | Akan sekizliklerde vurguyu 3-3-2 sırasına koyar. | Places accents 3-3-2 inside flowing eighths.
+- uke-s4-13 | Birinci, dördüncü ve yedinci sekizliği güçlü vur. Diğerleri fısıltı gibi olsun. | Accent the first, fourth and seventh eighths. Whisper the rest.
+- uke-s4-14 | Sert susturmalı groove | Tight groove
+- uke-s4-14 | Susturma ve yukarı vuruşlarla sıkı bir ritim kurar. | Builds a tight rhythm from chunks and up strokes.
+- uke-s4-14 | Susturma kuru, yukarı vuruş kısa olsun. Önce susturulmuş tellerde otur. | Keep the chunk dry and the up stroke short. Settle it on muted strings first.
+- uke-s4-15 | Hız merdiveni | Speed ladder
+- uke-s4-15 | Aynı diziyi adım adım hızlandırıp temizliği korur. | Raises the speed of one scale step by step and keeps it clean.
+- uke-s4-15 | Temiz iki tekrardan sonra dört vuruş artır. Bozulunca bir basamak geri in. | After two clean runs add four beats per minute. Step back once it breaks.
+- uke-s4-16 | On ikinci perde | The twelfth fret
+- uke-s4-16 | 1. telde 12. perdeye kadar çıkar ve oktavı duyar. | Climbs string 1 to fret 12 and hears the octave.
+- uke-s4-16 | 12. perdedeki La, açık telin bir oktav üstüdür. İkisini art arda çal. | The A at fret 12 is an octave above the open string. Play them one after the other.
+- uke-s4-17 | Do'dan en üst La'ya | From C to the top A
+- uke-s4-17 | En alttaki Do'dan en üst La'ya uzun diziyi çalar. | Plays the long scale from the lowest C to the top A.
+- uke-s4-17 | İki kayma noktası planla ve her seferinde aynı parmakla kay. On iki perdede en yüksek ses La'dır; oradan geri dön. | Plan two shifts and use the same finger each time. With twelve frets the top note is A, so turn back there.
+- uke-s4-18 | Üst konum pentatonik | Pentatonic up high
+- uke-s4-18 | Pentatoniği 5-12. perdelerde iki yönde çalar. | Plays the pentatonic both ways between frets 5 and 12.
+- uke-s4-18 | 1. tel boyunca Re, Mi, Sol, La. Kayarken sesi kesme. | D, E, G, A along string 1. Keep the sound going as you shift.
+- uke-s4-19 | Parmak yerine kulak | Ear over fingers
+- uke-s4-19 | Duyduğu kısa cümleyi teli arayarak bulur. | Finds a short phrase on the strings by ear.
+- uke-s4-19 | İlk notayı bil, gerisini kulağınla ara. Yazıyı ancak denedikten sonra aç. | Know the first note and search for the rest by ear. Open the page only after trying.
+- uke-s4-20 | İlk bakışta çal | Sight reading
+- uke-s4-20 | Daha önce görmediği dört ölçüyü durmadan çalar. | Plays four unseen bars without stopping.
+- uke-s4-20 | Başlamadan ölçüye ve en yüksek sese bak. Takılsan da say ve devam et. | Check the meter and the highest note before you start. If you slip, keep counting and go on.
+- uke-s4-21 | Giriş ve bitiş | Intro and ending
+- uke-s4-21 | Akor parçasına iki ölçülük giriş ve net bir bitiş ekler. | Adds a two bar intro and a clear ending to a chord piece.
+- uke-s4-21 | Girişte son iki akoru çal. Bitişte son akoru bir kez vur ve çınlamaya bırak. | Use the last two chords as the intro. Strum the last chord once at the end and let it ring.
+- uke-s4-22 | Aynı şarkı, üç eşlik | One song, three backings
+- uke-s4-22 | Bir akor dizisini vuruş, susturma ve arpejle ayrı ayrı çalar. | Plays one progression as strum, chunk and arpeggio.
+- uke-s4-22 | Her turda yalnız sağ el değişir. Hangisinin parçaya yakıştığına sen karar ver. | Only the right hand changes each time. You decide which one suits the piece.
+- uke-s4-23 | Durmadan toparlan | Recover without stopping
+- uke-s4-23 | Hata anında ritmi sürdürüp sonraki ölçüye katılır. | Keeps the beat after a slip and joins at the next bar.
+- uke-s4-23 | Parçayı baştan sona bir kez çal; ne olursa olsun durma. Sonra takıldığın ölçüyü ayrıca çalış. | Play the piece once from start to end and do not stop. Work on the bar that tripped you afterwards.
+- uke-s4-24 | Program kur | Make a set list
+- uke-s4-24 | Üç kısa parçayı ara vererek art arda çalar. | Plays three short pieces in a row with pauses.
+- uke-s4-24 | Biri sakin, biri hızlı, biri parmakla olsun. Aralarda derin bir nefes al. | Choose one calm, one quick and one picked piece. Breathe between them.
+- uke-s4-25 | Kendi parçanı kur | Write your own piece
+- uke-s4-25 | Sekiz ölçülük bir akor dizisi ve ezgi kurar. | Makes an eight bar progression with a tune.
+- uke-s4-25 | Örnekteki gibi Do ile başla ve bitir. Önce akorları seç, sonra her ölçüde akorun bir sesiyle başla. | Start and end on C as in the example. Pick the chords first, then begin each bar on a chord note.
+- uke-s4-26 | Fener | Lighthouse
+- uke-s4-26 | Akorlu ve parmaklı iki bölümlü özgün bir parça çalar. | Plays an original piece with a picked part and a strummed part.
+- uke-s4-26 | Parmak bölümünü sakin, vuruş bölümünü açık çal. Geçişte hız değişmesin. | Keep the picked part calm and the strummed part open. Hold the speed across the join.
+- uke-s4-27 | Yokuş aşağı | Downhill
+- uke-s4-27 | Hızlı ve uzun bir ezgiyi temiz çalar. | Plays a long quick tune cleanly.
+- uke-s4-27 | Yavaş hızda ezberle, sonra basamak basamak artır. | Learn it slowly by heart, then speed up step by step.
+- uke-s4-28 | Son sahne | Last stage piece
+- uke-s4-28 | 3/4 ve 4/4 bölümlü bir parçayı ezberden çalar. | Plays a piece with 3/4 and 4/4 sections from memory.
+- uke-s4-28 | Ölçü değişiminden önce bir vuruş nefes al ve yeni sayıyı içinden kur. | Breathe for a beat before the meter changes and set the new count in your head.
+- uke-s4-29 | Testten önce yokla | Check before the final
+- uke-s4-29 | Beş basamaktan seçilmiş zor noktaları gözden geçirir. | Reviews chosen hard spots from all five stages.
+- uke-s4-29 | Baskılı geçişi, ada kalıbını, uzun diziyi ve akorlu ezgiyi ayrı ayrı yokla. | Check the barre change, the island pattern, the long scale and chord melody one at a time.
+- uke-s4-30 | Basamak 4 bitirme testi | Stage 4 final test
+- uke-s4-30 | Taşıma, akorlu ezgi, hız ve üst konum becerisini gösterir. | Shows transposing, chord melody, speed and the upper neck.
+- uke-s4-30 | Bölümleri iki güne yayabilirsin. Her bölümden önce akordu kontrol et. | You may spread the parts over two days. Check the tuning before each.

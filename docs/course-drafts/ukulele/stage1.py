@@ -100,7 +100,7 @@ LESSONS = [
       ("Fa'da kalan parmakları Do yediliye geçerken birlikte kaldır.",
        "Lift the F fingers together as you move to C7."),
       [strum("F Am C7 F F Am C7 F", "D-DU-UDU")], (55, 80), "chord", 12),
-    L(("Sol tonunda üç akor", "Three chords in G"),
+    L(("Sol ailesiyle tur", "A round on G"),
       ("Sol, Do ve Sol yedili ile kalıbı sürdürür.", "Keeps the pattern going with G, C and G7."),
       ("Sol yedili ile Sol aynı parmakları farklı yerde kullanır. İkisini önce ardı ardına dene.",
        "G7 and G use the same fingers in different places. Try the two back to back first."),
