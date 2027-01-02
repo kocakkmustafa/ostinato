@@ -4,8 +4,10 @@
   "course": "piano",
   "level": 1,
   "kind": "own",
-  "title": "Little Stairs",
-  "titleTr": "Küçük Merdiven",
+  "title": {
+   "en": "Little Stairs",
+   "tr": "Küçük Merdiven"
+  },
   "meter": "4/4",
   "tempo": 72,
   "notes": "C4:h D4:h | E4:q D4:q C4:h | E4:h F4:h | G4:q F4:q E4:h | G4:q E4:q F4:q D4:q | C4:w",
@@ -24,8 +26,10 @@
   "course": "piano",
   "level": 1,
   "kind": "own",
-  "title": "Sleepy Cat",
-  "titleTr": "Uykucu Kedi",
+  "title": {
+   "en": "Sleepy Cat",
+   "tr": "Uykucu Kedi"
+  },
   "meter": "3/4",
   "tempo": 66,
   "notes": "E4:h C4:q | D4:h. | F4:h D4:q | E4:h. | G4:h E4:q | F4:q E4:q D4:q | C4:h.",
@@ -65,8 +69,10 @@
   "course": "piano",
   "level": 2,
   "kind": "own",
-  "title": "Garden Gate",
-  "titleTr": "Bahçe Kapısı",
+  "title": {
+   "en": "Garden Gate",
+   "tr": "Bahçe Kapısı"
+  },
   "meter": "4/4",
   "tempo": 80,
   "notes": "G4:q E4:q C4:q E4:q | A4:h F4:h | G4:q B4:q D5:q B4:q | C5:w | E5:q C5:q A4:q C5:q | D5:h G4:h | F4:q A4:q D4:q F4:q | E4:w",
@@ -85,8 +91,10 @@
   "course": "piano",
   "level": 2,
   "kind": "own",
-  "title": "Paper Boat",
-  "titleTr": "Kâğıt Gemi",
+  "title": {
+   "en": "Paper Boat",
+   "tr": "Kâğıt Gemi"
+  },
   "meter": "3/4",
   "tempo": 88,
   "notes": "A4:q C5:q B4:q | A4:h E4:q | F4:q A4:q D5:q | C5:h. | B4:q D5:q F4:q | E4:q A4:q C5:q | B4:h G#4:q | A4:h.",
@@ -147,8 +155,10 @@
   "course": "piano",
   "level": 3,
   "kind": "own",
-  "title": "Bicycle Song",
-  "titleTr": "Bisiklet Şarkısı",
+  "title": {
+   "en": "Bicycle Song",
+   "tr": "Bisiklet Şarkısı"
+  },
   "meter": "4/4",
   "tempo": 96,
   "notes": "D5:e B4:e G4:e B4:e D5:q G5:q | E5:e C5:e A4:e C5:e E5:h | F#5:e D5:e A4:e D5:e F#5:q A5:q | G5:q D5:q B4:h | C5:e E5:e G5:e E5:e C5:q A4:q | B4:e D5:e G5:e D5:e B4:h | A4:e C5:e E5:e C5:e F#4:q A4:q | G4:w",
@@ -167,8 +177,10 @@
   "course": "piano",
   "level": 3,
   "kind": "own",
-  "title": "Evening Bells",
-  "titleTr": "Akşam Çanları",
+  "title": {
+   "en": "Evening Bells",
+   "tr": "Akşam Çanları"
+  },
   "meter": "6/8",
   "tempo": 58,
   "notes": "F4:e A4:e C5:e F5:q. | E5:e C5:e G4:e C5:q. | D5:e Bb4:e F4:e D5:q C5:e | C5:q. A4:q. | Bb4:e D5:e G5:e F5:q E5:e | F5:e C5:e A4:e F4:q. | G4:e Bb4:e D5:e C5:e Bb4:e E4:e | F4:h.",
@@ -187,8 +199,10 @@
   "course": "piano",
   "level": 4,
   "kind": "own",
-  "title": "River Crossing",
-  "titleTr": "Nehir Geçişi",
+  "title": {
+   "en": "River Crossing",
+   "tr": "Nehir Geçişi"
+  },
   "meter": "3/4",
   "tempo": 100,
   "notes": "E5:e D5:e C5:e B4:e A4:q | C5:e B4:e A4:e G#4:e E4:q | F4:e A4:e D5:e F5:e E5:e D5:e | E5:h. | G5:e F5:e E5:e D5:e C5:q | F5:e E5:e D5:e C5:e B4:q | C5:e A4:e E5:e C5:e B4:e G#4:e | A4:h.",
@@ -207,8 +221,10 @@
   "course": "piano",
   "level": 4,
   "kind": "own",
-  "title": "Kite Weather",
-  "titleTr": "Uçurtma Havası",
+  "title": {
+   "en": "Kite Weather",
+   "tr": "Uçurtma Havası"
+  },
   "meter": "4/4",
   "tempo": 108,
   "notes": "D5:q. F#5:e A5:q F#5:q | G5:e F#5:e E5:e D5:e B4:h | C#5:q. E5:e A5:q G5:q | F#5:h D5:h | B4:e D5:e G5:e B5:e A5:q G5:q | F#5:e D5:e B5:q A5:h | G5:e E5:e C#5:e E5:e A4:q C#5:q | D5:w",

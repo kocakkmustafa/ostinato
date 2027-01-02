@@ -144,13 +144,16 @@ final class Piece {
     final tempo = json['tempo'];
     if (tempo is! int || tempo <= 0) throw FormatException('$id: no tempo');
     final proof = json['proof'];
+    // An own piece has a name in both languages: {"en": ..., "tr": ...}.
+    final title = json['title'];
+    final name = title is Map<String, dynamic> ? title : null;
     return Piece(
       id: id,
       course: course,
       level: level,
       kind: kind,
-      title: _text(json, 'title', id),
-      titleTr: json['titleTr'] == null ? null : _text(json, 'titleTr', id),
+      title: name == null ? _text(json, 'title', id) : _text(name, 'en', id),
+      titleTr: name == null ? null : _text(name, 'tr', id),
       meter: _text(json, 'meter', id),
       tempo: tempo,
       notes: _text(json, 'notes', id),

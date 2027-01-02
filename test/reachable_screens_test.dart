@@ -1116,6 +1116,15 @@ void main() {
       'SoundCheckScreen':
           'the practice screen offers it only with ostinatoCorrectionAvailable, '
           'which is false until the founder has read its sentences',
+      // OS-48: closed by `ostinatoPieceLibraryAvailable`, a constant; both
+      // screens are walked in piece_library_journey.dart.
+      'PieceLibraryScreen':
+          'the "Another practice" layer offers it only with '
+          'ostinatoPieceLibraryAvailable, which is false until the founder has '
+          'read its sentences and piece names',
+      'PieceScreen':
+          'opened only from PieceLibraryScreen, which is closed by '
+          'ostinatoPieceLibraryAvailable',
     };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).

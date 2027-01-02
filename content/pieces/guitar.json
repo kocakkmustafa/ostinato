@@ -4,8 +4,10 @@
   "course": "guitar",
   "level": 1,
   "kind": "own",
-  "title": "First String Walk",
-  "titleTr": "Birinci Telde Yürüyüş",
+  "title": {
+   "en": "First String Walk",
+   "tr": "Birinci Telde Yürüyüş"
+  },
   "meter": "4/4",
   "tempo": 72,
   "notes": "E4:q E4:q G4:h | F4:q F4:q E4:h | E4:q F4:q G4:q E4:q | F4:h qr G4:q | G4:q E4:q F4:q F4:q | E4:w",
@@ -23,8 +25,10 @@
   "course": "guitar",
   "level": 1,
   "kind": "own",
-  "title": "Two Open Strings",
-  "titleTr": "İki Boş Tel",
+  "title": {
+   "en": "Two Open Strings",
+   "tr": "İki Boş Tel"
+  },
   "meter": "4/4",
   "tempo": 72,
   "notes": "B3:h E4:h | B3:q B3:q E4:h | E4:q B3:q E4:q E4:q | E4:h B3:h | E4:q E4:q B3:q qr | E4:w",
@@ -63,8 +67,10 @@
   "course": "guitar",
   "level": 2,
   "kind": "own",
-  "title": "Porch Light",
-  "titleTr": "Veranda Işığı",
+  "title": {
+   "en": "Porch Light",
+   "tr": "Veranda Işığı"
+  },
   "meter": "3/4",
   "tempo": 90,
   "notes": "G3:q B3:q D4:q | E4:h D4:q | C4:q E4:q G4:q | F#4:h. | G4:q D4:q B3:q | C4:h E4:q | D4:q B3:q A3:q | G3:h.",
@@ -82,8 +88,10 @@
   "course": "guitar",
   "level": 2,
   "kind": "own",
-  "title": "Slow Ferry",
-  "titleTr": "Ağır Vapur",
+  "title": {
+   "en": "Slow Ferry",
+   "tr": "Ağır Vapur"
+  },
   "meter": "4/4",
   "tempo": 80,
   "notes": "A3:q C4:q E4:h | D4:q F4:q A4:h | G4:e F4:e E4:q C4:h | B3:q G#3:q E3:h | A3:q E4:q C4:q A3:q | D4:q A3:q F3:h | E3:q G#3:q B3:q D4:q | C4:h A3:h",
@@ -122,8 +130,10 @@
   "course": "guitar",
   "level": 3,
   "kind": "own",
-  "title": "Window Rain",
-  "titleTr": "Pencerede Yağmur",
+  "title": {
+   "en": "Window Rain",
+   "tr": "Pencerede Yağmur"
+  },
   "meter": "6/8",
   "tempo": 60,
   "notes": "A3:e C4:e E4:e A4:e E4:e C4:e | G3:e B3:e D4:e G4:e D4:e B3:e | F3:e A3:e C4:e F4:e C4:e A3:e | E3:e G#3:e B3:e E4:q. | A4:e G4:e E4:e C5:q. | B4:e A4:e F#4:e D4:q. | G#4:e B4:e D5:e C5:q B4:e | A4:h.",
@@ -141,8 +151,10 @@
   "course": "guitar",
   "level": 3,
   "kind": "own",
-  "title": "Market Steps",
-  "titleTr": "Pazar Adımları",
+  "title": {
+   "en": "Market Steps",
+   "tr": "Pazar Adımları"
+  },
   "meter": "2/4",
   "tempo": 84,
   "notes": "G3:e D4:e B3:e D4:e | C4:e E4:e G4:q | F#4:e D4:e A3:e D4:e | B3:e G3:e D4:q | E4:e G4:e B4:e G4:e | C5:e B4:e A4:q | D4:e F#4:e A4:e C5:e | B4:q G4:q",
@@ -181,8 +193,10 @@
   "course": "guitar",
   "level": 4,
   "kind": "own",
-  "title": "Lantern Road",
-  "titleTr": "Fener Yolu",
+  "title": {
+   "en": "Lantern Road",
+   "tr": "Fener Yolu"
+  },
   "meter": "4/4",
   "tempo": 76,
   "notes": "E4:e B3:e G4:e B3:e F#4:e B3:e E4:e B3:e | D#4:e B3:e F#4:e B3:e A4:e B3:e F#4:e B3:e | G4:e C4:e E4:e C4:e A4:e C4:e G4:e C4:e | F#4:q B4:q~q qr | B4:e A4:e G4:e E4:e C5:q. B4:e | A4:e G4:e F#4:e D#4:e E4:h",
@@ -200,8 +214,10 @@
   "course": "guitar",
   "level": 4,
   "kind": "own",
-  "title": "North Harbour",
-  "titleTr": "Kuzey Limanı",
+  "title": {
+   "en": "North Harbour",
+   "tr": "Kuzey Limanı"
+  },
   "meter": "3/4",
   "tempo": 96,
   "notes": "D4:q A4:e F4:e D4:e A3:e | Bb3:q D4:e F4:e Bb4:q | A4:e G4:e E4:e C#4:e A3:q | D4:q F4:q A4:q | C5:q Bb4:e A4:e G4:q | F4:e G4:e A4:e F4:e D4:q | E4:q C#4:q E4:q | D4:h.",

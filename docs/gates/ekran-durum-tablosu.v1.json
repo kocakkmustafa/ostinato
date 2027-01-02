@@ -30,7 +30,7 @@
    "yol": "StageHome > Pieces",
    "boş": "YOK — parçalar uygulama paketinden gelir; her açık kursta parça olduğunu test/pieces/shipped_pieces_test.dart tutar",
    "hata": "lib/app/pieces/piece_library_screen.dart «PieceCopy.loadFailed» dosyalar okunamazsa görünür satır",
-   "yükleniyor": "lib/app/pieces/piece_library_screen.dart «CircularProgressIndicator» dosyalar okunurken",
+   "yükleniyor": "lib/app/pieces/piece_library_screen.dart «OstinatoBusy» dosyalar okunurken",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "PieceScreen": {

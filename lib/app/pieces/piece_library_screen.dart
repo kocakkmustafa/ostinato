@@ -66,7 +66,7 @@ class _PieceLibraryScreenState extends State<PieceLibraryScreen> {
             }
             final library = snapshot.data;
             if (library == null) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: OstinatoBusy());
             }
             return _list(context, library);
           },

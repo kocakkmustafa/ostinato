@@ -101,6 +101,19 @@ void main() {
     }
   });
 
+  test('a name in two languages is kept, half of one is refused', () {
+    final piece = Piece.fromJson(
+      ownPiece()..['title'] = <String, dynamic>{'en': 'Tune', 'tr': 'Ezgi'},
+    );
+    expect((piece.title, piece.titleTr), ('Tune', 'Ezgi'));
+    expect(
+      () => Piece.fromJson(
+        ownPiece()..['title'] = <String, dynamic>{'en': 'Tune'},
+      ),
+      throwsFormatException,
+    );
+  });
+
   test('the two lines of a piano piece and a pickup bar are kept', () {
     final piece = Piece.fromJson(
       jsonDecode(

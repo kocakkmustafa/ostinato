@@ -143,6 +143,12 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_midi_keyboard_test.dart',
     'MidiScreenRig(',
   ),
+  // OS-48: the piece library (switch closed; light and dark).
+  'PieceLibraryScreen': (
+    'a11y_guideline_pieces_test.dart',
+    'PieceLibraryScreen(',
+  ),
+  'PieceScreen': ('a11y_guideline_pieces_test.dart', 'PieceScreen('),
   // O2-079: the bar that comes back, and the run on that one bar.
   'NextDayRepeatScreen': (
     'a11y_guideline_next_day_repeat_test.dart',
