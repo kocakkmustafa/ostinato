@@ -8,7 +8,7 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:ostinato/app/app_message_id.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 
-Map<String, String> _t(String en) => {'en': en, 'tr': '$en (tr)'};
+Map<String, String> _t(String en, String tr) => {'en': en, 'tr': tr};
 
 Map<String, Object> _lesson(
   String id,
@@ -18,9 +18,14 @@ Map<String, Object> _lesson(
   List<Map<String, String>> selfCheck = const [],
 }) => {
   'id': id,
-  'title': _t('Sample $id'),
-  'goal': _t('Plays four notes with the click.'),
-  'explanation': [_t('Hold the instrument and play each note once.')],
+  'title': _t('Sample $id', 'Örnek $id'),
+  'goal': _t('Plays the line with the click.', 'Satırı klikle birlikte çalar.'),
+  'explanation': [
+    _t(
+      'Hold the instrument and play each note once.',
+      'Çalgıyı tut ve her notayı bir kez çal.',
+    ),
+  ],
   'referenceAudio': {'kinds': <String>[]},
   'practice': {
     ...practice,
@@ -37,7 +42,7 @@ Map<String, Object> _lesson(
   'prerequisites': <String>[],
   'selfCheck': selfCheck,
   'commonErrors': <Object>[],
-  'adaptation': _t('Play it slower.'),
+  'adaptation': _t('Play it slower.', 'Daha yavaş çal.'),
   'minutes': 10,
   'expertPending': true,
 };
@@ -47,7 +52,7 @@ Map<String, Object> _play(String id, int stage) => _lesson(
   {
     'measurement': ['M'],
     'engineSteps': ['A2', 'A3'],
-    'task': _t('Play one note for each click.'),
+    'task': _t('Play one note for each click.', 'Her klikte bir nota çal.'),
     'sequence': 'C4 D4 E4 G4 | G4 E4 D4 C4',
     'tempo': {'open': 50, 'target': 60},
     'pass': {'levelDefault': true},
@@ -61,15 +66,15 @@ Map<String, Object> _test(String id, int stage) => _lesson(
   {
     'measurement': ['M!'],
     'engineSteps': ['A3'],
-    'task': _t('Clap the line.'),
+    'task': _t('Clap the line.', 'Satırı alkışla.'),
     'pass': {'levelDefault': true},
     'sections': [
       {
-        'title': _t('Eight claps'),
+        'title': _t('Eight claps', 'Sekiz alkış'),
         'kind': 'clap',
         'sequence': '4/4: q q q q | q q q q',
         'tempo': {'open': 60, 'target': 80},
-        'source': 'sample',
+        'source': 'Görev metni: "Clap the line."',
       },
     ],
   },
@@ -86,10 +91,10 @@ Map<String, Map<String, Object>> sampleCourse(String course) => {
   },
 };
 
-Set<String> _english(Object? value) => switch (value) {
-  {'en': final String en, 'tr': String()} => {en},
-  Map<String, dynamic>() => {for (final v in value.values) ..._english(v)},
-  List<dynamic>() => {for (final v in value) ..._english(v)},
+Set<(String, String)> _pairs(Object? value) => switch (value) {
+  {'en': final String en, 'tr': final String tr} => {(en, tr)},
+  Map<String, dynamic>() => {for (final v in value.values) ..._pairs(v)},
+  List<dynamic>() => {for (final v in value) ..._pairs(v)},
   _ => const {},
 };
 
@@ -105,8 +110,8 @@ void writeSampleCourse(Directory root, String course) {
     out('content/v1/$course/$id.json').writeAsStringSync(text);
     final stamp = sha256.convert(utf8.encode(text)).toString().substring(0, 12);
     reading.writeln('- $id $stamp ok');
-    for (final en in _english(jsonDecode(text))) {
-      pairs.add((en, '$en (tr)'));
+    for (final (en, tr) in _pairs(jsonDecode(text))) {
+      pairs.add((en, tr));
     }
   }
   out('content/v1/$course/review/READING.md').writeAsStringSync('$reading');

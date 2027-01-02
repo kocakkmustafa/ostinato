@@ -51,6 +51,17 @@ L10N = APP / 'assets' / 'l10n'
 INVENTORY = APP / 'tool' / 'message_id_inventory.txt'
 SOURCE_ROOTS = ('assets/content', 'content/ui', 'content/v1', 'docs/practice/copy')
 APPROVED = APP / 'tools' / 'l10n_promise_approved.v1.json'
+
+
+def new_course_folders() -> tuple[str, ...]:
+    """content/v1 folders of the courses registered in new_courses.dart. Their
+    texts live in the lesson files and their own language files, not in the
+    table (docs/course-factory.md; test/new_courses_test.dart holds them)."""
+    registry = APP / 'lib' / 'app' / 'course' / 'new_courses.dart'
+    if not registry.is_file():
+        return ()
+    codes = re.findall(r"^  '([a-z]{3})': NewCourseLine\.", registry.read_text('utf-8'), re.M)
+    return tuple(f'content/v1/{code}/' for code in codes)
 HEADER = ('// Generated from reviewed source pairs; '
           'presentation IDs do not own progress.\n')
 PAIR_RE = re.compile(r'^  \("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\): "([0-9a-f]{16})",$')
@@ -111,8 +122,9 @@ def render(pairs: dict[tuple[str, str], str], plural_block: str) -> str:
     return ''.join(out) + plural_block
 
 
-def source_pairs(root: Path) -> dict[tuple[str, str], str]:
-    """Every {en, tr} object in the JSON file `root`, or in the JSON files under it."""
+def source_pairs(root: Path, skip: tuple[str, ...] = ()) -> dict[tuple[str, str], str]:
+    """Every {en, tr} object in the JSON file `root`, or in the JSON files under it;
+    `skip`: repository folders left out."""
     found: dict[tuple[str, str], str] = {}
 
     def walk(value: object) -> None:
@@ -126,6 +138,8 @@ def source_pairs(root: Path) -> dict[tuple[str, str], str]:
                 walk(child)
 
     for path in [root] if root.is_file() else sorted(root.rglob('*.json')):
+        if skip and path.relative_to(APP).as_posix().startswith(skip):
+            continue
         walk(json.loads(path.read_text('utf-8')))
     return found
 
@@ -491,7 +505,9 @@ def inventory(pairs: dict[tuple[str, str], str]) -> list[str]:
     Every table text is counted exactly once."""
     left = set(pairs.values())
     entries = []
-    paths = [p for root in SOURCE_ROOTS for p in (APP / root).rglob('*.json')]
+    skipped = new_course_folders()
+    paths = [p for root in SOURCE_ROOTS for p in (APP / root).rglob('*.json')
+             if not p.relative_to(APP).as_posix().startswith(skipped or ('\0',))]
     for path in sorted(paths, key=lambda p: p.relative_to(APP).as_posix()):
         found = set(source_pairs(path).values())
         if found:
@@ -761,7 +777,7 @@ def main(argv: list[str] | None = None) -> int:
         print(*inventory_changes(entries, old), f'{len(pairs)} texts', sep='\n')
         INVENTORY.write_text(render_inventory(entries), 'utf-8')
         return 0
-    new = source_pairs(APP / (args.pending or args.add))
+    new = source_pairs(APP / (args.pending or args.add), skip=new_course_folders())
     if args.pending:
         json.dump(pending(pairs, new), sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write('\n')

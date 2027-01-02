@@ -300,6 +300,21 @@ Json lessonBases() {
   final section = {'title': _t('part'), 'source': 'task'};
   return {
     'plain': plain,
+    // A lesson of a new course: its programme place inside `practice`.
+    'course': _flat('uke-s1-m01-01', {
+      'measurement': ['M'],
+      'engineSteps': ['A2', 'A3'],
+      'sequence': 'C4 D4',
+      'tempo': _tempo90,
+      'programme': {
+        'stage': 1,
+        'week': 1,
+        'session': 2,
+        'sessionsPerWeek': 3,
+        'sessionMinutes': [10, 15],
+        'block': 'technique',
+      },
+    }, 'selfCheck'),
     'drill': _flat('ear-s2-m03b-04', {
       'measurement': ['D', 'Ö'],
       'engineSteps': ['A0'],
@@ -367,6 +382,54 @@ List<Json> buildLessonCases(Json bases) {
         [path, v],
       ]);
     }
+  }
+
+  edit('course', 'no programme', [
+    [
+      ['practice', 'programme'],
+    ],
+  ]);
+  edit('course', 'one explanation point', [
+    [
+      ['explanation'],
+      [_t('only')],
+    ],
+  ]);
+  edit('course', 'no common error', [
+    [
+      ['commonErrors'],
+      <Object>[],
+    ],
+  ]);
+  edit('course', 'stage 0 as module m00', [
+    [
+      ['id'],
+      'uke-s1-m00-01',
+    ],
+    [
+      ['practice', 'programme', 'stage'],
+      0,
+    ],
+  ]);
+  for (final (field, all) in <(String, List<Object?>)>[
+    ('stage', [null, 0, 2, 5, '1']),
+    ('week', [null, 0, 52, 53]),
+    ('session', [null, 0, 3, 4]),
+    ('sessionsPerWeek', [null, 0, 8]),
+    (
+      'sessionMinutes',
+      [
+        10,
+        [10],
+        [15, 10],
+        [0, 10],
+        [10, 91],
+      ],
+    ),
+    ('block', ['', 3]),
+    ('extra', [1]),
+  ]) {
+    values('course', ['practice', 'programme', field], all);
   }
 
   void missing(String base, List<Object> at, Iterable<String> keys) {

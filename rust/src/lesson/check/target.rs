@@ -207,6 +207,12 @@ fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
         let playable = match lesson.course.as_str() {
             "gtr" => guitar_tab_position(midi, &tuning, 24).is_some(),
             "pno" => (21..=108).contains(&midi),
+            // Yeni kurslar: çalgının duyulan aralığı.
+            "uke" => (55..=93).contains(&midi),
+            "bas" => (28..=67).contains(&midi),
+            "vln" => (55..=105).contains(&midi),
+            "flt" => (60..=98).contains(&midi),
+            "rhy" | "rth" => (21..=108).contains(&midi),
             // Şan ve kulak satırları derece yazar: herkes kendi oktavında söyler.
             _ => false,
         };
