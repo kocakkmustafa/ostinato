@@ -66,6 +66,8 @@ vibrato read as its centre, a slide of a quarter second told from a finger chang
 - One slide is reported once, with the note where it lands. A slide slower than
   about 1.7 semitones a second can look like resting on the notes between, and is
   then reported in pieces.
+- Slurred notes shorter than about 120 ms may be lost or reported as a slide; a
+  fast trill can give no event at all.
 - A stroke too short for a note (under about 90 ms) is reported without a note.
   With very wide, fast vibrato (half a semitone at 7.5 a second, made-up signal)
   no note is given either.
