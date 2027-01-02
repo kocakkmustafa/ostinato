@@ -124,7 +124,7 @@ M("Yaklaşma ve geçiş sesleri", "Approach and passing notes", [
    "Hedefi bir üstten bir alttan sarmak.", "Circle the target from above and below.",
    "Önce üst perde, sonra alt perde, sonra hedef.",
    "Upper fret first, then lower, then the target.",
-   "E3h A4q A2q | A3h D1q A4q | A5h D2q D0q | D1w", 60, 84, "s", "G C D D#"),
+   "E3h A4q A2q | A3h D1q A4q | A5h D2q D0q | D1w", 60, 84, "s", "G C D Eb"),
  L("Yaklaşmalı eşlik", "Backing with approaches",
    "Yaklaşma seslerini bir dizide kullanmak.", "Use approach notes through a progression.",
    "Her ölçü sonunda farklı bir yaklaşma dene.",
