@@ -70,12 +70,12 @@ const bool ostinatoVoiceInBuild = ostinatoVoiceAvailable || !kReleaseMode;
 /// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
 /// account that never stated its age is asked once at every start until it
 /// answers, and its account page stays limited until then. Practice, progress
-/// and a paid right are not touched. While false (default) the question is
-/// only on the account and membership pages, as before. Core's age table
+/// and a paid right are not touched. On since 2.0. While false the question is
+/// only on the account and membership pages. Core's age table
 /// (`20261222180000_motion_age_table.sql`) must be live before any build with
 /// this Core is published, also with this switch off. Rollback: leave this
 /// false (or revert the PR); nothing is stored for it.
-const bool ostinatoAgeQuestionAtOpening = false;
+const bool ostinatoAgeQuestionAtOpening = true;
 
 /// O2-164: the piano course, open; the same answer as [ostinatoOpenInstruments]
 /// gives for it. Turned off, its pages are left out of a release build too; what

@@ -7097,6 +7097,7 @@ const appMessageIds = <(String, String), String>{
   ("This lesson uses No. 1, 'Aller Anfang ist schwer' (Every beginning is hard), in C major, 8 bars. The right hand plays quarter and half notes from C5 to G5, thumb on C5. The left hand holds one long note in each of bars 1–6 and two in each of bars 7 and 8.", "Bu ders 1 numaralı 'Aller Anfang ist schwer' (Her başlangıç zordur) parçasını kullanır: Do majör, 8 ölçü. Sağ el, başparmak Do5'te, Do5 ile Sol5 arasında dörtlük ve ikilikler çalar. Sol el 1–6. ölçülerin her birinde bir, 7. ve 8. ölçülerin her birinde iki uzun nota tutar."): "8d77b77f40c88564",
   ("Different note on a leap of a fourth or fifth.", "Dörtlü ya da beşli bir atlamada farklı nota."): "8d7ae456700c2401",
   ("Checklist: the main note is a little low.", "Kontrol listesi: asıl nota biraz alçak."): "8d89840f4a9fe8ff",
+  ("Known limit: when you strum chords, some notes can be missed or shown wrong.", "Bilinen sınır: akorlara vurarak çaldığında bazı notalar kaçırılabilir ya da yanlış gösterilebilir."): "8d8f557fe13f7779",
   ("Mic Mode is Wide Spectrum: room sound is boosted. Choose Standard in Control Center.", "Mikrofon Modu Geniş Spektrum: oda sesi yükseltilir. Denetim Merkezi’nde Standart seç."): "8d9767db600b4506",
   ("The notes of this scale for you: {v0}", "Bu dizinin sana uyan notaları: {v0}"): "8d994b80e6059091",
   ("Different note, the top do a little low.", "Farklı nota: üst do biraz alçak."): "8da1c95e631bbeca",

@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"de",
 "messages":{
+"8d8f557fe13f7779":"Bekannte Grenze: Wenn du Akkorde schlägst, können manche Töne überhört oder falsch angezeigt werden.",
 "7a54c80e4d1a537e":"Ein Takt zum Wiederspielen",
 "b4ea323c32effbf0":"Dieser Test läuft Teil für Teil. Dein Spiel prüfst du selbst; die App misst es nicht. Fertige Teile bleiben auf diesem Telefon gespeichert, später machst du nur den Rest.",
 "961ef1b9c9c6eba1":"Fertige Teile: {v0} von {v1}",

@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"fr",
 "messages":{
+"8d8f557fe13f7779":"Limite connue : quand tu grattes des accords, certaines notes peuvent être manquées ou mal affichées.",
 "7a54c80e4d1a537e":"Une mesure à rejouer",
 "b4ea323c32effbf0":"Ce test avance partie par partie. Tu vérifies toi-même ton jeu ; l'appli ne le mesure pas. Les parties terminées restent sur ce téléphone, tu n'as donc plus qu'à faire le reste plus tard.",
 "961ef1b9c9c6eba1":"Parties faites : {v0} sur {v1}",

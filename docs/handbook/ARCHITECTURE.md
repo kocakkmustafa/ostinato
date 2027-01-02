@@ -159,7 +159,7 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoTeenPurchasePolicy` | 39 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
 | `ostinatoProgressSyncAvailable` | 46 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
 
-The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed, all literal `false`: the ones of the table above that say so, `ostinatoAgeQuestionAtOpening` and `ostinatoCrashReportSenderConfigured`. The voice course, the piano course and the keyboard by cable and over Bluetooth are open since 2026-12-31. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed, all literal `false`: the ones of the table above that say so, and `ostinatoCrashReportSenderConfigured`. The age question at the opening (`ostinatoAgeQuestionAtOpening`) is on since 2.0. The voice course, the piano course and the keyboard by cable and over Bluetooth are open since 2026-12-31. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`).
 
 ## 5. Known gaps in this map
 

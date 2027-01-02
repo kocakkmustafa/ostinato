@@ -61,7 +61,6 @@ part of the note and promise nothing:
 | Section | Closed today | Row |
 |---|---|---|
 | CAMERA | nothing: the camera part of seven guitar lessons is open and optional; the free live practice is removed | O2-078 |
-| ACCOUNT | the age question at every start for an account without a stated age (`ostinatoAgeQuestionAtOpening`); today only the account and membership pages ask | O2-057 |
 | WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
 | MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
 | WITHOUT AN ACCOUNT | the four usage events of a signed-in adult (`ostinatoUsageEventsAvailable`) | O2-131 |

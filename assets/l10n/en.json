@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"en",
 "messages":{
+"8d8f557fe13f7779":"Known limit: when you strum chords, some notes can be missed or shown wrong.",
 "7a54c80e4d1a537e":"One bar to play again",
 "74ec651e7b8d2504":"Complete five parts. 1 Tuning: six strings. 2 Single notes: make up an eight-bar melody, one note per beat, that uses all six strings, write it down as TAB and play it at ♩=72. 3 Chords: Em, Am, E, A, D, G, C in order, string by string. 4 Changes and rhythm: G–D–Em–C, one bar per chord, twice through (eight bars), quarter-note strums at ♩=70. 5 Ear: name an open string by ear, six times. Answer the 6 questions on the screen, or check yourself: play an open string without looking, or ask someone to play one, and name it.",
 "3b069541be3c3fed":"Part 1, tuning: tune all six strings. Part 2, single notes: make up an eight-bar melody from the notes you know, one note per beat, using all six strings. Write it down as TAB and play it at ♩=72.",

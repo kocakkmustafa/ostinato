@@ -18,5 +18,12 @@ abstract final class DeviceAccuracyCopy {
     'İsteğe bağlı · tek gitar teli · sessiz oda. Üst üste binen sesler inandırıcı ama yanıltıcı bir nota gösterebilir. Doğruluk telefonunun mikrofonuna ve odaya bağlıdır; ölçülen sonuçlar değişebilir. Akort veya çalma başarısına karar vermez.',
   );
 
-  static const List<UiCopy> all = [note, observationNote];
+  /// Settings → Microphone, after [note]: strummed chords are a known limit
+  /// (founder, 2027-01-02).
+  static const UiCopy strumLimit = (
+    'Known limit: when you strum chords, some notes can be missed or shown wrong.',
+    'Bilinen sınır: akorlara vurarak çaldığında bazı notalar kaçırılabilir ya da yanlış gösterilebilir.',
+  );
+
+  static const List<UiCopy> all = [note, observationNote, strumLimit];
 }

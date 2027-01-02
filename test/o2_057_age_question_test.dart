@@ -59,8 +59,8 @@ MotionAgeDeclaration _born(int year, [int month = 1]) => MotionAgeDeclaration(
 );
 
 void main() {
-  test('the age question is switched off in the app', () {
-    expect(ostinatoAgeQuestionAtOpening, isFalse);
+  test('the age question is switched on in the app', () {
+    expect(ostinatoAgeQuestionAtOpening, isTrue);
   });
 
   group('turned 13 since the answer', () {

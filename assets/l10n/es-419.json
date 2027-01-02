@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"es-419",
 "messages":{
+"8d8f557fe13f7779":"Límite conocido: al rasguear acordes, algunas notas pueden no detectarse o mostrarse mal.",
 "7a54c80e4d1a537e":"Un compás para volver a tocar",
 "b4ea323c32effbf0":"Esta prueba avanza parte por parte. Tú revisas lo que tocas; la app no lo mide. Las partes terminadas se guardan en este teléfono, así después solo haces el resto.",
 "961ef1b9c9c6eba1":"Partes hechas: {v0} de {v1}",
