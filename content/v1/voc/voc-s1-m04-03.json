@@ -37,6 +37,7 @@
   "practice": {
     "measurement": ["M"],
     "engineSteps": ["A5"],
+    "sequence": "1-1-1-1-1 qr | ×3",
     "task": {
       "en": "Listen to the note and hum it softly. Then, on one breath, sing it on ah-eh-ee-oh-oo, about one second per vowel, without a break. Rest, then do it 3 times in all. Sing in your own octave.",
       "tr": "Notayı dinle ve hafifçe mırıldan. Sonra tek nefeste a-e-i-o-u ünlüleriyle, her ünlü yaklaşık bir saniye, kesmeden söyle. Dinlen; toplam 3 kez yap. Kendi oktavında söyle."
