@@ -41,7 +41,7 @@ final class ViolinPitchTracker {
     this.windowMs = 32,
     this.hopMs = 8,
     this.minHz = 180,
-    this.maxHz = 2200,
+    this.maxHz = 2800,
     this.threshold = 0.15,
   });
 

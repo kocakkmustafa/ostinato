@@ -39,10 +39,13 @@ final class ViolinStart {
 final class ViolinStartDetector {
   const ViolinStartDetector({
     this.tracker = const ViolinPitchTracker(),
-    this.silenceDb = -45,
+    this.belowLoudDb = 30,
+    this.aboveRoomDb = 8,
     this.minSilenceUs = 40000,
     this.dipDb = 6,
     this.dipReachUs = 100000,
+    this.roughPeriodicity = 0.5,
+    this.deepDipDb = 18,
     this.minPeriodicity = 0.8,
     this.smoothUs = 168000,
     this.minNoteUs = 90000,
@@ -52,14 +55,24 @@ final class ViolinStartDetector {
 
   final ViolinPitchTracker tracker;
 
-  /// Below this level the string is not sounding.
-  final double silenceDb;
+  /// The string is not sounding this far below the loud parts of the
+  /// recording (its 95th percentile), or less than [aboveRoomDb] over the room.
+  /// Relative, because soft playing on one phone is loud playing on another.
+  final double belowLoudDb;
+  final double aboveRoomDb;
   final int minSilenceUs;
 
   /// A bow change is a fall of at least this much below the level on both
   /// sides, found within [dipReachUs].
   final double dipDb;
   final int dipReachUs;
+
+  /// A held note also swells and fades by more than [dipDb] (vibrato, the body
+  /// of the instrument), but its sound stays periodic. A dip counts as a bow
+  /// turning only when the period is lost around it (below [roughPeriodicity])
+  /// or when it is at least [deepDipDb] deep.
+  final double roughPeriodicity;
+  final double deepDipDb;
   final double minPeriodicity;
 
   /// Running median over the pitch, about one vibrato cycle long.
@@ -76,11 +89,16 @@ final class ViolinStartDetector {
 
   static const int _envelopeHopUs = 5000;
 
+  /// [roomFloorDb] is the level of the room without playing, in dBFS.
   List<ViolinStart> detect(List<double> samples,
-      {required int sampleRate, int tStartUs = 0}) {
+      {required int sampleRate, int tStartUs = 0, double roomFloorDb = -70}) {
     final frames =
         tracker.track(samples, sampleRate: sampleRate, tStartUs: tStartUs);
     final envelope = _envelope(samples, sampleRate);
+    if (envelope.isEmpty) return const [];
+    final sorted = [...envelope]..sort();
+    final silenceDb = math.max(roomFloorDb + aboveRoomDb,
+        sorted[(sorted.length - 1) * 95 ~/ 100] - belowLoudDb);
     int time(int i) => tStartUs + i * _envelopeHopUs + _envelopeHopUs;
 
     final starts = <ViolinStart>[];
@@ -98,7 +116,15 @@ final class ViolinStartDetector {
       }
     }
     // Bow changes: dips that stay above silence or are shorter than a rest.
-    for (final i in _dips(envelope)) {
+    for (final (at: i, :depth) in _dips(envelope, silenceDb)) {
+      final t = time(i);
+      if (depth < deepDipDb &&
+          !frames.any((f) =>
+              f.tUs > t - dipReachUs &&
+              f.tUs < t + 20000 &&
+              f.periodicity < roughPeriodicity)) {
+        continue;
+      }
       // The new stroke begins where the level rises again.
       starts.add(ViolinStart(tUs: time(i), kind: ViolinStartKind.bowChange));
     }
@@ -111,7 +137,7 @@ final class ViolinStartDetector {
     }
 
     // Pitch changes.
-    final notes = _notes(frames);
+    final notes = _notes(frames, silenceDb);
     final events = <ViolinStart>[];
     for (final stroke in strokes) {
       int? midi;
@@ -159,10 +185,11 @@ final class ViolinStartDetector {
     return out;
   }
 
-  /// Envelope positions where the level has come back after a dip.
-  List<int> _dips(List<double> env) {
+  /// Envelope positions where the level has come back after a dip, and how far
+  /// it had fallen below the lower of the two sides.
+  List<({int at, double depth})> _dips(List<double> env, double silenceDb) {
     final reach = dipReachUs ~/ _envelopeHopUs;
-    final out = <int>[];
+    final out = <({int at, double depth})>[];
     var i = 1;
     while (i < env.length - 1) {
       if (env[i] > env[i - 1] || env[i] > env[i + 1]) {
@@ -184,14 +211,16 @@ final class ViolinStartDetector {
       while (back + 1 < env.length && env[back] < env[i] + dipDb / 2) {
         back++;
       }
-      if (env[back] >= silenceDb) out.add(back);
+      if (env[back] >= silenceDb) {
+        out.add((at: back, depth: math.min(left, right) - env[i]));
+      }
       i = back + 1;
     }
     return out;
   }
 
   /// Stretches of one note, read from the smoothed pitch.
-  List<_Note> _notes(List<ViolinFrame> frames) {
+  List<_Note> _notes(List<ViolinFrame> frames, double silenceDb) {
     if (frames.length < 2) return const [];
     final stepUs = frames[1].tUs - frames[0].tUs;
     final half = smoothUs ~/ stepUs ~/ 2;

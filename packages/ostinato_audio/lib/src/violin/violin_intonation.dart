@@ -38,7 +38,7 @@ final class ViolinIntonation {
 final class ViolinIntonationMeter {
   const ViolinIntonationMeter({
     this.minPeriodicity = 0.85,
-    this.minRmsDb = -50,
+    this.aboveRoomDb = 8,
     this.minSteadyUs = 150000,
     this.edgeSkipUs = 60000,
     this.maxOffNoteCents = 70,
@@ -46,7 +46,9 @@ final class ViolinIntonationMeter {
   });
 
   final double minPeriodicity;
-  final double minRmsDb;
+
+  /// How far over the room a frame has to be to count.
+  final double aboveRoomDb;
 
   /// Shortest usable sound. A vibrato cycle is about 170 ms; below that the
   /// centre of the vibrato is not known.
@@ -63,6 +65,7 @@ final class ViolinIntonationMeter {
     required int fromUs,
     required int toUs,
     double a4Hz = 440,
+    double roomFloorDb = -70,
   }) {
     final window = [
       for (final f in frames)
@@ -74,7 +77,7 @@ final class ViolinIntonationMeter {
     }
     final loud = [
       for (final f in window)
-        if (f.rmsDb >= minRmsDb) f
+        if (f.rmsDb >= roomFloorDb + aboveRoomDb) f
     ];
     if (loud.length * 2 < window.length) {
       return const ViolinIntonation._(

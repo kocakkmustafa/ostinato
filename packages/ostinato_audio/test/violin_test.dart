@@ -173,6 +173,21 @@ void main() {
       expect(_starts(x).map((e) => e.kind), [ViolinStartKind.fromSilence]);
     });
 
+    test('a swell that keeps its period is not a bow change', () {
+      // 12 dB down and back on a clean tone: as strong vibrato can do.
+      final x = _play(1.2, _held(69),
+          level: (t) =>
+              math.min(1, 0.25 + 0.75 * math.min(1, (t - 0.6).abs() / 0.08)));
+      expect(_starts(x).map((e) => e.kind), [ViolinStartKind.fromSilence]);
+    });
+
+    test('a room floor near the playing level leaves nothing', () {
+      expect(
+          const ViolinStartDetector().detect(_play(0.5, _held(69)),
+              sampleRate: _rate, roomFloorDb: -10),
+          isEmpty);
+    });
+
     test('a start says what it is', () {
       expect(
           const ViolinStart(tUs: 1500000, kind: ViolinStartKind.slide, midi: 69)
