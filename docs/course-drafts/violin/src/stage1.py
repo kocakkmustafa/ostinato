@@ -76,7 +76,7 @@ LESSONS = [
  ("fingers","t","notes",60,"D4:h A4:h | E4:h A4:h | A4:h E5:h | B4:h E5:h","Fingers beside open strings","Boş tel yanında parmaklar",
   "Keep fingers curved so the next string rings freely.","Komşu tel serbest tınlasın diye parmaklarını kıvrık tut.",
   "Touch the string with the finger tip only.","Tele yalnız parmak ucuyla değ."),
- ("fingers","t","notes",60,"G3 G4 G3 G4 | D4 D5 D4 D5","Low hand, true third finger","Üçüncü parmağı yerine oturt",
+ ("fingers","t","notes",60,"G3 G4 G3 G4 | D4 D5 D4 D5","True third finger","Üçüncü parmağı yerine oturt",
   "Match the third finger with the open string below it.","Üçüncü parmağı alttaki boş telle aynı sese getir.",
   "G matches the open G an octave higher; D matches the open D.","Sol boş Sol'ün, Re boş Re'nin bir oktav üstüdür."),
  ("fingers","t","notes",60,"C4 D4 C4 D4 | B3 C4 D4:h","C natural on G","Sol telinde Do",

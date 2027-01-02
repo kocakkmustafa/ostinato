@@ -39,6 +39,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I can point to the strings, bridge and pegs.",
+     "tr": "Telleri, eşiği ve burguları gösterebiliyorum."
+    },
+    {
+     "en": "I can point to the fine tuners and the bow.",
+     "tr": "Akort vidalarını ve yayı gösterebiliyorum."
+    },
+    {
+     "en": "I did not touch the bow hair.",
+     "tr": "Yay kılına dokunmadım."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -74,6 +88,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I stand with my weight on both feet.",
+     "tr": "Ağırlığım iki ayağımda, rahat duruyorum."
+    },
+    {
+     "en": "The violin rests between shoulder and jaw.",
+     "tr": "Keman omzumla çenem arasında duruyor."
+    },
+    {
+     "en": "My left hand can let go for a moment.",
+     "tr": "Sol elimi bir an çekebiliyorum."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -109,6 +137,16 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I named G, D, A and E from low to high.",
+     "tr": "Sol, Re, La ve Mi'yi kalından inceye saydım."
+    },
+    {
+     "en": "I listened to each string by itself.",
+     "tr": "Her teli tek tek dinledim."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -252,6 +290,16 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "The tuner shows G, D, A and E in tune.",
+     "tr": "Akort aleti Sol, Re, La ve Mi'yi akortlu gösteriyor."
+    },
+    {
+     "en": "I did not force a peg.",
+     "tr": "Burguyu zorlamadım."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -287,6 +335,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "My thumb is bent.",
+     "tr": "Başparmağım bükülü."
+    },
+    {
+     "en": "My fingers rest on the stick without squeezing.",
+     "tr": "Parmaklarım yayın çubuğunda sıkmadan duruyor."
+    },
+    {
+     "en": "My wrist and shoulder stay loose.",
+     "tr": "Bileğim ve omzum gevşek."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",

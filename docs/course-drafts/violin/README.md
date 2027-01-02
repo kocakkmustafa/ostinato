@@ -17,6 +17,8 @@ Nothing here is loaded by the app.
 `beat` (what `bpm` counts: `q`, or `q.` in 6/8),
 `hand` (sentence on the hand, where needed), `startPosition` and `shifts` (`bar`, `note` counted
 from 1 with rests, new `position`, arriving `finger`, null while an open string sounds),
+`checks` (the own-check lines of a `self` entry), `parts` (of a level test: `bars` first and
+last, `title`; each part is passed by itself),
 `stroke` (bow or pizzicato), `pass` (`by`, `share`, `cents`), `status`.
 
 ## `play`

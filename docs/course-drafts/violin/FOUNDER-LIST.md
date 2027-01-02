@@ -22,10 +22,10 @@ There are no store texts in these drafts.
 
 ## Lesson sentences that name a tool of the app (click, tuner, recording)
 
-- vln-s0-01 goal: Name the parts you will touch: strings, bridge, pegs, fine tuners, bow. | Dokunacağın parçaları say: teller, eşik, burgular, akort vidaları, yay.
 - vln-s0-06 goal: Pluck the four strings up and down with the click. | Dört teli klik eşliğinde çıkıp inerek çek.
 - vln-s0-07 title: Tuning with the tuner | Akort aletiyle akort
 - vln-s0-07 goal: Bring each string to its pitch with the tuner. | Her teli akort aletiyle sesine getir.
-- vln-s0-07 tip: Use the fine tuners; ask for help before turning a peg hard. | İnce akort vidalarını kullan; burguyu zorlamadan önce yardım iste.
+- vln-s0-07 check: The tuner shows G, D, A and E in tune. | Akort aleti Sol, Re, La ve Mi'yi akortlu gösteriyor.
 - vln-s3-33 tip: Record yourself and listen once. | Kendini kaydet ve bir kez dinle.
+- vln-s3-33 check: I listened to my recording once. | Kaydımı bir kez dinledim.
 - vln-s4-33 tip: Use the click; raise the speed only when clean. | Klikle çalış; temizleşince hızlan.

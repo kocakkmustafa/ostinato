@@ -62,6 +62,8 @@ def check_play(item):
                 if shift["position"] == position:
                     faults.append(f"bar {index}: shift to the position the hand is in")
                 position = shift["position"]
+                if not shift["finger"] and 0 not in offsets:
+                    faults.append(f"bar {index}: {token} is fingered, its shift needs a finger")
                 if shift["finger"]:
                     low, high = FINGERS[position][shift["finger"]]
                     if not any(low <= offset <= high for offset in offsets):
@@ -71,6 +73,21 @@ def check_play(item):
         if total != bar_length:
             faults.append(f"bar {index}: {total} quarter notes, meter {item['meter']}")
     faults += [f"shift at {where} points at no note" for where in shifts]
+    return faults
+
+
+def check_promises(item):
+    """The own check of a "self" entry and the parts of a test exist and are complete."""
+    faults = []
+    lines = item.get("checks", [])
+    if (item["pass"]["by"] == "self") != (len(lines) >= 2):
+        faults.append("own-check lines belong to every self entry, and only there")
+    faults += ["empty own-check line" for x in lines if not (x["en"].strip() and x["tr"].strip())]
+    parts = item.get("parts", [])
+    bars = [n for p in parts for n in range(p["bars"][0], p["bars"][1] + 1)]
+    wanted = list(range(1, len(item["play"].split("|")) + 1)) if item["kind"] == "test" else []
+    if bars != wanted or (parts and len(parts) < 2):
+        faults.append("the parts of a level test cover every bar once")
     return faults
 
 
@@ -110,6 +127,7 @@ def main():
             if item["stroke"] not in ("bow", "pizzicato"):
                 faults.append(f"{where}: stroke")
             faults += [f"{where}: {f}" for f in check_play(item)]
+            faults += [f"{where}: {f}" for f in check_promises(item)]
     read = (HERE / "READING.md").read_text(encoding="utf-8")
     faults += [f"{i}: no line in READING.md" for i in ids if f"- {i} " not in read]
     for label, values in (("id", ids), ("title", titles)):

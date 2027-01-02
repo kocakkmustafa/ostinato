@@ -39,6 +39,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "My wrist is straight.",
+     "tr": "Bileğim düz."
+    },
+    {
+     "en": "My fingers come down from above.",
+     "tr": "Parmaklarım tele yukarıdan iniyor."
+    },
+    {
+     "en": "My thumb does not squeeze the neck.",
+     "tr": "Başparmağım sapı sıkmıyor."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -922,7 +936,7 @@
     "block": "technique"
    },
    "title": {
-    "en": "Low hand, true third finger",
+    "en": "True third finger",
     "tr": "Üçüncü parmağı yerine oturt"
    },
    "goal": {
@@ -1190,6 +1204,16 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I could hear the soft and the strong bars apart.",
+     "tr": "Hafif ve güçlü ölçüler kulağa farklı geldi."
+    },
+    {
+     "en": "The pitch stayed the same in both.",
+     "tr": "Ses yüksekliği ikisinde de aynı kaldı."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -1405,6 +1429,38 @@
    "bpm": 66,
    "beat": "q",
    "position": 1,
+   "parts": [
+    {
+     "bars": [
+      1,
+      2
+     ],
+     "title": {
+      "en": "D scale",
+      "tr": "Re dizisi"
+     }
+    },
+    {
+     "bars": [
+      3,
+      4
+     ],
+     "title": {
+      "en": "Low notes",
+      "tr": "Pes sesler"
+     }
+    },
+    {
+     "bars": [
+      5,
+      6
+     ],
+     "title": {
+      "en": "Eighth notes",
+      "tr": "Sekizlikler"
+     }
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "test",

@@ -2,7 +2,7 @@
 W = {"meter": "3/4"}
 T = {"meter": "2/4"}
 LESSONS = [
- ("fingers","t","notes",60,"B4 C5 B4 C5 | A4 B4 C5:h","Low second finger: C","Yakın ikinci parmak: Do",
+ ("fingers","t","notes",60,"B4 C#5 B4 C5 | A4 B4 C5:h","Low second finger: C","Yakın ikinci parmak: Do",
   "Place the second finger next to the first for C on A.","La telinde Do için ikinci parmağı birinciye yaklaştır.",
   "Compare C and C sharp until you feel both places.","İki yeri de hissedene dek Do ile Do diyezi karşılaştır."),
  ("fingers","t","notes",60,"E4 F4 E4 F4 | D4 E4 F4:h","F natural on D","Re telinde Fa",
@@ -92,7 +92,7 @@ LESSONS = [
  ("strings","t","notes",72,"D4~ A4 E4~ A4 | F#4~ A4 G4~ A4","Slur across strings","Teller arası bağ",
   "Keep one bow while changing strings.","Tel değiştirirken yayı bölme.",
   "Roll the arm; do not jump.","Kolu yuvarlayarak geçir, sıçratma."),
- ("review","r","notes",76,"G3 D4 E4 C4 | A4 E5 C5 F#5 | B3 A4 G5 D5 | G4:w","Every finger place","Bütün parmak yerleri",
+ ("review","r","notes",76,"G3 D4 E4 C4 | A4 E5 C5 F#5 | B3 A4 G5 D5 | G4:w","Finger places across strings","Tellerde parmak yerleri",
   "Recall high and low places across strings.","Tellerdeki yakın ve uzak parmak yerlerini hatırla.",
   "Think of the place before you put the finger.","Parmağı koymadan önce yeri düşün."),
  ("review","r","notes+rhythm",80,"B4 D5 G5 D5 | E5:q. D5:e C5 B4 | A4 C5 B4 G4 | A4:h D4:h","Hill road","Yokuş yolu",
@@ -101,7 +101,7 @@ LESSONS = [
  ("review","r","notes+rhythm",84,"D5~ C#5 B4 A4 | B4:q. C#5:e D5:h | A4~ G4 F#4 A4 | G4 E4 D4:h","Lantern","Fener",
   "Shape a tune with slurs and dots.","Bağlar ve noktalarla bir ezgiyi biçimlendir.",
   "Let the top note be the goal of the line.","En tiz nota cümlenin hedefi olsun."),
- ("review","r","self",60,"r:w","Your practice hour","Çalışma düzenin",
+ ("review","r","self",60,"r:w","Your practice plan","Çalışma düzenin",
   "Plan a week: warm-up, technique, a piece and review.","Bir hafta planla: ısınma, teknik, parça ve tekrar.",
   "Short and often works better than long and rare.","Kısa ve sık çalışma, uzun ve seyrek çalışmadan iyidir."),
  ("test","r","test",76,"G3 A3 B3 C4 | D4 E4 F#4 G4 | A4 B4 C5 D5 | E5 F#5 G5:h | B4:q. A4:e G4~ A4 | G4:w","Level test: first pieces","Seviye testi: ilk parçalar",

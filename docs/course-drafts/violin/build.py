@@ -10,7 +10,7 @@ import runpy
 
 HERE = pathlib.Path(__file__).resolve().parent
 STATUS = "NOT APPROVED"
-TOOLS = re.compile(r"\b(click|tuner|record|app)", re.IGNORECASE)
+TOOLS = re.compile(r"\b(click|(?<!fine )tuner|record|app)", re.IGNORECASE)
 SESSIONS_PER_WEEK = 4
 LESSONS_PER_SESSION = 2
 
@@ -59,8 +59,16 @@ def lesson(stage, number, row):
     if "notes" in kind or kind == "test":
         passing["cents"] = CENTS[stage]
     test = kind == "test"
+    extras = runpy.run_path(str(HERE / "src" / "checks.py"))
+    ident = f"vln-s{stage}-test" if test else f"vln-s{stage}-{number:02d}"
     meter = extra.get("meter", "4/4")
     moves = {}
+    if ident in extras["CHECKS"]:
+        moves["checks"] = [{"en": e, "tr": t} for e, t in extras["CHECKS"][ident]]
+    if ident in extras["PARTS"]:
+        moves["parts"] = [
+            {"bars": [a, b], "title": {"en": e, "tr": t}} for a, b, e, t in extras["PARTS"][ident]
+        ]
     if "hand" in extra:
         moves["hand"] = {"en": extra["hand"][0], "tr": extra["hand"][1]}
     if "shifts" in extra:
@@ -69,7 +77,7 @@ def lesson(stage, number, row):
             {"bar": b, "note": n, "position": p, "finger": f} for b, n, p, f in extra["shifts"]
         ]
     return {
-        "id": f"vln-s{stage}-test" if test else f"vln-s{stage}-{number:02d}",
+        "id": ident,
         "kind": "test" if test else "lesson",
         "stage": stage,
         "order": number,
@@ -138,6 +146,9 @@ def outputs():
             for key in ("title", "goal", "tip"):
                 if TOOLS.search(item[key]["en"]):
                     lines.append(f"- {item['id']} {key}: {item[key]['en']} | {item[key]['tr']}")
+            for line in item.get("checks", []):
+                if TOOLS.search(line["en"]):
+                    lines.append(f"- {item['id']} check: {line['en']} | {line['tr']}")
     files["FOUNDER-LIST.md"] = "\n".join(lines) + "\n"
     return files
 

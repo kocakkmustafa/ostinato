@@ -471,6 +471,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I played in the upper half of the bow.",
+     "tr": "Yayın üst yarısında çaldım."
+    },
+    {
+     "en": "The eighths sounded even.",
+     "tr": "Sekizlikler eşit duyuldu."
+    },
+    {
+     "en": "My upper arm stayed quiet.",
+     "tr": "Üst kolum sakin kaldı."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -758,6 +772,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 3,
+   "checks": [
+    {
+     "en": "My whole hand moved, thumb included.",
+     "tr": "Başparmakla birlikte bütün elim taşındı."
+    },
+    {
+     "en": "My first finger is where the third finger was.",
+     "tr": "Birinci parmağım üçüncü parmağın yerinde."
+    },
+    {
+     "en": "My wrist stayed straight.",
+     "tr": "Bileğim düz kaldı."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -1130,8 +1158,8 @@
     "tr": "Kısa bir kalıpla elini yerine oturt."
    },
    "tip": {
-    "en": "Tune the third finger with care; it is the stretch.",
-    "tr": "Üçüncü parmağı dikkatle ayarla; uzanan odur."
+    "en": "The third finger sits a whole step above the second.",
+    "tr": "Üçüncü parmak ikinciden bir tam ses yukarıdadır."
    },
    "play": "D5 E5 F#5 G5 | A5 G5 F#5 E5 | D5 F#5 A5 F#5 | D5:w",
    "meter": "4/4",
@@ -1241,7 +1269,7 @@
     "en": "Use short strong strokes on the march beat.",
     "tr": "Yürüyüş vuruşunda kısa ve güçlü yay kullan."
    },
-   "play": "A3 C4:e E4:e A4 E4 | F4:q. E4:e D4:h | E4 G#4:e B4:e E4 D4 | C4:e B3:e A3 A3:h",
+   "play": "A3^ C4:e E4:e A4^ E4 | F4:q. E4:e D4:h | E4^ G#4:e A4:e E4^ D4 | C4:e B3:e A3 A3:h",
    "meter": "4/4",
    "bpm": 96,
    "beat": "q",
@@ -1282,6 +1310,16 @@
    "bpm": 66,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I chose where the line grows and where it rests.",
+     "tr": "Ezginin nerede büyüyüp dinleneceğini seçtim."
+    },
+    {
+     "en": "I listened to my recording once.",
+     "tr": "Kaydımı bir kez dinledim."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -1305,8 +1343,8 @@
     "tr": "Yakın ve uzak yerler"
    },
    "goal": {
-    "en": "Recall every first position finger place.",
-    "tr": "Birinci konumdaki bütün parmak yerlerini hatırla."
+    "en": "Recall near and far finger places in first position.",
+    "tr": "Birinci konumda yakın ve uzak parmak yerlerini hatırla."
    },
    "tip": {
     "en": "Slow is fine; true pitch comes first.",
@@ -1389,6 +1427,38 @@
    "bpm": 72,
    "beat": "q",
    "position": "1+3",
+   "parts": [
+    {
+     "bars": [
+      1,
+      2
+     ],
+     "title": {
+      "en": "Flat key",
+      "tr": "Bemollü dizi"
+     }
+    },
+    {
+     "bars": [
+      3,
+      4
+     ],
+     "title": {
+      "en": "Third position",
+      "tr": "Üçüncü konum"
+     }
+    },
+    {
+     "bars": [
+      5,
+      5
+     ],
+     "title": {
+      "en": "Syncopation",
+      "tr": "Senkop"
+     }
+    }
+   ],
    "hand": {
     "en": "At bar 3 go to third position with finger 1 on D; come back during the open D in bar 5.",
     "tr": "3. ölçüde Re'de 1. parmakla üçüncü konuma geç; 5. ölçüdeki boş Re çalarken geri dön."

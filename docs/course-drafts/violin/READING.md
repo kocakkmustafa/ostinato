@@ -178,3 +178,66 @@ A lesson with a FAULT needs a fresh look after its repair. Promises: see F1 (pas
 - vln-s4-34 Song in G minor: ok
 - vln-s4-35 Your own programme: ok
 - vln-s4-test Level test: performing: FAULT F2 (position 1+3 but no fingering or shift point)
+
+---
+
+Faults named F1 to F7 above: F1 the short sentence list and this record were missing; F2 no shift points; F3 two changed notes; F4 number of added lines; F5 high third finger not said; F6 spelling; F7 beat of 6/8.
+
+# Violin drafts: second reading, 2027-01-02
+
+Read by an AI reader that did not write the lessons. Commit read: bbddd06.
+All 160 entries read again; the lessons repaired after the first reading got a fresh look.
+Open after this reading: vln-s4-21 (line does not match its goal); entries passed by "self" and the four level tests (pass sentence points to lines or parts that no entry holds).
+
+## Repaired lessons, fresh look
+
+- vln-s1-24 Fingers on G: ok
+- vln-s2-09 Dotted quarter: ok
+- vln-s3-16 Six eighths: ok
+- vln-s3-17 Rowing song: ok
+- vln-s3-26 First shift: ok
+- vln-s3-27 Shifting on two strings: ok
+- vln-s3-28 Out and back: ok
+- vln-s3-test Level test: technique: ok for the repair; FAULT: level test has no parts
+- vln-s4-01 Warm-up from low to high: ok
+- vln-s4-02 Guide finger: ok
+- vln-s4-03 Changing fingers while shifting: ok
+- vln-s4-04 Leaps on the E string: ok
+- vln-s4-06 D major, two octaves: ok
+- vln-s4-07 Two octaves down: ok
+- vln-s4-08 G chord through the range: ok
+- vln-s4-17 Octaves: ok
+- vln-s4-19 Major or minor by ear: ok
+- vln-s4-20 Notes far above the staff: ok
+- vln-s4-23 Harbour dance: ok
+- vln-s4-25 Court waltz: ok
+- vln-s4-26 Old clock tower: ok
+- vln-s4-28 First light: ok
+- vln-s4-32 Finding any note: ok
+- vln-s4-33 Study of steady eighths: ok
+- vln-s4-test Level test: performing: ok for the repair; FAULT: level test has no parts
+
+## New findings
+
+- vln-s0-01 Meet the violin: FAULT (no own-check lines)
+- vln-s0-02 Standing and holding: FAULT (no own-check lines)
+- vln-s0-03 Four strings, four names: FAULT (no own-check lines)
+- vln-s0-07 Tuning with the tuner: FAULT (no own-check lines)
+- vln-s0-08 Holding the bow: FAULT (no own-check lines)
+- vln-s1-01 The left hand shape: FAULT (no own-check lines)
+- vln-s1-33 Soft and strong: FAULT (no own-check lines)
+- vln-s1-test Level test: basics: FAULT (level test has no parts)
+- vln-s2-16 Bow path check: FAULT (no own-check lines)
+- vln-s2-19 Growing and fading: FAULT (no own-check lines)
+- vln-s2-34 Your practice hour: FAULT (no own-check lines)
+- vln-s2-test Level test: first pieces: FAULT (level test has no parts)
+- vln-s3-13 Small fast bows: FAULT (no own-check lines)
+- vln-s3-21 Where third position is: FAULT (no own-check lines)
+- vln-s3-33 Shaping a phrase: FAULT (no own-check lines)
+- vln-s4-14 A springing bow: FAULT (no own-check lines)
+- vln-s4-15 Vibrato: the motion: FAULT (no own-check lines)
+- vln-s4-16 Vibrato on long notes: FAULT (no own-check lines)
+- vln-s4-21 Sixteenth notes: FAULT (no beat holds four even notes)
+- vln-s4-29 Telling a story with sound: FAULT (no own-check lines)
+- vln-s4-30 Before you play for others: FAULT (no own-check lines)
+- vln-s4-35 Your own programme: FAULT (no own-check lines)

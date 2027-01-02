@@ -34,7 +34,7 @@
     "en": "Compare C and C sharp until you feel both places.",
     "tr": "İki yeri de hissedene dek Do ile Do diyezi karşılaştır."
    },
-   "play": "B4 C5 B4 C5 | A4 B4 C5:h",
+   "play": "B4 C#5 B4 C5 | A4 B4 C5:h",
    "meter": "4/4",
    "bpm": 60,
    "beat": "q",
@@ -579,6 +579,20 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "At the frog my wrist stays soft.",
+     "tr": "Yayın dibinde bileğim yumuşak."
+    },
+    {
+     "en": "At the tip my arm opens from the elbow.",
+     "tr": "Uçta kolum dirsekten açılıyor."
+    },
+    {
+     "en": "The bow stays parallel to the bridge.",
+     "tr": "Yay eşiğe paralel kalıyor."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -686,6 +700,16 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "Each note grew and then faded.",
+     "tr": "Her ses önce büyüdü, sonra söndü."
+    },
+    {
+     "en": "The sound did not crack or stop.",
+     "tr": "Ses çatlamadı ve kesilmedi."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -1101,8 +1125,8 @@
     "block": "review"
    },
    "title": {
-    "en": "Every finger place",
-    "tr": "Bütün parmak yerleri"
+    "en": "Finger places across strings",
+    "tr": "Tellerde parmak yerleri"
    },
    "goal": {
     "en": "Recall high and low places across strings.",
@@ -1209,7 +1233,7 @@
     "block": "review"
    },
    "title": {
-    "en": "Your practice hour",
+    "en": "Your practice plan",
     "tr": "Çalışma düzenin"
    },
    "goal": {
@@ -1225,6 +1249,16 @@
    "bpm": 60,
    "beat": "q",
    "position": 1,
+   "checks": [
+    {
+     "en": "I wrote down the days I will practise.",
+     "tr": "Çalışacağım günleri yazdım."
+    },
+    {
+     "en": "Each session has a warm-up, technique, a piece and review.",
+     "tr": "Her çalışmada ısınma, teknik, parça ve tekrar var."
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "self",
@@ -1260,6 +1294,28 @@
    "bpm": 76,
    "beat": "q",
    "position": 1,
+   "parts": [
+    {
+     "bars": [
+      1,
+      4
+     ],
+     "title": {
+      "en": "G scale, two octaves",
+      "tr": "İki oktav Sol dizisi"
+     }
+    },
+    {
+     "bars": [
+      5,
+      6
+     ],
+     "title": {
+      "en": "Dot and slur",
+      "tr": "Nokta ve bağ"
+     }
+    }
+   ],
    "stroke": "bow",
    "pass": {
     "by": "test",
