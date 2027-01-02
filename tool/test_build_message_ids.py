@@ -252,7 +252,9 @@ class PruneTest(unittest.TestCase):
         catalogs = sorted(ids.L10N.glob('*.json'))
         # YENİ-13: 14 main catalogs + 12 files each (en/tr stay whole) for gtr, ear, voc, pno (assets/l10n/<tag>.<course>.json)
         self.assertEqual(len([c for c in catalogs if '.' not in c.stem]), 14)
-        self.assertEqual(len(catalogs), 62)
+        # A new course brings its own 12 once its lesson folder is there.
+        new = sum((ids.APP / f).is_dir() for f in ids.new_course_folders())
+        self.assertEqual(len(catalogs), 62 + 12 * new)
         for catalog in catalogs:
             text = catalog.read_text('utf-8')
             self.assertEqual(

@@ -22,6 +22,12 @@ APP = Path(__file__).resolve().parents[1]
 PLAN = APP / 'docs' / 'v1-curriculum'
 PIN = PLAN / 'counts.v1.json'
 CONTENT = APP / 'content' / 'v1'
+sys.path.insert(0, str(APP / 'tool'))
+import build_message_ids  # noqa: E402
+
+# The courses registered in new_courses.dart have no plan table here; their
+# folders are held by test/new_courses_test.dart (docs/course-factory.md).
+NEW_COURSES = tuple(f.split('/')[2] for f in build_message_ids.new_course_folders())
 COURSE_FILES = {
     'gtr': '10-gitar.md',
     'voc': '20-ses.md',
@@ -313,6 +319,8 @@ def check_content(lessons: list[Lesson], root: Path = CONTENT) -> dict:
     written = {c: 0 for c in COURSES}
     bodies: dict[str, dict] = {}
     for path in sorted(root.glob('*/*.json')) if root.exists() else []:
+        if path.parent.name in NEW_COURSES:
+            continue
         where = str(path.relative_to(root))
         try:
             body = json.loads(path.read_text('utf-8'))
