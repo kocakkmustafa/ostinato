@@ -2,7 +2,7 @@
 "schemaVersion":1,
 "locale":"pl",
 "messages":{
-"8d8f557fe13f7779":"Znane ograniczenie: gdy grasz akordy biciem, niektóre dźwięki mogą zostać pominięte lub pokazane błędnie.",
+"4d4c52b9152792ef":"Znane ograniczenie: gdy grasz akordy biciem, niektóre dźwięki mogą nie zostać usłyszane lub pojawić się jako inny dźwięk.",
 "7a54c80e4d1a537e":"Jeden takt do zagrania ponownie",
 "b4ea323c32effbf0":"Ten test idzie część po części. Swoją grę sprawdzasz samodzielnie; aplikacja jej nie mierzy. Ukończone części zostają na tym telefonie, więc później robisz tylko resztę.",
 "961ef1b9c9c6eba1":"Ukończone części: {v0} z {v1}",

@@ -798,24 +798,23 @@ void main() {
     });
 
     testWidgets(
-      'as the app binds it, nothing is asked and nothing is limited',
+      'as the app binds it, an account without an age is asked and limited',
       (tester) async {
         await withApp(tester, (h, _) async {
           h.transport.ageDeclarations = [];
           // The fixture binds the account with the values of the app.
           final c = h.connection;
-          expect(c.ageQuestion, isNull);
+          expect(c.ageQuestion, isNotNull);
           await tester.pumpWidget(shell(c));
           await settle(tester);
-          expect(page, findsNothing);
-          expect(h.transport.ageReads, 0);
+          expect(shown(tester).ageQuestionOnly, isTrue);
+          expect(h.transport.ageReads, greaterThan(0));
           await tester.pumpWidget(
             MaterialApp(home: Builder(builder: c.pageBuilder)),
           );
           await settle(tester);
-          expect(shown(tester).limitUndeclaredAge, isFalse);
+          expect(shown(tester).limitUndeclaredAge, isTrue);
           expect(shown(tester).underThirteenConsentEnabled, isFalse);
-          expect(find.text(limitedText), findsNothing);
         });
       },
     );

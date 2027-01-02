@@ -2,7 +2,7 @@
 "schemaVersion":1,
 "locale":"tr",
 "messages":{
-"8d8f557fe13f7779":"Bilinen sınır: akorlara vurarak çaldığında bazı notalar kaçırılabilir ya da yanlış gösterilebilir.",
+"4d4c52b9152792ef":"Bilinen sınır: akorlara vurarak çaldığında bazı notalar duyulamayabilir ya da farklı bir nota olarak görünebilir.",
 "7a54c80e4d1a537e":"Yeniden çalınacak tek ölçü",
 "74ec651e7b8d2504":"Beş bölümü tamamla. 1 Akort: altı tel. 2 Tek notalar: altı telin hepsini kullanan, her vuruşta bir nota olan sekiz ölçülük bir ezgi uydur, TAB olarak yaz ve ♩=72'de çal. 3 Akorlar: Em, Am, E, A, D, G, C sırayla, tel tel. 4 Geçiş ve ritim: G–D–Em–C, her akora bir ölçü, iki kez (sekiz ölçü), ♩=70'te dörtlük vuruşlarla. 5 Kulak: altı kez, bir açık teli kulaktan tanı. Ekrandaki 6 soruyu cevapla ya da kendin kontrol et: bakmadan bir açık tel çal ya da birinden çalmasını iste ve hangi tel olduğunu söyle.",
 "3b069541be3c3fed":"1. bölüm, akort: altı teli akort et. 2. bölüm, tek notalar: bildiğin notalardan, her vuruşta bir nota olan ve altı telin hepsini kullanan sekiz ölçülük bir ezgi uydur. TAB olarak yaz ve ♩=72'de çal.",

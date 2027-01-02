@@ -13,8 +13,8 @@
     },
     {
       "id": "strumLimit",
-      "en": "Known limit: when you strum chords, some notes can be missed or shown wrong.",
-      "tr": "Bilinen sınır: akorlara vurarak çaldığında bazı notalar kaçırılabilir ya da yanlış gösterilebilir."
+      "en": "Known limit: when you strum chords, some notes may not be heard or may show as a different note.",
+      "tr": "Bilinen sınır: akorlara vurarak çaldığında bazı notalar duyulamayabilir ya da farklı bir nota olarak görünebilir."
     }
   ]
 }

@@ -2,7 +2,7 @@
 "schemaVersion":1,
 "locale":"it",
 "messages":{
-"8d8f557fe13f7779":"Limite noto: quando suoni gli accordi in pennata, alcune note possono sfuggire o essere mostrate in modo errato.",
+"4d4c52b9152792ef":"Limite noto: quando suoni gli accordi in pennata, alcune note possono non essere sentite o apparire come un’altra nota.",
 "7a54c80e4d1a537e":"Una battuta da risuonare",
 "b4ea323c32effbf0":"Questo test procede parte per parte. Quello che suoni lo controlli tu; l'app non lo misura. Le parti finite restano su questo telefono, così poi fai solo il resto.",
 "961ef1b9c9c6eba1":"Parti fatte: {v0} di {v1}",
