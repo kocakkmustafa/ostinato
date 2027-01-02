@@ -38,9 +38,10 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
 | ReviewScreenRoute | akış | - | 4 | StageHome > list > Reader > Camera hold > Review |
 | PracticeResultScreen | akış | - | 3 | StageHome > list > Practice > Result |
+| SoundCheckScreen | akış | - | 3 | StageHome > list > Practice > Sound check |
 | CameraHoldScreen | akış | - | 3 | StageHome > list > Reader > Camera hold |
 | MirrorHoldScreen | akış | - | 3 | StageHome > list > Reader > Mirror hold |
 | TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
 | SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (34 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (35 ekran × 4 durum).

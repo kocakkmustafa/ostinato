@@ -26,6 +26,7 @@
     "SelfCheckPart",
     "SettingsScreen",
     "SetupWizardScreen",
+    "SoundCheckScreen",
     "StageHomeScreen",
     "StageIntroScreen",
     "TestFlowScreen",
