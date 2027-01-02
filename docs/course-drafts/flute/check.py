@@ -95,9 +95,9 @@ def pass_sentence(kind, heard, correct):
         "test": ("en az hedef tempoda", "at the target tempo or faster"),
     }[kind]
     return {
-        "tr": f"Baştan sona {tr_tempo} çal. Uygulama notaların en az %{heard}'ini duyar ve "
+        "tr": f"Tekrar döngüsü ve bekleme modu kapalıyken baştan sona {tr_tempo} çal. Uygulama notaların en az %{heard}'ini duyar ve "
               f"duyduklarının en az %{correct}'{SUFFIX[correct]} doğru olursa geçersin.",
-        "en": f"Play from start to end {en_tempo}. You pass when the app hears at least "
+        "en": f"With looping and wait mode off, play from start to end {en_tempo}. You pass when the app hears at least "
               f"{heard}% of the notes and at least {correct}% of what it hears is right.",
     }
 

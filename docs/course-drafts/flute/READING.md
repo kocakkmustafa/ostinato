@@ -3,6 +3,7 @@
 A full reading of all 155 items by a reader that did not write the lessons.
 Date: 2027-01-02.
 After repairs, the 61 items first marked FAULT or introducing a new note were read again (same day); their lines show the current text.
+`flt-s2-18`, `flt-s4-25`, `flt-s4-34` and the pass sentences were read again after later changes.
 
 Checked per item: goal, text and check against the title and the played line (bars, notes, rhythm,
 first and last note, repeats, what is new); Turkish and English wording and agreement; musical and
@@ -166,3 +167,15 @@ whether the app hears the notes). The reader changed no stage file.
 - `flt-s4-33`: ok
 - `flt-s4-34`: ok
 - `flt-s4-test`: ok
+
+## Pass sentences (`course.json`, `passText`)
+
+- `app`, stages 0 to 4: ok
+- `test`, stages 0 to 4: ok
+- `self`: ok
+
+Compared with `lib/app/practice/loop/practice_outcome.dart`: heard share 80%; right share of the heard
+notes 80, 80, 85, 85, 90% for stages 0 to 4; start tempo for lessons, target tempo for tests.
+The sentences say looping and wait mode must be off, which matches the code: a run that used either
+does not pass. Rhythm-only lines are judged by timing in the code; whether any line of this course
+counts as rhythm-only was not checked.

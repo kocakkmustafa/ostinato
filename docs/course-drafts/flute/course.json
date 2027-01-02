@@ -60,46 +60,46 @@
   "passText": {
     "app": {
       "0": {
-        "tr": "Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
-        "en": "Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
       },
       "1": {
-        "tr": "Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
-        "en": "Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
       },
       "2": {
-        "tr": "Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
-        "en": "Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
       },
       "3": {
-        "tr": "Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
-        "en": "Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
       },
       "4": {
-        "tr": "Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.",
-        "en": "Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right."
       }
     },
     "test": {
       "0": {
-        "tr": "Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
-        "en": "Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
       },
       "1": {
-        "tr": "Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
-        "en": "Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right."
       },
       "2": {
-        "tr": "Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
-        "en": "Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
       },
       "3": {
-        "tr": "Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
-        "en": "Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right."
       },
       "4": {
-        "tr": "Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.",
-        "en": "Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right."
+        "tr": "Tekrar döngüsü ve bekleme modu kapalıyken baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.",
+        "en": "With looping and wait mode off, play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right."
       }
     },
     "self": {
