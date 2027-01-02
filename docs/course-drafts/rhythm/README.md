@@ -24,8 +24,7 @@ Stages 0 and 1 are meant to be free. Lessons are in teaching order.
 - `play[].sounds` (`low`/`high`) and `play[].hands` (`R`/`L`): one mark per clap, shown only.
 - `play[].accents`: which claps are stronger (counted from 0), shown only.
 - `silentBars` (the click is silent), `steps` (tempo ladder), `echo` (hear, then repeat),
-  `ownAnswer` (the learner invents the next bars), `twoHands` (eighth counts of each hand),
-  `beatUnit` (the tempo counts this note).
+  `ownAnswer` (the learner invents the next bars), `twoHands` (eighth counts of each hand).
 - `pass.heardPercent`, `pass.onTimePercent`: proposed values, not measured.
 - `programme`: week and session inside the stage; `minutes` is the lesson's share of a session.
 
@@ -34,8 +33,8 @@ Stages 0 and 1 are meant to be free. Lessons are in teaching order.
 - The app reads no 5/8, 7/8 or 9/8 line yet (a bar must hold whole quarter notes). `check.py` lists
   the lessons that need it. The build adds these meters; the lessons are not to be rewritten around
   them without saying so.
-- Tempo in 5/8, 7/8, 9/8 counts quarter notes, like the app's other lines; how the click groups
-  an uneven bar is to be built (2+3, 3+2, 2+2+3, 3+2+2, 2+2+2+3 as the lesson text says).
+- Every tempo counts quarter notes, also in 6/8 and 12/8, like the app's written lines. How the click
+  groups an uneven bar is to be built (2+3, 3+2, 2+2+3, 3+2+2, 2+2+2+3 as the lesson text says).
 
 ## Pre-release checks (real phone)
 
