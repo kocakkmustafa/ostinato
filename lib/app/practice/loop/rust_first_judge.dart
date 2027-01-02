@@ -65,6 +65,8 @@ final class RustFirstJudge {
     // O2-164: the Rust judge knows standard pitch only. A piano with an offset
     // of its own is Dart's, and that is no failure of the bridge.
     if (r.config.tuningOffsetCents != 0) return _dart(r);
+    // Nor does it know blown instruments or the lowest bass notes.
+    if (r.config.sustainedTone || (r.expectedMidi ?? 127) < 36) return _dart(r);
     if (!_closed) {
       try {
         final a = await _rust(

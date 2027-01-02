@@ -28,6 +28,7 @@ final class JudgeConfig {
     this.levelAboveFloorDb = 6,
     this.clipPeak = .98,
     this.tuningOffsetCents = 0,
+    this.sustainedTone = false,
   });
 
   /// Attack search window around the expected (heard) time.
@@ -42,6 +43,10 @@ final class JudgeConfig {
   /// centre of the pitch window; the width stays, so nothing is judged more
   /// mildly.
   final double tuningOffsetCents;
+
+  /// The instrument is blown (flute, recorder): notes begin slowly or slurred
+  /// and reach above the other instruments.
+  final bool sustainedTone;
 }
 
 /// RAM ring of recent capture, on the capture clock. Samples pass a click-band
@@ -267,11 +272,18 @@ final class NoteJudgement {
 /// ones. Where the [AttackLocator] hears the same start, its place is kept,
 /// because the pitch check is tuned to it. Claps and voice are not what the
 /// model learned: they keep the [AttackLocator] alone.
+///
+/// A [sustainedTone] pitch note is the [SustainedOnsetDetector]'s alone: the
+/// two others miss most blown notes.
 List<int> noteAttacks(
   List<double> samples,
   int sampleRate,
-  PracticeEventKind kind,
-) {
+  PracticeEventKind kind, {
+  bool sustainedTone = false,
+}) {
+  if (sustainedTone && kind == PracticeEventKind.pitch) {
+    return const SustainedOnsetDetector().attacks(samples, sampleRate);
+  }
   final rule = const AttackLocator().attacks(samples, sampleRate);
   if (kind != PracticeEventKind.pitch) return rule;
   final near = (sampleRate * _sameStartMs / 1000).round();
@@ -292,6 +304,15 @@ List<int> noteAttacks(
 
 /// Two detectors this close together mean one and the same start.
 const int _sameStartMs = 50;
+
+/// The pitch check listens from 60 Hz. A note below this one (C2, 65 Hz) lies
+/// at or under that edge: the five-string and four-string bass reach down to
+/// E1 (41 Hz).
+const int _lowNoteMidi = 36;
+const double _lowNoteMinHz = 35;
+
+/// The highest blown note, the soprano recorder's D7, is 2350 Hz.
+const double _sustainedMaxHz = 2500;
 
 /// The judgement itself. Rules:
 /// - no attack in the window → could not hear (silence is never "correct");
@@ -319,7 +340,12 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
   final skip = (c.skipAfterOnsetMs * rate / 1000).round();
   final minAnalysis = (math.min(c.minAnalysisMs, r.analysisMs) * rate / 1000)
       .round();
-  final attacks = noteAttacks(r.samples, rate, r.kind);
+  final attacks = noteAttacks(
+    r.samples,
+    rate,
+    r.kind,
+    sustainedTone: c.sustainedTone,
+  );
   int? best;
   for (final a in attacks) {
     if (a < r.searchFrom || a > r.searchTo) continue;
@@ -347,10 +373,13 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
       attackIndex: attack,
     );
   }
+  const usual = NoteVerifierConfig();
   final verifier = GuitarNoteVerifier(
     config: NoteVerifierConfig(
       analysisMs: r.analysisMs,
       minAnalysisMs: math.min(c.minAnalysisMs, r.analysisMs),
+      minHz: midi < _lowNoteMidi ? _lowNoteMinHz : usual.minHz,
+      maxHz: c.sustainedTone ? _sustainedMaxHz : usual.maxHz,
     ),
   );
   final v = verifier.verify(
