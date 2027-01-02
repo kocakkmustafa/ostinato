@@ -1,0 +1,1202 @@
+{
+ "stage": 0,
+ "title": {
+  "en": "First steps",
+  "tr": "İlk adımlar"
+ },
+ "lessons": [
+  {
+   "id": "rt-s0-01",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 1,
+    "minutes": 10
+   },
+   "title": {
+    "en": "High and low",
+    "tr": "İnce ve kalın"
+   },
+   "goal": {
+    "en": "Tell a higher sound from a lower one on paper.",
+    "tr": "Kâğıt üzerinde ince sesi kalın sesten ayırın."
+   },
+   "text": {
+    "en": "Music is written from bottom to top: the higher a note sits, the higher it sounds.",
+    "tr": "Müzik aşağıdan yukarıya yazılır: nota ne kadar yukarıdaysa sesi o kadar incedir."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "E4:h",
+      "C5:h"
+     ],
+     [
+      "F4:h",
+      "E5:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which sounds higher: a note high on the staff or low on it?",
+      "tr": "Hangisi daha ince duyulur: dizekte yukarıdaki nota mı, aşağıdaki mi?"
+     },
+     "answer": {
+      "en": "the higher one",
+      "tr": "yukarıdaki"
+     },
+     "choices": [
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
+      },
+      {
+       "en": "the higher one",
+       "tr": "yukarıdaki"
+      },
+      {
+       "en": "the lower one",
+       "tr": "aşağıdaki"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "The notes climb the staff. What does the melody do?",
+      "tr": "Notalar dizekte yukarı çıkıyor. Ezgi ne yapar?"
+     },
+     "answer": {
+      "en": "goes up",
+      "tr": "incelir"
+     },
+     "choices": [
+      {
+       "en": "goes down",
+       "tr": "kalınlaşır"
+      },
+      {
+       "en": "stays",
+       "tr": "aynı kalır"
+      },
+      {
+       "en": "goes up",
+       "tr": "incelir"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Two notes sit on the same place. How do they sound?",
+      "tr": "İki nota aynı yerde duruyor. Nasıl duyulurlar?"
+     },
+     "answer": {
+      "en": "the same pitch",
+      "tr": "aynı yükseklikte"
+     },
+     "choices": [
+      {
+       "en": "one higher",
+       "tr": "biri daha ince"
+      },
+      {
+       "en": "one lower",
+       "tr": "biri daha kalın"
+      },
+      {
+       "en": "the same pitch",
+       "tr": "aynı yükseklikte"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "In which direction do we read music?",
+      "tr": "Müziği hangi yöne doğru okuruz?"
+     },
+     "answer": {
+      "en": "left to right",
+      "tr": "soldan sağa"
+     },
+     "choices": [
+      {
+       "en": "left to right",
+       "tr": "soldan sağa"
+      },
+      {
+       "en": "right to left",
+       "tr": "sağdan sola"
+      },
+      {
+       "en": "bottom to top",
+       "tr": "aşağıdan yukarıya"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-02",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 2,
+    "minutes": 10
+   },
+   "title": {
+    "en": "A steady beat",
+    "tr": "Düzenli vuruş"
+   },
+   "goal": {
+    "en": "Count a steady beat aloud.",
+    "tr": "Düzenli bir vuruşu sesli sayın."
+   },
+   "text": {
+    "en": "The beat is the even pulse under the music. Clap once on each count.",
+    "tr": "Vuruş, müziğin altındaki eşit nabızdır. Her sayıda bir kez el çırpın."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "4/4",
+    "bars": [
+     [
+      "x:q",
+      "x:q",
+      "x:q",
+      "x:q"
+     ],
+     [
+      "x:q",
+      "x:q",
+      "x:q",
+      "x:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What is the beat?",
+      "tr": "Vuruş nedir?"
+     },
+     "answer": {
+      "en": "an even pulse",
+      "tr": "eşit aralıklı nabız"
+     },
+     "choices": [
+      {
+       "en": "the loudest note",
+       "tr": "en güçlü nota"
+      },
+      {
+       "en": "the last note",
+       "tr": "son nota"
+      },
+      {
+       "en": "an even pulse",
+       "tr": "eşit aralıklı nabız"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "You count 1 2 3 4. How should the counts be spaced?",
+      "tr": "1 2 3 4 sayıyorsunuz. Sayılar arası nasıl olmalı?"
+     },
+     "answer": {
+      "en": "all equal",
+      "tr": "hepsi eşit"
+     },
+     "choices": [
+      {
+       "en": "all equal",
+       "tr": "hepsi eşit"
+      },
+      {
+       "en": "getting shorter",
+       "tr": "gittikçe kısalan"
+      },
+      {
+       "en": "getting longer",
+       "tr": "gittikçe uzayan"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does tempo mean?",
+      "tr": "Tempo ne demektir?"
+     },
+     "answer": {
+      "en": "how fast the beat is",
+      "tr": "vuruşun hızı"
+     },
+     "choices": [
+      {
+       "en": "how fast the beat is",
+       "tr": "vuruşun hızı"
+      },
+      {
+       "en": "how loud it is",
+       "tr": "sesin gücü"
+      },
+      {
+       "en": "how high it is",
+       "tr": "sesin inceliği"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which tempo is faster?",
+      "tr": "Hangi tempo daha hızlı?"
+     },
+     "answer": {
+      "en": "120 beats a minute",
+      "tr": "dakikada 120 vuruş"
+     },
+     "choices": [
+      {
+       "en": "80 beats a minute",
+       "tr": "dakikada 80 vuruş"
+      },
+      {
+       "en": "120 beats a minute",
+       "tr": "dakikada 120 vuruş"
+      },
+      {
+       "en": "60 beats a minute",
+       "tr": "dakikada 60 vuruş"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-03",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 3,
+    "minutes": 10
+   },
+   "title": {
+    "en": "Seven note names",
+    "tr": "Yedi nota adı"
+   },
+   "goal": {
+    "en": "Say the seven note names forwards and backwards.",
+    "tr": "Yedi nota adını ileri ve geri söyleyin."
+   },
+   "text": {
+    "en": "The names are C D E F G A B, then they start again. In solfège: do re mi fa sol la si.",
+    "tr": "Adlar do re mi fa sol la si diye gider, sonra baştan başlar. İngilizcede C D E F G A B."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "C4:q",
+      "D4:q",
+      "E4:q",
+      "F4:q"
+     ],
+     [
+      "G4:q",
+      "A4:q",
+      "B4:q",
+      "C5:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which note comes after E?",
+      "tr": "Mi'den sonra hangi nota gelir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "F",
+       "tr": "fa"
+      },
+      {
+       "en": "D",
+       "tr": "re"
+      },
+      {
+       "en": "G",
+       "tr": "sol"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note comes after B?",
+      "tr": "Si'den sonra hangi nota gelir?"
+     },
+     "answer": {
+      "en": "C",
+      "tr": "do"
+     },
+     "choices": [
+      {
+       "en": "C",
+       "tr": "do"
+      },
+      {
+       "en": "A",
+       "tr": "la"
+      },
+      {
+       "en": "D",
+       "tr": "re"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note comes before G?",
+      "tr": "Sol'den önce hangi nota gelir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "F",
+       "tr": "fa"
+      },
+      {
+       "en": "A",
+       "tr": "la"
+      },
+      {
+       "en": "E",
+       "tr": "mi"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Going down from C, which note comes next?",
+      "tr": "Do'dan aşağı inerken hangi nota gelir?"
+     },
+     "answer": {
+      "en": "B",
+      "tr": "si"
+     },
+     "choices": [
+      {
+       "en": "A",
+       "tr": "la"
+      },
+      {
+       "en": "B",
+       "tr": "si"
+      },
+      {
+       "en": "D",
+       "tr": "re"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-04",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 1,
+    "session": 4,
+    "minutes": 10
+   },
+   "title": {
+    "en": "Lines and spaces",
+    "tr": "Çizgiler ve aralıklar"
+   },
+   "goal": {
+    "en": "Find a line note and a space note.",
+    "tr": "Çizgi notasını ve aralık notasını bulun."
+   },
+   "text": {
+    "en": "The staff has five lines and four spaces, counted from the bottom.",
+    "tr": "Dizekte beş çizgi ve dört aralık vardır; aşağıdan yukarı sayılır."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "E4:q",
+      "F4:q",
+      "G4:q",
+      "A4:q"
+     ],
+     [
+      "B4:q",
+      "C5:q",
+      "D5:q",
+      "E5:q"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "How many lines does the staff have?",
+      "tr": "Dizekte kaç çizgi vardır?"
+     },
+     "answer": {
+      "en": "five",
+      "tr": "beş"
+     },
+     "choices": [
+      {
+       "en": "six",
+       "tr": "altı"
+      },
+      {
+       "en": "five",
+       "tr": "beş"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which line is the first line?",
+      "tr": "Birinci çizgi hangisidir?"
+     },
+     "answer": {
+      "en": "the bottom one",
+      "tr": "en alttaki"
+     },
+     "choices": [
+      {
+       "en": "the middle one",
+       "tr": "ortadaki"
+      },
+      {
+       "en": "the bottom one",
+       "tr": "en alttaki"
+      },
+      {
+       "en": "the top one",
+       "tr": "en üstteki"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "A note is on a line. Where is the next note name?",
+      "tr": "Bir nota çizgide. Sıradaki nota nerede?"
+     },
+     "answer": {
+      "en": "in the space above",
+      "tr": "üstteki aralıkta"
+     },
+     "choices": [
+      {
+       "en": "on the next line",
+       "tr": "sonraki çizgide"
+      },
+      {
+       "en": "two lines up",
+       "tr": "iki çizgi yukarıda"
+      },
+      {
+       "en": "in the space above",
+       "tr": "üstteki aralıkta"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many spaces are between the five lines?",
+      "tr": "Beş çizginin arasında kaç aralık vardır?"
+     },
+     "answer": {
+      "en": "four",
+      "tr": "dört"
+     },
+     "choices": [
+      {
+       "en": "five",
+       "tr": "beş"
+      },
+      {
+       "en": "three",
+       "tr": "üç"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-05",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 1,
+    "minutes": 10
+   },
+   "title": {
+    "en": "The treble clef",
+    "tr": "Sol anahtarı"
+   },
+   "goal": {
+    "en": "Find G with the treble clef.",
+    "tr": "Sol anahtarıyla sol notasını bulun."
+   },
+   "text": {
+    "en": "The treble clef curls around the second line. That line is G.",
+    "tr": "Sol anahtarı ikinci çizginin çevresinde kıvrılır. O çizgi sol notasıdır."
+   },
+   "play": {
+    "clef": "treble",
+    "time": "4/4",
+    "bars": [
+     [
+      "G4:h",
+      "G4:h"
+     ],
+     [
+      "G4:q",
+      "A4:q",
+      "G4:h"
+     ]
+    ]
+   },
+   "tempo": 60,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "C",
+      "G",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "G4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "A",
+     "choices": [
+      "C",
+      "D",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "A4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "F",
+     "choices": [
+      "F",
+      "G",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "F4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which line does the treble clef mark?",
+      "tr": "Sol anahtarı hangi çizgiyi gösterir?"
+     },
+     "answer": {
+      "en": "the second line",
+      "tr": "ikinci çizgi"
+     },
+     "choices": [
+      {
+       "en": "the fourth line",
+       "tr": "dördüncü çizgi"
+      },
+      {
+       "en": "the second line",
+       "tr": "ikinci çizgi"
+      },
+      {
+       "en": "the first line",
+       "tr": "birinci çizgi"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-06",
+   "kind": "lesson",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 2,
+    "minutes": 10
+   },
+   "title": {
+    "en": "Bar lines",
+    "tr": "Ölçü çizgileri"
+   },
+   "goal": {
+    "en": "See how bar lines group the beats.",
+    "tr": "Ölçü çizgilerinin vuruşları nasıl grupladığını görün."
+   },
+   "text": {
+    "en": "Bar lines cut music into equal groups. Count again from 1 in each bar.",
+    "tr": "Ölçü çizgileri müziği eşit gruplara böler. Her ölçüde saymaya 1'den başlayın."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "4/4",
+    "bars": [
+     [
+      "x:q",
+      "x:q",
+      "x:q",
+      "x:q"
+     ],
+     [
+      "x:h",
+      "x:h"
+     ],
+     [
+      "x:w"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "What does a bar line do?",
+      "tr": "Ölçü çizgisi ne yapar?"
+     },
+     "answer": {
+      "en": "separates bars",
+      "tr": "ölçüleri ayırır"
+     },
+     "choices": [
+      {
+       "en": "stops the music",
+       "tr": "müziği bitirir"
+      },
+      {
+       "en": "makes it louder",
+       "tr": "sesi güçlendirir"
+      },
+      {
+       "en": "separates bars",
+       "tr": "ölçüleri ayırır"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "In 4/4, what do you count after 4 at a bar line?",
+      "tr": "4/4'lükte ölçü çizgisinde 4'ten sonra ne sayılır?"
+     },
+     "answer": {
+      "en": "1",
+      "tr": "1"
+     },
+     "choices": [
+      {
+       "en": "5",
+       "tr": "5"
+      },
+      {
+       "en": "2",
+       "tr": "2"
+      },
+      {
+       "en": "1",
+       "tr": "1"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What marks the very end of a piece?",
+      "tr": "Parçanın en sonunu ne gösterir?"
+     },
+     "answer": {
+      "en": "a double bar, thin then thick",
+      "tr": "biri ince biri kalın çift çizgi"
+     },
+     "choices": [
+      {
+       "en": "a double bar, thin then thick",
+       "tr": "biri ince biri kalın çift çizgi"
+      },
+      {
+       "en": "a single bar line",
+       "tr": "tek ölçü çizgisi"
+      },
+      {
+       "en": "a clef",
+       "tr": "anahtar"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many beats are in a 4/4 bar?",
+      "tr": "4/4'lük bir ölçüde kaç vuruş vardır?"
+     },
+     "answer": {
+      "en": "four",
+      "tr": "dört"
+     },
+     "choices": [
+      {
+       "en": "four",
+       "tr": "dört"
+      },
+      {
+       "en": "two",
+       "tr": "iki"
+      },
+      {
+       "en": "three",
+       "tr": "üç"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 3,
+    "of": 4,
+    "rule": {
+     "en": "3 of 4 answers correct.",
+     "tr": "4 sorudan 3 doğru yanıt."
+    }
+   }
+  },
+  {
+   "id": "rt-s0-test",
+   "kind": "test",
+   "stage": 0,
+   "status": "NOT APPROVED",
+   "programme": {
+    "week": 2,
+    "session": 3,
+    "minutes": 15
+   },
+   "title": {
+    "en": "Stage 0 level test",
+    "tr": "0. aşama seviye testi"
+   },
+   "goal": {
+    "en": "Show that you can read what this stage taught.",
+    "tr": "Bu aşamada öğrendiklerinizi okuyabildiğinizi gösterin."
+   },
+   "text": {
+    "en": "Twelve questions from this stage. Take your time.",
+    "tr": "Bu aşamadan on iki soru. Acele etmeyin."
+   },
+   "play": {
+    "clef": "rhythm",
+    "time": "4/4",
+    "bars": [
+     [
+      "x:q",
+      "x:q",
+      "x:q",
+      "x:q"
+     ],
+     [
+      "x:h",
+      "x:h"
+     ],
+     [
+      "x:w"
+     ]
+    ]
+   },
+   "tempo": 70,
+   "questions": [
+    {
+     "prompt": {
+      "en": "Which sounds higher: a note high on the staff or low on it?",
+      "tr": "Hangisi daha ince duyulur: dizekte yukarıdaki nota mı, aşağıdaki mi?"
+     },
+     "answer": {
+      "en": "the higher one",
+      "tr": "yukarıdaki"
+     },
+     "choices": [
+      {
+       "en": "both the same",
+       "tr": "ikisi aynı"
+      },
+      {
+       "en": "the higher one",
+       "tr": "yukarıdaki"
+      },
+      {
+       "en": "the lower one",
+       "tr": "aşağıdaki"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Two notes sit on the same place. How do they sound?",
+      "tr": "İki nota aynı yerde duruyor. Nasıl duyulurlar?"
+     },
+     "answer": {
+      "en": "the same pitch",
+      "tr": "aynı yükseklikte"
+     },
+     "choices": [
+      {
+       "en": "one higher",
+       "tr": "biri daha ince"
+      },
+      {
+       "en": "one lower",
+       "tr": "biri daha kalın"
+      },
+      {
+       "en": "the same pitch",
+       "tr": "aynı yükseklikte"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What is the beat?",
+      "tr": "Vuruş nedir?"
+     },
+     "answer": {
+      "en": "an even pulse",
+      "tr": "eşit aralıklı nabız"
+     },
+     "choices": [
+      {
+       "en": "the loudest note",
+       "tr": "en güçlü nota"
+      },
+      {
+       "en": "the last note",
+       "tr": "son nota"
+      },
+      {
+       "en": "an even pulse",
+       "tr": "eşit aralıklı nabız"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What does tempo mean?",
+      "tr": "Tempo ne demektir?"
+     },
+     "answer": {
+      "en": "how fast the beat is",
+      "tr": "vuruşun hızı"
+     },
+     "choices": [
+      {
+       "en": "how fast the beat is",
+       "tr": "vuruşun hızı"
+      },
+      {
+       "en": "how loud it is",
+       "tr": "sesin gücü"
+      },
+      {
+       "en": "how high it is",
+       "tr": "sesin inceliği"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note comes after E?",
+      "tr": "Mi'den sonra hangi nota gelir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "F",
+       "tr": "fa"
+      },
+      {
+       "en": "D",
+       "tr": "re"
+      },
+      {
+       "en": "G",
+       "tr": "sol"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note comes before G?",
+      "tr": "Sol'den önce hangi nota gelir?"
+     },
+     "answer": {
+      "en": "F",
+      "tr": "fa"
+     },
+     "choices": [
+      {
+       "en": "F",
+       "tr": "fa"
+      },
+      {
+       "en": "A",
+       "tr": "la"
+      },
+      {
+       "en": "E",
+       "tr": "mi"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "How many lines does the staff have?",
+      "tr": "Dizekte kaç çizgi vardır?"
+     },
+     "answer": {
+      "en": "five",
+      "tr": "beş"
+     },
+     "choices": [
+      {
+       "en": "six",
+       "tr": "altı"
+      },
+      {
+       "en": "five",
+       "tr": "beş"
+      },
+      {
+       "en": "four",
+       "tr": "dört"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "A note is on a line. Where is the next note name?",
+      "tr": "Bir nota çizgide. Sıradaki nota nerede?"
+     },
+     "answer": {
+      "en": "in the space above",
+      "tr": "üstteki aralıkta"
+     },
+     "choices": [
+      {
+       "en": "on the next line",
+       "tr": "sonraki çizgide"
+      },
+      {
+       "en": "two lines up",
+       "tr": "iki çizgi yukarıda"
+      },
+      {
+       "en": "in the space above",
+       "tr": "üstteki aralıkta"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "G",
+     "choices": [
+      "C",
+      "G",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "G4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "Which note is on the staff?",
+      "tr": "Dizekteki nota hangisi?"
+     },
+     "answer": "F",
+     "choices": [
+      "F",
+      "G",
+      "A",
+      "B"
+     ],
+     "verify": {
+      "type": "note",
+      "pitch": "F4",
+      "clef": "treble"
+     }
+    },
+    {
+     "prompt": {
+      "en": "What does a bar line do?",
+      "tr": "Ölçü çizgisi ne yapar?"
+     },
+     "answer": {
+      "en": "separates bars",
+      "tr": "ölçüleri ayırır"
+     },
+     "choices": [
+      {
+       "en": "stops the music",
+       "tr": "müziği bitirir"
+      },
+      {
+       "en": "makes it louder",
+       "tr": "sesi güçlendirir"
+      },
+      {
+       "en": "separates bars",
+       "tr": "ölçüleri ayırır"
+      }
+     ]
+    },
+    {
+     "prompt": {
+      "en": "What marks the very end of a piece?",
+      "tr": "Parçanın en sonunu ne gösterir?"
+     },
+     "answer": {
+      "en": "a double bar, thin then thick",
+      "tr": "biri ince biri kalın çift çizgi"
+     },
+     "choices": [
+      {
+       "en": "a double bar, thin then thick",
+       "tr": "biri ince biri kalın çift çizgi"
+      },
+      {
+       "en": "a single bar line",
+       "tr": "tek ölçü çizgisi"
+      },
+      {
+       "en": "a clef",
+       "tr": "anahtar"
+      }
+     ]
+    }
+   ],
+   "pass": {
+    "correct": 10,
+    "of": 12,
+    "rule": {
+     "en": "10 of 12 answers correct.",
+     "tr": "12 sorudan 10 doğru yanıt."
+    }
+   }
+  }
+ ]
+}
