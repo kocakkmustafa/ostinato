@@ -241,3 +241,48 @@ Open after this reading: vln-s4-21 (line does not match its goal); entries passe
 - vln-s4-29 Telling a story with sound: FAULT (no own-check lines)
 - vln-s4-30 Before you play for others: FAULT (no own-check lines)
 - vln-s4-35 Your own programme: FAULT (no own-check lines)
+
+---
+
+# Violin drafts: third reading, 2027-01-02
+
+Read by an AI reader that did not write the lessons. Commit read: df97fe5.
+Fresh look at every entry changed since the second reading (sense, spelling, music, promises), and at
+the three generated pass sentences against the app's code. The other entries are unchanged apart from
+the generated pass sentence; their line of the second reading holds.
+Open after this reading: none.
+
+## Repaired lessons, fresh look
+
+- vln-s0-01 Meet the violin: ok
+- vln-s0-02 Standing and holding: ok
+- vln-s0-03 Four strings, four names: ok
+- vln-s0-07 Tuning with the tuner: ok
+- vln-s0-08 Holding the bow: ok
+- vln-s1-01 The left hand shape: ok
+- vln-s1-26 True third finger: ok
+- vln-s1-33 Soft and strong: ok
+- vln-s1-test Level test: basics: ok
+- vln-s2-01 Low second finger: C: ok
+- vln-s2-16 Bow path check: ok
+- vln-s2-19 Growing and fading: ok
+- vln-s2-31 Finger places across strings: ok
+- vln-s2-34 Your practice plan: ok
+- vln-s2-test Level test: first pieces: ok
+- vln-s3-13 Small fast bows: ok
+- vln-s3-21 Where third position is: ok
+- vln-s3-29 Third position warm-up: ok
+- vln-s3-32 Night march: ok
+- vln-s3-33 Shaping a phrase: ok
+- vln-s3-34 Near and far places: ok
+- vln-s3-test Level test: technique: ok
+- vln-s4-08 G chord through the range: ok
+- vln-s4-14 A springing bow: ok
+- vln-s4-15 Vibrato: the motion: ok
+- vln-s4-16 Vibrato on long notes: ok
+- vln-s4-21 Sixteenth notes: ok
+- vln-s4-26 Old clock tower: ok
+- vln-s4-29 Telling a story with sound: ok
+- vln-s4-30 Before you play for others: ok
+- vln-s4-35 Your own programme: ok
+- vln-s4-test Level test: performing: ok
