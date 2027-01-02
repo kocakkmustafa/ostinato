@@ -598,6 +598,7 @@ class CheckCoverageTest(unittest.TestCase):
     # kuralı gevşeten ya da yanlışlıkla genişleten bir değişiklik de burada yakalanır.
     CONST_TEXT_FILES = (
         "lib/app/account_removal/account_removal_copy.dart",
+        "lib/app/correction/correction_copy.dart",
         "lib/app/course/ear_weak_points_copy.dart",
         "lib/app/crash_report/crash_report_copy.dart",
         "lib/app/device_accuracy_copy.dart",

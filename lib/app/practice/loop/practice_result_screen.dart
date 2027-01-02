@@ -87,6 +87,7 @@ class PracticeResultScreen extends StatelessWidget {
     this.fix,
     this.stage = false,
     this.wayBack,
+    this.correction,
   });
 
   final V1Lesson lesson;
@@ -115,6 +116,10 @@ class PracticeResultScreen extends StatelessWidget {
 
   /// O2-096: opens a lesson the checkpoint names (`goBack`); null = no way.
   final WayBack? wayBack;
+
+  /// OS-38: the correction of this take (flag `ostinatoCorrectionAvailable`);
+  /// null = the result is exactly as before.
+  final Widget? correction;
 
   /// The playing itself was judged and missed the bar. Too slow a tempo, a
   /// part run or a run hardly heard sends nobody back.
@@ -179,6 +184,10 @@ class PracticeResultScreen extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _counters(context),
+              if (correction != null) ...[
+                const SizedBox(height: OstinatoSpace.md),
+                correction!,
+              ],
               if (_fixShown) ...[
                 const SizedBox(height: OstinatoSpace.md),
                 ListenTryFixCard(

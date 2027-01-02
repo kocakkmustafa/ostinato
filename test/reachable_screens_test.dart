@@ -1110,7 +1110,13 @@ void main() {
     // (`rootSurfaces`); O2-072'den beri açılıştan yürünüyor (2).
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
-    const Map<String, String> notWalked = <String, String>{};
+    const Map<String, String> notWalked = <String, String>{
+      // OS-38: closed by `ostinatoCorrectionAvailable`, a constant; the
+      // screen is walked with the switch open in correction_journey.dart.
+      'SoundCheckScreen':
+          'the practice screen offers it only with ostinatoCorrectionAvailable, '
+          'which is false until the founder has read its sentences',
+    };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(

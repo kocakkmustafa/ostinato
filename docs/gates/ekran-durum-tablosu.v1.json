@@ -24,6 +24,24 @@
    "yükleniyor": "lib/app/screens/library_screen.dart «snap.connectionState == ConnectionState.done» yalnız kart satırı (ekran değil) bitene dek düz metin",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "PieceLibraryScreen": {
+   "dosya": "lib/app/pieces/piece_library_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Pieces",
+   "boş": "YOK — parçalar uygulama paketinden gelir; her açık kursta parça olduğunu test/pieces/shipped_pieces_test.dart tutar",
+   "hata": "lib/app/pieces/piece_library_screen.dart «PieceCopy.loadFailed» dosyalar okunamazsa görünür satır",
+   "yükleniyor": "lib/app/pieces/piece_library_screen.dart «CircularProgressIndicator» dosyalar okunurken",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "PieceScreen": {
+   "dosya": "lib/app/pieces/piece_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Pieces > Piece",
+   "boş": "YOK — seçilen parça zaten okunmuş gelir",
+   "hata": "YOK — yüklenecek şey yok; satırların okunduğunu test/pieces/shipped_pieces_test.dart tutar",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "StageHomeScreen": {
    "dosya": "lib/app/stage/stage_home_screen.dart",
    "tür": "kök",
@@ -295,6 +313,15 @@
    "boş": "lib/app/practice/loop/practice_result_screen.dart «counts.isEmpty» sayım yok",
    "hata": "YOK — sonuç bellekteki oturumdan çizilir",
    "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "SoundCheckScreen": {
+   "dosya": "lib/app/correction/sound_check_screen.dart",
+   "tür": "akış",
+   "yol": "StageHome > list > Practice > Sound check",
+   "boş": "YOK — kayıt listesi yok; ilk açılışta başlatma düğmesi çizilir",
+   "hata": "lib/app/correction/sound_check_screen.dart «CorrectionCopy.checkFailed» ölçüm tamamlanamazsa satır ve tekrar düğmesi",
+   "yükleniyor": "lib/app/correction/sound_check_screen.dart «SetupAudioPhase.roomQuiet» ölçülürken ne yapılacağı yazılır",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "CameraHoldScreen": {

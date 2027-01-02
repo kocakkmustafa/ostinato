@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/correction/correction_copy.dart';
 import 'package:ostinato/app/stage/stage_metronome.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
 import 'package:ostinato/app/course/ear_weak_points_copy.dart';
@@ -47,6 +48,7 @@ import 'support/l10n_union.dart';
 void main() {
   final catalogs = <String, List<UiCopy>>{
     'content/ui/retention.json': RetentionCopy.all,
+    'content/ui/correction.json': CorrectionCopy.all,
     'content/ui/tuner.json': TunerCopy.all,
     'content/ui/voice.json': VoiceCopy.all,
     'content/ui/voice-drill.json': VoiceDrillCopy.all,

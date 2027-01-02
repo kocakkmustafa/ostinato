@@ -1,0 +1,246 @@
+[
+ {
+  "id": "piano-1-own1",
+  "course": "piano",
+  "level": 1,
+  "kind": "own",
+  "title": "Little Stairs",
+  "titleTr": "Küçük Merdiven",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "C4:h D4:h | E4:q D4:q C4:h | E4:h F4:h | G4:q F4:q E4:h | G4:q E4:q F4:q D4:q | C4:w",
+  "lowerLine": "C3:w | C3:w | C3:w | C3:w | G2:w | C3:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-1-own2",
+  "course": "piano",
+  "level": 1,
+  "kind": "own",
+  "title": "Sleepy Cat",
+  "titleTr": "Uykucu Kedi",
+  "meter": "3/4",
+  "tempo": 66,
+  "notes": "E4:h C4:q | D4:h. | F4:h D4:q | E4:h. | G4:h E4:q | F4:q E4:q D4:q | C4:h.",
+  "lowerLine": "C3:h. | G2:h. | G2:h. | C3:h. | C3:h. | G2:h. | C3:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-1-vousdirai",
+  "course": "piano",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Ah! vous dirai-je, maman",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q C4:q G4:q G4:q | A4:q A4:q G4:h | F4:q F4:q E4:q E4:q | D4:q D4:q C4:h | G4:q G4:q F4:q F4:q | E4:q E4:q D4:h | G4:q G4:q F4:q F4:q | E4:q E4:q D4:h | C4:q C4:q G4:q G4:q | A4:q A4:q G4:h | F4:q F4:q E4:q E4:q | D4:q D4:q C4:h",
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1761; the print followed is from 1811",
+   "whyFree": "unknown composer; tune in print by 1761, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s1-m04-07, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "caveau-1811"
+   ],
+   "firstPrint": 1761
+  }
+ },
+ {
+  "id": "piano-2-own1",
+  "course": "piano",
+  "level": 2,
+  "kind": "own",
+  "title": "Garden Gate",
+  "titleTr": "Bahçe Kapısı",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "G4:q E4:q C4:q E4:q | A4:h F4:h | G4:q B4:q D5:q B4:q | C5:w | E5:q C5:q A4:q C5:q | D5:h G4:h | F4:q A4:q D4:q F4:q | E4:w",
+  "lowerLine": "C3:w | F3:w | G3:w | C3:w | A2:w | G2:w | G2:w | C3:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-2-own2",
+  "course": "piano",
+  "level": 2,
+  "kind": "own",
+  "title": "Paper Boat",
+  "titleTr": "Kâğıt Gemi",
+  "meter": "3/4",
+  "tempo": 88,
+  "notes": "A4:q C5:q B4:q | A4:h E4:q | F4:q A4:q D5:q | C5:h. | B4:q D5:q F4:q | E4:q A4:q C5:q | B4:h G#4:q | A4:h.",
+  "lowerLine": "A2:h. | C3:h. | D3:h. | A2:h. | D3:h. | A2:h. | E3:h. | A2:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-2-czerny",
+  "course": "piano",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8)",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h",
+  "proof": {
+   "composer": "Carl Czerny",
+   "composerDied": 1857,
+   "date": "about 1850",
+   "whyFree": "Czerny died in 1857, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-10, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "czerny-599",
+    "y-czerny"
+   ]
+  }
+ },
+ {
+  "id": "piano-2-turk",
+  "course": "piano",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Hans ohne Sorgen",
+  "meter": "4/4",
+  "tempo": 76,
+  "notes": "B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q B4:e A4:e | G4:q A4:q B4:q C#5:q | D5:h D4:q qr | B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q D5:e C5:e | B4:q A4:e G4:e A4:q A4:e B4:e | G4:h G4:q qr",
+  "proof": {
+   "composer": "Daniel Gottlob Türk",
+   "composerDied": 1813,
+   "date": "1792; the edition followed is from 1797",
+   "whyFree": "Türk died in 1813, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-08, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "turk-1797",
+    "y-turk"
+   ]
+  }
+ },
+ {
+  "id": "piano-3-own1",
+  "course": "piano",
+  "level": 3,
+  "kind": "own",
+  "title": "Bicycle Song",
+  "titleTr": "Bisiklet Şarkısı",
+  "meter": "4/4",
+  "tempo": 96,
+  "notes": "D5:e B4:e G4:e B4:e D5:q G5:q | E5:e C5:e A4:e C5:e E5:h | F#5:e D5:e A4:e D5:e F#5:q A5:q | G5:q D5:q B4:h | C5:e E5:e G5:e E5:e C5:q A4:q | B4:e D5:e G5:e D5:e B4:h | A4:e C5:e E5:e C5:e F#4:q A4:q | G4:w",
+  "lowerLine": "G2:h B2:h | C3:h E3:h | D3:h F#3:h | G3:h D3:h | A2:h C3:h | G2:h B2:h | D3:w | G2:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-3-own2",
+  "course": "piano",
+  "level": 3,
+  "kind": "own",
+  "title": "Evening Bells",
+  "titleTr": "Akşam Çanları",
+  "meter": "6/8",
+  "tempo": 58,
+  "notes": "F4:e A4:e C5:e F5:q. | E5:e C5:e G4:e C5:q. | D5:e Bb4:e F4:e D5:q C5:e | C5:q. A4:q. | Bb4:e D5:e G5:e F5:q E5:e | F5:e C5:e A4:e F4:q. | G4:e Bb4:e D5:e C5:e Bb4:e E4:e | F4:h.",
+  "lowerLine": "F3:h. | C3:h. | Bb2:h. | F3:h. | G3:h. | F3:h. | C3:h. | F2:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-4-own1",
+  "course": "piano",
+  "level": 4,
+  "kind": "own",
+  "title": "River Crossing",
+  "titleTr": "Nehir Geçişi",
+  "meter": "3/4",
+  "tempo": 100,
+  "notes": "E5:e D5:e C5:e B4:e A4:q | C5:e B4:e A4:e G#4:e E4:q | F4:e A4:e D5:e F5:e E5:e D5:e | E5:h. | G5:e F5:e E5:e D5:e C5:q | F5:e E5:e D5:e C5:e B4:q | C5:e A4:e E5:e C5:e B4:e G#4:e | A4:h.",
+  "lowerLine": "A2:q E3:q A3:q | E2:q B2:q E3:q | D3:q A3:q F3:q | E3:q G#3:q B3:q | C3:q G3:q E3:q | D3:q G3:q F3:q | E3:h E2:q | A2:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-4-own2",
+  "course": "piano",
+  "level": 4,
+  "kind": "own",
+  "title": "Kite Weather",
+  "titleTr": "Uçurtma Havası",
+  "meter": "4/4",
+  "tempo": 108,
+  "notes": "D5:q. F#5:e A5:q F#5:q | G5:e F#5:e E5:e D5:e B4:h | C#5:q. E5:e A5:q G5:q | F#5:h D5:h | B4:e D5:e G5:e B5:e A5:q G5:q | F#5:e D5:e B5:q A5:h | G5:e E5:e C#5:e E5:e A4:q C#5:q | D5:w",
+  "lowerLine": "D3:h A3:h | G2:h G3:h | A2:h E3:h | D3:h F#3:h | G2:h B2:h | D3:h F#3:h | A2:h A3:h | D3:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "piano-4-petzold",
+  "course": "piano",
+  "level": 4,
+  "kind": "public-domain",
+  "title": "Menuet in G major, BWV Anh. 114 (bars 1 to 8)",
+  "meter": "3/4",
+  "tempo": 80,
+  "notes": "D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F#5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F#4:q G4:e A4:e B4:e G4:e | A4:h.",
+  "proof": {
+   "composer": "Christian Petzold",
+   "composerDied": 1733,
+   "date": "in a manuscript book of 1725; the edition followed is from 1906",
+   "whyFree": "Petzold died in 1733, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson pno-s3-m14-15, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "anna-1906",
+    "y-petzold"
+   ]
+  }
+ }
+]

@@ -7,6 +7,8 @@ import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
+import '../../correction/correction_setup.dart';
+import '../../correction/sound_check_offer.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
@@ -60,6 +62,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.ownRecordingPreference,
     this.seed,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
+    this.correction = const CorrectionSetup(),
     this.ghostLevel,
     this.suggestionPool = const [],
     this.stageMode = false,
@@ -152,6 +155,8 @@ class PracticeLoopScreen extends StatefulWidget {
   /// the result (release policy flag, default closed). False = the result is
   /// exactly as before.
   final bool listenTryFixRepeat;
+
+  final CorrectionSetup correction; // OS-38
 
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
   /// exactly as before). Applies the help matrix to the written line / tab
@@ -519,7 +524,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 busy: _mirrorBlocked,
                 onOpening: _setMirrorOpening,
               ),
-              if (_c.canEditSettings && !_c.fromMemory)
+              if (_c.canEditSettings && !_c.fromMemory) ...[
                 PracticeSettingsPanel(
                   c: _c,
                   score: _score,
@@ -529,6 +534,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   stageMode: widget.stageMode,
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
+                if (widget.correction.enabled && !widget.listeningOff)
+                  SoundCheckOffer(
+                    profile: _profile,
+                    store: _setup,
+                    listen: _listen,
+                    busy: _mirrorBlocked,
+                    onClosed: _loadProfile,
+                    audioFactory: widget.correction.soundCheckAudio,
+                  ),
+              ],
               PracticeHearingHelp(
                 c: _c,
                 course: widget.lesson.course,

@@ -8,6 +8,7 @@ import '../design/ostinato_tokens.dart';
 import '../design/text_row.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
+import '../pieces/piece_copy.dart';
 import '../practice/loop/v1_course_copy.dart';
 import '../screens/instrument_screen.dart';
 import '../screens/v1_home_copy.dart';
@@ -30,6 +31,7 @@ class OtherPracticeLayer extends StatelessWidget {
     required this.openTuner,
     this.openRepeat,
     this.openLibrary,
+    this.openPieces,
     this.openGuitarCourses,
     this.openCourse,
     this.courses = ostinatoOpenedCourses,
@@ -48,6 +50,9 @@ class OtherPracticeLayer extends StatelessWidget {
   /// O2-072: the library (old lessons, note tool, weekly goal). Null hides the
   /// row: there is no content to open.
   final VoidCallback? openLibrary;
+
+  /// OS-48: the piece library. Null hides the row: it is closed.
+  final VoidCallback? openPieces;
 
   /// O2-072: the guitar page with the old courses. Null hides the row.
   final VoidCallback? openGuitarCourses;
@@ -142,6 +147,13 @@ class OtherPracticeLayer extends StatelessWidget {
             openTuner,
             icon: Icons.tune,
           ),
+          if (openPieces case final open?)
+            _row(
+              'stage-pieces-entry',
+              uiText(context, PieceCopy.title),
+              open,
+              icon: Icons.queue_music,
+            ),
           if (openLibrary case final open?)
             _row(
               'stage-library-entry',

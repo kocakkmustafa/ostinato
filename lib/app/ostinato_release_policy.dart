@@ -45,6 +45,14 @@ const bool ostinatoEarTrainingOpen = true;
 /// Rollback: leave this false (or revert the PR); no data depends on it.
 const bool ostinatoListenTryFixRepeatOpen = false;
 
+/// OS-38: the correction after a take (what differed said aloud on the phone,
+/// the written notes beside the heard ones, the "heard wrong" copy) and the
+/// first-use sound check. No language model, no audio leaves the phone. Closed
+/// until the founder has read its sentences
+/// (`lib/app/correction/NOT_APPROVED.md`). While false the practice screen and
+/// its result are exactly as before. Rollback: leave this false.
+const bool ostinatoCorrectionAvailable = false;
+
 /// Founder decision 2026-10-25 (OST-K1): a 13–17 account still waiting for
 /// parental consent sees the subscription offers, and the purchase itself is
 /// left to the store's family controls (Ask to Buy / Google Play parental
@@ -129,6 +137,14 @@ const bool ostinatoCrashReportSenderConfigured = false;
 /// Rollback: set this false. The Dart judge stays in the app for at least one
 /// release after the change (O2-169). Nothing is stored for it.
 const bool ostinatoRustNoteJudge = false;
+
+/// OS-48: the piece library (`lib/app/pieces/`, `content/pieces/`): free and
+/// own pieces for the open instrument courses, reached from "Another
+/// practice". Closed until the founder has read its sentences
+/// (`lib/app/pieces/NOT_APPROVED.md`) and piece names. While false there is no
+/// way in; the pieces are in the package and shown nowhere. Rollback: leave
+/// this false.
+const bool ostinatoPieceLibraryAvailable = false;
 
 /// O2-131: the four usage events (`usage_events/`). While false the settings
 /// row is hidden, nothing is asked, kept or sent, and a release build leaves
