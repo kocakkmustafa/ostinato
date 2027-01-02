@@ -63,6 +63,13 @@ _CONST_DECL = re.compile(r"^(?:static )?const (?:(?:[A-Z]\w*|int|double|bool|num
 _STR_MASK = "\x01"  # maskelenmiş dizge literali; tanımlayıcı/sayı karakteri DEĞİL
 _CONST_FRAGMENT_CHARS = re.compile(r"^[\s\x01\d.,:\-\[\](){}A-Za-z_]*$")
 
+# Sabit aç/kapa satırı (kurucu onayı, 2027-01-02): `const bool ad = true|false;` yürütülmez, lcov'a hiç yazılmaz. Kural
+# DAR: YALNIZ dosyanın lcov kaydı yokken, YALNIZ satır başında başlayan ve tam bu biçimde olan eklenen satır kod
+# sayılmaz (ifade, başka tür, girinti, satır sonu eki → sayılır). `\r` taşıyan satır uymaz. Sayı çıktıya yazılır.
+_CONST_SWITCH = re.compile(r"const bool [a-z_]\w* = (?:true|false);", re.ASCII)
+SWITCH_RULE_LABEL = "sabit aç/kapa satırı"
+
+
 # K-144 (3) + O2-018 (kurucu kararı §11/9, 2026-12-19): üretilmiş köprü dosyası (flutter_rust_bridge çıktısı).
 # Kural DAR ve TİPLİ: yol `tools/generated_files.py` listesinde TAM eşleşir VE dosyanın (HEAD içeriği) ilk
 # satırlarında o girdinin üretici başlığı var. İkisi birden tutarsa o dosyanın eklenen satırları sayılmaz; biri
@@ -371,7 +378,9 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
     kod sayılmaz ve mesajda "app_message_ids.dart: N harita satırı kod sayılmadı" diye açıkça yazılır.
     OST-231 (H-29 ek): `source(yol)` dosyanın TAMAMINI (HEAD içeriği) verirse ve `const_text_file` onu tamamen
     sabit metin olarak tanırsa, lcov'da kaydı olmayan o dosyada eklenen satırlar kod sayılmaz ve mesaja
-    "sabit metin dosyası <yol>: N satır kod sayılmadı" yazılır. `source` yok/None dönerse kural kapalı."""
+    "sabit metin dosyası <yol>: N satır kod sayılmadı" yazılır. `source` yok/None dönerse kural kapalı.
+    Lcov'da kaydı olmayan dosyada `const bool ad = true|false;` biçimindeki eklenen satır da kod sayılmaz
+    (`_CONST_SWITCH`); mesaj dosya adını ve sayıyı yazar."""
     da = parse_da(lcov_text)
     base = "" if root in (".", "") else root.rstrip("/") + "/"
     cov = tot = 0
@@ -379,6 +388,7 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
     skipped_map = 0
     const_files = []  # (yol, sayılmayan satır) — kuralın uygulandığı dosyalar
     bridge_files = []  # (yol, sayılmayan satır) — K-144 (3) üretilmiş köprü kuralı
+    switch_files = []  # (yol, sayılmayan satır) — sabit aç/kapa satırı kuralı
 
     for path, added in sorted(parse_diff(diff_text).items()):
         if not path.startswith(base) or not path.endswith(".dart"):
@@ -404,6 +414,10 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
                 if whole is not None and const_text_file(whole):
                     const_files.append((path, sum(1 for _, body in added if not _NON_CODE.match(body))))
                     added = []
+            switches = {n for n, body in added if _CONST_SWITCH.fullmatch(body)}
+            if switches:
+                switch_files.append((path, len(switches)))
+                added = [(n, body) for n, body in added if n not in switches]
             code_lines = [(n, False) for n, body in added if not _NON_CODE.match(body)]
         if not code_lines:
             continue
@@ -415,6 +429,7 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
     note = (f" · {Path(MSGID_MAP_PATH).name}: {skipped_map} harita satırı kod sayılmadı"
             if skipped_map else "")
     note += "".join(f" · {CONST_RULE_LABEL} {p}: {n} satır kod sayılmadı" for p, n in const_files)
+    note += "".join(f" · {SWITCH_RULE_LABEL} {p}: {n} satır kod sayılmadı" for p, n in switch_files)
     # K-144 (3): her çıktıda, 0 olsa da.
     note += (f" · üretilmiş köprü: {len(bridge_files)} dosya, {sum(n for _, n in bridge_files)} satır sayılmadı"
              + (" [" + ", ".join(f"{p} {n}" for p, n in bridge_files) + "]" if bridge_files else ""))
