@@ -11,7 +11,7 @@ spec.loader.exec_module(cp)
 # Must equal the Dart predicate (test/practicable_count_test.dart).
 # Singing and the piano have their own screens and their own comparison: no lesson
 # of theirs counts here.
-EXPECTED = {'gtr': 110, 'ear': 14, 'voc': 0, 'pno': 0}
+EXPECTED = {'gtr': 111, 'ear': 14, 'voc': 0, 'pno': 0}
 
 
 def lesson(id_, seq=None, m=('M',), steps=('A2', 'A3'), clap=None):

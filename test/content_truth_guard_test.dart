@@ -97,11 +97,11 @@ const Set<String> _ownCheckTests = {
 /// declared (measurement code) → true (engine) label, per course, with the
 /// number of files. A change in content or engine moves this table.
 const Map<String, int> _labelTable = {
-  'gtr mic->mic': 111,
+  'gtr mic->mic': 112,
   // O2-143: Rust asks five more lessons (one played, four screen-only).
   'gtr mic->screen': 8,
   'gtr mic->held': 18,
-  'gtr mic->self': 109,
+  'gtr mic->self': 108,
   'gtr screen->screen': 25,
   'gtr camera->self': 2,
   'gtr self->self': 1,
@@ -677,9 +677,9 @@ void main() {
   });
 
   group('true measurement label', () {
-    test('124 of 745 are practicable; Dart and the Python port agree', () {
-      expect(practicable, hasLength(124));
-      expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(124));
+    test('125 of 745 are practicable; Dart and the Python port agree', () {
+      expect(practicable, hasLength(125));
+      expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(125));
       expect(_labelViolations(lessons, practicable), isEmpty);
     });
 

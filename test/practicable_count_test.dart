@@ -6,7 +6,7 @@ import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
 /// Must equal `python3 tool/count_practicable.py` (practicable / files).
-const Map<String, int> _expected = {'gtr': 110, 'ear': 14, 'voc': 0, 'pno': 0};
+const Map<String, int> _expected = {'gtr': 111, 'ear': 14, 'voc': 0, 'pno': 0};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

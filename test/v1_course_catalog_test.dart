@@ -176,8 +176,8 @@ void main() {
     });
 
     test('no-sequence M lessons → self-check (notation)', () {
-      expect(a('gtr-s1-m01-06'), V1LessonAvailability.selfCheck);
-      expect(r('gtr-s1-m01-06'), V1PendingReason.notation);
+      expect(a('gtr-s2-m09-07'), V1LessonAvailability.selfCheck);
+      expect(r('gtr-s2-m09-07'), V1PendingReason.notation);
       expect(a('gtr-s2-m09-09'), V1LessonAvailability.selfCheck);
     });
 
