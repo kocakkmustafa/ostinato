@@ -16,3 +16,6 @@ One reader per language, none of which wrote the translation it read; all string
 | pl | 45 | ordinal question pattern, calques | capital B in "B-moll" |
 | pt-BR | 25 | off-beat term, "legato" answer, same-letter pun | "A maior" can read as "bigger" (the app's naming) |
 | zh-Hans | 26 | chord answers that read as keys | key questions now answer with the symbol |
+
+The course title was missing at that reading (it stands only in the founder's list). It was added to all
+12 languages afterwards by the writer.

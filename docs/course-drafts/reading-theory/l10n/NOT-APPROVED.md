@@ -1,6 +1,6 @@
 # Sentences that are NOT APPROVED
 
-All 754 strings below, in ar, de, es-419, fr, hi, id, it, ja, ko, pl, pt-BR, zh-Hans (`<language>.json`, same key).
+All 755 strings below, in ar, de, es-419, fr, hi, id, it, ja, ko, pl, pt-BR, zh-Hans (`<language>.json`, same key).
 
 | key | English |
 |---|---|
@@ -758,3 +758,4 @@ All 754 strings below, in ar, de, es-419, fr, hi, id, it, ja, ko, pl, pt-BR, zh-
 | sf66ae17058 | on the title |
 | se8149bd222 | on the last bar played |
 | sefcbc1cc79 | Stage 4 level test |
+| sc033d3c3aa | Music reading and theory |

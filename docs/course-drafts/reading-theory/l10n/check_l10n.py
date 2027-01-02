@@ -47,21 +47,23 @@ def drafts():
     return {name: json.loads((COURSE / name).read_text(encoding="utf-8")) for name in FILES}
 
 
-def founder_sentences():
+def founder_rows():
+    """The {en, tr} rows of FOUNDER-LIST.md."""
     rows = (COURSE / "FOUNDER-LIST.md").read_text(encoding="utf-8").splitlines()
     cells = [[c.strip() for c in row.strip("|").split("|")] for row in rows if row.startswith("|")]
-    return {c[1] for c in cells[2:]}
+    return [{"en": c[1], "tr": c[0]} for c in cells[2:]]
 
 
 def source():
-    founder = founder_sentences()
     strings = {}
     for name, data in drafts().items():
         for path, pair in pairs(data):
             entry = strings.setdefault(key(pair), {"en": pair["en"], "tr": pair["tr"], "where": []})
             entry["where"].append(f"{name}:{path}")
-            if pair["en"] in founder:
-                entry["founder"] = True
+    # The course title stands in no draft file, only in the founder's list.
+    for pair in founder_rows():
+        entry = strings.setdefault(key(pair), {**pair, "where": ["FOUNDER-LIST.md"]})
+        entry["founder"] = True
     return {"status": "NOT APPROVED", "strings": strings}
 
 
@@ -140,6 +142,8 @@ def main(args):
     src = json.loads((HERE / "source.json").read_text(encoding="utf-8"))
     if src != source():
         faults.append("source.json is stale: run check_l10n.py --source")
+    faults += [f"founder row without a key: {p['en']!r}" for p in founder_rows()
+               if key(p) not in src["strings"]]
     want = languages()
     if not args:
         have = sorted(p.stem for p in HERE.glob("*.json") if p.stem != "source")

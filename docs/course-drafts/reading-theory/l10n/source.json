@@ -5984,6 +5984,14 @@
     "stage-4.json:lessons.rt-s4-test.title"
    ],
    "founder": true
+  },
+  "sc033d3c3aa": {
+   "en": "Music reading and theory",
+   "tr": "Nota okuma ve müzik teorisi",
+   "where": [
+    "FOUNDER-LIST.md"
+   ],
+   "founder": true
   }
  }
 }
