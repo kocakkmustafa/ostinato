@@ -8,7 +8,7 @@ keyed by its place in `../stage-*.json`). None is approved and no native speaker
 
 | First key | Uses | English |
 |---|---|---|
-| course.title | 1 | * Rhythm and hand percussion |
+| course.title | 1 | Rhythm and hand percussion |
 | s0.name | 1 | * First beats |
 | s0.dailyRoutine | 1 | * Daily, 3 minutes: clap 16 beats with the click, then 16 with the click silent. |
 | s0.lessons.rhy-s0-01.title | 1 | Clap with the click |

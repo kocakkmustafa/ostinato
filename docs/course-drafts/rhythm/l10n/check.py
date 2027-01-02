@@ -8,8 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 COURSE = HERE.parent
 APP_L10N = HERE.parents[3] / "assets/l10n"
-# Japanese and Korean note-value words are written with a digit; English spells them out.
-NOTE_WORDS = re.compile(r"\d+(?=分(?:音符|休符))|\d+(?=분 ?(?:음표|쉼표))")
+# Korean note-value words are written with a digit; English spells them out.
+NOTE_WORDS = re.compile(r"\d+(?=분 ?(?:음표|쉼표))")
 NUMBER = re.compile(r"\d+")
 PLACEHOLDER = re.compile(r"\{[^}]*\}")
 # The stage files hold no course title; it is the one in the heading of ../README.md.
@@ -69,7 +69,7 @@ def main():
                 errors.append(f"{lang} {key}: empty")
                 continue
             digits = value
-            if lang in ("ja", "ko") and not re.search(r"\d+(?:st|nd|rd|th)? note", en):
+            if lang == "ko" and not re.search(r"\d+(?:st|nd|rd|th)? note", en):
                 digits = NOTE_WORDS.sub("", value)
             if sorted(NUMBER.findall(digits)) != sorted(NUMBER.findall(en)):
                 errors.append(f"{lang} {key}: numbers {NUMBER.findall(digits)} for {NUMBER.findall(en)}")
