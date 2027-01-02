@@ -7,7 +7,7 @@ import 'package:ostinato/app/voice/voice_key.dart';
 import 'package:ostinato/app/voice/voice_state.dart';
 import 'package:ostinato/app/voice/voice_task.dart';
 
-/// ORD-OSTINATO-110: two singing lessons got their written line, so the sung
+/// ORD-OSTINATO-110: one singing lesson got its written line, so the sung
 /// notes are compared. The curves below are made up; no voice was recorded.
 void main() {
   VoiceTask task(String id) => VoiceTask.of(
@@ -44,7 +44,7 @@ void main() {
     );
   }
 
-  for (final (id, count) in [('voc-s1-m03-09', 9), ('voc-s1-m04-03', 15)]) {
+  for (final (id, count) in [('voc-s1-m04-03', 15)]) {
     test('$id compares its line and lowers no limit', () {
       final t = task(id);
       expect(t.kind, VoiceTaskKind.line);
@@ -61,4 +61,10 @@ void main() {
       expect(sung(t, high, off: 0).notMeasured, count);
     });
   }
+
+  // Its sentences ask to follow a slide on the pitch line, which a run that
+  // records only a written line cannot show.
+  test('voc-s1-m03-09 stays a free task that shows the slide', () {
+    expect(task('voc-s1-m03-09').kind, VoiceTaskKind.free);
+  });
 }
