@@ -19,6 +19,8 @@
     "OstinatoMembershipPage",
     "PianoTaskScreen",
     "PianoTuningScreen",
+    "PieceLibraryScreen",
+    "PieceScreen",
     "PracticeLoopScreen",
     "PracticeResultScreen",
     "RepeatRunScreen",

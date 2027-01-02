@@ -158,6 +158,11 @@ flutter:
     # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak (en/tr tam) + 12 gtr + 12 ear + 12 voc + 12 pno. Kurs dosyaları
     # assets/l10n/<dil>.<kurs>.json düz yolundadır (gitleaks izin listesi bu kalıbı kapsar);
     # açılmamış bir kursun dosyası listelenmez.
+    # OS-48: the pieces of the piece library (closed by its switch).
+    - content/pieces/guitar.json
+    - content/pieces/piano.json
+    - content/pieces/voice.json
+    - content/pieces/sources.json
     - path: assets/l10n/ar.json
       transformers:
         - package: l10n_compact

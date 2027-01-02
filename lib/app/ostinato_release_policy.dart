@@ -125,6 +125,14 @@ const bool ostinatoCrashReportSenderConfigured = false;
 /// release after the change (O2-169). Nothing is stored for it.
 const bool ostinatoRustNoteJudge = false;
 
+/// OS-48: the piece library (`lib/app/pieces/`, `content/pieces/`): free and
+/// own pieces for the open instrument courses, reached from "Another
+/// practice". Closed until the founder has read its sentences
+/// (`lib/app/pieces/NOT_APPROVED.md`) and piece names. While false there is no
+/// way in; the pieces are in the package and shown nowhere. Rollback: leave
+/// this false.
+const bool ostinatoPieceLibraryAvailable = false;
+
 /// O2-131: the four usage events (`usage_events/`). While false the settings
 /// row is hidden, nothing is asked, kept or sent, and a release build leaves
 /// the code out; tests and debug builds keep it.

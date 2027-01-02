@@ -21,6 +21,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
+import '../pieces/piece_library_screen.dart';
 import '../membership_recheck.dart';
 import '../membership_resume.dart';
 import '../practice/loop/practice_result_screen.dart';
@@ -1395,6 +1396,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           ? () => _openRepeat(data)
           : null,
       openLibrary: _library() == null ? null : _openLibrary,
+      openPieces: ostinatoPieceLibraryAvailable ? _openPieces : null,
       openGuitarCourses: _guitar() == null ? null : _openGuitarCourses,
       openTuner: () =>
           (widget.tunerOpener ?? (c) => tuner.openTuner(c))(context),
@@ -1712,6 +1714,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       (_) => LibraryScreen(repo: content.repo, cueText: content.cueText),
       withSettings: true,
     );
+  }
+
+  /// OS-48: the piece library, behind its switch.
+  Future<void> _openPieces() async {
+    if (_busy) return;
+    await _openAbove((_) => const PieceLibraryScreen());
   }
 
   Discipline? _guitar() => _library()?.repo.disciplines

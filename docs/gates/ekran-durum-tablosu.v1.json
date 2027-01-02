@@ -24,6 +24,24 @@
    "yükleniyor": "lib/app/screens/library_screen.dart «snap.connectionState == ConnectionState.done» yalnız kart satırı (ekran değil) bitene dek düz metin",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "PieceLibraryScreen": {
+   "dosya": "lib/app/pieces/piece_library_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Pieces",
+   "boş": "YOK — parçalar uygulama paketinden gelir; her açık kursta parça olduğunu test/pieces/shipped_pieces_test.dart tutar",
+   "hata": "lib/app/pieces/piece_library_screen.dart «PieceCopy.loadFailed» dosyalar okunamazsa görünür satır",
+   "yükleniyor": "lib/app/pieces/piece_library_screen.dart «CircularProgressIndicator» dosyalar okunurken",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "PieceScreen": {
+   "dosya": "lib/app/pieces/piece_screen.dart",
+   "tür": "menü",
+   "yol": "StageHome > Pieces > Piece",
+   "boş": "YOK — seçilen parça zaten okunmuş gelir",
+   "hata": "YOK — yüklenecek şey yok; satırların okunduğunu test/pieces/shipped_pieces_test.dart tutar",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "StageHomeScreen": {
    "dosya": "lib/app/stage/stage_home_screen.dart",
    "tür": "kök",

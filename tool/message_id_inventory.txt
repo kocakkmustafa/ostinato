@@ -34,6 +34,8 @@ content/ui/piano-task.json 71
 
 content/ui/piano-tuning.json 28
 
+content/ui/piece-library.json 5
+
 content/ui/practice-display.json 9
 
 content/ui/practice-pause.json 3

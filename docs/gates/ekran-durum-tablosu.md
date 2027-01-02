@@ -10,6 +10,8 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 |---|---|---|---|---|
 | OnboardingScreen | kök | 0 | - | Onboarding |
 | LibraryScreen | menü | 1 | - | StageHome > Library |
+| PieceLibraryScreen | menü | 1 | - | StageHome > Pieces |
+| PieceScreen | menü | 2 | - | StageHome > Pieces > Piece |
 | StageHomeScreen | kök | 0 | - | StageHome |
 | StageIntroScreen | kök | 0 | - | StageIntro |
 | FirstThreeMinutesScreen | kök | 0 | - | FirstThreeMinutes |
@@ -43,4 +45,4 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | TestFlowScreen | akış | - | 3 | StageHome > ear course > Reader > Test flow |
 | SelfCheckPart | akış | - | 4 | StageHome > ear course > Reader > Test flow > Self-check |
 
-Durum hücreleri için JSON dosyasına bakın (34 ekran × 4 durum).
+Durum hücreleri için JSON dosyasına bakın (36 ekran × 4 durum).

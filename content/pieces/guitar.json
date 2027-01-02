@@ -1,0 +1,238 @@
+[
+ {
+  "id": "guitar-1-own1",
+  "course": "guitar",
+  "level": 1,
+  "kind": "own",
+  "title": "First String Walk",
+  "titleTr": "Birinci Telde Yürüyüş",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "E4:q E4:q G4:h | F4:q F4:q E4:h | E4:q F4:q G4:q E4:q | F4:h qr G4:q | G4:q E4:q F4:q F4:q | E4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-1-own2",
+  "course": "guitar",
+  "level": 1,
+  "kind": "own",
+  "title": "Two Open Strings",
+  "titleTr": "İki Boş Tel",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "B3:h E4:h | B3:q B3:q E4:h | E4:q B3:q E4:q E4:q | E4:h B3:h | E4:q E4:q B3:q qr | E4:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-1-clair",
+  "course": "guitar",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Au clair de la lune",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "C4:q C4:q C4:q D4:q | E4:h D4:h | C4:q E4:q D4:q D4:q | C4:w | C4:q C4:q C4:q D4:q | E4:h D4:h | C4:q E4:q D4:q D4:q | C4:w",
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1820; the print followed is from 1886",
+   "whyFree": "unknown composer; tune in print by 1820, so any term counted from publication has long ended",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-07, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "rondes-1886"
+   ],
+   "firstPrint": 1820
+  }
+ },
+ {
+  "id": "guitar-2-own1",
+  "course": "guitar",
+  "level": 2,
+  "kind": "own",
+  "title": "Porch Light",
+  "titleTr": "Veranda Işığı",
+  "meter": "3/4",
+  "tempo": 90,
+  "notes": "G3:q B3:q D4:q | E4:h D4:q | C4:q E4:q G4:q | F#4:h. | G4:q D4:q B3:q | C4:h E4:q | D4:q B3:q A3:q | G3:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-2-own2",
+  "course": "guitar",
+  "level": 2,
+  "kind": "own",
+  "title": "Slow Ferry",
+  "titleTr": "Ağır Vapur",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "A3:q C4:q E4:h | D4:q F4:q A4:h | G4:e F4:e E4:q C4:h | B3:q G#3:q E3:h | A3:q E4:q C4:q A3:q | D4:q A3:q F3:h | E3:q G#3:q B3:q D4:q | C4:h A3:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-2-ode",
+  "course": "guitar",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "E4:q E4:q F4:q G4:q | G4:q F4:q E4:q D4:q | C4:q C4:q D4:q E4:q | E4:q. D4:e D4:h | E4:q E4:q F4:q G4:q | G4:q F4:q E4:q D4:q | C4:q C4:q D4:q E4:q | D4:q. C4:e C4:h | D4:q D4:q E4:q C4:q | D4:q E4:e F4:e E4:q C4:q | D4:q E4:e F4:e E4:q D4:q | C4:q D4:q G3:h | E4:q E4:q F4:q G4:q | G4:q F4:q E4:q D4:q | C4:q C4:q D4:q E4:q | D4:q. C4:e C4:h",
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson voc-s2-m09-08, written from scale degrees with the first degree on C4. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "guitar-3-own1",
+  "course": "guitar",
+  "level": 3,
+  "kind": "own",
+  "title": "Window Rain",
+  "titleTr": "Pencerede Yağmur",
+  "meter": "6/8",
+  "tempo": 60,
+  "notes": "A3:e C4:e E4:e A4:e E4:e C4:e | G3:e B3:e D4:e G4:e D4:e B3:e | F3:e A3:e C4:e F4:e C4:e A3:e | E3:e G#3:e B3:e E4:q. | A4:e G4:e E4:e C5:q. | B4:e A4:e F#4:e D4:q. | G#4:e B4:e D5:e C5:q B4:e | A4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-3-own2",
+  "course": "guitar",
+  "level": 3,
+  "kind": "own",
+  "title": "Market Steps",
+  "titleTr": "Pazar Adımları",
+  "meter": "2/4",
+  "tempo": 84,
+  "notes": "G3:e D4:e B3:e D4:e | C4:e E4:e G4:q | F#4:e D4:e A3:e D4:e | B3:e G3:e D4:q | E4:e G4:e B4:e G4:e | C5:e B4:e A4:q | D4:e F#4:e A4:e C5:e | B4:q G4:q",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-3-sor",
+  "course": "guitar",
+  "level": 3,
+  "kind": "public-domain",
+  "title": "Lesson 1, Op. 60",
+  "meter": "4/4",
+  "tempo": 60,
+  "notes": "C4:h B3:q G3:q | C4:h B3:q G3:q | C4:q D4:q E4:q G4:q | F4:q E4:q D4:q G3:q | C4:h B3:q G3:q | C4:q E4:q D4:q B3:q | A3:q C4:q D3:q F#4:q | G4:q B3:q G2:q qr | G4:q G3:q E4:q G4:q | F4:q G3:q D4:q F4:q | E4:q G3:q C4:q E4:q | D4:q B3:q G3:q F3:q | E3:q G3:q C4:q E3:q | F3:q A3:q D3:q F3:q | E3:q G3:q G2:q B2:q | C3:q E4:q C3:q qr",
+  "proof": {
+   "composer": "Fernando Sor",
+   "composerDied": 1839,
+   "date": "about 1837",
+   "whyFree": "Sor died in 1839, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson gtr-s4-m19a-13, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition.",
+   "sources": [
+    "sor-op60",
+    "y-sor"
+   ]
+  }
+ },
+ {
+  "id": "guitar-4-own1",
+  "course": "guitar",
+  "level": 4,
+  "kind": "own",
+  "title": "Lantern Road",
+  "titleTr": "Fener Yolu",
+  "meter": "4/4",
+  "tempo": 76,
+  "notes": "E4:e B3:e G4:e B3:e F#4:e B3:e E4:e B3:e | D#4:e B3:e F#4:e B3:e A4:e B3:e F#4:e B3:e | G4:e C4:e E4:e C4:e A4:e C4:e G4:e C4:e | F#4:q B4:q~q qr | B4:e A4:e G4:e E4:e C5:q. B4:e | A4:e G4:e F#4:e D#4:e E4:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-4-own2",
+  "course": "guitar",
+  "level": 4,
+  "kind": "own",
+  "title": "North Harbour",
+  "titleTr": "Kuzey Limanı",
+  "meter": "3/4",
+  "tempo": 96,
+  "notes": "D4:q A4:e F4:e D4:e A3:e | Bb3:q D4:e F4:e Bb4:q | A4:e G4:e E4:e C#4:e A3:q | D4:q F4:q A4:q | C5:q Bb4:e A4:e G4:q | F4:e G4:e A4:e F4:e D4:q | E4:q C#4:q E4:q | D4:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "guitar-4-carulli",
+  "course": "guitar",
+  "level": 4,
+  "kind": "public-domain",
+  "title": "Andantino, Op. 241 No. 20 (bars 1 to 10)",
+  "meter": "6/8",
+  "tempo": 60,
+  "notes": "q.r qr E4:e | C4:q E4:e B3:q E4:e | C4:e. B3:s C4:e A3:q E4:e | F4:q E4:e D4:q C4:e | C4:q. B3:q E4:e | C4:q E4:e B3:q E4:e | C4:e. D4:s E4:e A3:q E4:e | F4:e D4:e B3:e A3:q G#3:e | F4:q. E4:q A4:e | F4:e D4:e B3:e A3:q G#3:e | A3:q. A3:q.",
+  "proof": {
+   "composer": "Ferdinando Carulli",
+   "composerDied": 1841,
+   "date": "about 1825 to 1839",
+   "whyFree": "Carulli died in 1841, more than 100 years ago",
+   "arrangement": "Our own draft: one melody line taken from our lesson gtr-s3-m12-11, at the pitch of the lesson. No fingering, harmony, dynamics or words from any edition. The closing bar is our own.",
+   "sources": [
+    "carulli-241",
+    "y-guitarists"
+   ]
+  }
+ }
+]

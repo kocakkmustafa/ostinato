@@ -1,0 +1,30 @@
+{
+  "$about": "Piece library (lib/app/pieces/piece_copy.dart). DRAFTS, not approved by the founder (lib/app/pieces/NOT_APPROVED.md).",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Pieces",
+      "tr": "Parçalar"
+    },
+    {
+      "id": "ownPiece",
+      "en": "Our own piece",
+      "tr": "Kendi parçamız"
+    },
+    {
+      "id": "oldWork",
+      "en": "Old work, free to use",
+      "tr": "Eski eser, kullanımı serbest"
+    },
+    {
+      "id": "traditional",
+      "en": "Traditional tune",
+      "tr": "Halk ezgisi"
+    },
+    {
+      "id": "loadFailed",
+      "en": "The pieces could not be loaded.",
+      "tr": "Parçalar yüklenemedi."
+    }
+  ]
+}

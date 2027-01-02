@@ -115,6 +115,7 @@ final class Piece {
     required this.meter,
     required this.tempo,
     required this.notes,
+    this.titleTr,
     this.lowerLine,
     this.pickup = false,
     this.proof,
@@ -149,6 +150,7 @@ final class Piece {
       level: level,
       kind: kind,
       title: _text(json, 'title', id),
+      titleTr: json['titleTr'] == null ? null : _text(json, 'titleTr', id),
       meter: _text(json, 'meter', id),
       tempo: tempo,
       notes: _text(json, 'notes', id),
@@ -167,6 +169,9 @@ final class Piece {
   final int level;
   final PieceKind kind;
   final String title;
+
+  /// The Turkish name of an own piece; older works keep [title].
+  final String? titleTr;
   final String meter;
 
   /// Quarter notes per minute.
