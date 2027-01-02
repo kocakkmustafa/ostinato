@@ -1,0 +1,2304 @@
+{
+ "course": "bass",
+ "approval": "NOT APPROVED",
+ "stage": {
+  "number": 4,
+  "title": {
+   "tr": "Birleşik yürüyüşler",
+   "en": "Combined lines"
+  }
+ },
+ "lessons": [
+  {
+   "id": "bass-s4-m01-01",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "On ikinci perde",
+    "en": "The twelfth fret"
+   },
+   "goal": {
+    "tr": "12. perdenin boş telin oktavı olduğunu görmek.",
+    "en": "See that fret 12 is the octave of the open string."
+   },
+   "how": {
+    "tr": "Her telde boş sesi, sonra 12. perdeyi çal ve karşılaştır.",
+    "en": "Play the open note then fret 12 on each string and compare."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0h",
+      "E12h"
+     ],
+     [
+      "A0h",
+      "A12h"
+     ],
+     [
+      "D0h",
+      "D12h"
+     ],
+     [
+      "G0h",
+      "G12h"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 1
+   }
+  },
+  {
+   "id": "bass-s4-m01-02",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "Yedinci perde konumu",
+    "en": "Seventh-fret position"
+   },
+   "goal": {
+    "tr": "El 7. perdede durarak sesleri bulmak.",
+    "en": "Find notes with the hand at fret 7."
+   },
+   "how": {
+    "tr": "Parmak başına bir perde: 7, 8, 9, 10.",
+    "en": "One finger per fret: 7, 8, 9, 10."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E7q",
+      "E8q",
+      "E10q",
+      "A7q"
+     ],
+     [
+      "A8q",
+      "A10q",
+      "D7q",
+      "D9q"
+     ],
+     [
+      "D10q",
+      "D9q",
+      "D7q",
+      "A10q"
+     ],
+     [
+      "A7w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 88 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 2
+   }
+  },
+  {
+   "id": "bass-s4-m01-03",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "Do majör üst konum",
+    "en": "C major higher up"
+   },
+   "goal": {
+    "tr": "Do majör dizisini E telinden çalmak.",
+    "en": "Play C major starting on the E string."
+   },
+   "how": {
+    "tr": "C burada E telinde 8. perdedir; şekil aynı kalır.",
+    "en": "C is at fret 8 on E here; the shape does not change."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E8q",
+      "E10q",
+      "A7q",
+      "A8q"
+     ],
+     [
+      "A10q",
+      "D7q",
+      "D9q",
+      "D10q"
+     ],
+     [
+      "D10q",
+      "D9q",
+      "D7q",
+      "A10q"
+     ],
+     [
+      "A8q",
+      "A7q",
+      "E10q",
+      "E8q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "G",
+     "C",
+     "F"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 3
+   }
+  },
+  {
+   "id": "bass-s4-m01-04",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "Aynı çizgi iki konumda",
+    "en": "One line, two places"
+   },
+   "goal": {
+    "tr": "Aynı sesleri iki farklı yerde çalmak.",
+    "en": "Play the same notes in two places."
+   },
+   "how": {
+    "tr": "İlk iki ölçü aşağıda, son ikisi yukarıda; ses tınısını dinle.",
+    "en": "First two bars low, last two high; listen to the tone."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A5q",
+      "D2q",
+      "D5q"
+     ],
+     [
+      "D2q",
+      "A5q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "E8q",
+      "E10q",
+      "A7q",
+      "A10q"
+     ],
+     [
+      "A7q",
+      "E10q",
+      "E8q",
+      "E8q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "E",
+     "C",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 4
+   }
+  },
+  {
+   "id": "bass-s4-m01-05",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "Konum değiştir",
+    "en": "Shifting"
+   },
+   "goal": {
+    "tr": "Boş tel sırasında uzak konuma geçmek.",
+    "en": "Move far while an open string sounds."
+   },
+   "how": {
+    "tr": "Gözünle hedef perdeye önceden bak.",
+    "en": "Look at the target fret before you move."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "A0q"
+     ],
+     [
+      "E10q",
+      "E10q",
+      "E10q",
+      "D0q"
+     ],
+     [
+      "A7q",
+      "A7q",
+      "A7q",
+      "A0q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "E",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 5
+   }
+  },
+  {
+   "id": "bass-s4-m01-06",
+   "module": {
+    "tr": "Sapın üst bölgesi",
+    "en": "Higher on the neck"
+   },
+   "title": {
+    "tr": "Yüksekte kök-beşli",
+    "en": "Root-fifth up high"
+   },
+   "goal": {
+    "tr": "Bildiğin şekli 7. perde üstüne taşımak.",
+    "en": "Take the known shape above fret 7."
+   },
+   "how": {
+    "tr": "Şekil değişmez; yalnız perde numarası büyür.",
+    "en": "The shape stays; only the fret numbers grow."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E7q",
+      "A9q",
+      "D9q",
+      "A9q"
+     ],
+     [
+      "E8q",
+      "A10q",
+      "D10q",
+      "A10q"
+     ],
+     [
+      "E10q",
+      "A12q",
+      "D12q",
+      "A12q"
+     ],
+     [
+      "A7q",
+      "D9q",
+      "A7h"
+     ]
+    ],
+    "chords": [
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 108 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 6
+   }
+  },
+  {
+   "id": "bass-s4-m02-01",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "II-V-I kökleri",
+    "en": "Two-five-one roots"
+   },
+   "goal": {
+    "tr": "Dm7, G7, Cmaj7 dizisinin köklerini duymak.",
+    "en": "Hear the roots of Dm7, G7, Cmaj7."
+   },
+   "how": {
+    "tr": "Her akora bir uzun ses ver ve çözülmeyi dinle.",
+    "en": "Give each chord a long note and listen for the resolution."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5w"
+     ],
+     [
+      "E3w"
+     ],
+     [
+      "A3w"
+     ],
+     [
+      "A3w"
+     ],
+     [
+      "A5w"
+     ],
+     [
+      "E3w"
+     ],
+     [
+      "A3w"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "Dm7",
+     "G7",
+     "Cmaj7",
+     "Cmaj7",
+     "Dm7",
+     "G7",
+     "Cmaj7",
+     "Cmaj7"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 72 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 72 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 7
+   }
+  },
+  {
+   "id": "bass-s4-m02-02",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "II-V-I akor sesleri",
+    "en": "Two-five-one chord tones"
+   },
+   "goal": {
+    "tr": "Her akorda kök, üçlü, beşli, yedili çalmak.",
+    "en": "Play root, third, fifth, seventh on each."
+   },
+   "how": {
+    "tr": "Her akorun yedinci sesini dinle.",
+    "en": "Listen to the seventh of each chord."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5q",
+      "A8q",
+      "D7q",
+      "G5q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "D3q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "G4q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "Dm7",
+     "G7",
+     "Cmaj7",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 8
+   }
+  },
+  {
+   "id": "bass-s4-m02-03",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "II-V-I yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "goal": {
+    "tr": "Yaklaşma sesleriyle kesintisiz yürümek.",
+    "en": "Walk without a break using approaches."
+   },
+   "how": {
+    "tr": "Dördüncü vuruş her zaman sonraki köke komşu olsun.",
+    "en": "Beat four always neighbours the next root."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5q",
+      "A7q",
+      "A8q",
+      "E2q"
+     ],
+     [
+      "E3q",
+      "E5q",
+      "A2q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "A2q",
+      "A3q",
+      "A4q"
+     ]
+    ],
+    "chords": [
+     "Dm7",
+     "G7",
+     "Cmaj7",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 120
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "120 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 120 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 9
+   }
+  },
+  {
+   "id": "bass-s4-m02-04",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "Başka tonda",
+    "en": "In another key"
+   },
+   "goal": {
+    "tr": "Aynı şekli Am7, D7, Gmaj7 dizisine taşımak.",
+    "en": "Move the shape to Am7, D7, Gmaj7."
+   },
+   "how": {
+    "tr": "Perdeleri ezberden değil akor adından bul.",
+    "en": "Find the frets from the chord names, not from memory of the last key."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q",
+      "E7q",
+      "E8q",
+      "A4q"
+     ],
+     [
+      "A5q",
+      "A7q",
+      "D4q",
+      "E4q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A2q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "Am7",
+     "D7",
+     "Gmaj7",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 76 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 112 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 76 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 10
+   }
+  },
+  {
+   "id": "bass-s4-m02-05",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "Minör iki-beş",
+    "en": "Minor two-five"
+   },
+   "goal": {
+    "tr": "Bm7b5, E7, Am akorlarında yürümek.",
+    "en": "Walk through Bm7b5, E7, Am."
+   },
+   "how": {
+    "tr": "İlk akorun beşlisi yarım ses alçaktır.",
+    "en": "The fifth of the first chord is a half step low."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A2q",
+      "A5q",
+      "D3q",
+      "G2q"
+     ],
+     [
+      "E0q",
+      "E4q",
+      "A2q",
+      "A1q"
+     ],
+     [
+      "A0q",
+      "A3q",
+      "D2q",
+      "A3q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "Bm7b5",
+     "E7",
+     "Am",
+     "Am"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 72 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 104 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 72 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 11
+   }
+  },
+  {
+   "id": "bass-s4-m02-06",
+   "module": {
+    "tr": "İki-beş-bir yürüyüşü",
+    "en": "Walking two-five-one"
+   },
+   "title": {
+    "tr": "Sekiz ölçü yürü",
+    "en": "Walk eight bars"
+   },
+   "goal": {
+    "tr": "İki tonu art arda durmadan yürümek.",
+    "en": "Walk two keys back to back."
+   },
+   "how": {
+    "tr": "Biçimi aklında tut: dört ölçü C, dört ölçü G.",
+    "en": "Keep the form in mind: four bars of C, four of G."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5q",
+      "A7q",
+      "A8q",
+      "E2q"
+     ],
+     [
+      "E3q",
+      "E5q",
+      "A2q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "D2q"
+     ],
+     [
+      "A3q",
+      "D0q",
+      "D2q",
+      "E4q"
+     ],
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "A4q"
+     ],
+     [
+      "A5q",
+      "A7q",
+      "D4q",
+      "E4q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A2q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "Dm7",
+     "G7",
+     "Cmaj7",
+     "C",
+     "Am7",
+     "D7",
+     "Gmaj7",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 120
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "120 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 120 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 12
+   }
+  },
+  {
+   "id": "bass-s4-m03-01",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Dört ölçüde bir",
+    "en": "Every fourth bar"
+   },
+   "goal": {
+    "tr": "Dördüncü ölçüye kısa bir dolgu koymak.",
+    "en": "Put a short fill in bar four."
+   },
+   "how": {
+    "tr": "İlk üç ölçü aynı kalsın; dolgu sondaki iki vuruşta.",
+    "en": "Keep three bars the same; fill the last two beats."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "D5e",
+      "D4e",
+      "D2e",
+      "A5e"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "G",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 108 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 13
+   }
+  },
+  {
+   "id": "bass-s4-m03-02",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Dizi dolgusu",
+    "en": "Scale fill"
+   },
+   "goal": {
+    "tr": "Dolguyu sonraki köke giden diziyle kurmak.",
+    "en": "Build a fill that steps to the next root."
+   },
+   "how": {
+    "tr": "Dolgunun son sesi hedefin komşusu olsun.",
+    "en": "End the fill next to the target."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3e",
+      "E5e",
+      "A0e",
+      "A2e"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 108 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 14
+   }
+  },
+  {
+   "id": "bass-s4-m03-03",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Oktav dolgusu",
+    "en": "Octave fill"
+   },
+   "goal": {
+    "tr": "Oktavla kısa bir soru-cevap yapmak.",
+    "en": "Make a short call and answer with octaves."
+   },
+   "how": {
+    "tr": "Birinci ölçü soru, ikinci ölçü cevap.",
+    "en": "The first bar asks and the second answers."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "G2q",
+      "A0q",
+      "G2q"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "G2e",
+      "G2e",
+      "D5e",
+      "D2e",
+      "A3e",
+      "A2e"
+     ],
+     [
+      "A0q",
+      "G2q",
+      "A0q",
+      "G2q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "Am",
+     "Am",
+     "Am",
+     "Am"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 112 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 15
+   }
+  },
+  {
+   "id": "bass-s4-m03-04",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Ritim çeşitlemesi",
+    "en": "Rhythm variation"
+   },
+   "goal": {
+    "tr": "Aynı sesleri üç ritimle çalmak.",
+    "en": "Play the same notes in three rhythms."
+   },
+   "how": {
+    "tr": "Sesler değişmez; her ölçünün ritmini önceden söyle.",
+    "en": "Notes stay; say each bar's rhythm before playing."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5h"
+     ],
+     [
+      "E3e",
+      "E3e",
+      "E3q",
+      "A5e",
+      "A5e",
+      "A5q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "G",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 76 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 104 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 76 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 16
+   }
+  },
+  {
+   "id": "bass-s4-m03-05",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Boşluk dolgusu",
+    "en": "The silent fill"
+   },
+   "goal": {
+    "tr": "Dolgu yerine bilerek susmak.",
+    "en": "Choose silence as the fill."
+   },
+   "how": {
+    "tr": "Dördüncü ölçünün sonunda iki vuruş dinle.",
+    "en": "Listen for two beats at the end of bar four."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A3q",
+      "D5q",
+      "A3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "D5q",
+      "A3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "D5q",
+      "A3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "rh"
+     ]
+    ],
+    "chords": [
+     "C",
+     "C",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 88,
+    "target": 116
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "116 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 116 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 17
+   }
+  },
+  {
+   "id": "bass-s4-m03-06",
+   "module": {
+    "tr": "Dolgu ve çeşitleme",
+    "en": "Fills and variation"
+   },
+   "title": {
+    "tr": "Sekiz ölçülük çeşitleme",
+    "en": "Eight bars with variation"
+   },
+   "goal": {
+    "tr": "Bir kalıbı iki dolguyla zenginleştirmek.",
+    "en": "Enrich one pattern with two fills."
+   },
+   "how": {
+    "tr": "Dördüncü ölçüde küçük, sekizincide büyük dolgu.",
+    "en": "Small fill in bar four, bigger one in bar eight."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "D2e",
+      "D4e",
+      "D5q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "E3q.",
+      "E3e",
+      "A5q",
+      "E3q"
+     ],
+     [
+      "D5e",
+      "D4e",
+      "D2e",
+      "A5e",
+      "A3e",
+      "A2e",
+      "E5e",
+      "E3e"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "G",
+     "G",
+     "G",
+     "G",
+     "G",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 112 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 18
+   }
+  },
+  {
+   "id": "bass-s4-m04-01",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "Yumuşaktan güçlüye",
+    "en": "Soft to strong"
+   },
+   "goal": {
+    "tr": "Ses gücünü ölçü ölçü artırmak.",
+    "en": "Grow the volume bar by bar."
+   },
+   "how": {
+    "tr": "Gücü sertlikle değil, parmağın yoluyla ayarla; tempo aynı kalsın.",
+    "en": "Shape volume with finger travel, not force; keep the tempo."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Dört ölçü dinlenince her biri bir öncekinden güçlü duyuluyor.",
+     "en": "On playback each of the four bars is louder than the one before."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 19
+   }
+  },
+  {
+   "id": "bass-s4-m04-02",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "Çekiç vuruşu",
+    "en": "Hammer-on"
+   },
+   "goal": {
+    "tr": "Sol parmağı vurarak ikinci sesi çıkarmak.",
+    "en": "Sound a second note by tapping a left finger down."
+   },
+   "how": {
+    "tr": "Her çiftte yalnız ilk sesi çek; ikinciyi parmağını iki perde yukarıya indirerek çıkar.",
+    "en": "In each pair pluck the first note only; drop a finger two frets higher."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5e",
+      "hA7e",
+      "A5e",
+      "hA7e",
+      "A5h"
+     ],
+     [
+      "A5q",
+      "D5e",
+      "hD7e",
+      "D5q",
+      "D5q"
+     ],
+     [
+      "A5w"
+     ]
+    ],
+    "chords": [
+     "D",
+     "D",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "İkinci ses tele sağ el dokunmadan net duyuluyor.",
+     "en": "The second note is clear without the right hand touching the string."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 20
+   }
+  },
+  {
+   "id": "bass-s4-m04-03",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "Koparma",
+    "en": "Pull-off"
+   },
+   "goal": {
+    "tr": "Parmağı yana çekerek alttaki sesi çıkarmak.",
+    "en": "Sound the lower note by pulling the finger aside."
+   },
+   "how": {
+    "tr": "İki parmağı da baştan bas, sonra üsttekini tele sürterek kaldır.",
+    "en": "Set both fingers first, then lift the upper one with a small sideways tug."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A7e",
+      "pA5e",
+      "A7e",
+      "pA5e",
+      "A7h"
+     ],
+     [
+      "D7e",
+      "pD5e",
+      "D7e",
+      "pD5e",
+      "D7h"
+     ],
+     [
+      "A7e",
+      "pA5e",
+      "A7e",
+      "pA5e",
+      "A5h"
+     ],
+     [
+      "A5w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "E",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 84
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "İkinci ses tele sağ el dokunmadan net duyuluyor.",
+     "en": "The second note is clear without the right hand touching the string."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 21
+   }
+  },
+  {
+   "id": "bass-s4-m04-04",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "Kaydırma",
+    "en": "Slide"
+   },
+   "goal": {
+    "tr": "Parmağı bastırarak bir sesten ötekine kaymak.",
+    "en": "Slide with the finger down from one note to another."
+   },
+   "how": {
+    "tr": "Baskıyı koru; hedef perdede tam dur.",
+    "en": "Keep pressure and stop exactly on the target fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "sE5q",
+      "E5h"
+     ],
+     [
+      "A5q",
+      "sA7q",
+      "A7h"
+     ],
+     [
+      "A3q",
+      "sA5q",
+      "A5h"
+     ],
+     [
+      "A5q",
+      "sA3q",
+      "A3h"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "C",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Kaydırma duyuluyor ve ses hedef perdede temiz kalıyor.",
+     "en": "The slide is audible and the note stays clean on the target."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 22
+   }
+  },
+  {
+   "id": "bass-s4-m04-05",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "Kesik ve uzun",
+    "en": "Short against long"
+   },
+   "goal": {
+    "tr": "Bir çizgide kesik ve tutulan sesleri karıştırmak.",
+    "en": "Mix cut and held notes in one line."
+   },
+   "how": {
+    "tr": "Suslu yerlerde kesik, uzun yazılan yerde dolu çal.",
+    "en": "Cut where there are rests and play long notes in full."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0e",
+      "re",
+      "E0e",
+      "re",
+      "E0h"
+     ],
+     [
+      "A0e",
+      "re",
+      "A0e",
+      "re",
+      "A0h"
+     ],
+     [
+      "E3e",
+      "re",
+      "E3e",
+      "re",
+      "E3h"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "G",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "108 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 108 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 23
+   }
+  },
+  {
+   "id": "bass-s4-m04-06",
+   "module": {
+    "tr": "Dinamik ve artikülasyon",
+    "en": "Dynamics and articulation"
+   },
+   "title": {
+    "tr": "İfadeli parça",
+    "en": "Expressive piece"
+   },
+   "goal": {
+    "tr": "Vurgu, kaydırma, çekiç vuruşu ve susu bir parçada kullanmak.",
+    "en": "Use accents, slides, hammer-ons and rests in one piece."
+   },
+   "how": {
+    "tr": "Her ölçünün ilk sesini vurgula ve ne yapacağını önceden işaretle.",
+    "en": "Accent the first note of each bar and mark what the bar does before you start."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "sE5q",
+      "rq",
+      "E3q"
+     ],
+     [
+      "A3e",
+      "hA5e",
+      "A3q",
+      "rh"
+     ],
+     [
+      "E1q",
+      "sE3q",
+      "rq",
+      "E1q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Yazılan her kaydırma, çekiç vuruşu ve sus kayıtta ayırt ediliyor.",
+     "en": "Each written slide, hammer-on and rest can be picked out on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 24
+   }
+  },
+  {
+   "id": "bass-s4-m05-01",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Şemayı okumak",
+    "en": "Reading a chart"
+   },
+   "goal": {
+    "tr": "Yalnız akor adlarından kök çalmak.",
+    "en": "Play roots from chord names alone."
+   },
+   "how": {
+    "tr": "Önce yalnız akorlara bakıp kökleri bul; notalar yanıttır.",
+    "en": "Cover the notes, find the roots from the chords, then check."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3w"
+     ],
+     [
+      "A0w"
+     ],
+     [
+      "E1w"
+     ],
+     [
+      "E3w"
+     ],
+     [
+      "A3w"
+     ],
+     [
+      "E0w"
+     ],
+     [
+      "E1w"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "C",
+     "Am",
+     "F",
+     "G",
+     "C",
+     "Em",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 72 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 100 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 72 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 25
+   }
+  },
+  {
+   "id": "bass-s4-m05-02",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Şemadan kök-beşli",
+    "en": "Root-fifth from a chart"
+   },
+   "goal": {
+    "tr": "Şemadaki her akora kök ve beşli uydurmak.",
+    "en": "Fit root and fifth to every chord on a chart."
+   },
+   "how": {
+    "tr": "Bemollü akoru komşu perdeden bul.",
+    "en": "Find flat chords from the neighbouring fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E1h",
+      "A3h"
+     ],
+     [
+      "A1h",
+      "D3h"
+     ],
+     [
+      "D1h",
+      "G3h"
+     ],
+     [
+      "A3h",
+      "D5h"
+     ]
+    ],
+    "chords": [
+     "F",
+     "Bb",
+     "Eb",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 72 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 100 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 72 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 26
+   }
+  },
+  {
+   "id": "bass-s4-m05-03",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Üç kat çizgi",
+    "en": "Three layers"
+   },
+   "goal": {
+    "tr": "Aynı şemayı kök, kök-beşli ve yürüyüş olarak çalmak.",
+    "en": "Play one chart as roots, root-fifth and walking."
+   },
+   "how": {
+    "tr": "Her turda bir kat ekle; biçimi kaybetme.",
+    "en": "Add a layer each time round without losing the form."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3w"
+     ],
+     [
+      "E3w"
+     ],
+     [
+      "A3h",
+      "D5h"
+     ],
+     [
+      "E3h",
+      "A5h"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "D4q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A2q"
+     ]
+    ],
+    "chords": [
+     "C",
+     "G",
+     "C",
+     "G",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 108 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 27
+   }
+  },
+  {
+   "id": "bass-s4-m05-04",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Nakarat ve kıta",
+    "en": "Verse and chorus"
+   },
+   "goal": {
+    "tr": "İki bölüme iki farklı kalıp vermek.",
+    "en": "Give two sections two patterns."
+   },
+   "how": {
+    "tr": "Kıtada seyrek, nakaratta sekizlik sürüş çal.",
+    "en": "Play sparsely in the verse and drive eighths in the chorus."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0h",
+      "A2h"
+     ],
+     [
+      "A3h",
+      "D5h"
+     ],
+     [
+      "E0h",
+      "A2h"
+     ],
+     [
+      "A3h",
+      "D5h"
+     ],
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e"
+     ],
+     [
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e",
+      "A5e"
+     ],
+     [
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e",
+      "E0e"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3h"
+     ]
+    ],
+    "chords": [
+     "Em",
+     "C",
+     "Em",
+     "C",
+     "G",
+     "D",
+     "Em",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 88,
+    "target": 116
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "116 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 88 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 116 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 88 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 28
+   }
+  },
+  {
+   "id": "bass-s4-m05-05",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Kendi iki ölçün",
+    "en": "Your own two bars"
+   },
+   "goal": {
+    "tr": "Verilen akorlara iki ölçülük kendi çizgini kurmak.",
+    "en": "Write two bars of your own over given chords."
+   },
+   "how": {
+    "tr": "Örneği çal, sonra kökleri birde tutup gerisini değiştir ve kaydet.",
+    "en": "Play the example, then keep the roots on beat one, change the rest and record it."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A3q",
+      "D2q",
+      "A4q"
+     ],
+     [
+      "D0q",
+      "D3q",
+      "G2q",
+      "D3q"
+     ]
+    ],
+    "chords": [
+     "Am",
+     "Dm"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 100
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "Kendi iki ölçün her akorda kökle başlıyor ve tekrarında aynı çalınıyor.",
+     "en": "Your two bars start each chord on the root and you can repeat them the same way."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 29
+   }
+  },
+  {
+   "id": "bass-s4-m05-06",
+   "module": {
+    "tr": "Akor şeması ve kendi çizgin",
+    "en": "Chord charts and your own line"
+   },
+   "title": {
+    "tr": "Bitirme parçası",
+    "en": "Closing piece"
+   },
+   "goal": {
+    "tr": "Kök, beşli, akor sesi, yaklaşma ve dolguyu tek parçada çalmak.",
+    "en": "Use roots, fifths, chord tones, approaches and fills in one piece."
+   },
+   "how": {
+    "tr": "Önce dörder ölçü çalış; sonra kaydet ve dinle.",
+    "en": "Work in four-bar parts, then record and listen."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "D5q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "D1q"
+     ],
+     [
+      "D2q",
+      "E3q",
+      "A2q",
+      "A4q"
+     ],
+     [
+      "A5q",
+      "D4q",
+      "D7q",
+      "E2q"
+     ],
+     [
+      "E3q",
+      "A2q",
+      "A5q",
+      "A4q"
+     ],
+     [
+      "A3q",
+      "D2q",
+      "D5q",
+      "E4q"
+     ],
+     [
+      "A0q",
+      "A4q",
+      "D2e",
+      "D0e",
+      "A4e",
+      "A2e"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "Em",
+     "D",
+     "G",
+     "C",
+     "A",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 112 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-4",
+    "day": 30
+   }
+  }
+ ],
+ "test": {
+  "id": "bass-s4-test",
+  "title": {
+   "tr": "Seviye 4 testi",
+   "en": "Level 4 test"
+  },
+  "goal": {
+   "tr": "Bu seviyenin üç becerisini art arda göstermek.",
+   "en": "Show three skills of this stage in a row."
+  },
+  "pass": {
+   "tr": "Üç bölümün üçünü de geçiyorsun.",
+   "en": "You pass all three parts."
+  },
+  "parts": [
+   {
+    "title": {
+     "tr": "II-V-I yürüyüşü",
+     "en": "Two-five-one walk"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "A5q",
+       "A7q",
+       "A8q",
+       "E2q"
+      ],
+      [
+       "E3q",
+       "E5q",
+       "A2q",
+       "A4q"
+      ],
+      [
+       "A3w"
+      ]
+     ],
+     "chords": [
+      "Dm7",
+      "G7",
+      "Cmaj7"
+     ]
+    },
+    "tempo": {
+     "start": 108,
+     "target": 108
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "108 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 108 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Artikülasyon",
+     "en": "Articulation"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "A5q",
+       "hA7q",
+       "sA5h"
+      ],
+      [
+       "D7e",
+       "pD5e",
+       "D7q",
+       "D7h"
+      ]
+     ],
+     "chords": []
+    },
+    "tempo": {
+     "start": 80,
+     "target": 80
+    },
+    "pass": {
+     "by": "self",
+     "text": {
+      "tr": "Yazılan çekiç vuruşu, koparma ve kaydırma kayıtta ayırt ediliyor.",
+      "en": "The written hammer-on, pull-off and slide can be picked out on playback."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Şemadan çizgi",
+     "en": "Line from a chart"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "A5q",
+       "D5q",
+       "A4q"
+      ],
+      [
+       "A3w"
+      ]
+     ],
+     "chords": [
+      "G",
+      "C"
+     ]
+    },
+    "tempo": {
+     "start": 100,
+     "target": 100
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "100 BPM hedef hızda, karar verilen notalarda en az %90 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 100 BPM at least 90% of the judged notes are right and at least 80% of the notes are heard."
+     }
+    }
+   }
+  ],
+  "programme": {
+   "name": "bass-stage-4",
+   "day": 31
+  }
+ }
+}

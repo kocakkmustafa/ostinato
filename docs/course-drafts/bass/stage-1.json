@@ -1,0 +1,2225 @@
+{
+ "course": "bass",
+ "approval": "NOT APPROVED",
+ "stage": {
+  "number": 1,
+  "title": {
+   "tr": "Kök ve beşli",
+   "en": "Roots and fifths"
+  }
+ },
+ "lessons": [
+  {
+   "id": "bass-s1-m01-01",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "E telinde doğal sesler",
+    "en": "Natural notes on E"
+   },
+   "goal": {
+    "tr": "E telinde E, F, G, A seslerini bulmak.",
+    "en": "Find E, F, G and A on the E string."
+   },
+   "how": {
+    "tr": "0, 1, 3 ve 5. perdeleri adlarını söyleyerek çal.",
+    "en": "Play frets 0, 1, 3 and 5, saying the note names."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "E1q",
+      "E3q",
+      "E5q"
+     ],
+     [
+      "E5q",
+      "E3q",
+      "E1q",
+      "E0q"
+     ],
+     [
+      "E0q",
+      "E3q",
+      "E1q",
+      "E5q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 1
+   }
+  },
+  {
+   "id": "bass-s1-m01-02",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "E telinde yukarı",
+    "en": "Higher on E"
+   },
+   "goal": {
+    "tr": "E telinde B ve C seslerine çıkmak.",
+    "en": "Reach B and C on the E string."
+   },
+   "how": {
+    "tr": "7. perde B, 8. perde C. Elini perde perde değil, tek hamlede taşı.",
+    "en": "Fret 7 is B and fret 8 is C. Move the hand there in one motion."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5q",
+      "E7q",
+      "E8q",
+      "E7q"
+     ],
+     [
+      "E5h",
+      "E5h"
+     ],
+     [
+      "E3q",
+      "E5q",
+      "E7q",
+      "E8q"
+     ],
+     [
+      "E8w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 2
+   }
+  },
+  {
+   "id": "bass-s1-m01-03",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "A telinde doğal sesler",
+    "en": "Natural notes on A"
+   },
+   "goal": {
+    "tr": "A telinde A, B, C, D, E seslerini bulmak.",
+    "en": "Find A, B, C, D and E on the A string."
+   },
+   "how": {
+    "tr": "0, 2, 3, 5 ve 7. perdeleri adlarıyla çal.",
+    "en": "Play frets 0, 2, 3, 5 and 7 with their names."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "A2q",
+      "A3q",
+      "A5q"
+     ],
+     [
+      "A7h",
+      "A7h"
+     ],
+     [
+      "A7q",
+      "A5q",
+      "A3q",
+      "A2q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 3
+   }
+  },
+  {
+   "id": "bass-s1-m01-04",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "Aynı ses iki yerde",
+    "en": "One note, two places"
+   },
+   "goal": {
+    "tr": "Boş telin sesini komşu telin 5. perdesinde bulmak.",
+    "en": "Find an open string's note at the 5th fret of the string below."
+   },
+   "how": {
+    "tr": "E telinde 5. perde boş A ile, A telinde 5. perde boş D ile aynıdır. Dinleyip karşılaştır.",
+    "en": "E fret 5 matches open A, and A fret 5 matches open D. Listen and compare."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E5h",
+      "A0h"
+     ],
+     [
+      "A5h",
+      "D0h"
+     ],
+     [
+      "D5h",
+      "G0h"
+     ],
+     [
+      "E5q",
+      "A0q",
+      "A5q",
+      "D0q"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 72
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "72 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 72 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 4
+   }
+  },
+  {
+   "id": "bass-s1-m01-05",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "Diyez ve bemol",
+    "en": "Sharps and flats"
+   },
+   "goal": {
+    "tr": "İki doğal ses arasındaki perdeleri tanımak.",
+    "en": "Learn the frets between natural notes."
+   },
+   "how": {
+    "tr": "Her perde yarım sestir. E telinde 1'den 5'e sırayla çık.",
+    "en": "Each fret is a half step. Walk up frets 1 to 5 on the E string."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E1q",
+      "E2q",
+      "E3q",
+      "E4q"
+     ],
+     [
+      "E5h",
+      "E5h"
+     ],
+     [
+      "E4q",
+      "E3q",
+      "E2q",
+      "E1q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": []
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 5
+   }
+  },
+  {
+   "id": "bass-s1-m01-06",
+   "module": {
+    "tr": "Perde haritası",
+    "en": "Fret map"
+   },
+   "title": {
+    "tr": "Kök avı",
+    "en": "Root hunt"
+   },
+   "goal": {
+    "tr": "Akor adını görünce kök sesi hemen bulmak.",
+    "en": "Find the root as soon as you see a chord name."
+   },
+   "how": {
+    "tr": "Her ölçünün akorunu yüksek sesle söyle, sonra kökünü çal.",
+    "en": "Say each bar's chord aloud, then play its root."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3w"
+     ],
+     [
+      "A3w"
+     ],
+     [
+      "A5w"
+     ],
+     [
+      "E1w"
+     ],
+     [
+      "A0w"
+     ],
+     [
+      "E0w"
+     ],
+     [
+      "E5w"
+     ],
+     [
+      "A2w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "F",
+     "A",
+     "E",
+     "A",
+     "B"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 72
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "72 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 72 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 6
+   }
+  },
+  {
+   "id": "bass-s1-m02-01",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "Birlikten dörtlüğe",
+    "en": "From whole to quarter"
+   },
+   "goal": {
+    "tr": "Aynı akor dizisini seyrek ve sık çalmak.",
+    "en": "Play one progression sparsely, then busily."
+   },
+   "how": {
+    "tr": "Önce her akora bir uzun ses, sonra dört kısa ses ver.",
+    "en": "Give each chord one long note, then four short ones."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3w"
+     ],
+     [
+      "E0w"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "E",
+     "G",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 88 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 7
+   }
+  },
+  {
+   "id": "bass-s1-m02-02",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "Dört akor, kökler",
+    "en": "Four chords, roots"
+   },
+   "goal": {
+    "tr": "G, D, E minör, C dizisini köklerle çalmak.",
+    "en": "Play roots for G, D, E minor, C."
+   },
+   "how": {
+    "tr": "Akor değişimini ölçünün birinde yap; son vuruşta elini hazırla.",
+    "en": "Change on beat one and prepare the hand on the last beat."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "Em",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 8
+   }
+  },
+  {
+   "id": "bass-s1-m02-03",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "İki vuruşluk değişim",
+    "en": "Two-beat changes"
+   },
+   "goal": {
+    "tr": "Ölçü ortasında akor değiştirmek.",
+    "en": "Change chords halfway through a bar."
+   },
+   "how": {
+    "tr": "Her kök iki vuruş sürer. Bir sonraki sesi önceden düşün.",
+    "en": "Each root lasts two beats. Think one note ahead."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3h",
+      "A3h"
+     ],
+     [
+      "A5h",
+      "E3h"
+     ],
+     [
+      "E0h",
+      "A3h"
+     ],
+     [
+      "A5h",
+      "E3h"
+     ]
+    ],
+    "chords": [
+     "G+C",
+     "D+G",
+     "E+C",
+     "D+G"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 9
+   }
+  },
+  {
+   "id": "bass-s1-m02-04",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "Sekizlik kökler",
+    "en": "Eighth-note roots"
+   },
+   "goal": {
+    "tr": "Kök sesleri eşit sekizliklerle sürmek.",
+    "en": "Drive roots in even eighth notes."
+   },
+   "how": {
+    "tr": "Önce yavaş çal; parmak sırasını ve ses eşitliğini koru.",
+    "en": "Start slowly; keep alternation and even volume."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e",
+      "A0e"
+     ],
+     [
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e",
+      "E3e"
+     ],
+     [
+      "E5e",
+      "E5e",
+      "E5e",
+      "E5e",
+      "E5e",
+      "E5e",
+      "E5e",
+      "E5e"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "G",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 100 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 10
+   }
+  },
+  {
+   "id": "bass-s1-m02-05",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "Akora erken bakış",
+    "en": "Looking ahead"
+   },
+   "goal": {
+    "tr": "Bir sonraki kökü boş tel sırasında hazırlamak.",
+    "en": "Prepare the next root during an open note."
+   },
+   "how": {
+    "tr": "Dördüncü vuruşun ve'sinde boş teli çal, elini o sırada taşı.",
+    "en": "Play an open string on the 'and' of four and move your hand meanwhile."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3e",
+      "D0e"
+     ],
+     [
+      "E1q",
+      "E1q",
+      "E1q",
+      "E1e",
+      "E0e"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3e",
+      "A0e"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "C",
+     "F",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 88
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "88 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 88 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 11
+   }
+  },
+  {
+   "id": "bass-s1-m02-06",
+   "module": {
+    "tr": "Kök sesle eşlik",
+    "en": "Playing the root"
+   },
+   "title": {
+    "tr": "Kök parçası",
+    "en": "Root song"
+   },
+   "goal": {
+    "tr": "Sekiz ölçülük bir eşliği kesmeden çalmak.",
+    "en": "Play an eight-bar backing without stopping."
+   },
+   "how": {
+    "tr": "Beşinci ölçüden itibaren daha güçlü çal, sona doğru yumuşa.",
+    "en": "Play stronger from bar five, then soften toward the end."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "A3q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "A5q"
+     ],
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "E3q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "E0q"
+     ],
+     [
+      "A3h",
+      "A5h"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "Em",
+     "C",
+     "D",
+     "G",
+     "Em",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 12
+   }
+  },
+  {
+   "id": "bass-s1-m03-01",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "Beşli şekli",
+    "en": "The fifth shape"
+   },
+   "goal": {
+    "tr": "Kökten beşliye bir tel yukarı, iki perde ileri gitmek.",
+    "en": "Go one string higher and two frets up for the fifth."
+   },
+   "how": {
+    "tr": "Kök işaret parmağında, beşli yüzük parmağında. Şekli ezberle.",
+    "en": "Root under the index finger, fifth under the ring finger. Memorise the shape."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3h",
+      "A5h"
+     ],
+     [
+      "A3h",
+      "D5h"
+     ],
+     [
+      "E5h",
+      "A7h"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "A",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 13
+   }
+  },
+  {
+   "id": "bass-s1-m03-02",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "Kök-beşli dörtlükler",
+    "en": "Root-fifth quarters"
+   },
+   "goal": {
+    "tr": "Kök ve beşliyi sırayla çalmak.",
+    "en": "Alternate root and fifth."
+   },
+   "how": {
+    "tr": "Beşliye geçerken kök sesi sustur.",
+    "en": "Silence the root as you move to the fifth."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3q",
+      "D5q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3h"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "G",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 14
+   }
+  },
+  {
+   "id": "bass-s1-m03-03",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "Boş telde beşli",
+    "en": "Fifths from open strings"
+   },
+   "goal": {
+    "tr": "Boş tel köklerin beşlisini 2. perdede bulmak.",
+    "en": "Find the fifth of an open root at the 2nd fret."
+   },
+   "how": {
+    "tr": "E'nin beşlisi A telinde 2. perde, A'nınki D telinde 2. perdedir.",
+    "en": "The fifth of E is A fret 2, and of A it is D fret 2."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "A2q",
+      "E0q",
+      "A2q"
+     ],
+     [
+      "A0q",
+      "D2q",
+      "A0q",
+      "D2q"
+     ],
+     [
+      "D0q",
+      "G2q",
+      "D0q",
+      "G2q"
+     ],
+     [
+      "A0w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "D",
+     "A"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 15
+   }
+  },
+  {
+   "id": "bass-s1-m03-04",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "Kalın beşli",
+    "en": "The low fifth"
+   },
+   "goal": {
+    "tr": "Beşliyi kökün altında, aynı perdede kalın telde çalmak.",
+    "en": "Play the fifth below the root, same fret on the thicker string."
+   },
+   "how": {
+    "tr": "A telindeki kökün alt beşlisi E telinde aynı perdededir.",
+    "en": "Below a root on A, the fifth sits on the E string at the same fret."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3q",
+      "E3q",
+      "A3q",
+      "E3q"
+     ],
+     [
+      "A5q",
+      "E5q",
+      "A5q",
+      "E5q"
+     ],
+     [
+      "A3q",
+      "E3q",
+      "A5q",
+      "E5q"
+     ],
+     [
+      "A3w"
+     ]
+    ],
+    "chords": [
+     "C",
+     "D",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 96
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 16
+   }
+  },
+  {
+   "id": "bass-s1-m03-05",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "İkili vuruş",
+    "en": "Two-beat feel"
+   },
+   "goal": {
+    "tr": "Bir ve üçte kök ve beşli çalıp arada boşluk bırakmak.",
+    "en": "Play root on one and fifth on three, leaving space."
+   },
+   "how": {
+    "tr": "İki ve dörtte sesi kes; nefes gibi duyulsun.",
+    "en": "Mute on two and four so the line breathes."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "rq",
+      "A5q",
+      "rq"
+     ],
+     [
+      "A3q",
+      "rq",
+      "D5q",
+      "rq"
+     ],
+     [
+      "A5q",
+      "rq",
+      "D7q",
+      "rq"
+     ],
+     [
+      "E3q",
+      "rq",
+      "A5q",
+      "rq"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "112 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 112 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 17
+   }
+  },
+  {
+   "id": "bass-s1-m03-06",
+   "module": {
+    "tr": "Beşli",
+    "en": "The fifth"
+   },
+   "title": {
+    "tr": "Kök-beşli turu",
+    "en": "Root-fifth round"
+   },
+   "goal": {
+    "tr": "Dört akorda beşli şeklini taşımak.",
+    "en": "Move the fifth shape across four chords."
+   },
+   "how": {
+    "tr": "Şekli bozmadan elini akordan akora kaydır.",
+    "en": "Slide the hand from chord to chord keeping the shape."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "A5q",
+      "D7q",
+      "A5q",
+      "D7q"
+     ],
+     [
+      "E0q",
+      "A2q",
+      "E0q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3q",
+      "D5q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "Em",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 100 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 18
+   }
+  },
+  {
+   "id": "bass-s1-m04-01",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Oktav şekli",
+    "en": "The octave shape"
+   },
+   "goal": {
+    "tr": "Kökün oktavını iki tel yukarıda, iki perde ileride bulmak.",
+    "en": "Find the octave two strings up and two frets higher."
+   },
+   "how": {
+    "tr": "İşaret parmağı kökte, serçe parmak oktavda. Aradaki teli sustur.",
+    "en": "Index on the root, little finger on the octave. Mute the string between."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3h",
+      "D5h"
+     ],
+     [
+      "A3h",
+      "G5h"
+     ],
+     [
+      "E5h",
+      "D7h"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "A",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 80
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 19
+   }
+  },
+  {
+   "id": "bass-s1-m04-02",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Oktav zıplaması",
+    "en": "Octave jumps"
+   },
+   "goal": {
+    "tr": "Kök ve oktavı sırayla temiz çalmak.",
+    "en": "Alternate root and octave cleanly."
+   },
+   "how": {
+    "tr": "Bir parmakla kalın teli, öbürüyle ince teli çek.",
+    "en": "Use one finger for the low string and the other for the high one."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "D5q",
+      "E3q",
+      "D5q"
+     ],
+     [
+      "E3q",
+      "D5q",
+      "E3q",
+      "D5q"
+     ],
+     [
+      "A3q",
+      "G5q",
+      "A3q",
+      "G5q"
+     ],
+     [
+      "A3q",
+      "G5q",
+      "A3h"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 20
+   }
+  },
+  {
+   "id": "bass-s1-m04-03",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Boş tel oktavı",
+    "en": "Open-string octaves"
+   },
+   "goal": {
+    "tr": "Boş kökün oktavını 2. perdede çalmak.",
+    "en": "Play the octave of an open root at the 2nd fret."
+   },
+   "how": {
+    "tr": "E'nin oktavı D telinde 2. perde, A'nınki G telinde 2. perdedir.",
+    "en": "E's octave is D fret 2 and A's octave is G fret 2."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E0q",
+      "D2q",
+      "E0q",
+      "D2q"
+     ],
+     [
+      "A0q",
+      "G2q",
+      "A0q",
+      "G2q"
+     ],
+     [
+      "E0q",
+      "D2q",
+      "A0q",
+      "G2q"
+     ],
+     [
+      "E0w"
+     ]
+    ],
+    "chords": [
+     "E",
+     "A",
+     "E",
+     "E"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 21
+   }
+  },
+  {
+   "id": "bass-s1-m04-04",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Kök-beşli-oktav",
+    "en": "Root, fifth, octave"
+   },
+   "goal": {
+    "tr": "Üç sesi tek el konumunda çalmak.",
+    "en": "Play all three notes from one hand position."
+   },
+   "how": {
+    "tr": "Yukarı kök, beşli, oktav; aşağı beşli. Elin yerinde kalsın.",
+    "en": "Go up root, fifth, octave and back through the fifth. Keep the hand still."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "D5q",
+      "A5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "G5q",
+      "D5q"
+     ],
+     [
+      "E5q",
+      "A7q",
+      "D7q",
+      "A7q"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "A",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 66,
+    "target": 92
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "92 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 92 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 22
+   }
+  },
+  {
+   "id": "bass-s1-m04-05",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Sekizlik oktav",
+    "en": "Eighth-note octaves"
+   },
+   "goal": {
+    "tr": "Oktavı sekizliklerle hafifçe sıçratmak.",
+    "en": "Bounce octaves in eighth notes."
+   },
+   "how": {
+    "tr": "Alt sesi biraz güçlü, üst sesi kısa çal.",
+    "en": "Play the low note a little stronger and the high one short."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e"
+     ],
+     [
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e",
+      "A0e",
+      "G2e"
+     ],
+     [
+      "A3e",
+      "G5e",
+      "A3e",
+      "G5e",
+      "A3e",
+      "G5e",
+      "A3e",
+      "G5e"
+     ],
+     [
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e",
+      "E3e",
+      "D5e"
+     ]
+    ],
+    "chords": [
+     "A",
+     "A",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 70,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 70 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 100 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 70 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 23
+   }
+  },
+  {
+   "id": "bass-s1-m04-06",
+   "module": {
+    "tr": "Oktav",
+    "en": "The octave"
+   },
+   "title": {
+    "tr": "Oktavlı eşlik",
+    "en": "Octave backing"
+   },
+   "goal": {
+    "tr": "Kök ve oktavı bir eşliğe yerleştirmek.",
+    "en": "Put root and octave into a backing line."
+   },
+   "how": {
+    "tr": "Oktavı her ölçünün dördüncü vuruşunda kullan.",
+    "en": "Use the octave on the fourth beat of each bar."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "E3q",
+      "E3q",
+      "D5q"
+     ],
+     [
+      "A5q",
+      "A5q",
+      "A5q",
+      "G7q"
+     ],
+     [
+      "E0q",
+      "E0q",
+      "E0q",
+      "D2q"
+     ],
+     [
+      "A3q",
+      "A3q",
+      "A3q",
+      "G5q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "D",
+     "Em",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 72,
+    "target": 100
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "100 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 100 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 24
+   }
+  },
+  {
+   "id": "bass-s1-m05-01",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Yol şarkısı",
+    "en": "Road song"
+   },
+   "goal": {
+    "tr": "İki akorluk kök-beşli eşliği çalmak.",
+    "en": "Play a two-chord root-fifth backing."
+   },
+   "how": {
+    "tr": "Tempo sabit; akor değişimine bir ölçü önceden bak.",
+    "en": "Keep the tempo steady and look one bar ahead."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3q",
+      "D5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "A3q",
+      "D5q"
+     ]
+    ],
+    "chords": [
+     "G",
+     "G",
+     "C",
+     "C"
+    ]
+   },
+   "tempo": {
+    "start": 80,
+    "target": 112
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "112 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 80 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 112 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 80 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 25
+   }
+  },
+  {
+   "id": "bass-s1-m05-02",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Köy dansı",
+    "en": "Country dance"
+   },
+   "goal": {
+    "tr": "Hızlı iki vuruşlu eşliği kesik çalmak.",
+    "en": "Play a brisk two-beat backing with short notes."
+   },
+   "how": {
+    "tr": "Her sesi kısa tut, suslar net olsun.",
+    "en": "Keep every note short and the rests clear."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A5q",
+      "rq",
+      "E5q",
+      "rq"
+     ],
+     [
+      "E3q",
+      "rq",
+      "A5q",
+      "rq"
+     ],
+     [
+      "A0q",
+      "rq",
+      "E0q",
+      "rq"
+     ],
+     [
+      "A5q",
+      "rq",
+      "E5q",
+      "rq"
+     ]
+    ],
+    "chords": [
+     "D",
+     "G",
+     "A",
+     "D"
+    ]
+   },
+   "tempo": {
+    "start": 88,
+    "target": 120
+   },
+   "pass": {
+    "by": "self",
+    "text": {
+     "tr": "120 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+     "en": "At 120 BPM you play it twice in a row and no string rings during the rests on playback."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 26
+   }
+  },
+  {
+   "id": "bass-s1-m05-03",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Yavaş balad",
+    "en": "Slow ballad"
+   },
+   "goal": {
+    "tr": "Uzun kök ve beşlileri yumuşak bağlamak.",
+    "en": "Connect long roots and fifths smoothly."
+   },
+   "how": {
+    "tr": "Üçüncü vuruşta beşliye geç, sesi sonuna kadar tut.",
+    "en": "Move to the fifth on beat three and hold it to the end."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A3h",
+      "D5h"
+     ],
+     [
+      "A0h",
+      "D2h"
+     ],
+     [
+      "E1h",
+      "A3h"
+     ],
+     [
+      "E3h",
+      "A5h"
+     ]
+    ],
+    "chords": [
+     "C",
+     "A",
+     "F",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 60,
+    "target": 76
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 27
+   }
+  },
+  {
+   "id": "bass-s1-m05-04",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Vals eşliği",
+    "en": "Waltz backing"
+   },
+   "goal": {
+    "tr": "Üç vuruşlu ölçüde kök, beşli, oktav çalmak.",
+    "en": "Play root, fifth, octave in three time."
+   },
+   "how": {
+    "tr": "Birinci vuruş güçlü, öbür ikisi hafif.",
+    "en": "Strong first beat, light second and third."
+   },
+   "play": {
+    "beatsPerBar": 3,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "D5q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "G5q"
+     ],
+     [
+      "A5q",
+      "D7q",
+      "G7q"
+     ],
+     [
+      "E3h."
+     ]
+    ],
+    "chords": [
+     "G",
+     "C",
+     "D",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 84,
+    "target": 108
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "108 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 84 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 108 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 84 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 28
+   }
+  },
+  {
+   "id": "bass-s1-m05-05",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Minör yürüyüş",
+    "en": "Minor walk"
+   },
+   "goal": {
+    "tr": "Minör akorlarda da aynı beşli şeklini kullanmak.",
+    "en": "Use the same fifth shape on minor chords."
+   },
+   "how": {
+    "tr": "Beşli majör ve minörde aynıdır; yalnız akorun adı değişir.",
+    "en": "The fifth is the same in major and minor; only the chord differs."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "A0q",
+      "D2q",
+      "A0q",
+      "D2q"
+     ],
+     [
+      "D0q",
+      "G2q",
+      "D0q",
+      "G2q"
+     ],
+     [
+      "E0q",
+      "A2q",
+      "E0q",
+      "A2q"
+     ],
+     [
+      "A0q",
+      "D2q",
+      "A0h"
+     ]
+    ],
+    "chords": [
+     "Am",
+     "Dm",
+     "Em",
+     "Am"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 76 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 104 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 76 BPM opens the next lesson."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 29
+   }
+  },
+  {
+   "id": "bass-s1-m05-06",
+   "module": {
+    "tr": "Kök-beşli parçalar",
+    "en": "Root-fifth songs"
+   },
+   "title": {
+    "tr": "Seviye parçası",
+    "en": "Stage piece"
+   },
+   "goal": {
+    "tr": "Kök, beşli ve oktavı tek parçada birleştirmek.",
+    "en": "Combine root, fifth and octave in one piece."
+   },
+   "how": {
+    "tr": "Önce dörder ölçü çalış, sonra sekizini birleştir.",
+    "en": "Work four bars at a time, then join all eight."
+   },
+   "play": {
+    "beatsPerBar": 4,
+    "feel": "straight",
+    "bars": [
+     [
+      "E3q",
+      "A5q",
+      "D5q",
+      "A5q"
+     ],
+     [
+      "E0q",
+      "A2q",
+      "D2q",
+      "A2q"
+     ],
+     [
+      "A3q",
+      "D5q",
+      "G5q",
+      "D5q"
+     ],
+     [
+      "A5q",
+      "D7q",
+      "G7q",
+      "D7q"
+     ],
+     [
+      "E3q",
+      "A5q",
+      "E3q",
+      "A5q"
+     ],
+     [
+      "E0q",
+      "A2q",
+      "E0q",
+      "A2q"
+     ],
+     [
+      "A3h",
+      "A5h"
+     ],
+     [
+      "E3w"
+     ]
+    ],
+    "chords": [
+     "G",
+     "Em",
+     "C",
+     "D",
+     "G",
+     "Em",
+     "C",
+     "G"
+    ]
+   },
+   "tempo": {
+    "start": 76,
+    "target": 104
+   },
+   "pass": {
+    "by": "sound",
+    "text": {
+     "tr": "104 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 104 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+    }
+   },
+   "programme": {
+    "name": "bass-stage-1",
+    "day": 30
+   }
+  }
+ ],
+ "test": {
+  "id": "bass-s1-test",
+  "title": {
+   "tr": "Seviye 1 testi",
+   "en": "Level 1 test"
+  },
+  "goal": {
+   "tr": "Bu seviyenin üç becerisini art arda göstermek.",
+   "en": "Show three skills of this stage in a row."
+  },
+  "pass": {
+   "tr": "Üç bölümün üçünü de geçiyorsun.",
+   "en": "You pass all three parts."
+  },
+  "parts": [
+   {
+    "title": {
+     "tr": "Kök bulma",
+     "en": "Finding roots"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3w"
+      ],
+      [
+       "A3w"
+      ],
+      [
+       "E1w"
+      ],
+      [
+       "A5w"
+      ]
+     ],
+     "chords": [
+      "G",
+      "C",
+      "F",
+      "D"
+     ]
+    },
+    "tempo": {
+     "start": 70,
+     "target": 70
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "70 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 70 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Kök-beşli-oktav",
+     "en": "Root, fifth, octave"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "A5q",
+       "D5q",
+       "A5q"
+      ],
+      [
+       "A3q",
+       "D5q",
+       "G5q",
+       "D5q"
+      ]
+     ],
+     "chords": [
+      "G",
+      "C"
+     ]
+    },
+    "tempo": {
+     "start": 80,
+     "target": 80
+    },
+    "pass": {
+     "by": "sound",
+     "text": {
+      "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
+     }
+    }
+   },
+   {
+    "title": {
+     "tr": "Suslu iki vuruş",
+     "en": "Two-beat with rests"
+    },
+    "play": {
+     "beatsPerBar": 4,
+     "feel": "straight",
+     "bars": [
+      [
+       "E3q",
+       "rq",
+       "A5q",
+       "rq"
+      ],
+      [
+       "A3q",
+       "rq",
+       "D5q",
+       "rq"
+      ]
+     ],
+     "chords": [
+      "G",
+      "C"
+     ]
+    },
+    "tempo": {
+     "start": 90,
+     "target": 90
+    },
+    "pass": {
+     "by": "self",
+     "text": {
+      "tr": "90 BPM hızda iki kez art arda çalıyorsun ve kayıtta suslarda hiçbir tel çınlamıyor.",
+      "en": "At 90 BPM you play it twice in a row and no string rings during the rests on playback."
+     }
+    }
+   }
+  ],
+  "programme": {
+   "name": "bass-stage-1",
+   "day": 31
+  }
+ }
+}

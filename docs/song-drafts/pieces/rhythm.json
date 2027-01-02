@@ -1,0 +1,271 @@
+[
+ {
+  "id": "rhythm-1-own1",
+  "course": "rhythm",
+  "level": 1,
+  "kind": "own",
+  "title": "Steady Feet",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 72,
+  "notes": "x:q x:q x:q x:q | x:h x:h | x:q x:q x:h | x:w | x:q qr x:q qr | x:q x:q x:h",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-1-own2",
+  "course": "rhythm",
+  "level": 1,
+  "kind": "own",
+  "title": "Wait and Clap",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 76,
+  "notes": "x:h qr x:q | x:q x:q qr x:q | x:h x:q x:q | x:h hr | qr x:q qr x:q | x:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-1-czerny",
+  "course": "rhythm",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Erster Wiener Lehrmeister, Op. 599 No. 12 (bars 1 to 8)",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "x:e x:e x:e x:e x:q x:q | x:e x:e x:e x:e x:q x:q | x:e x:e x:e x:e x:q x:q | x:e x:e x:e x:e x:h | x:e x:e x:e x:e x:e x:e x:e x:e | x:e x:e x:e x:e x:q x:q | x:e x:e x:e x:e x:e x:e x:e x:e | x:e x:e x:e x:e x:h",
+  "derivedFrom": {
+   "lesson": "pno-s3-m14-10",
+   "from": "pitches",
+   "bars": [
+    1,
+    8
+   ],
+   "semitones": 0,
+   "rhythmOnly": true
+  },
+  "proof": {
+   "composer": "Carl Czerny",
+   "composerDied": 1857,
+   "date": "about 1850",
+   "whyFree": "Czerny died in 1857, more than 100 years ago",
+   "arrangement": "Only the note lengths of the tune, as a clapping line, taken from our lesson pno-s3-m14-10.",
+   "sources": [
+    "czerny-599",
+    "y-czerny"
+   ]
+  }
+ },
+ {
+  "id": "rhythm-1-frere",
+  "course": "rhythm",
+  "level": 1,
+  "kind": "public-domain",
+  "title": "Frère Jacques",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "x:q x:q x:q x:q | x:q x:q x:q x:q | x:q x:q x:h | x:q x:q x:h | x:e x:e x:e x:e x:q x:q | x:e x:e x:e x:e x:q x:q | x:q x:q x:h | x:q x:q x:h",
+  "derivedFrom": {
+   "lesson": "voc-s1-m04-06",
+   "from": "degrees",
+   "tonic": "C4",
+   "rhythmOnly": true
+  },
+  "proof": {
+   "composer": "Traditional (French)",
+   "composerDied": "unknown",
+   "date": "in print by 1811; the print followed is from 1870, edited by J.-B. Weckerlin (died 1910)",
+   "whyFree": "unknown composer; tune in print by 1811, so any term counted from publication has long ended",
+   "arrangement": "Only the note lengths of the tune, as a clapping line, taken from our lesson voc-s1-m04-06.",
+   "sources": [
+    "weckerlin-1870"
+   ],
+   "firstPrint": 1811
+  }
+ },
+ {
+  "id": "rhythm-2-own1",
+  "course": "rhythm",
+  "level": 2,
+  "kind": "own",
+  "title": "Running Water",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 80,
+  "notes": "x:e x:e x:q x:e x:e x:q | x:q x:q x:e x:e x:q | x:e x:e x:e x:e x:h | x:q qr x:e x:e x:q | x:h x:e x:e x:q | x:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-2-own2",
+  "course": "rhythm",
+  "level": 2,
+  "kind": "own",
+  "title": "Round the Table",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 92,
+  "notes": "x:q x:e x:e x:q | x:h x:q | x:e x:e x:q x:q | x:h. | x:q qr x:e x:e | x:e x:e x:e x:e x:q | x:q x:q qr | x:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-2-ode",
+  "course": "rhythm",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Ode to Joy, theme",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 90,
+  "notes": "x:q x:q x:q x:q | x:q x:q x:q x:q | x:q x:q x:q x:q | x:q. x:e x:h | x:q x:q x:q x:q | x:q x:q x:q x:q | x:q x:q x:q x:q | x:q. x:e x:h | x:q x:q x:q x:q | x:q x:e x:e x:q x:q | x:q x:e x:e x:q x:q | x:q x:q x:h | x:q x:q x:q x:q | x:q x:q x:q x:q | x:q x:q x:q x:q | x:q. x:e x:h",
+  "derivedFrom": {
+   "lesson": "voc-s2-m09-08",
+   "from": "degrees",
+   "tonic": "C4",
+   "rhythmOnly": true
+  },
+  "proof": {
+   "composer": "Ludwig van Beethoven",
+   "composerDied": 1827,
+   "date": "1824; the print followed is a 19th-century arrangement by August Horn (died 1893)",
+   "whyFree": "Beethoven died in 1827, more than 100 years ago",
+   "arrangement": "Only the note lengths of the tune, as a clapping line, taken from our lesson voc-s2-m09-08.",
+   "sources": [
+    "horn-ode",
+    "y-beethoven"
+   ]
+  }
+ },
+ {
+  "id": "rhythm-2-wiegenlied",
+  "course": "rhythm",
+  "level": 2,
+  "kind": "public-domain",
+  "title": "Wiegenlied, Op. 49 No. 4",
+  "titleStatus": "NOT APPROVED",
+  "meter": "3/4",
+  "tempo": 66,
+  "notes": "qr qr x:e x:e | x:q. x:e x:q | x:q qr x:e x:e | x:q x:q. x:e | x:q x:q x:e x:e | x:q x:q x:e x:e | x:q qr x:e x:e | x:e x:e x:q x:q | x:q qr x:e x:e | x:h x:e x:e | x:h x:e x:e | x:q x:q x:q | x:h x:e x:e | x:h x:e x:e | x:h x:e x:e | x:q x:q x:q | x:h qr",
+  "derivedFrom": {
+   "lesson": "voc-s4-m19-06",
+   "from": "degrees",
+   "tonic": "C4",
+   "rhythmOnly": true
+  },
+  "proof": {
+   "composer": "Johannes Brahms",
+   "composerDied": 1897,
+   "date": "1868. Words are not used",
+   "whyFree": "Brahms died in 1897, more than 100 years ago",
+   "arrangement": "Only the note lengths of the tune, as a clapping line, taken from our lesson voc-s4-m19-06.",
+   "sources": [
+    "brahms-op49",
+    "y-brahms"
+   ]
+  },
+  "pickup": true
+ },
+ {
+  "id": "rhythm-3-own1",
+  "course": "rhythm",
+  "level": 3,
+  "kind": "own",
+  "title": "Off the Beat",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 88,
+  "notes": "x:q. x:e x:q x:q | er x:e er x:e x:h | x:e x:q x:e x:e x:q x:e | x:q. x:q. x:q | er x:e x:q er x:e x:q | x:s x:s x:s x:s x:q x:h | x:e x:q x:q x:q x:e | x:w",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-3-own2",
+  "course": "rhythm",
+  "level": 3,
+  "kind": "own",
+  "title": "Long Short Long",
+  "titleStatus": "NOT APPROVED",
+  "meter": "6/8",
+  "tempo": 60,
+  "notes": "x:q x:e x:q x:e | x:e x:e x:e x:q. | x:q. x:q x:e | x:e. x:s x:e x:q. | er x:e x:e er x:e x:e | x:q x:e x:e x:e x:e | x:s x:s x:s x:s x:s x:s x:q. | x:h.",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-4-own1",
+  "course": "rhythm",
+  "level": 4,
+  "kind": "own",
+  "title": "Seven Lanterns",
+  "titleStatus": "NOT APPROVED",
+  "meter": "4/4",
+  "tempo": 96,
+  "notes": "x:s x:s x:e er x:e x:s x:s x:e x:q | x:e. x:s er x:e x:e. x:s x:q | er x:s x:s x:e x:s x:s x:q x:e x:e | x:q. x:e~e x:e x:q | x:s x:e x:s x:s x:e x:s x:e x:e x:q | qr er x:e x:s x:s x:s x:s x:q | x:e x:e~s x:s x:e x:q. x:e | x:q x:e x:e er x:e qr",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ },
+ {
+  "id": "rhythm-4-own2",
+  "course": "rhythm",
+  "level": 4,
+  "kind": "own",
+  "title": "Gate and Drum",
+  "titleStatus": "NOT APPROVED",
+  "meter": "2/4",
+  "tempo": 100,
+  "notes": "x:e. x:s x:e x:e | er x:e x:s x:s x:e | x:s x:e x:s x:q | x:e er er x:e | x:s x:s x:s x:s x:e. x:s | er x:s x:s x:q | x:e x:q x:e | x:q qr",
+  "proof": {
+   "composer": "Yula Lab (written with AI for Ostinato)",
+   "composerDied": "not applicable",
+   "date": "2027-01-02",
+   "whyFree": "New notes written for this project; no outside score or recording was used. Not searched against all existing music.",
+   "arrangement": "Our own.",
+   "sources": []
+  }
+ }
+]
