@@ -93,13 +93,28 @@ List<String> courseProblems(String course, {String root = '.'}) {
             '${s.kind.name}${s.required ? '' : '?'} ${s.title.en}',
         ],
   };
-  final pinned = File('${folder.path}/review/PARTS.json');
-  final written = pinned.existsSync()
-      ? _json(pinned.path)
-      : const <String, dynamic>{};
+  final pinned = File('${folder.path}/review/PARTS.md');
+  final written = <String, List<String>>{};
+  if (pinned.existsSync()) {
+    for (final m in RegExp(
+      r'^- (\S+): (.+)$',
+      multiLine: true,
+    ).allMatches(pinned.readAsStringSync())) {
+      written.putIfAbsent(m.group(1)!, () => []).add(m.group(2)!.trimRight());
+    }
+  }
   for (final id in {...parts.keys, ...written.keys}) {
     if (jsonEncode(parts[id]) != jsonEncode(written[id])) {
-      problems.add('$id: parts differ from review/PARTS.json');
+      problems.add('$id: parts differ from review/PARTS.md');
+    }
+  }
+
+  // Everything that walks `content/v1` takes a JSON file there for a lesson.
+  for (final file in folder.listSync(recursive: true).whereType<File>()) {
+    if (file.path.endsWith('.json') && file.parent.path != folder.path) {
+      problems.add(
+        '${file.uri.pathSegments.last}: only lessons are .json files',
+      );
     }
   }
 

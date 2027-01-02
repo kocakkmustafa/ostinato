@@ -105,11 +105,11 @@ void writeSampleCourse(Directory root, String course) {
   final lessons = sampleCourse(course);
   final reading = StringBuffer('# Reading of the sample course\n\n');
   final pairs = <(String, String)>{};
-  out('content/v1/$course/review/PARTS.json').writeAsStringSync(
-    jsonEncode({
+  out('content/v1/$course/review/PARTS.md').writeAsStringSync(
+    [
       for (final id in lessons.keys.where((id) => id.endsWith('-test')))
-        id: ['clap Eight claps'],
-    }),
+        '- $id: clap Eight claps\n',
+    ].join(),
   );
   for (final MapEntry(key: id, value: lesson) in lessons.entries) {
     final text = '${jsonEncode(lesson)}\n';

@@ -4,7 +4,7 @@
   python3 tool/course_catalog.py uke --from DIR   # write assets/l10n/<tag>.uke.json
   python3 tool/course_catalog.py uke --stamps     # lines for review/READING.md
   python3 tool/course_catalog.py uke --count      # lessons and tests per stage
-  python3 tool/course_catalog.py uke --parts      # write review/PARTS.json
+  python3 tool/course_catalog.py uke --parts      # write review/PARTS.md
 
 English and Turkish stand in the lesson files; DIR holds one `<tag>.json` for
 each of the other 12 languages, {"<English text>": "<translation>"}.
@@ -63,14 +63,14 @@ def stamp(path: Path) -> str:
 
 def parts(course: str, app: Path) -> str:
     """Each lesson's parts in order: a stored pass names only the place."""
-    out = {}
+    out = []
     for path in lesson_files(course, app):
         sections = json.loads(path.read_text('utf-8'))['practice'].get('sections') or []
-        if sections:
-            out[path.stem] = [
-                f"{s['kind']}{'' if s.get('required', s['kind'] != 'selfCheck') else '?'} "
-                f"{s['title']['en']}" for s in sections]
-    return json.dumps(out, ensure_ascii=False, indent=2) + '\n'
+        out += [
+            f"- {path.stem}: {s['kind']}"
+            f"{'' if s.get('required', s['kind'] != 'selfCheck') else '?'} {s['title']['en']}\n"
+            for s in sections]
+    return ''.join(out)
 
 
 def count(course: str, app: Path) -> dict[str, list[int]]:
@@ -99,7 +99,7 @@ def main(argv: list[str] | None = None, app: Path = bmi.APP) -> int:
         for path in lesson_files(args.course, app):
             print(f'- {path.stem} {stamp(path)}')
     elif args.parts:
-        target = folder(args.course, app) / 'review' / 'PARTS.json'
+        target = folder(args.course, app) / 'review' / 'PARTS.md'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(parts(args.course, app), 'utf-8')
     elif args.count:

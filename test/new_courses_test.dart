@@ -85,8 +85,13 @@ void main() {
       );
       expect(
         problems(),
-        contains('uke-s2-test: parts differ from review/PARTS.json'),
+        contains('uke-s2-test: parts differ from review/PARTS.md'),
       );
+    });
+
+    test('a JSON file that is no lesson is named', () {
+      at('content/v1/uke/review/notes.json').writeAsStringSync('{}');
+      expect(problems(), ['notes.json: only lessons are .json files']);
     });
 
     test('a lesson without its programme place is refused', () {
