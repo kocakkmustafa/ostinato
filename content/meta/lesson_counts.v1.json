@@ -12,6 +12,10 @@
     "voc": {
       "lessons": 236,
       "tests": 4
+    },
+    "pno": {
+      "lessons": 157,
+      "tests": 3
     }
   }
 }

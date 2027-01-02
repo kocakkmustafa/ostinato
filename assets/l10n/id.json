@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"id",
 "messages":{
+"4d4c52b9152792ef":"Batasan yang diketahui: saat kamu menggenjreng akor, beberapa nada bisa tidak terdengar atau tampil sebagai nada lain.",
 "7a54c80e4d1a537e":"Satu birama untuk dimainkan lagi",
 "b4ea323c32effbf0":"Tes ini berjalan bagian demi bagian. Permainanmu kamu periksa sendiri; aplikasi tidak mengukurnya. Bagian yang selesai disimpan di ponsel ini, jadi nanti kamu hanya mengerjakan sisanya.",
 "961ef1b9c9c6eba1":"Bagian selesai: {v0} dari {v1}",

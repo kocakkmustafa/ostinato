@@ -11,8 +11,8 @@
       "tr": "Taşımak, bütün bir parçayı yeni bir tona götürmek demektir. Her nota ve her akor aynı uzaklıkta kayar."
     },
     {
-      "en": "From C to G is up five letters: C→G, D→A, E→B, F→C, G→D, A→E, B→F♯. B becomes F♯ because G major has one sharp.",
-      "tr": "Do'dan Sol'e geçiş beş harf yukarıdır: Do→Sol, Re→La, Mi→Si, Fa→Do, Sol→Re, La→Mi, Si→Fa♯. Si, Fa♯ olur, çünkü Sol majörün bir diyezi vardır."
+      "en": "From C to G is up a fifth (five letters counting the one you start on): C→G, D→A, E→B, F→C, G→D, A→E, B→F♯. B becomes F♯ because G major has one sharp.",
+      "tr": "Do'dan Sol'e geçiş bir beşli yukarıdır (başlangıç harfini de sayarak beş harf): Do→Sol, Re→La, Mi→Si, Fa→Do, Sol→Re, La→Mi, Si→Fa♯. Si, Fa♯ olur, çünkü Sol majörün bir diyezi vardır."
     },
     {
       "en": "Chord symbols move the same way. Major stays major and minor stays minor: C→G, F→C, G→D, Am→Em. The original chart C | F | G | C | Am | F | G | C becomes G | C | D | G | Em | C | D | G.",

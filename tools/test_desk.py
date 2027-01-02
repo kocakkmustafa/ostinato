@@ -185,7 +185,7 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(len(languages), 12)
         lines = {c: [f"    - content/v1/{c}/", *(f"    - path: {x}.{c}.json" for x in languages)] for c in ("voc", "pno")}
         closed = [c for c in lines if lines[c][0] + "\n" not in before]
-        self.assertEqual(closed, ["pno"])  # the voice course is open
+        self.assertEqual(closed, [])  # every course is open
         added = [line for c in closed for line in lines[c]]
         for line in lines["voc"] + lines["pno"]:
             self.assertEqual(after.count(line + "\n"), 1, line)

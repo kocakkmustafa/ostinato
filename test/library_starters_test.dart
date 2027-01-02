@@ -74,8 +74,8 @@ void main() {
     ),
   );
 
-  // 1.0.3: the strip lists only instruments whose course is open (guitar);
-  // voice and piano have no entry until their courses ship.
+  // 1.0.3: the strip lists only instruments whose course is open. The voice and
+  // piano courses have their own way in and no entry in the library.
   List<Discipline> liveWithStarter() => repo.disciplines
       .where(
         (Discipline d) =>
@@ -86,10 +86,10 @@ void main() {
       .toList();
 
   testWidgets(
-    '1.0.3: voice and piano have NO starter row, guitar keeps its own',
+    '1.0.3: a closed instrument has NO starter row, guitar keeps its own',
     (WidgetTester t) async {
-      // Shipped data carries guitar only (OST-016), so voice and piano come from
-      // the test-only repository (closed instruments as live disciplines).
+      // Shipped data carries guitar only (OST-016), so the closed instrument
+      // comes from the test-only repository (as a live discipline).
       final ContentRepository closed = (await t.runAsync(
         loadRepoWithClosedInstruments,
       ))!;
@@ -124,12 +124,11 @@ void main() {
           );
         }
       }
-      // Control that the fixture does resolve a starter lesson for voice (the
-      // piano fixture entry carries none): without the open-instrument filter
-      // the strip would show it.
+      // Control that the fixture does resolve a starter lesson: without the
+      // open-instrument filter the strip would show it.
       expect(
         closed.disciplines
-            .firstWhere((Discipline x) => x.id == 'voice')
+            .firstWhere((Discipline x) => x.id == 'violin')
             .starterLesson,
         isNotNull,
       );
