@@ -163,8 +163,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "65 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 65 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "65 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 55 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 65 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 55 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -228,8 +228,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "72 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 72 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -293,8 +293,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -358,8 +358,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
     }
    },
    "programme": {
@@ -423,8 +423,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -478,8 +478,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -679,8 +679,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -743,8 +743,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
     }
    },
    "programme": {
@@ -799,8 +799,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "65 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 65 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "65 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 55 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 65 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 55 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -860,8 +860,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "72 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 72 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -912,7 +912,7 @@
     "chords": [
      "G",
      "C",
-     "G",
+     "G+C",
      "G"
     ]
    },
@@ -923,8 +923,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -982,8 +982,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "76 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 76 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "76 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 76 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1041,8 +1041,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "72 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 72 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "72 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 72 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1102,8 +1102,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "80 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 80 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "80 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 80 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
     }
    },
    "programme": {
@@ -1549,8 +1549,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "88 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 88 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "88 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 66 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 88 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 66 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1616,8 +1616,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "84 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 84 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1683,8 +1683,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "84 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 60 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 84 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 60 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1747,8 +1747,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "96 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 96 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "96 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş. Aynı sonuç 72 BPM açılış hızında sonraki dersi açar.",
+     "en": "At the target 96 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard. The same result at the opening 72 BPM opens the next lesson."
     }
    },
    "programme": {
@@ -1886,8 +1886,8 @@
    "pass": {
     "by": "sound",
     "text": {
-     "tr": "84 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-     "en": "At 84 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+     "tr": "84 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+     "en": "At the target 84 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
     }
    },
    "programme": {
@@ -1942,8 +1942,8 @@
     "pass": {
      "by": "sound",
      "text": {
-      "tr": "70 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-      "en": "At 70 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+      "tr": "70 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 70 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
      }
     }
    },
@@ -2011,8 +2011,8 @@
     "pass": {
      "by": "sound",
      "text": {
-      "tr": "70 BPM hızda yazılanın tamamını, doğru notalarla ve nabızdan kopmadan art arda iki kez çalıyorsun.",
-      "en": "At 70 BPM you play everything written twice in a row, with the right notes and a steady pulse."
+      "tr": "70 BPM hedef hızda, karar verilen notalarda en az %80 doğruluk var ve notaların en az %80'i duyulmuş.",
+      "en": "At the target 70 BPM at least 80% of the judged notes are right and at least 80% of the notes are heard."
      }
     }
    }

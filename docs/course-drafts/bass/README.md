@@ -14,7 +14,10 @@ Not in the app package; no lesson format is decided here (ORD-OSTINATO-078 conve
 - Standard four strings, sounding E1 A1 D2 G2, frets 0 to 12. `feel: shuffle` plays eighth pairs long-short.
 - `play.chords`: one per bar when the bar follows a chord; its first note is then the root. `G+C` names one chord for each half of the bar.
 - `tempo`: practice start and pass tempo in quarter notes per minute.
-- `pass.by`: `sound` = single notes and rhythm the app may be able to hear; `self` = the learner judges (muting, tone, own line).
+- `pass.by`: `sound` = single notes the app may be able to hear; `self` = the learner judges (muting, tone, own line).
+- A `sound` pass states the app's rule (`PassCriteria`): 80, 85, 85, 90 % right by level, 80 % heard, stage 0 as level 1.
+  The opening tempo opens the next lesson, except after a module's last lesson (a transition exercise) and in a test.
+  `check.py` reads the shares from the app's code.
 - `programme.day`: day inside a stage programme of 31 days; day 31 is the level test.
 
 ## Pre-release checks (need a real instrument)

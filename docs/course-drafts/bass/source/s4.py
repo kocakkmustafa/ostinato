@@ -82,7 +82,7 @@ M("Dolgu ve çeşitleme", "Fills and variation", [
    "Oktavla kısa bir soru-cevap yapmak.", "Make a short call and answer with octaves.",
    "Birinci ölçü soru, ikinci ölçü cevap.",
    "The first bar asks and the second answers.",
-   "A0q G2q A0q G2q | A0e A0e G2e G2e D5e D2e A3e A2e | A0q G2q A0q G2q | A0w", 80, 112, "s", "A A A A"),
+   "A0q G2q A0q G2q | A0e A0e G2e G2e D5e D2e A3e A2e | A0q G2q A0q G2q | A0w", 80, 112, "s", "Am Am Am Am"),
  L("Ritim çeşitlemesi", "Rhythm variation",
    "Aynı sesleri üç ritimle çalmak.", "Play the same notes in three rhythms.",
    "Sesler değişmez; her ölçünün ritmini önceden söyle.",
@@ -107,8 +107,8 @@ M("Dinamik ve artikülasyon", "Dynamics and articulation", [
    "E3q E3q E3q E3q *2 | A3q A3q A3q A3q *2", 72, 96, ("Dört ölçü dinlenince her biri bir öncekinden güçlü duyuluyor.", "On playback each of the four bars is louder than the one before."), "G G C C"),
  L("Çekiç vuruşu", "Hammer-on",
    "Sol parmağı vurarak ikinci sesi çıkarmak.", "Sound a second note by tapping a left finger down.",
-   "Her çiftte yalnız ilk sesi çek; ikinciyi parmağını perdeye indirerek çıkar.",
-   "In each pair pluck the first note only; drop a finger onto the next fret.",
+   "Her çiftte yalnız ilk sesi çek; ikinciyi parmağını iki perde yukarıya indirerek çıkar.",
+   "In each pair pluck the first note only; drop a finger two frets higher.",
    "A5e hA7e A5e hA7e A5h | A5q D5e hD7e D5q D5q | A5w", 60, 84, ("İkinci ses tele sağ el dokunmadan net duyuluyor.", "The second note is clear without the right hand touching the string."), "D D D"),
  L("Koparma", "Pull-off",
    "Parmağı yana çekerek alttaki sesi çıkarmak.", "Sound the lower note by pulling the finger aside.",
@@ -126,9 +126,9 @@ M("Dinamik ve artikülasyon", "Dynamics and articulation", [
    "Cut where there are rests and play long notes in full.",
    "E0e re E0e re E0h | A0e re A0e re A0h | E3e re E3e re E3h | E0w", 80, 108, "m", "E A G E"),
  L("İfadeli parça", "Expressive piece",
-   "Vurgu, kaydırma ve susu bir parçada kullanmak.", "Use accents, slides and rests in one piece.",
-   "Her ölçüde ne yapacağını önceden işaretle.",
-   "Mark what each bar does before you start.",
+   "Vurgu, kaydırma, çekiç vuruşu ve susu bir parçada kullanmak.", "Use accents, slides, hammer-ons and rests in one piece.",
+   "Her ölçünün ilk sesini vurgula ve ne yapacağını önceden işaretle.",
+   "Accent the first note of each bar and mark what the bar does before you start.",
    "E3q sE5q rq E3q | A3e hA5e A3q rh | E1q sE3q rq E1q | E3w", 72, 96, ("Yazılan her kaydırma, çekiç vuruşu ve sus kayıtta ayırt ediliyor.", "Each written slide, hammer-on and rest can be picked out on playback."), "G C F G"),
 ]),
 M("Akor şeması ve kendi çizgin", "Chord charts and your own line", [
@@ -161,12 +161,13 @@ M("Akor şeması ve kendi çizgin", "Chord charts and your own line", [
    "Kök, beşli, akor sesi, yaklaşma ve dolguyu tek parçada çalmak.", "Use roots, fifths, chord tones, approaches and fills in one piece.",
    "Önce dörder ölçü çalış; sonra kaydet ve dinle.",
    "Work in four-bar parts, then record and listen.",
-   "E3q A5q D5q A4q | A3q D2q D5q D1q | E0q E3q A2q A4q | A5q D4q D7q E2q | E3q A2q A5q A4q | A3q D2q D5q E4q | A0q A4q D2e D0e A4e A2e | E3w", 84, 112, "s", "G C Em D G C A G"),
+   "E3q A5q D5q A4q | A3q D2q D5q D1q | D2q E3q A2q A4q | A5q D4q D7q E2q | E3q A2q A5q A4q | A3q D2q D5q E4q | A0q A4q D2e D0e A4e A2e | E3w", 84, 112, "s", "G C Em D G C A G"),
 ]),
 ]
 
 TEST = [
  ("II-V-I yürüyüşü", "Two-five-one walk", "A5q A7q A8q E2q | E3q E5q A2q A4q | A3w", 108, "s", "Dm7 G7 Cmaj7"),
- ("Artikülasyon", "Articulation", "A5q hA7q sA5h | D7e pD5e D7q D7h", 80, "s"),
+ ("Artikülasyon", "Articulation", "A5q hA7q sA5h | D7e pD5e D7q D7h", 80,
+  ("Yazılan çekiç vuruşu, koparma ve kaydırma kayıtta ayırt ediliyor.", "The written hammer-on, pull-off and slide can be picked out on playback.")),
  ("Şemadan çizgi", "Line from a chart", "E3q A5q D5q A4q | A3w", 100, "s", "G C"),
 ]

@@ -153,7 +153,7 @@ M("Tarzlar", "Styles", [
    "Kalın seslerde güçlü ve kesik vurmak.", "Play firm, cut notes in the low register.",
    "Güç sağ elden değil vurguyla gelsin; susları tam yap.",
    "Let accent, not force, give weight; make full rests.",
-   "E0e E0e rq E3e E3e rq | E5q E3q E0h | E0e E0e rq E3e E3e rq | A0q A0q E0h", 80, 108, "m", "E A E A"),
+   "E0e E0e rq E3e E3e rq | E5q E3q E0h | E0e E0e rq E3e E3e rq | A0q A0q E0h", 80, 108, "m", "Em A Em A"),
  L("Yumuşak soul", "Soft soul",
    "Akorun üçlüsüne uğrayan yumuşak bir kalıp çalmak.", "Play a gentle pattern touching the chord's third.",
    "Bağlı gibi çal; sesleri sonuna kadar tut.",

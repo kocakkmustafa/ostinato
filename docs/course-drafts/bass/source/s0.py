@@ -84,7 +84,7 @@ M("Sol el: ilk perdeler", "Left hand: first frets", [
    "E telinde G, A telinde C sesini tanımak.", "Learn G on the E string and C on the A string.",
    "3. perde E telinde G, A telinde C sesidir. Çalarken adlarını söyle.",
    "The 3rd fret is G on the E string and C on the A string. Say the names as you play.",
-   "E3h E3h | A3h A3h | E3q E3q A3q A3q | E3w", 60, 76, "s", "G C G G"),
+   "E3h E3h | A3h A3h | E3q E3q A3q A3q | E3w", 60, 76, "s", "G C G+C G"),
  L("D telinde perdeler", "Frets on D",
    "D telinde E ve F seslerini çalmak.", "Play E and F on the D string.",
    "D telinde 2. perde E, 3. perde F sesidir. Boş D ile sırayla çal.",
