@@ -1,7 +1,8 @@
 # Ukulele course drafts: record of the full reading
 
 Reader: an automated reader that wrote none of the drafts. Read 2027-01-02 at commit 0aab47d: every lesson and test for sense, spelling (TR, EN), music and promises.
-Faults below are open; a changed lesson needs a new reading. No teacher or player checked anything; nothing was played on an instrument.
+No fault is open; doubts are noted on their lines. A changed lesson needs a new reading. No teacher or player checked anything; nothing was played on an instrument.
+These nine were read again at commit 088e78a8 after changes, by another automated reader that wrote none of them: uke-s1-24, uke-s1-30, uke-s2-14, uke-s2-30, uke-s3-20, uke-s4-06, uke-s4-07, uke-s4-08, uke-s4-30.
 
 ## Stage 0
 
@@ -61,13 +62,13 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s1-21 Right hand: p, i, m, a: ok
 - uke-s1-22 Forward arpeggio: ok
 - uke-s1-23 Reverse arpeggio: ok
-- uke-s1-24 Thumb and pinch: FAULT: pass type 'notes' on a line that plucks two strings at once; the app judges one note at a time (double stops are not heard yet), so the pass sentence promises a check it cannot make.
+- uke-s1-24 Thumb and pinch: ok (doubt: the Turkish goal calls the thumb note "bas sesi", but on high G string 4 is not a bass; the English says "thumb note")
 - uke-s1-25 Between picking and strumming: ok
 - uke-s1-26 Morning walk: ok
 - uke-s1-27 Evening waltz: ok
 - uke-s1-28 Four chord song form: ok
 - uke-s1-29 Getting ready for the test: ok
-- uke-s1-30 Stage 1 level test: ok (doubt: test target 80 above the scale and arpeggio lessons, 75)
+- uke-s1-30 Stage 1 level test: ok
 
 ## Stage 2
 
@@ -84,7 +85,7 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s2-11 The chunk: ok
 - uke-s2-12 Accent off the beat: ok
 - uke-s2-13 Alternating picking: ok
-- uke-s2-14 Pinch and arpeggio: FAULT: pass type 'notes' on a line that plucks two strings at once; the app judges one note at a time (double stops are not heard yet), so the pass sentence promises a check it cannot make.
+- uke-s2-14 Pinch and arpeggio: ok (doubt: in the Am and Dm bars strings 4 and 1 both sound A4, so the pinch is heard as one pitch)
 - uke-s2-15 The 6/8 sway: ok
 - uke-s2-16 Meet F sharp: ok
 - uke-s2-17 The low end of G: ok
@@ -100,7 +101,7 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s2-27 Crossing the bridge: ok
 - uke-s2-28 A picked lullaby: ok
 - uke-s2-29 Round of three keys: ok
-- uke-s2-30 Stage 2 level test: ok (doubt: test target 85, the 4-2-3-1 lesson ends at 80)
+- uke-s2-30 Stage 2 level test: ok
 
 ## Stage 3
 
@@ -123,7 +124,7 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s3-17 The note in between: ok
 - uke-s3-18 Four finger roll: ok
 - uke-s3-19 The fan stroke: ok
-- uke-s3-20 Tune over a bass: FAULT: pass type 'notes' on a line that plucks two strings at once; the app judges one note at a time (double stops are not heard yet), so the pass sentence promises a check it cannot make.
+- uke-s3-20 Tune over a bass: ok
 - uke-s3-21 Fifth fret position: ok
 - uke-s3-22 Shift positions: ok
 - uke-s3-23 Slide between notes: ok
@@ -142,9 +143,9 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s4-03 Circle of fifths: ok
 - uke-s4-04 Relative minor: ok
 - uke-s4-05 Hear the degrees: ok
-- uke-s4-06 Tune on top: FAULT: pass type 'notes' on a line that plucks two strings at once; the app judges one note at a time (double stops are not heard yet), so the pass sentence promises a check it cannot make.
-- uke-s4-07 Chord melody: first phrase: FAULT: goal and text say a chord at the start of each bar with the tune in between; `play` holds four bars of chords and then four bars of tune, as two separate parts.
-- uke-s4-08 Two notes together: FAULT: pass type 'notes' on a line that plucks two strings at once; the app judges one note at a time (double stops are not heard yet), so the pass sentence promises a check it cannot make.
+- uke-s4-06 Tune on top: ok (doubt: the tune is only C5 and A4, and in the F bar string 4 sounds the same A4, so it does not stand on top; Turkish "üst tel" can be taken as string 4, the one nearest the face)
+- uke-s4-07 Chords and tune: first phrase: ok
+- uke-s4-08 Two notes together: ok
 - uke-s4-09 Campanella arpeggio: ok
 - uke-s4-10 A tune that breathes: ok
 - uke-s4-11 One finger tremolo: ok
@@ -166,4 +167,4 @@ Faults below are open; a changed lesson needs a new reading. No teacher or playe
 - uke-s4-27 Downhill: ok
 - uke-s4-28 Last stage piece: ok
 - uke-s4-29 Check before the final: ok
-- uke-s4-30 Stage 4 final test: FAULT: one measured part of the test (pick 41, 3, 21, 1) plucks two strings at once, which the app cannot judge.
+- uke-s4-30 Stage 4 final test: ok (doubt: the test says it shows speed, but target 85 is below the stage 3 test and the lesson before it, both 90, and the speed ladder, 110)
