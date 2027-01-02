@@ -295,6 +295,15 @@
    "yükleniyor": "YOK — senkron çizilir",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
+  "SoundCheckScreen": {
+   "dosya": "lib/app/correction/sound_check_screen.dart",
+   "tür": "akış",
+   "yol": "StageHome > list > Practice > Sound check",
+   "boş": "YOK — kayıt listesi yok; ilk açılışta başlatma düğmesi çizilir",
+   "hata": "lib/app/correction/sound_check_screen.dart «CorrectionCopy.checkFailed» ölçüm tamamlanamazsa satır ve tekrar düğmesi",
+   "yükleniyor": "lib/app/correction/sound_check_screen.dart «SetupAudioPhase.roomQuiet» ölçülürken ne yapılacağı yazılır",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
   "CameraHoldScreen": {
    "dosya": "lib/app/practice/camera/camera_hold_screen.dart",
    "tür": "akış",

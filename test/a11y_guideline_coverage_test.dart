@@ -94,6 +94,11 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_practice_screens_test.dart',
     'V1PracticeListScreen(',
   ),
+  // OS-38: the first-use sound check (switch closed; light and dark).
+  'SoundCheckScreen': (
+    'a11y_guideline_correction_test.dart',
+    'SoundCheckScreen(',
+  ),
   'SetupWizardScreen': (
     'a11y_guideline_practice_screens_test.dart',
     'SetupWizardScreen(',

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../correction/correction_panel.dart';
 import '../setup/setup_wizard_screen.dart';
 import 'ghost_screen.dart';
 import 'listen_try_fix.dart';
@@ -137,6 +138,15 @@ class PracticeResultFlow {
           fix: fix,
           stage: screen.stageMode,
           wayBack: screen.wayBack,
+          correction: screen.correction.enabled
+              ? CorrectionPanel(
+                  summary: summary,
+                  score: score,
+                  lesson: screen.lesson,
+                  freeTempo: freeTempo,
+                  output: screen.correction.speech,
+                )
+              : null,
         ),
       ),
     );
