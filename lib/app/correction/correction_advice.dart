@@ -1,53 +1,65 @@
 import '../curriculum/v1_lesson.dart';
 import '../practice/loop/listen_try_fix.dart';
-import '../practice/loop/listen_try_fix_copy.dart';
 import '../practice/loop/practice_marks.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_score.dart';
-import '../ui_copy.dart';
 import 'note_comparison.dart';
 import 'take_confidence.dart';
 
-/// Sentences spoken after a take that names a note. NOT APPROVED: listed in
-/// `NOT_APPROVED.md` beside this file; no screen uses them yet.
-abstract final class CorrectionCopy {
-  static const UiCopy otherNote = (
-    'Bar {v0}: I expected {v1} and heard {v2}. Play that bar slowly and let each note ring.',
-    'Ölçü {v0}: {v1} bekliyordum, {v2} duydum. O ölçüyü yavaş çal ve her notanın tınlamasına izin ver.',
-  );
-  static const UiCopy octaveHigher = (
-    'Bar {v0}: {v1} sounded an octave higher. Check which string and fret you used.',
-    'Ölçü {v0}: {v1} bir oktav tiz duyuldu. Hangi teli ve perdeyi kullandığına bak.',
-  );
-  static const UiCopy octaveLower = (
-    'Bar {v0}: {v1} sounded an octave lower. Check which string and fret you used.',
-    'Ölçü {v0}: {v1} bir oktav pes duyuldu. Hangi teli ve perdeyi kullandığına bak.',
-  );
-  static const UiCopy offPitch = (
-    'Bar {v0}: {v1} sounded a little off. Check the tuning, then try again.',
-    'Ölçü {v0}: {v1} biraz kaymış duyuldu. Akordu kontrol edip tekrar dene.',
-  );
+/// What there is to say. The sentences are not in the code yet: timing kinds
+/// are those of the listen-try-fix card, the drafts of the others are in
+/// `NOT_APPROVED.md` beside this file.
+enum CorrectionKind {
+  /// Values: `bar`.
+  early,
+  late,
+  missedBeat,
 
-  static const List<UiCopy> all = [
-    otherNote,
-    octaveHigher,
-    octaveLower,
-    offPitch,
-  ];
+  /// Values: `bar`, `expected`, `heard`.
+  otherNote,
+
+  /// Values: `bar`, `expected`.
+  octaveHigher,
+  octaveLower,
+  offPitch,
 }
 
 /// The one thing to say: which note differed and what to try.
 final class CorrectionAdvice {
-  const CorrectionAdvice(this.copy, this.values);
-  final UiCopy copy;
+  const CorrectionAdvice(this.kind, this.values);
+  final CorrectionKind kind;
 
-  /// Values of the placeholders of [copy].
+  /// The values [kind] names.
   final Map<String, Object> values;
 }
 
-const List<String> _noteNames = [
+const List<String> _sharpNames = [
   'C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B', //
 ];
+const List<String> _flatNames = [
+  'C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B', //
+];
+
+/// [pitchName] of the lesson (`Bb2`) without its octave, with music signs.
+String _written(String pitchName) {
+  final name = pitchName.replaceFirst(RegExp(r'-?\d+$'), '');
+  return name.substring(0, 1) +
+      name.substring(1).replaceAll('b', '♭').replaceAll('#', '♯');
+}
+
+/// A heard note, spelled as the line writes that note; one the line does not
+/// have gets a flat where the line uses flats, else a sharp.
+String _heardName(int midi, PracticeScore score) {
+  var flats = false;
+  for (final event in score.events) {
+    final pitchName = event.pitchName;
+    if (pitchName == null) continue;
+    final name = _written(pitchName);
+    if (event.midi! % 12 == midi % 12) return name;
+    flats = flats || name.contains('♭');
+  }
+  return (flats ? _flatNames : _sharpNames)[midi % 12];
+}
 
 /// What to say after [summary]; null = say nothing, always so for a take that
 /// is not clear ([takeIsClear]) and for one with nothing that differed.
@@ -68,15 +80,15 @@ CorrectionAdvice? adviceFor(
       freeTempo: freeTempo,
     );
     if (result is! FixCorrection) return null;
-    final copy = switch (result.kind) {
-      FixKind.early => ListenTryFixCopy.early,
-      FixKind.late => ListenTryFixCopy.late,
-      FixKind.missed => ListenTryFixCopy.missed,
+    final kind = switch (result.kind) {
+      FixKind.early => CorrectionKind.early,
+      FixKind.late => CorrectionKind.late,
+      FixKind.missed => CorrectionKind.missedBeat,
       FixKind.pitchOff => null,
     };
-    return copy == null
+    return kind == null
         ? null
-        : CorrectionAdvice(copy, {'v0': score.barNumber(result.bar)});
+        : CorrectionAdvice(kind, {'bar': score.barNumber(result.bar)});
   }
   for (final note in compareTake(summary, score)) {
     final expected = note.expectedMidi, played = note.playedMidi;
@@ -85,19 +97,18 @@ CorrectionAdvice? adviceFor(
         played == null) {
       continue;
     }
-    final name = _noteNames[expected % 12];
     final apart = played - expected;
-    final copy = apart == 0
-        ? CorrectionCopy.offPitch
+    final kind = apart == 0
+        ? CorrectionKind.offPitch
         : apart % 12 != 0
-        ? CorrectionCopy.otherNote
+        ? CorrectionKind.otherNote
         : apart > 0
-        ? CorrectionCopy.octaveHigher
-        : CorrectionCopy.octaveLower;
-    return CorrectionAdvice(copy, {
-      'v0': note.bar,
-      'v1': name,
-      if (copy == CorrectionCopy.otherNote) 'v2': _noteNames[played % 12],
+        ? CorrectionKind.octaveHigher
+        : CorrectionKind.octaveLower;
+    return CorrectionAdvice(kind, {
+      'bar': note.bar,
+      'expected': _written(score.events[note.eventIndex].pitchName!),
+      if (kind == CorrectionKind.otherNote) 'heard': _heardName(played, score),
     });
   }
   return null;

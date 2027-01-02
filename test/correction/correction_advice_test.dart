@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/correction/correction_advice.dart';
 import 'package:ostinato/app/correction/note_comparison.dart';
 import 'package:ostinato/app/correction/take_confidence.dart';
-import 'package:ostinato/app/practice/loop/listen_try_fix_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 
@@ -90,19 +89,19 @@ void main() {
   group('advice', () {
     test('names the first note that differed', () {
       final a = advice(take([c, c, c, c, c, d, d, c]))!;
-      expect(a.copy, CorrectionCopy.otherNote);
-      expect(a.values, {'v0': 2, 'v1': 'F', 'v2': 'F♯'});
+      expect(a.kind, CorrectionKind.otherNote);
+      expect(a.values, {'bar': 2, 'expected': 'F', 'heard': 'F♯'});
     });
 
     test('octave and tuning have sentences of their own', () {
-      for (final (heard, copy) in [
-        (52, CorrectionCopy.octaveHigher),
-        (28, CorrectionCopy.octaveLower),
-        (40, CorrectionCopy.offPitch),
+      for (final (heard, kind) in [
+        (52, CorrectionKind.octaveHigher),
+        (28, CorrectionKind.octaveLower),
+        (40, CorrectionKind.offPitch),
       ]) {
         final a = advice(take([d, c, c, c, c, c, c, c], played: {0: heard}))!;
-        expect(a.copy, copy);
-        expect(a.values, {'v0': 1, 'v1': 'E'});
+        expect(a.kind, kind);
+        expect(a.values, {'bar': 1, 'expected': 'E'});
       }
     });
 
@@ -111,16 +110,16 @@ void main() {
     });
 
     test('a rhythm line says what the card says', () {
-      for (final (marks, timing, copy) in [
-        ([d, d, d, c, c, c, c, c], -150.0, ListenTryFixCopy.early),
-        ([d, d, d, c, c, c, c, c], 150.0, ListenTryFixCopy.late),
+      for (final (marks, timing, kind) in [
+        ([d, d, d, c, c, c, c, c], -150.0, CorrectionKind.early),
+        ([d, d, d, c, c, c, c, c], 150.0, CorrectionKind.late),
       ]) {
         final a = advice(
           take(marks, rhythm: true, timing: {0: timing, 1: timing, 2: timing}),
           rhythm: true,
         )!;
-        expect(a.copy, copy);
-        expect(a.values, {'v0': 1});
+        expect(a.kind, kind);
+        expect(a.values, {'bar': 1});
       }
     });
 
@@ -131,7 +130,7 @@ void main() {
         take(marks, rhythm: true, everyNoteCounts: true),
         rhythm: true,
       )!;
-      expect(a.copy, ListenTryFixCopy.missed);
+      expect(a.kind, CorrectionKind.missedBeat);
     });
 
     test('one late beat alone is no finding', () {
@@ -139,17 +138,4 @@ void main() {
       expect(advice(s, rhythm: true), isNull);
     });
   });
-
-  test(
-    'the sentences of this file keep their placeholders in both languages',
-    () {
-      final holes = RegExp(r'\{v\d\}');
-      for (final (en, tr) in CorrectionCopy.all) {
-        expect(
-          holes.allMatches(tr).map((m) => m[0]).toSet(),
-          holes.allMatches(en).map((m) => m[0]).toSet(),
-        );
-      }
-    },
-  );
 }

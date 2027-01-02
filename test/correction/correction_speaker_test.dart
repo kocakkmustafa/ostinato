@@ -14,7 +14,7 @@ Future<SpeechResult> say(CorrectionSpeaker speaker, PracticeRunSummary s) =>
       lesson: lesson,
       freeTempo: false,
       languageTag: 'tr',
-      render: (a) => 'bar ${a.values['v0']}',
+      render: (a) => 'bar ${a.values['bar']}',
     );
 
 final differed = take([d, c, c, c, c, c, c, c]);
