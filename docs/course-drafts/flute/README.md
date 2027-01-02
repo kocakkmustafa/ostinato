@@ -7,7 +7,7 @@ flute and the soprano recorder: every note lies inside the range both can play.
 
 | File | Holds |
 |---|---|
-| `course.json` | instruments, counts, programme shape, pass rule, the shared pass sentences |
+| `course.json` | instruments, counts, programme shape, pass rule, the pass sentences |
 | `stage0.json` ... `stage4.json` | the lessons of a stage, the level test last |
 | `check.py` | checks counts, fields, range, bar lengths, note order, breathing, programme days |
 | `FOUNDER-LIST.md` | the important sentences (written by `check.py --write`) |
@@ -27,6 +27,14 @@ flute and the soprano recorder: every note lies inside the range both can play.
 (`F#4:0.5`; no length means one beat). `R` is a rest, `|` a bar line, `,` a breath. `(` before
 a note and `)` after one mark a slur, `'` a short note, `^` an accent, `_` a tie into the next
 note. Pitches are as written for the player; a soprano recorder sounds one octave higher.
+
+## Pass rule
+
+Taken from the app (`practice_outcome.dart`); `check.py` compares the numbers and every pass
+sentence with it. A measured lesson shows `passText.app.<stage>`, a level test
+`passText.test.<stage>`, every other lesson `passText.self`. A lesson counts at the start tempo
+or faster, a level test only at the target tempo. The joining step must keep stage = level and
+mark the level tests as checkpoints (`M!`), or change the sentences with the rule.
 
 ## Sources
 

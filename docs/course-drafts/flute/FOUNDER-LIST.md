@@ -6,12 +6,39 @@ covered by the full reading in `READING.md`.
 
 ## What the app hears, measures and promises (shown on every lesson)
 
-- `pass.app`
-  - TR: Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.
-  - EN: You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right.
 - `pass.self`
   - TR: Bu ders ölçülmez. Aşağıdakini yaptığında kendin işaretle.
   - EN: This lesson is not measured. Tick it yourself when you can do the following.
+- `pass.app.0 (stage 0 measured lessons)`
+  - TR: Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.
+  - EN: Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right.
+- `pass.app.1 (stage 1 measured lessons)`
+  - TR: Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.
+  - EN: Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right.
+- `pass.app.2 (stage 2 measured lessons)`
+  - TR: Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.
+  - EN: Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right.
+- `pass.app.3 (stage 3 measured lessons)`
+  - TR: Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.
+  - EN: Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right.
+- `pass.app.4 (stage 4 measured lessons)`
+  - TR: Baştan sona en az başlangıç temposunda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.
+  - EN: Play from start to end at the start tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right.
+- `pass.test.0 (stage 0 level test)`
+  - TR: Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.
+  - EN: Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right.
+- `pass.test.1 (stage 1 level test)`
+  - TR: Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %80'i doğru olursa geçersin.
+  - EN: Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 80% of what it hears is right.
+- `pass.test.2 (stage 2 level test)`
+  - TR: Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.
+  - EN: Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right.
+- `pass.test.3 (stage 3 level test)`
+  - TR: Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %85'i doğru olursa geçersin.
+  - EN: Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 85% of what it hears is right.
+- `pass.test.4 (stage 4 level test)`
+  - TR: Baştan sona en az hedef tempoda çal. Uygulama notaların en az %80'ini duyar ve duyduklarının en az %90'ı doğru olursa geçersin.
+  - EN: Play from start to end at the target tempo or faster. You pass when the app hears at least 80% of the notes and at least 90% of what it hears is right.
 
 ## Safety and instrument statements
 

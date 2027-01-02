@@ -1,6 +1,6 @@
 # Flute and recorder course: full reading
 
-A full reading of all 155 items by an AI reader that did not write the lessons.
+A full reading of all 155 items by a reader that did not write the lessons.
 Date: 2027-01-02.
 After repairs, the 61 items first marked FAULT or introducing a new note were read again (same day); their lines show the current text.
 

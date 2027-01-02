@@ -15,6 +15,9 @@ REST = re.compile(r"^R(?::(\d+(?:\.\d+)?))?$")
 DURATIONS = {0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8}
 SEMITONE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 LANGS = ("tr", "en")
+APP_RULE = HERE.parents[2] / "lib/app/practice/loop/practice_outcome.dart"
+# Turkish suffix of each percentage the app can ask for ("%85'i").
+SUFFIX = {80: "i", 85: "i", 90: "ı"}
 
 
 def midi(name):
@@ -73,6 +76,46 @@ def parse(play, meter):
     return notes, groups, has_slur, problems
 
 
+def app_rule():
+    """Reads (minimum heard share, {level: minimum accuracy}) from the app."""
+    source = APP_RULE.read_text(encoding="utf-8")
+    heard = float(re.search(r"defaultMinHeard = (\d*\.\d+);", source).group(1))
+    block = re.search(r"levelAccuracy = \{(.*?)\};", source, re.S).group(1)
+    levels = {int(a): float(b) for a, b in re.findall(r"(\d+): (\d*\.\d+)", block)}
+    # a level the app does not list (stage 0) gets the fallback of `forLesson`
+    fallback = float(re.search(r"levelAccuracy\[lesson\.level\] \?\? (\d*\.\d+)", source).group(1))
+    return heard, levels, fallback
+
+
+def pass_sentence(kind, heard, correct):
+    """The sentence the drafts must show for a measured lesson or a level test."""
+    heard, correct = round(heard * 100), round(correct * 100)
+    tr_tempo, en_tempo = {
+        "app": ("en az başlangıç temposunda", "at the start tempo or faster"),
+        "test": ("en az hedef tempoda", "at the target tempo or faster"),
+    }[kind]
+    return {
+        "tr": f"Baştan sona {tr_tempo} çal. Uygulama notaların en az %{heard}'ini duyar ve "
+              f"duyduklarının en az %{correct}'{SUFFIX[correct]} doğru olursa geçersin.",
+        "en": f"Play from start to end {en_tempo}. You pass when the app hears at least "
+              f"{heard}% of the notes and at least {correct}% of what it hears is right.",
+    }
+
+
+def check_pass_rule(course):
+    problems = []
+    heard, levels, fallback = app_rule()
+    want = {str(n): levels.get(n, fallback) for n in range(len(course["lessonsPerStage"]))}
+    rule = course["passRule"]
+    if rule["minHeard"] != heard or rule["minCorrect"] != want:
+        problems.append(f"passRule differs from the app: heard {heard}, correct {want}")
+    for kind in ("app", "test"):
+        for stage, correct in want.items():
+            if course["passText"][kind].get(stage) != pass_sentence(kind, heard, correct):
+                problems.append(f"passText.{kind}.{stage} differs from the app's rule")
+    return problems
+
+
 def load():
     course = json.loads((HERE / "course.json").read_text(encoding="utf-8"))
     stages = []
@@ -83,7 +126,7 @@ def load():
 
 
 def check(course, stages):
-    problems, known, ids, titles = [], set(), set(), set()
+    problems, known, ids, titles = check_pass_rule(course), set(), set(), set()
     low, high = (midi(n) for n in course["instruments"]["flute"]["writtenRange"])
     for instrument in course["instruments"].values():
         bottom, top = (midi(n) for n in instrument["writtenRange"])
@@ -160,8 +203,9 @@ def check(course, stages):
             longest = max(groups, default=0) * 60 / start
             if longest > limit:
                 problems.append(f"{where}: {longest:.0f} s without a breath (limit {limit})")
-            if item["by"] == "app" and has_slur:
-                problems.append(f"{where}: slurred starts are not proven, use by=self")
+            marked = has_slur or "'" in item["play"] or "^" in item["play"]
+            if item["by"] == "app" and marked:
+                problems.append(f"{where}: slurs, short notes and accents are not measured, use by=self")
             if is_test and item["by"] != "app":
                 problems.append(f"{where}: a level test is measured")
     return problems
@@ -175,8 +219,12 @@ def founder_list(course, stages):
            "The course adds no screen or store text of its own. The other lesson texts are",
            "covered by the full reading in `READING.md`.", "",
            "## What the app hears, measures and promises (shown on every lesson)", ""]
-    for key, text in course["passText"].items():
-        out += [f"- `pass.{key}`", f"  - TR: {text['tr']}", f"  - EN: {text['en']}"]
+    rows = [(f"pass.self", course["passText"]["self"])]
+    rows += [(f"pass.{kind}.{stage} (stage {stage} {name})", text)
+             for kind, name in (("app", "measured lessons"), ("test", "level test"))
+             for stage, text in course["passText"][kind].items()]
+    for key, text in rows:
+        out += [f"- `{key}`", f"  - TR: {text['tr']}", f"  - EN: {text['en']}"]
     out += ["", "## Safety and instrument statements", ""]
     for lesson, field, why in course["founderList"]:
         item = lessons[lesson]
