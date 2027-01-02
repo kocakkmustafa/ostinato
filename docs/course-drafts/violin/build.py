@@ -25,39 +25,54 @@ STAGES = {
 # block of the practice session the lesson fits
 BLOCKS = {"w": "warm-up", "t": "technique", "p": "piece", "e": "ear-or-reading", "r": "review"}
 
-# How a lesson is passed. The numbers are draft proposals and were not measured.
+# How a lesson is passed: the app's rule for a line of single notes, by level.
+# check.py compares these numbers with the app's code. Stage 0 uses level 1.
+ACCURACY = {0: 80, 1: 80, 2: 85, 3: 85, 4: 90}
+HEARD = 80
+# The app has no cent rule for the violin yet: a proposal, in no sentence.
+CENTS = {0: 40, 1: 35, 2: 30, 3: 25, 4: 20}
 PASS_TEXT = {
     "self": (
         "Tick every line of your own check. The app does not measure this.",
         "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez.",
     ),
     "notes": (
-        "At least 80 of 100 notes are heard at the written pitch.",
-        "Her 100 notanın en az 80'i yazılı sesinde duyulur.",
-    ),
-    "notes+rhythm": (
-        "At least 80 of 100 notes are heard at the written pitch and on time.",
-        "Her 100 notanın en az 80'i yazılı sesinde ve zamanında duyulur.",
-    ),
-    "rhythm": (
-        "At least 80 of 100 notes start on time.",
-        "Her 100 notanın en az 80'i zamanında başlar.",
+        "To pass, at least {share} of 100 of the notes the app can judge are at the written "
+        "pitch, and at least {heard} of 100 notes are heard. From {open} beats a minute the "
+        "next lesson opens; at {target} this one is completed.",
+        "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az {share} tanesi "
+        "yazılı sesinde olmalı ve her 100 notanın en az {heard} tanesi duyulmalı. Dakikada "
+        "{open} vuruştan itibaren sonraki ders açılır; {target} vuruşta bu ders tamamlanır.",
     ),
     "test": (
-        "Every part of the test is passed. A passed part stays passed.",
-        "Testin her bölümü geçilir. Geçilen bölüm geçilmiş kalır.",
+        "To pass, in every part at least {share} of 100 of all its notes are at the written "
+        "pitch, at {target} beats a minute or faster. A note the app does not hear counts as "
+        "missed. A passed part stays passed.",
+        "Geçmek için her bölümde tüm notaların her 100 tanesinden en az {share} tanesi, "
+        "dakikada en az {target} vuruş hızında yazılı sesinde olmalı. Uygulamanın duymadığı "
+        "nota kaçırılmış sayılır. Geçilen bölüm geçilmiş kalır.",
     ),
 }
-CENTS = {0: 40, 1: 35, 2: 30, 3: 25, 4: 20}
+
+
+def passing(stage, kind, bpm):
+    rule = {"by": kind}
+    numbers = {}
+    if kind != "self":
+        tempo = {"open": bpm if kind == "test" else max(40, bpm - 10), "target": bpm}
+        rule.update(share=ACCURACY[stage] / 100, tempo=tempo, centsProposal=CENTS[stage])
+        if kind == "notes":
+            rule["heard"] = HEARD / 100
+        numbers = {"share": ACCURACY[stage], "heard": HEARD, **tempo}
+    english, turkish = PASS_TEXT[kind]
+    rule["text"] = {"en": english.format(**numbers), "tr": turkish.format(**numbers)}
+    return rule
 
 
 def lesson(stage, number, row):
     skill, block, kind, bpm, play, title_en, title_tr, goal_en, goal_tr, tip_en, tip_tr, *extra = row
     extra = extra[0] if extra else {}
     slot = (number - 1) // LESSONS_PER_SESSION
-    passing = {"by": kind, "share": None if kind == "self" else 0.8}
-    if "notes" in kind or kind == "test":
-        passing["cents"] = CENTS[stage]
     test = kind == "test"
     extras = runpy.run_path(str(HERE / "src" / "checks.py"))
     ident = f"vln-s{stage}-test" if test else f"vln-s{stage}-{number:02d}"
@@ -97,7 +112,7 @@ def lesson(stage, number, row):
         "position": extra.get("position", 1),
         **moves,
         "stroke": extra.get("stroke", "bow"),
-        "pass": passing,
+        "pass": passing(stage, kind, bpm),
         "status": STATUS,
     }
 
@@ -122,11 +137,6 @@ def outputs():
     files = {}
     for stage, data in stages.items():
         files[f"stage-{stage}.json"] = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
-    files["pass-texts.json"] = json.dumps(
-        {"status": STATUS, "texts": {k: {"en": e, "tr": t} for k, (e, t) in PASS_TEXT.items()}},
-        ensure_ascii=False,
-        indent=1,
-    ) + "\n"
     lines = [
         "# Violin course drafts: the important sentences",
         "",
@@ -139,7 +149,13 @@ def outputs():
     ]
     lines += [f"- {k}: {e} | {t}" for k, (e, t) in STAGES.items()]
     lines += ["", "## How a lesson is passed (what the app measures)", ""]
+    lines += ["These are the app's rules for single note lines; the violin is not in the app yet.", ""]
     lines += [f"- {k}: {e} | {t}" for k, (e, t) in PASS_TEXT.items()]
+    lines += [
+        "",
+        f"Numbers put into the sentences: share {ACCURACY[1]} (stages 0 and 1), {ACCURACY[2]} "
+        f"(stages 2 and 3), {ACCURACY[4]} (stage 4); heard {HEARD}; open and target tempo per entry.",
+    ]
     lines += ["", "## Lesson sentences that name a tool of the app (click, tuner, recording)", ""]
     for data in stages.values():
         for item in data["lessons"]:

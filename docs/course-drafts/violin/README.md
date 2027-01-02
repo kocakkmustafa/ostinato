@@ -8,8 +8,8 @@ Nothing here is loaded by the app.
 
 ## Files
 - `src/stageN.py`: the authored rows. Edit these.
-- `build.py`: writes `stage-N.json`, `pass-texts.json` and `FOUNDER-LIST.md`.
-- `check.py`: counts, complete fields, bar lengths, notes inside the reach of the hand, shifts, outputs up to date.
+- `build.py`: writes `stage-N.json`, `FOUNDER-LIST.md`.
+- `check.py`: counts, complete fields, bar lengths, notes inside the reach of the hand, shifts, pass sentences against the app's code, outputs up to date.
 
 ## Fields of one entry (`stage-N.json`, key `lessons`)
 `id`, `kind` (lesson or test), `stage`, `order`, `skill`, `programme` (week, session, block),
@@ -19,7 +19,7 @@ Nothing here is loaded by the app.
 from 1 with rests, new `position`, arriving `finger`, null while an open string sounds),
 `checks` (the own-check lines of a `self` entry), `parts` (of a level test: `bars` first and
 last, `title`; each part is passed by itself),
-`stroke` (bow or pizzicato), `pass` (`by`, `share`, `cents`), `status`.
+`stroke` (bow or pizzicato), `pass`, `status`.
 
 ## `play`
 Bars separated by `|`, tokens by spaces. A note is name, octave and value (`F#4:e`); `r` is a rest.
@@ -28,8 +28,13 @@ Values: `w h. h q. q e. e s`; no value means `q`. `~` after a note joins it to t
 `r:w` alone marks a lesson without a played line.
 
 ## `pass`
-`self` is the learner's own check and is not measured. The shares and the cent limits
-(40, 35, 30, 25, 20 for stages 0 to 4) are proposals; nothing was measured.
+`by` is `self` (the learner's own check, not measured), `notes` or `test`; `text` is the sentence a
+person reads. The numbers follow the app's rule for a line of single notes
+(`lib/app/practice/loop/practice_outcome.dart`, read by `check.py`): 80, 85, 85 and 90 of 100 for
+stages 1 to 4 (stage 0 as stage 1), over the notes that can be judged, with at least 80 of 100 heard.
+`tempo.open` or faster opens the next lesson, `tempo.target` completes it. A level test is passed at
+the target tempo only and counts an unheard note as missed. `open` is target minus 10, at least 40:
+a proposal. `centsProposal` is a proposal as well; the app has no cent rule for the violin.
 
 ## Programme
 Four sessions a week, two entries per session, in the written order.

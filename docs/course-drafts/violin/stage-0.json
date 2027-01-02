@@ -56,7 +56,10 @@
    "stroke": "bow",
    "pass": {
     "by": "self",
-    "share": null
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -105,7 +108,10 @@
    "stroke": "bow",
    "pass": {
     "by": "self",
-    "share": null
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -150,7 +156,10 @@
    "stroke": "bow",
    "pass": {
     "by": "self",
-    "share": null
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -186,7 +195,16 @@
    "pass": {
     "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -222,7 +240,16 @@
    "pass": {
     "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -256,9 +283,18 @@
    "position": 1,
    "stroke": "pizzicato",
    "pass": {
-    "by": "notes+rhythm",
+    "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -303,7 +339,10 @@
    "stroke": "bow",
    "pass": {
     "by": "self",
-    "share": null
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -352,7 +391,10 @@
    "stroke": "bow",
    "pass": {
     "by": "self",
-    "share": null
+    "text": {
+     "en": "Tick every line of your own check. The app does not measure this.",
+     "tr": "Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -388,7 +430,16 @@
    "pass": {
     "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -422,9 +473,18 @@
    "position": 1,
    "stroke": "bow",
    "pass": {
-    "by": "notes+rhythm",
+    "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -458,9 +518,18 @@
    "position": 1,
    "stroke": "bow",
    "pass": {
-    "by": "notes+rhythm",
+    "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -494,9 +563,18 @@
    "position": 1,
    "stroke": "bow",
    "pass": {
-    "by": "notes+rhythm",
+    "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 50,
+     "target": 60
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 50 beats a minute the next lesson opens; at 60 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 50 vuruştan itibaren sonraki ders açılır; 60 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -532,7 +610,16 @@
    "pass": {
     "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 40,
+     "target": 50
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 40 beats a minute the next lesson opens; at 50 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 40 vuruştan itibaren sonraki ders açılır; 50 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   },
@@ -566,9 +653,18 @@
    "position": 1,
    "stroke": "bow",
    "pass": {
-    "by": "notes+rhythm",
+    "by": "notes",
     "share": 0.8,
-    "cents": 40
+    "tempo": {
+     "open": 56,
+     "target": 66
+    },
+    "centsProposal": 40,
+    "heard": 0.8,
+    "text": {
+     "en": "To pass, at least 80 of 100 of the notes the app can judge are at the written pitch, and at least 80 of 100 notes are heard. From 56 beats a minute the next lesson opens; at 66 this one is completed.",
+     "tr": "Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az 80 tanesi yazılı sesinde olmalı ve her 100 notanın en az 80 tanesi duyulmalı. Dakikada 56 vuruştan itibaren sonraki ders açılır; 66 vuruşta bu ders tamamlanır."
+    }
    },
    "status": "NOT APPROVED"
   }

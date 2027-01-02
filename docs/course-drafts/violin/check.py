@@ -76,6 +76,46 @@ def check_play(item):
     return faults
 
 
+def app_rule():
+    """The pass numbers of the app's own code; a changed or moved rule fails here."""
+    code = (HERE.parents[2] / "lib/app/practice/loop/practice_outcome.dart").read_text(encoding="utf-8")
+    table = re.search(r"levelAccuracy = \{(.*?)\};", code, re.S)
+    heard = re.search(r"defaultMinHeard = (\d*\.\d+);", code)
+    if not table or not heard:
+        sys.exit("the pass rule of the app was not found in practice_outcome.dart")
+    levels = {int(k): round(float(v) * 100) for k, v in re.findall(r"(\d): (\d*\.\d+)", table[1])}
+    levels[0] = levels[1]  # the set-up stage has no level of its own in the app
+    return levels, round(float(heard[1]) * 100)
+
+
+def check_pass(item, levels, heard):
+    rule, text = item["pass"], item["pass"]["text"]
+    if rule["by"] == "self":
+        wanted = build.PASS_TEXT["self"]
+        return [] if (text["en"], text["tr"]) == wanted else ["pass sentence of a self entry"]
+    faults = []
+    share = levels[item["stage"]]
+    tempo = rule["tempo"]
+    if round(rule["share"] * 100) != share:
+        faults.append(f"pass share differs from the app's {share}")
+    if tempo["target"] != item["bpm"] or not 40 <= tempo["open"] <= tempo["target"]:
+        faults.append("tempo of the pass rule")
+    if (rule["by"] == "test") != (item["kind"] == "test") or (item["kind"] == "test" and tempo["open"] != item["bpm"]):
+        faults.append("a test is passed at its target tempo only")
+    wanted = {"en": [f"{share} of 100"], "tr": [f"en az {share} tanesi"]}
+    if rule["by"] == "notes":
+        if round(rule["heard"] * 100) != heard:
+            faults.append(f"heard share differs from the app's {heard}")
+        wanted["en"] += [f"{heard} of 100 notes are heard", f"From {tempo['open']} beats", f"at {tempo['target']} this"]
+        wanted["tr"] += [f"en az {heard} tanesi duyulmalı", f"{tempo['open']} vuruştan", f"{tempo['target']} vuruşta"]
+    else:
+        wanted["en"].append(f"at {tempo['target']} beats")
+        wanted["tr"].append(f"en az {tempo['target']} vuruş")
+    for language, parts in wanted.items():
+        faults += [f"pass sentence ({language}) lacks {p!r}" for p in parts if p not in text[language]]
+    return faults
+
+
 def check_promises(item):
     """The own check of a "self" entry and the parts of a test exist and are complete."""
     faults = []
@@ -94,6 +134,7 @@ def check_promises(item):
 def main():
     faults = []
     ids, titles = [], []
+    levels, heard = app_rule()
     for name, text in build.outputs().items():
         path = HERE / name
         if not path.exists() or path.read_text(encoding="utf-8") != text:
@@ -128,6 +169,7 @@ def main():
                 faults.append(f"{where}: stroke")
             faults += [f"{where}: {f}" for f in check_play(item)]
             faults += [f"{where}: {f}" for f in check_promises(item)]
+            faults += [f"{where}: {f}" for f in check_pass(item, levels, heard)]
     read = (HERE / "READING.md").read_text(encoding="utf-8")
     faults += [f"{i}: no line in READING.md" for i in ids if f"- {i} " not in read]
     for label, values in (("id", ids), ("title", titles)):

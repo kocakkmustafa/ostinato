@@ -14,11 +14,13 @@ There are no store texts in these drafts.
 
 ## How a lesson is passed (what the app measures)
 
+These are the app's rules for single note lines; the violin is not in the app yet.
+
 - self: Tick every line of your own check. The app does not measure this. | Kendi kontrolündeki her satırı işaretle. Uygulama bunu ölçmez.
-- notes: At least 80 of 100 notes are heard at the written pitch. | Her 100 notanın en az 80'i yazılı sesinde duyulur.
-- notes+rhythm: At least 80 of 100 notes are heard at the written pitch and on time. | Her 100 notanın en az 80'i yazılı sesinde ve zamanında duyulur.
-- rhythm: At least 80 of 100 notes start on time. | Her 100 notanın en az 80'i zamanında başlar.
-- test: Every part of the test is passed. A passed part stays passed. | Testin her bölümü geçilir. Geçilen bölüm geçilmiş kalır.
+- notes: To pass, at least {share} of 100 of the notes the app can judge are at the written pitch, and at least {heard} of 100 notes are heard. From {open} beats a minute the next lesson opens; at {target} this one is completed. | Geçmek için uygulamanın değerlendirebildiği her 100 notanın en az {share} tanesi yazılı sesinde olmalı ve her 100 notanın en az {heard} tanesi duyulmalı. Dakikada {open} vuruştan itibaren sonraki ders açılır; {target} vuruşta bu ders tamamlanır.
+- test: To pass, in every part at least {share} of 100 of all its notes are at the written pitch, at {target} beats a minute or faster. A note the app does not hear counts as missed. A passed part stays passed. | Geçmek için her bölümde tüm notaların her 100 tanesinden en az {share} tanesi, dakikada en az {target} vuruş hızında yazılı sesinde olmalı. Uygulamanın duymadığı nota kaçırılmış sayılır. Geçilen bölüm geçilmiş kalır.
+
+Numbers put into the sentences: share 80 (stages 0 and 1), 85 (stages 2 and 3), 90 (stage 4); heard 80; open and target tempo per entry.
 
 ## Lesson sentences that name a tool of the app (click, tuner, recording)
 
