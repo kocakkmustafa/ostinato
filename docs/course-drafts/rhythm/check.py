@@ -56,10 +56,44 @@ def parse(line, where):
     return meter, onsets
 
 
+def app_rule():
+    """The rhythm pass rule as the app's code holds it: level -> (window ms, on time %), heard %."""
+    loop = HERE.parents[2] / "lib/app/practice/loop"
+    rhythm = (loop / "practice_rhythm.dart").read_text(encoding="utf-8")
+    outcome = (loop / "practice_outcome.dart").read_text(encoding="utf-8")
+
+    def table(name):
+        body = re.search(name + r" = \{([^}]*)\}", rhythm).group(1)
+        return {int(k): float(v) for k, v in re.findall(r"(\d+):\s*([\d.]+)", body)}
+
+    window, ratio = table("onTimeWindowMs"), table("onTimeRatio")
+    heard = float(re.search(r"defaultMinHeard = ([\d.]+);", outcome).group(1))
+    return {n: (int(window[n]), round(ratio[n] * 100)) for n in window}, round(heard * 100)
+
+
+def check_pass(lesson, stage, rules, heard, where):
+    """A pass sentence and its numbers say what the app requires at this level."""
+    rule, sentence = lesson["pass"], lesson["pass"]["text"]
+    if lesson["input"] == "self":
+        if rule["mode"] != "selfCheck" or not sentence["en"].startswith("Not measured"):
+            errors.append(f"{where}: a lesson that is not measured must say so")
+        return
+    level = max(stage, 1)  # stage 0 is the set-up part of level 1
+    window, percent = rules[level]
+    held = (rule.get("level"), rule.get("windowMs"), rule.get("onTimePercent"), rule.get("heardPercent"))
+    if held != (level, window, percent, heard):
+        errors.append(f"{where}: pass values {held}, the app has {(level, window, percent, heard)}")
+    numbers = {window, percent} | ({heard} if lesson["kind"] == "lesson" else set())
+    for lang, value in sentence.items():
+        if {int(n) for n in re.findall(r"\d+", value)} != numbers:
+            errors.append(f"{where}: the {lang} pass sentence does not name {sorted(numbers)}")
+
+
 def main():
     stages = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("stage-*.json"))]
     if [s["stage"] for s in stages] != [0, 1, 2, 3, 4]:
         errors.append("stages 0 to 4 expected")
+    rules, heard = app_rule()
     sentences, ids, lessons, tests, new_meter_lessons = [], set(), 0, 0, []
 
     def text(value, where):
@@ -96,6 +130,7 @@ def main():
             for key in ("title", "goal", "how"):
                 text(lesson[key], f"{where} {key}")
             text(lesson["pass"]["text"], f"{where} pass")
+            check_pass(lesson, n, rules, heard, where)
             day = (lesson["programme"]["week"], lesson["programme"]["session"])
             if day in seen_days or not 1 <= day[1] <= stage["sessionsPerWeek"]:
                 errors.append(f"{where}: programme day {day}")

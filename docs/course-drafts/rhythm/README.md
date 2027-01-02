@@ -25,7 +25,8 @@ Stages 0 and 1 are meant to be free. Lessons are in teaching order.
 - `play[].accents`: which claps are stronger (counted from 0), shown only.
 - `silentBars` (the click is silent), `steps` (tempo ladder), `echo` (hear, then repeat),
   `ownAnswer` (the learner invents the next bars), `twoHands` (eighth counts of each hand).
-- `pass.heardPercent`, `pass.onTimePercent`: proposed values, not measured.
+- `pass`: the app's rhythm rule for the level (on-time window, on-time share, heard share), read by
+  `check.py` from `lib/app/practice/loop/`. Stage 0 uses level 1. Tests are tried at their own speed.
 - `programme`: week and session inside the stage; `minutes` is the lesson's share of a session.
 
 ## Open for the build
@@ -41,4 +42,5 @@ Stages 0 and 1 are meant to be free. Lessons are in teaching order.
 - Claps heard at sixteenths and triplets at the target speeds, with the click playing.
 - Screen taps and table taps at the same speeds.
 - Whether the low and high hand sounds are easy to make on a hand drum and on a table.
-- The proposed pass values against a beginner's real takes.
+- The app's pass values against a beginner's real takes.
+- Screen taps are judged by the microphone rule above; whether lessons take screen taps is to be built.
