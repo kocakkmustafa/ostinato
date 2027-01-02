@@ -453,4 +453,190 @@
 
 ## Stage 3
 
+### flt-s3-01
+- title: Yeni nota: ince La / New note: high A
+- goal: İnce La'yı temiz çıkarmak. / Play a clear high A.
+- text: Kalın La'nın parmaklarına benzer. Blok flütte baş parmak yarım açık kalır, yan flütte hava hızlanır. / The fingering is like low A. On a recorder keep the thumb hole half open; on a flute speed up the air.
+
+### flt-s3-02
+- title: Yeni nota: ince Si / New note: high B
+- goal: İnce Si'yi temiz çıkarmak. / Play a clear high B.
+- text: Sıkmadan, hızlı ve ince bir hava ver. Aletinin çizelgesinden parmakları kontrol et. / Use fast, focused air without squeezing. Check the fingering on your chart.
+
+### flt-s3-03
+- title: Yeni nota: en ince Do / New note: top C
+- goal: En ince Do'yu temiz çıkarmak. / Play a clear top C.
+- text: Bu nota acele istemez. Önce Si'yi sağlam çal, sonra parmakları değiştirip aynı havayla Do'ya geç. / Take your time. Settle the B first, then change fingers and move to C on the same air.
+
+### flt-s3-04
+- title: Yeni nota: en ince Re / New note: top D
+- goal: Kursun en ince notasını çıkarmak. / Play the highest note of the course.
+- text: Çok zorlanırsan dur ve yarın yeniden dene. Kulağını rahatsız edecek kadar sert üfleme. / If it is a struggle, stop and try again tomorrow. Do not blow hard enough to hurt your ears.
+
+### flt-s3-05
+- title: Bağlı çalma / Slurring
+- goal: İki notayı tek dil vuruşuyla bağlamak. / Join two notes with one tongue stroke.
+- text: Yalnız bağın ilk notasında dil vur; ikinciye yalnız parmakla geç, hava kesilmesin. / Tongue only the first note under a slur; move to the second with the fingers alone while the air keeps going.
+- check: İkinci notalarda yeni bir dil vuruşu duyulmuyorsa. / You hear no new tonguing on the second notes.
+
+### flt-s3-06
+- title: Dörtlü bağ / Slurs of four
+- goal: Dört notayı tek nefes vuruşuyla akıtmak. / Let four notes flow from one tongue stroke.
+- text: Parmaklar temiz ve aynı hızda insin. Arada çıkan küçük sesleri azalt. / Move fingers cleanly at an even speed and reduce the little bumps between notes.
+- check: Her dörtlü tek bir akış gibi duyuluyorsa. / Each group of four sounds like one stream.
+
+### flt-s3-07
+- title: Kesik çalma / Staccato
+- goal: Notaları kısa ve ayrık çalmak. / Play short, detached notes.
+- text: Nokta işaretli notayı yarısı kadar tut; dil sesi durdurur, ardından kısa bir boşluk kalır. / Hold a dotted note for about half its value; the tongue stops it and leaves a short gap.
+- check: Her kısa nota aynı uzunlukta ve netse. / Every short note is equally long and clear.
+
+### flt-s3-08
+- title: Vurgu / Accents
+- goal: Bazı notaları öne çıkarmak. / Make certain notes stand out.
+- text: Vurgulu notada dili biraz daha belirgin kullan ve havayı o an artır; diğer notalar aynı kalsın. / On an accent, tongue a little more firmly and add air for that moment only.
+- check: Vurgulu notalar belirgin ama patlamadan çıkıyorsa. / The accents stand out without bursting.
+
+### flt-s3-09
+- title: Bağlı ve kesik / Slurred and short
+- goal: Aynı ölçüde iki çalış biçimini karıştırmak. / Mix two articulations in one bar.
+- text: Önce yalnız bağları, sonra yalnız kesik notaları düşün. Yavaşken fark çok belli olsun. / Think about the slurs first, then the short notes. At a slow tempo make the contrast very clear.
+- check: Bağlı ve kesik notalar birbirinden açıkça ayrılıyorsa. / Slurred and short notes sound clearly different.
+
+### flt-s3-10
+- title: Do majör, iki oktav / C major, two octaves
+- goal: Kalın Do'dan en ince Do'ya çıkıp inmek. / Climb from low C to top C and back.
+- text: Oktav değişiminde durma. İnceye çıkarken hava yavaş yavaş hızlansın. / Do not stop where the octave changes. Let the air speed up gradually as you rise.
+
+### flt-s3-11
+- title: Sol majör, geniş / G major, extended
+- goal: Sol majör dizisini ince Si'ye kadar genişletmek. / Extend the G major scale up to high B.
+- text: Fa diyezi iki oktavda da unutma. / Remember F sharp in both octaves.
+
+### flt-s3-12
+- title: Yeni nota: Do diyez / New note: C sharp
+- goal: Do diyezi Re majör dizisi içinde çalmak. / Play C sharp inside the D major scale.
+- text: Re majörde Fa ve Do diyezdir. Do diyezin parmaklarını dizi öncesi ayrıca çalış. / D major has F sharp and C sharp. Practise the C sharp fingering on its own before the scale.
+
+### flt-s3-13
+- title: Fa majör, geniş / F major, extended
+- goal: Fa majör dizisini ince La'ya kadar çalmak. / Play the F major scale up to high A.
+- text: Her iki oktavda Si bemolü denetle. / Check B flat in both octaves.
+
+### flt-s3-14
+- title: Yeni nota: Sol diyez / New note: G sharp
+- goal: Sol diyezi temiz çıkarmak. / Play a clear G sharp.
+- text: La minör ezgilerinde sık gelir. Çizelgeden parmakları bak ve La ile art arda çalış. / It often appears in A minor tunes. Check the chart and alternate it with A.
+
+### flt-s3-15
+- title: La minör / A minor
+- goal: Sol diyezli, La'da biten bir ezgi çalmak. / Play a tune with G sharp that ends on A.
+- text: Sol diyez La'ya doğru çeker; ona yumuşakça geç. / G sharp pulls toward A; move into it smoothly.
+
+### flt-s3-16
+- title: Bağlı vals / Slurred waltz
+- goal: Üç vuruşlu ezgide bağları akıcı çalmak. / Play smooth slurs in a three-beat tune.
+- text: Her ölçünün ilk iki notası bağlıdır, üçüncüsü yeniden dil ister. / The first two notes of a bar are slurred; tongue the third again.
+- check: Bağlar her ölçüde aynı yumuşaklıkta duyuluyorsa. / The slurs sound equally smooth in every bar.
+
+### flt-s3-17
+- title: Canlı marş / Lively march
+- goal: Vurgu ve kesik notayı birlikte çalmak. / Combine accents with short notes.
+- text: Her ölçünün başı vurgulu, devamı kısa. Hızlanırken kısalık bozulmasın. / Accent the start of each bar and keep the rest short. Keep them short as you speed up.
+- check: Vurgular ve kısa notalar açıkça ayrılıyorsa. / Accents and short notes are clearly distinct.
+
+### flt-s3-18
+- title: Basamak çalışması / Sequence study
+- goal: Re majörde her basamaktan başlayan küçük diziler çalmak. / Play short scale runs starting on each step of D major.
+- text: Kalıp aynı kalır, başlangıç notası kayar. Do diyezi unutma. / The pattern stays, the starting note moves. Remember C sharp.
+
+### flt-s3-19
+- title: Mi minör / E minor
+- goal: Fa diyezli, Mi'de biten bir dizi ve ezgi çalmak. / Play a scale and tune with F sharp ending on E.
+- text: Sol majörle aynı sesler kullanılır ama ev notası Mi'dir; farkı kulağınla duy. / It uses the notes of G major, but home is E; listen for the difference.
+
+### flt-s3-20
+- title: Onaltılıklar / Sixteenth notes
+- goal: Bir vuruşa dört eşit nota sığdırmak. / Fit four even notes into one beat.
+- text: Her vuruşu dört eşit parçaya böl. Tek dil vuruşuyla yavaş ve eşit başla. / Split each beat into four equal parts. Start slowly and evenly with single tonguing.
+
+### flt-s3-21
+- title: Altı sekizlik ölçü / Six eight time
+- goal: Sallanan 6/8 ritmini duymak ve çalmak. / Feel and play the swing of 6/8.
+- text: Her ölçüde iki büyük vuruş say: BİR iki üç, DÖRT beş altı. Tempo sayısı dörtlük notaya göredir. / Count two big beats per bar: ONE two three, FOUR five six. The tempo number refers to the quarter note.
+
+### flt-s3-22
+- title: Dans havası / Dance tune
+- goal: Uzun-kısa kalıbıyla hafif bir dans çalmak. / Play a light dance in a long-short pattern.
+- text: Uzun-kısa kalıbı sekerek yürümek gibidir. Kısa notayı hafif çal. / The long-short pattern is like skipping. Keep the short note light.
+
+### flt-s3-23
+- title: Uzun cümle / Long phrase
+- goal: Uzun bir cümleyi tek nefeste götürmek. / Carry a long phrase on one breath.
+- text: Cümleden önce derin ve sessiz nefes al. Havayı baştan harcama; sona da yetsin. / Take a deep, quiet breath before it. Do not spend your air at the start; save enough for the end.
+- check: Her iki cümleyi de tek nefeste bitirebiliyorsan. / You can finish each phrase on a single breath.
+
+### flt-s3-24
+- title: Gür ve hafif / Louder and softer
+- goal: Aynı notada sesi yumuşakça değiştirmek. / Shape the strength of a single note.
+- text: Uzun notada hafif başla, ortada biraz gürleştir, yeniden hafiflet. Perde yükselip alçalmasın. Blok flütte bu fark küçüktür. / Start gently, grow a little in the middle and fade again without letting the pitch move. On a recorder the difference is small.
+- check: Perde oynamadan hafif bir gürleşme duyabiliyorsan. / You hear a gentle swell while the pitch stays put.
+
+### flt-s3-25
+- title: İlk bakışta: Sol / Sight reading in G
+- goal: Yeni bir ezgiyi ilk bakışta çalmak. / Play a new tune at first sight.
+- text: Önce anahtarı ve en yüksek notayı bul, otuz saniye oku, sonra durmadan çal. / Find the key and the highest note, read for thirty seconds, then play without stopping.
+
+### flt-s3-26
+- title: İlk bakışta: Fa / Sight reading in F
+- goal: Üç vuruşlu yeni bir ezgiyi ilk bakışta çalmak. / Play a new tune in three at first sight.
+- text: Si bemolü unutma. Hata yaparsan geri dönme; bir sonraki ölçüde yakala. / Remember B flat. If you slip, do not go back; catch up at the next bar.
+
+### flt-s3-27
+- title: Oktav atlamaları / Octave leaps
+- goal: Aynı notanın kalın ve ince halleri arasında geçmek. / Jump between the low and high form of one note.
+- text: Çoğu notada parmaklar neredeyse aynı kalır. Asıl değişen hava hızı, blok flütte ayrıca baş parmaktır. Re'de parmaklar farklı olabilir. / On most notes the fingers barely change. Air speed does the work, plus the thumb on a recorder. D may need different fingers.
+
+### flt-s3-28
+- title: Salon valsi / Ballroom waltz
+- goal: Daha geniş ve akıcı bir vals çalmak. / Play a broader, flowing waltz.
+- text: Cümlenin en yüksek yerine doğru biraz büyüt, sonra rahatla. / Grow a little toward the top of each phrase, then relax.
+
+### flt-s3-29
+- title: Gece yarışı / Night chase
+- goal: Hareketli bir minör parça çalmak. / Play a driving minor-key piece.
+- text: Sekizlik girişler keskin olsun. Sol diyezi atlama. / Keep the eighth-note entries crisp. Do not miss the G sharp.
+
+### flt-s3-30
+- title: Işıklar / Lights
+- goal: İnce bölgede parlak bir parça çalmak. / Play a bright piece in the upper register.
+- text: İnce Si'yi zorlamadan çal. Zor ölçüyü dört kez yavaşça yinele. / Reach the high B without forcing. Repeat the hardest bar four times slowly.
+
+### flt-s3-31
+- title: Ezberden majör / Major from memory
+- goal: La majör dört ölçüyü ezberlemek. / Memorise four bars in A major.
+- text: Bu parçada Fa, Do ve Sol diyezlidir. Akor atlamalarını kulağınla da öğren. / This one uses F, C and G sharp. Learn the chord leaps by ear too.
+- check: Dört ölçüyü bakmadan iki kez üst üste hatasız çalabiliyorsan. / You can play all four bars twice in a row from memory without a slip.
+
+### flt-s3-32
+- title: Yorum / Interpretation
+- goal: Bir parçayı bağ, kesik nota ve nefesle anlatmak. / Tell the piece with slurs, short notes and breathing.
+- text: İşaretlere uy. Sonra parçayı iki farklı duyguyla çal ve kendini dinle. / Follow the marks. Then play it in two different moods, listening to yourself.
+- check: Bağlı ve kesik yerler kulağında açıkça ayrılıyorsa. / The slurred and short passages are clearly different to your ear.
+
+### flt-s3-33
+- title: Dağ yolu / Mountain road
+- goal: Re majörde geniş alanlı bir parça çalmak. / Play a wide-ranging piece in D major.
+- text: Fa ve Do diyezi baştan aklında tut. İnce notalardan önce yeterli nefes al. / Keep F and C sharp in mind from the start. Take enough breath before the high notes.
+
+### flt-s3-34
+- title: Toplu tekrar / Bringing it together
+- goal: Bu aşamada öğrendiklerini bir parçada toplamak. / Bring this stage together in one piece.
+- text: Noktalı ritim, Si bemol ve ince notalar birlikte gelir. Yavaş başla. / Dotted rhythm, B flat and high notes come together. Start slowly.
+
+### flt-s3-test
+- title: Teknik ve okuma sınavı / Technique and reading test
+- goal: İki oktava yayılan, diyezli ve bemollü bir parçayı vuruşta çalmak. / Play a two-octave piece with sharps and a flat, in time.
+- text: Diyez ve bemolleri önceden bul, sonra durmadan çal. / Find the sharps and flats first, then play without stopping.
+
 ## Stage 4
