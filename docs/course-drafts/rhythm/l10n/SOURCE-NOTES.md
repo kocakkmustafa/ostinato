@@ -12,3 +12,10 @@ For the course order. Keys are places in `../stage-*.json`.
    against four beats.
 5. Goals: most English goals are imperative, level-test goals are third person, Turkish is third person.
 6. rhy-s4-05 goal: "Clap two, two, two, three" can read as numbers of claps instead of the grouping.
+
+## Reading of the translations
+
+2027-01-02: one fresh reader per language who had not written it read all 326 sentences against English
+and Turkish for sense, promises and language, and the corrections are in the files. No native speaker,
+musician or teacher read them. Open for a later look: Korean and Japanese write time signatures in words
+while their note values use digits; the counting word "and" stays "and" in Chinese.
