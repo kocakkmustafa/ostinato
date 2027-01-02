@@ -17,13 +17,13 @@ covered by the full reading in `READING.md`.
 
 - `flt-s0-02` text (safety, breathing)
   - TR: Alet olmadan, dört vuruş burnundan ve ağzından nefes al, sekiz vuruş boyunca ince bir "fff" ile ver. Omuzlar kalkmasın; başın dönerse dur ve normal nefes al.
-  - EN: Without the instrument, breathe in for four beats, then let the air out on a thin "fff" for eight. Keep your shoulders down; if you feel dizzy, stop and breathe normally.
+  - EN: Without the instrument, breathe in through your nose and mouth for four beats, then let the air out on a thin "fff" for eight. Keep your shoulders down; if you feel dizzy, stop and breathe normally.
 - `flt-s3-04` text (safety, high notes)
-  - TR: Çok zorlanırsan dur ve yarın yeniden dene. Kulağını rahatsız edecek kadar sert üfleme.
-  - EN: If it is a struggle, stop and try again tomorrow. Do not blow hard enough to hurt your ears.
+  - TR: Yan flütte sol baş, orta ve yüzük parmakla sağ serçe basar. Blok flütte çizelgene bak. Zorlanırsan dur, yarın yeniden dene; kulağını rahatsız edecek kadar sert üfleme.
+  - EN: On a flute press the left thumb, middle and ring fingers and the right little finger. On a recorder check your chart. If it is a struggle, stop and try again tomorrow; do not blow hard enough to hurt your ears.
 - `flt-s4-22` text (safety, vibrato)
   - TR: Bu isteğe bağlıdır. Nefes gücünü düzenli ve yavaş dalgalandır; boğazını sıkma. Ses bozulursa düz çal.
   - EN: This is optional. Let your air swell in slow, regular pulses without squeezing the throat. If the tone suffers, play straight.
 - `flt-s2-01` text (statement about recorder models)
-  - TR: Blok flütte Fa parmakları modele göre değişir (barok ya da Alman sistemi). Aletinin kendi çizelgesine bak.
-  - EN: On a recorder the F fingering depends on the model (baroque or German system). Use the chart that came with your instrument.
+  - TR: Yan flütte sol baş parmak ve üç parmak, sağ işaret ve serçe basar. Blok flütte Fa modele göre değişir: Alman sisteminde baş parmak, sol üç ve sağ işaret; barok için çizelgene bak.
+  - EN: On a flute press the left thumb and three fingers, the right index and little finger. Recorders differ: in the German system use the thumb, three left fingers and the right index; for baroque check your chart.

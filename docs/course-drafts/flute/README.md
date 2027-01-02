@@ -31,11 +31,15 @@ note. Pitches are as written for the player; a soprano recorder sounds one octav
 ## Sources
 
 The tunes and texts are original. No recording, score or text of another source was copied.
-The fingering statements (which hand or finger is used for the first notes) are general playing
-knowledge. They were compared only with a web search summary on 2027-01-02, which pointed to
-`https://fingerchart.com/recorder-fingering-chart/` and `https://flutebasics.com/` (no licence
-stated; the pages themselves could not be opened). **They are not verified** and belong to the
-check with a real instrument.
+The fingering statements (which fingers are used for a new note) are general playing knowledge.
+They were compared only with web search summaries on 2027-01-02; the pages themselves could not
+be opened and none of the summaries states a licence:
+`https://americanrecorder.org/recorder_fingering_charts.php`, `https://recorder-chart.com/`,
+`https://www.fmmll.com/`, `https://fingerchart.com/flute-fingering-chart/`,
+`https://www.wfg.woodwind.org/flute/fl_alt_3.html`. The summaries confirmed only part of them and
+disagreed on the flute's top D. **They are not verified** and belong to the check with a real
+instrument. Where a recorder fingering was not certain, the lesson says to use the instrument's
+chart.
 
 ## Checks before release (need a real instrument)
 
