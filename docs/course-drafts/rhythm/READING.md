@@ -4,9 +4,7 @@ Reader: one who wrote none of the drafts. 2027-01-02: every lesson and test read
 music (bar lengths, marks, accents, groupings) and promises. Pass sentences compared with the app code. Nothing was played or clapped;
 no teacher or player checked anything.
 
-**Open fault (1):** the pass sentence of the five level tests does not say what the app does. It says at least N% of ALL claps (or taps) must be on
-time. The app counts over all notes only for piano test parts (`test_flow_screen.dart`, `testTry`); every other test part is judged like a
-lesson: N% of the claps the app HEARS on time and at least 80% heard. As written, a run can pass with fewer than N% of all claps on time.
+No fault is open. The pass sentences of the five level tests were repaired after the first reading and read again at commit fdcf4f3.
 
 Seen, not counted as faults (for the build order and the pre-release):
 - "on time (within N ms)": without latency calibration the app measures against the run's own steady offset.
@@ -23,7 +21,7 @@ Seen, not counted as faults (for the build order and the pre-release):
 - rhy-s0-06 The strong first beat: ok
 - rhy-s0-07 When the click is quiet: ok
 - rhy-s0-08 Two hands in turn: ok
-- rhy-s0-test Level test: the beat: FAULT: pass sentence (see above); the rest ok
+- rhy-s0-test Level test: the beat: ok (repaired, read again at fdcf4f3)
 
 ## Stage 1
 
@@ -49,7 +47,7 @@ Seen, not counted as faults (for the build order and the pre-release):
 - rhy-s1-20 Read before you clap: ok
 - rhy-s1-21 Two lines, one piece: ok
 - rhy-s1-22 Very slow and steady: ok
-- rhy-s1-test Level test: basics: FAULT: pass sentence (see above); the rest ok
+- rhy-s1-test Level test: basics: ok (repaired, read again at fdcf4f3)
 
 ## Stage 2
 
@@ -77,7 +75,7 @@ Seen, not counted as faults (for the build order and the pre-release):
 - rhy-s2-22 Eight new bars: ok
 - rhy-s2-23 Quicker eighths: ok
 - rhy-s2-24 Two quiet bars: ok
-- rhy-s2-test Level test: first pieces: FAULT: pass sentence (see above); the rest ok
+- rhy-s2-test Level test: first pieces: ok (repaired, read again at fdcf4f3)
 
 ## Stage 3
 
@@ -105,7 +103,7 @@ Seen, not counted as faults (for the build order and the pre-release):
 - rhy-s3-22 Three against four: ok
 - rhy-s3-23 Reading piece: Stairs: ok
 - rhy-s3-24 Reading piece: Corners: ok
-- rhy-s3-test Level test: technique and reading: FAULT: pass sentence (see above); the rest ok
+- rhy-s3-test Level test: technique and reading: ok (repaired, read again at fdcf4f3)
 
 ## Stage 4
 
@@ -127,4 +125,4 @@ Seen, not counted as faults (for the build order and the pre-release):
 - rhy-s4-16 Call and answer: ok
 - rhy-s4-17 Your own ending: ok
 - rhy-s4-18 Rehearsing a performance: ok
-- rhy-s4-test Level test: performing: FAULT: pass sentence (see above); the rest ok
+- rhy-s4-test Level test: performing: ok (repaired, read again at fdcf4f3)
